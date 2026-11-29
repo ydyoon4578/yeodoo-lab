@@ -38584,7 +38584,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,
@@ -53360,26 +53360,26 @@
     "tickers": [
      "COIN",
      "DDOG",
-     "DELL",
      "INTC",
      "LITE",
      "MRVL",
      "MSTR",
      "NBIS",
      "NOW",
-     "NVDA"
+     "NVDA",
+     "SNDK"
     ],
     "names": {
      "COIN": "COINBASE GLOBAL INC -CLASS A",
      "DDOG": "DATADOG INC - CLASS A",
-     "DELL": "DELL TECHNOLOGIES -C",
      "INTC": "INTEL CORP",
      "LITE": "LUMENTUM HOLDINGS INC",
      "MRVL": "MARVELL TECHNOLOGY INC",
      "MSTR": "MICROSTRATEGY INC-CL A",
      "NBIS": "NEBIUS GROUP NV",
      "NOW": "SERVICENOW INC",
-     "NVDA": "NVIDIA CORP"
+     "NVDA": "NVIDIA CORP",
+     "SNDK": "SANDISK CORP"
     },
     "weights": null,
     "exposure_now": null,
@@ -55049,9 +55049,9 @@
      "INTC",
      "LITE",
      "MRVL",
-     "MSTR",
      "NBIS",
      "NOW",
+     "SNDK",
      "TER"
     ],
     "names": {
@@ -55061,9 +55061,9 @@
      "INTC": "INTEL CORP",
      "LITE": "LUMENTUM HOLDINGS INC",
      "MRVL": "MARVELL TECHNOLOGY INC",
-     "MSTR": "MICROSTRATEGY INC-CL A",
      "NBIS": "NEBIUS GROUP NV",
      "NOW": "SERVICENOW INC",
+     "SNDK": "SANDISK CORP",
      "TER": "TERADYNE INC"
     },
     "weights": null,
@@ -59037,13 +59037,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 81.4,
-    "note": "노출 81%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 87.4,
+    "note": "노출 87%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -59876,13 +59876,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 48.0,
-    "note": "노출 48%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 47.4,
+    "note": "노출 47%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -60062,13 +60062,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 25.0,
-    "note": "노출 25%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 100.0,
+    "note": "노출 100%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -60241,13 +60241,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 0.0,
-    "note": "노출 0%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 100.0,
+    "note": "노출 100%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -61575,7 +61575,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,
@@ -64364,7 +64364,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,
@@ -64990,7 +64990,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,
@@ -65384,7 +65384,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,
@@ -65563,12 +65563,12 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 54.2,
+    "exposure_now": 53.8,
     "note": "노출 54%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
@@ -65749,13 +65749,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 57.3,
-    "note": "노출 57%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 61.3,
+    "note": "노출 61%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -65928,7 +65928,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-11-25",
+    "as_of": "2026-11-27",
     "n": null,
     "tickers": null,
     "names": null,

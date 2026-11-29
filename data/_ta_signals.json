@@ -4711,17 +4711,17 @@
      "signal": "ChaikinOsc 0선 상향",
      "kind": "event",
      "desc": "매집-분산선 단기-장기 차 0선 상향",
-     "n": 132,
+     "n": 133,
      "fwd1w_mean": -0.02,
      "fwd1w_win": 59.0,
      "fwd1m_mean": 1.78,
      "fwd1m_win": 71.0,
      "fwd1m_excess": 0.22,
-     "last": "2026-10-28",
-     "days_ago": 30,
-     "fired_today": false,
-     "state_now": false,
-     "state_days": 24,
+     "last": "2026-11-27",
+     "days_ago": 0,
+     "fired_today": true,
+     "state_now": true,
+     "state_days": 0,
      "state_reon": 0,
      "fires": [
       "2025-12-19",
@@ -4739,7 +4739,8 @@
       "2026-08-27",
       "2026-09-18",
       "2026-10-15",
-      "2026-10-28"
+      "2026-10-28",
+      "2026-11-27"
      ]
     },
     {
@@ -4783,17 +4784,17 @@
      "signal": "EOM 0선 상향",
      "kind": "event",
      "desc": "적은 거래량으로 쉽게 오르는 구간",
-     "n": 119,
+     "n": 118,
      "fwd1w_mean": 0.39,
      "fwd1w_win": 62.0,
      "fwd1m_mean": 2.08,
      "fwd1m_win": 69.0,
      "fwd1m_excess": 0.52,
-     "last": "2026-11-27",
-     "days_ago": 0,
-     "fired_today": true,
-     "state_now": true,
-     "state_days": 0,
+     "last": "2026-09-21",
+     "days_ago": 67,
+     "fired_today": false,
+     "state_now": false,
+     "state_days": 49,
      "state_reon": 0,
      "fires": [
       "2025-12-05",
@@ -4805,8 +4806,7 @@
       "2026-07-14",
       "2026-08-05",
       "2026-09-08",
-      "2026-09-21",
-      "2026-11-27"
+      "2026-09-21"
      ]
     },
     {
