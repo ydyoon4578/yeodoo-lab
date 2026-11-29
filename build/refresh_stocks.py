@@ -1064,6 +1064,33 @@ def main():
                 partial[t] = int(len(sub))
             elif t != "SPY":
                 dropped[t] = ("상장 이력 부족", int(len(sub)))
+    # ── 꼬리 잘림 복구 ────────────────────────────────────────────────────────
+    # 🚨 2026-11-30 — SNDK 가 11-20 부터 4거래일째 비어 종목 잡이 관문에 3번 연속 막혔다.
+    #   야후에 개별로 물으면 그 봉이 **있다**(11-20 79.24 · 11-27 85.36). 120종 배치가 한 종목의
+    #   **최근 꼬리만** 조용히 빠뜨린 것이다(patch_px_holes.py 가 기록한 '큰 배치가 행을 빠뜨린다'와 같은 류).
+    #   잘린 이력 복구(아래)는 '앞쪽이 짧은' 경우만 보고 '뒤쪽이 짧은' 경우는 못 본다.
+    #   배치 전체의 마지막 거래일보다 앞에서 끝난 종목만 개별로 다시 받고, 꼬리가 길어진 경우에만 바꾼다.
+    try:
+        _lastall = max(df_.index.max() for df_ in px.values() if len(df_))
+        _stale = [t for t, df_ in px.items() if t != "SPY" and len(df_) and df_.index.max() < _lastall]
+        if _stale and len(_stale) <= 40:
+            _fixed = []
+            for t in _stale:
+                try:
+                    _d1 = yf.download(_yf(t), period=PX_PERIOD, auto_adjust=True, progress=False, threads=False)
+                    if isinstance(_d1.columns, pd.MultiIndex):
+                        _d1.columns = _d1.columns.get_level_values(0)
+                    _d1 = _closed(_d1.dropna(how="all"))
+                    if len(_d1) and _d1.index.max() > px[t].index.max():
+                        px[t] = _d1; _fixed.append(t)
+                except Exception:
+                    continue
+            print("  [꼬리 잘림] 배치 마지막 거래일 %s 보다 일찍 끝난 %d종 개별 재수집 → %d종 복구 %s"
+                  % (pd.Timestamp(_lastall).date(), len(_stale), len(_fixed), ", ".join(_fixed[:10])))
+        elif _stale:
+            print("  [꼬리 잘림] %d종 — 너무 많아 개별 재수집 생략(배치 전체 문제 의심)" % len(_stale))
+    except Exception as _e:
+        print("  [꼬리 잘림] 검사 실패 — 건너뜀:", str(_e)[:80])
     # ── 잘린 이력 복구 ────────────────────────────────────────────────────────
     # 위 분기는 len>200 이면 '정상'으로 통과시킨다. 그래서 3년(약 750일)짜리가 250일로 **잘려
     # 와도** 부분 편입으로도 잡히지 않고 그대로 들어간다 — 종목 수도 기준일도 멀쩡해 보이는데
