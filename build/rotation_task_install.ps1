@@ -23,6 +23,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+if (-not (Test-Path $Repo)) { $Repo = Split-Path -Parent $PSScriptRoot }   # 2026-11-30 저장소 위치가 PC 마다 다르다
 
 if ($Remove) {
   if (Get-ScheduledTask -TaskName $Name -ErrorAction SilentlyContinue) {

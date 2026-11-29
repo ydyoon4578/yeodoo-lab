@@ -20,13 +20,16 @@
 
 param(
   [string]$Repo = "C:\Users\USER\yeodoo-lab",
-  [string]$Python = "python",
+  [string]$Python = "python",   # 2026-11-30: 비우거나 "python" 이면 C:\Projects\.venv 를 먼저 찾는다
   [switch]$DryRun,
   [int]$TimeoutMinutes = 40
 )
 
 # 단계마다 직접 판정한다 — 예외로 죽으면 로그가 안 남아 '왜 안 돌았는지'를 못 본다.
 $ErrorActionPreference = "Continue"
+# 2026-11-30 — 저장소를 C:\Projects\yeodoo-lab 으로 옮긴 PC. 기본 경로가 없으면 이 스크립트의 상위 폴더를 쓴다
+if (-not (Test-Path $Repo)) { $Repo = Split-Path -Parent $PSScriptRoot }
+if ($Python -eq "python" -and (Test-Path "C:\Projects\.venv\Scripts\python.exe")) { $Python = "C:\Projects\.venv\Scripts\python.exe" }
 $log = Join-Path $Repo "_rotation.log"
 # 로그는 매일 쌓인다. 1MB 를 넘으면 한 세대만 남기고 갈아 끼운다 —
 # 무한히 자라게 두면 언젠가 이 파일 때문에 무언가가 느려지고, 그때는 원인을 못 찾는다.
@@ -136,6 +139,10 @@ if (-not (Test-Path $promptPath)) { Fail ("지시서가 없다: " + $promptPath)
 $claudeExe = $null
 $cc = Get-Command claude.cmd -ErrorAction SilentlyContinue
 if ($cc) { $claudeExe = $cc.Source }
+if (-not $claudeExe) {
+  $cand = Join-Path $env:USERPROFILE ".local\bin\claude.exe"   # 2026-11-30 네이티브 설치 경로
+  if (Test-Path $cand) { $claudeExe = $cand }
+}
 if (-not $claudeExe) {
   $cand = Join-Path $env:APPDATA "npm\claude.cmd"
   if (Test-Path $cand) { $claudeExe = $cand }
