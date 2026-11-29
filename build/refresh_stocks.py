@@ -1082,7 +1082,32 @@ def main():
                         _d1.columns = _d1.columns.get_level_values(0)
                     _d1 = _closed(_d1.dropna(how="all"))
                     if len(_d1) and _d1.index.max() > px[t].index.max():
-                        px[t] = _d1; _fixed.append(t)
+                        px[t] = _d1; _fixed.append(t); continue
+                except Exception:
+                    pass
+                # 🚨 2026-11-30 — 러너에서는 SNDK 를 개별로 받아도 11-19 에서 끊겼다(로컬 PC 는 11-27 까지 온다,
+                #   8:1 분할 직후 벤더 일봉 캐시 문제로 보임). 다른 끝점(Ticker.history) → 60분봉 집계 순으로 꼬리만 붙인다.
+                #   이미 있는 날짜는 건드리지 않는다.
+                try:
+                    _last = px[t].index.max()
+                    _h = yf.Ticker(_yf(t)).history(period="3mo", auto_adjust=True)
+                    if getattr(_h.index, "tz", None) is not None:
+                        _h.index = _h.index.tz_localize(None)
+                    _h = _closed(_h[["Open", "High", "Low", "Close", "Volume"]].dropna(how="all"))
+                    _add = _h[_h.index > _last]
+                    if not len(_add):
+                        _m = yf.Ticker(_yf(t)).history(period="1mo", interval="60m", auto_adjust=True)
+                        if getattr(_m.index, "tz", None) is not None:
+                            _m.index = _m.index.tz_convert("America/New_York").tz_localize(None)
+                        _m = _m[_m.index.normalize() > _last].dropna(subset=["Close"])
+                        if len(_m):
+                            _g = _m.groupby(_m.index.normalize())
+                            _add = pd.DataFrame({"Open": _g["Open"].first(), "High": _g["High"].max(), "Low": _g["Low"].min(),
+                                                 "Close": _g["Close"].last(), "Volume": _g["Volume"].sum()})
+                            _add = _add[_add.index <= _lastall]
+                    if len(_add):
+                        px[t] = pd.concat([px[t], _add[[c for c in px[t].columns if c in _add.columns]]]).sort_index()
+                        _fixed.append(t + "(보조)")
                 except Exception:
                     continue
             print("  [꼬리 잘림] 배치 마지막 거래일 %s 보다 일찍 끝난 %d종 개별 재수집 → %d종 복구 %s"
