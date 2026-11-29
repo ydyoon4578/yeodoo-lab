@@ -4528,7 +4528,11 @@ try:
     import subprocess as _sp
     _gl = _sp.run(["git", "log", "--since", "14 days ago", "--pretty=%ad|%s",
                    "--date=format-local:%Y-%m-%d"],
-                  cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+                  cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                  # 🚨 2026-11-30 — 피드 dt 는 KST 날짜다(log_from_git 이 이 PC 에서 돈다).
+                  #   CI 러너는 UTC 라 오전 9시 전 KST 커밋이 «어제» 로 세어져, 피드에 있는 날을
+                  #   «통째로 빠진 날» 로 잘못 막았다(KST 11-24 08시 커밋 → UTC 11-23).
+                  env={**os.environ, "TZ": "UTC-9"})
     _lines = [l for l in (_gl.stdout or "").splitlines() if "|" in l]
     _human = [l.split("|", 1) for l in _lines
               if not l.split("|", 1)[1].startswith(("chore(", "Merge ", "merge:"))]
