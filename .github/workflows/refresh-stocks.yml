@@ -115,6 +115,9 @@ jobs:
       # 그래서 별도 주간 잡이 아니라 여기 붙인다(sd/ 가 방금 갱신된 직후여야 같은 기준일이 된다).
       - name: Measure indicator timing signals
         run: python build/signal_lab.py
+      # 2026-12-01 공매도 현황 탭(short.html) — sd/ 의 FINRA 지표를 모으고 기준일마다 이력을 쌓는다
+      - name: Build short interest board
+        run: python build/short_board.py
       # 홈은 원본 대신 슬림 묶음(build/home_flow.py)을 읽는다 — 원본이 바뀌면 같이 다시 굽는다.
       # 빠뜨리면 홈만 옛 데이터를 말하고 아무도 알려주지 않는다.
       - name: Rebuild home slim bundle
@@ -251,7 +254,7 @@ jobs:
             data/home_ind_perf.json \
             data/strategy_index.json data/strategy_charts.json data/strategy_diag.json data/asof.json data/index_ledger.json data/tech_strategies.json data/pairs_strategies.json data/pairs_book.json \
             data/_restate16.json data/_month_map.json data/_flags.json data/_riskonoff.json data/_riskonoff_daily.json data/_regime_grid.json data/_monitor.json \
-            data/rrg_board.json
+            data/rrg_board.json data/short.json data/short_hist.json
       # 🚨 2026-09-18 — 미국 세션이 빠졌으면 경고(노란 주석)만 남긴다. 실패로 만들지 않는다:
       #   야후 지연은 잡의 결함이 아니고, 백업·재시도 슬롯이 gate 의 --session 으로 다시 받는다.
       - name: Report missing US session

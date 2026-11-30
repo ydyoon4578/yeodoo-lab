@@ -1,6 +1,6 @@
 {
  "note": "메뉴 정본(build/nav_items.json)에서 생성. 직접 고치지 말 것.",
- "generated_from": "badef8d57369d27a",
+ "generated_from": "906017c9e6134906",
  "categories": [
   {
    "name": "시장",
@@ -93,6 +93,16 @@
      "verdict": "unverified",
      "src": "agg",
      "effort": "M",
+     "live": true
+    },
+    {
+     "name": "공매도 현황",
+     "file": "short.html",
+     "status": "existing",
+     "desc": "FINRA 공매도 잔고(격주) — 종목별 잔고 일수, 유통주식 대비 비율, 직전 대비 변화와 이력 · 지수, 업종 필터",
+     "verdict": "na",
+     "src": "raw",
+     "effort": "S",
      "live": true
     },
     {
