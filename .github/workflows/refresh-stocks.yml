@@ -254,7 +254,7 @@ jobs:
             data/home_ind_perf.json \
             data/strategy_index.json data/strategy_charts.json data/strategy_diag.json data/asof.json data/index_ledger.json data/tech_strategies.json data/pairs_strategies.json data/pairs_book.json \
             data/_restate16.json data/_month_map.json data/_flags.json data/_riskonoff.json data/_riskonoff_daily.json data/_regime_grid.json data/_monitor.json \
-            data/rrg_board.json data/short.json data/short_hist.json
+            data/rrg_board.json data/short.json data/short_hist.json data/regsho.json
       # 🚨 2026-09-18 — 미국 세션이 빠졌으면 경고(노란 주석)만 남긴다. 실패로 만들지 않는다:
       #   야후 지연은 잡의 결함이 아니고, 백업·재시도 슬롯이 gate 의 --session 으로 다시 받는다.
       - name: Report missing US session

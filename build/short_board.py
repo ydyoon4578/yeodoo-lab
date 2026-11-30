@@ -68,6 +68,63 @@ def backfill(H):
         print("  이력 채움 %s (%s) %d종목" % (dt_, c[:9], n))
 
 
+REGSHO = os.path.join(DATA, "regsho.json")
+SV_KEEP = 70                    # 최근 70거래일(5일 + 비교 60일 + 여유)
+
+
+def regsho(rows, cal):
+    """🆕 2026-12-01 — 격주 잔고(2 ~ 3주 지연)를 보완하는 일별 공매도 거래 비중(다음 날 공개).
+    FINRA Reg SHO 일별 통합 파일 CNMSshvolYYYYMMDD.txt(장외 보고 거래분)에서 우리 종목만 골라 data/regsho.json 에 쌓는다.
+    없는 날짜만 받는다(같은 파일 중복 다운로드 금지). 비중 = 공매도 거래량 ÷ 거래량.
+    ⚠ 시장조성자 헤지 공매도가 섞여 평소에도 40 ~ 50% — 수준이 아니라 «자기 평소 대비» 로 읽는다(Boehmer, Jones, Zhang 2008)."""
+    import urllib.request
+    try:
+        R = rd(REGSHO)
+    except Exception:
+        R = {"note": "FINRA Reg SHO 일별 공매도 거래량 — build/short_board.py. v[티커] = {날짜: [공매도 거래량, 거래량]}", "dates": [], "v": {}}
+    want = {r["t"]: r["t"].replace(".", "/") for r in rows}
+    back = {v: k for k, v in want.items()}
+    days = [d for d in cal[-SV_KEEP:]]
+    for d in days:
+        if d in R["dates"]:
+            continue
+        u = "https://cdn.finra.org/equity/regsho/daily/CNMSshvol%s.txt" % d.replace("-", "")
+        try:
+            txt = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=40).read().decode("utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            print("  [Reg SHO] %s 못 받음 — %s" % (d, str(e)[:60])); continue
+        n = 0
+        for line in txt.splitlines()[1:]:
+            p = line.split("|")
+            if len(p) < 5 or p[1] not in back:
+                continue
+            try:
+                R["v"].setdefault(back[p[1]], {})[d] = [round(float(p[2])), round(float(p[4]))]; n += 1
+            except ValueError:
+                pass
+        if n > 100:                          # 빈 파일(휴장일 등)은 날짜로 넣지 않는다
+            R["dates"].append(d)
+    R["dates"] = sorted(set(R["dates"]))[-SV_KEEP:]
+    keep = set(R["dates"])
+    for t in list(R["v"]):
+        R["v"][t] = {k: v for k, v in R["v"][t].items() if k in keep}
+    with io.open(REGSHO, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(R, ensure_ascii=False, separators=(",", ":")) + "\n")
+    ds = R["dates"]
+    if len(ds) < 20:
+        return None
+    last5, base = ds[-5:], ds[-65:-5]
+    def ratio(h, dd):
+        s = sum(h[k][0] for k in dd if k in h); v = sum(h[k][1] for k in dd if k in h)
+        return s / v * 100 if v > 0 else None
+    for r in rows:
+        h = R["v"].get(r["t"], {})
+        a, b = ratio(h, last5), ratio(h, base)
+        r["sv5"] = None if a is None else round(a, 1)
+        r["sv_chg"] = None if (a is None or b is None) else round(a - b, 1)
+    return ds[-1]
+
+
 def main():
     st = rd(os.path.join(DATA, "stocks.json"))
     H = load_hist()
@@ -97,8 +154,10 @@ def main():
         h = H["v"].get(r["t"], {})
         r["h"] = [h.get(k, [None])[0] for k in dates]
         r["dtc_prev"] = h.get(prev, [None])[0] if prev else None
-    out = {"note": "공매도 현황 탭 — build/short_board.py 가 종목 잡에서 굽는다. 원천 FINRA 공매도 잔고(격주), 잔고 일수 = 잔고 ÷ 일평균 거래량.",
-           "as_of": asof, "prev_as_of": prev, "dates": dates, "n": len(rows), "rows": rows}
+    sv_asof = regsho(rows, st.get("pxd_dates") or [])
+    out = {"note": "공매도 현황 탭 — build/short_board.py 가 종목 잡에서 굽는다. 원천 FINRA 공매도 잔고(격주), 잔고 일수 = 잔고 ÷ 일평균 거래량. "
+                   "일별 공매도 거래 비중 = FINRA Reg SHO 일별 파일(장외 보고분) 공매도 거래량 ÷ 거래량, 최근 5일과 그 앞 60일 비교.",
+           "as_of": asof, "prev_as_of": prev, "dates": dates, "sv_asof": sv_asof, "n": len(rows), "rows": rows}
     with io.open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
     with io.open(HIST, "w", encoding="utf-8", newline="\n") as fh:

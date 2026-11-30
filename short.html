@@ -504,7 +504,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   <div class="ctl">
     <label>지수 <select id="fi"><option value="">전체</option><option value="SPX">S&amp;P 500</option><option value="NDX">나스닥 100</option></select></label>
     <label>업종 <select id="fs"><option value="">전체</option></select></label>
-    <label>보기 <select id="fv"><option value="">전 종목</option><option value="hot">과밀숏만(잔고 일수 7일 이상 또는 15% 이상)</option><option value="rise">직전보다 잔고 일수 늘어난 종목</option></select></label>
+    <label>보기 <select id="fv"><option value="">전 종목</option><option value="hot">과밀숏만(잔고 일수 7일 이상 또는 15% 이상)</option><option value="rise">직전보다 잔고 일수 늘어난 종목</option><option value="flow">최근 5일 공매도 거래 급증(평소보다 +10%p 이상)</option></select></label>
     <input id="fq" type="search" placeholder="티커, 종목명 검색">
     <span class="n" id="cnt"></span>
   </div>
@@ -527,7 +527,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     h.forEach(function(v,i){ if(v!=null) pts.push((i*(w/(n-1))).toFixed(1)+','+(ht-2-(v-lo)/d*(ht-4)).toFixed(1)); });
     return '<svg width="'+w+'" height="'+ht+'" role="img" aria-label="잔고 일수 이력"><polyline fill="none" stroke="var(--accent)" stroke-width="1.5" points="'+pts.join(' ')+'"/></svg>';
   }
-  var COLS=[['t','종목','l'],['sec','업종','l'],['idx','지수','l'],['dtc','잔고 일수(일)',''],['dtc_pct','백분위',''],['chg','직전 대비(일)',''],['sip','유통주식 대비(%)',''],['mc','시가총액(억$)',''],['h','잔고 일수 이력','l'],['b','표시','l']];
+  var COLS=[['t','종목','l'],['sec','업종','l'],['idx','지수','l'],['dtc','잔고 일수(일)',''],['dtc_pct','백분위',''],['chg','직전 대비(일)',''],['sip','유통주식 대비(%)',''],['sv5','5일 공매도 거래 비중(%)',''],['sv_chg','평소 대비(%p)',''],['mc','시가총액(억$)',''],['h','잔고 일수 이력','l'],['b','표시','l']];
   function val(r,k){ return k==='chg'?chg(r):(k==='idx'?(r.idx||[]).join(','):r[k]); }
   function draw(){
     var fi=$('fi').value, fs=$('fs').value, fv=$('fv').value, q=$('fq').value.trim().toUpperCase();
@@ -536,6 +536,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       if(fs&&r.sec!==fs) return false;
       if(fv==='hot'&&!hot(r)) return false;
       if(fv==='rise'&&!(chg(r)>0)) return false;
+      if(fv==='flow'&&!(r.sv_chg!=null&&r.sv_chg>=10)) return false;
       if(q&&r.t.toUpperCase().indexOf(q)<0&&String(r.name||'').toUpperCase().indexOf(q)<0) return false;
       return true; });
     R.sort(function(a,b){ var x=val(a,key),y=val(b,key); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return (x<y?-1:x>y?1:0)*dir; });
@@ -545,7 +546,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         '<td class="l">'+esc(r.sec)+'</td><td class="l">'+esc((r.idx||[]).map(function(x){return x==='SPX'?'S&P':'NDX';}).join(', '))+'</td>'+
         '<td class="num">'+f2(r.dtc)+'</td><td class="num">'+(r.dtc_pct==null?'—':f2(r.dtc_pct,0)+'<span class="bar"><i style="width:'+r.dtc_pct+'%"></i></span>')+'</td>'+
         '<td class="num '+(c==null?'':(c>0?'up':(c<0?'dn':'')))+'">'+(c==null?'—':(c>0?'+':'')+c.toFixed(2))+'</td>'+
-        '<td class="num">'+f2(r.sip)+'</td><td class="num">'+(r.mc==null?'—':Math.round(r.mc).toLocaleString())+'</td>'+
+        '<td class="num">'+f2(r.sip)+'</td>'+
+        '<td class="num">'+f2(r.sv5,1)+'</td><td class="num '+(r.sv_chg==null?'':(r.sv_chg>=10?'up':(r.sv_chg<=-10?'dn':'')))+'">'+(r.sv_chg==null?'—':(r.sv_chg>0?'+':'')+r.sv_chg.toFixed(1))+'</td>'+
+        '<td class="num">'+(r.mc==null?'—':Math.round(r.mc).toLocaleString())+'</td>'+
         '<td class="l">'+spark(r.h||[])+'</td><td class="l">'+badge(r)+'</td></tr>'; });
     $('tbl').innerHTML=h+'</tbody>';
     $('cnt').textContent=R.length+'종목';
@@ -553,20 +556,23 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   }
   function init(d){
     D=d;
-    $('sub').textContent='S&P 500, 나스닥 100 '+d.n+'종목, FINRA 기준일 '+d.as_of+(d.prev_as_of?' (직전 '+d.prev_as_of+')':'');
+    $('sub').textContent='S&P 500, 나스닥 100 '+d.n+'종목, 잔고 기준일 '+d.as_of+(d.prev_as_of?' (직전 '+d.prev_as_of+')':'')+(d.sv_asof?', 일별 공매도 거래 '+d.sv_asof+' 까지':'');
     $('vbox').innerHTML='<b>잔고 일수</b> = 공매도 잔고 주식 수 ÷ 하루 평균 거래량. 공매도를 모두 되사는 데 며칠 걸리는지라, 높을수록 공매도자가 그 종목을 비싸다고 보는 정도가 크다고 읽습니다. '+
-      '<b>유통주식 대비</b>는 공매도 잔고가 유통주식에서 차지하는 비율입니다. 백분위는 이 화면 전체 종목 안의 상대 순위(높을수록 공매도 많음)입니다. FINRA 가 매달 15일, 말일 기준으로 모아 약 8영업일 뒤 공표하므로 주가 기준일보다 2 ~ 3주 늦습니다.';
+      '<b>유통주식 대비</b>는 공매도 잔고가 유통주식에서 차지하는 비율입니다. 백분위는 이 화면 전체 종목 안의 상대 순위(높을수록 공매도 많음)입니다. FINRA 가 매달 15일, 말일 기준으로 모아 약 8영업일 뒤 공표하므로 주가 기준일보다 2 ~ 3주 늦습니다.<br>'+
+      '이 지연을 보완하려고 <b>5일 공매도 거래 비중</b>(다음 날 공개되는 FINRA 일별 자료, 최근 5거래일 공매도 체결 ÷ 체결)과 <b>평소 대비</b>(그 앞 60거래일 비중과의 차이)를 함께 싣습니다. '+
+      '시장조성자의 헤지 공매도가 섞여 평소에도 40 ~ 50% 이므로 수준보다 «평소 대비» 로 읽습니다. 평소보다 크게 늘면 잔고 자료에 아직 안 잡힌 공매도가 몰리는 중일 수 있습니다.';
     var nh=d.rows.filter(hot).length, nr=d.rows.filter(function(r){return chg(r)>0;}).length;
     var med=d.rows.map(function(r){return r.dtc;}).filter(function(v){return v!=null;}).sort(function(a,b){return a-b;}); med=med[Math.floor(med.length/2)];
     $('tiles').innerHTML='<div class="tile"><div class="k">FINRA 기준일</div><div class="v" style="font-size:1.05rem">'+esc(d.as_of)+'</div></div>'+
       '<div class="tile"><div class="k">종목</div><div class="v">'+d.n+'</div></div>'+
       '<div class="tile"><div class="k">잔고 일수 중앙값</div><div class="v">'+f2(med)+'일</div></div>'+
       '<div class="tile"><div class="k">과밀숏</div><div class="v">'+nh+'</div></div>'+
-      '<div class="tile"><div class="k">직전보다 늘어난 종목</div><div class="v">'+nr+'</div></div>';
+      '<div class="tile"><div class="k">직전보다 늘어난 종목</div><div class="v">'+nr+'</div></div>'+
+      '<div class="tile"><div class="k">최근 5일 공매도 거래 급증</div><div class="v">'+d.rows.filter(function(r){return r.sv_chg!=null&&r.sv_chg>=10;}).length+'</div></div>';
     var secs={}; d.rows.forEach(function(r){ if(r.sec) secs[r.sec]=1; });
     $('fs').innerHTML='<option value="">전체</option>'+Object.keys(secs).sort().map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
     ['fi','fs','fv'].forEach(function(i){ $(i).onchange=draw; }); $('fq').oninput=draw;
-    $('foot').innerHTML='자료: FINRA 공매도 잔고(Equity Short Interest), 거래량은 Yahoo Finance. 표시 기준 = 잔고 일수 7일 이상 또는 유통주식 대비 15% 이상이면 «과밀숏», 4일 또는 8% 이상이면 «숏 부담». '+
+    $('foot').innerHTML='자료: FINRA 공매도 잔고(Equity Short Interest), FINRA Reg SHO 일별 공매도 거래량(장외 보고분, 다음 날 공개), 거래량은 Yahoo Finance. 표시 기준 = 잔고 일수 7일 이상 또는 유통주식 대비 15% 이상이면 «과밀숏», 4일 또는 8% 이상이면 «숏 부담». '+
       '이력은 '+esc(d.dates[0])+' 부터 FINRA 기준일마다 쌓은 잔고 일수입니다. 공매도가 많다는 것만으로 매도 신호가 되지는 않습니다(높은 잔고는 주가가 오를 때 되사기 수요로 급등을 부르기도 함). 종목을 누르면 종목 신호 화면으로 갑니다.';
     draw();
   }
