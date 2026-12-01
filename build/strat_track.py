@@ -20,7 +20,7 @@ except Exception: pass
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(DATA, "strat_track.json")
-PROXY = {"SPX": "SPY", "NDX": "QQQ"}
+PROXY = {"SPX": "SPY", "NDX": "QQQ", "VG": "VG5050"}
 
 
 def load(p):
@@ -34,7 +34,16 @@ def main():
     pdates = stk["pxd_dates"]
     meta = {x["t"]: x for x in stk["stocks"]}
     ast = load(os.path.join(DATA, "assets.json"))
-    amap = {k: dict(zip(ast["dates"], ast["px"][k])) for k in PROXY.values()}
+    amap = {k: dict(zip(ast["dates"], ast["px"][k])) for k in ("SPY", "QQQ")}
+    # 가치·성장 반반(매일 재조정 근사 = 두 ETF 수익 평균 누적)
+    _v, _g, _lv = ast["px"]["IVE"], ast["px"]["IVW"], 1.0
+    amap["VG5050"] = {}
+    for _i, _d in enumerate(ast["dates"]):
+        if _i and _v[_i] and _v[_i - 1] and _g[_i] and _g[_i - 1]:
+            _lv *= 1 + 0.5 * (_v[_i] / _v[_i - 1] - 1) + 0.5 * (_g[_i] / _g[_i - 1] - 1)
+        amap["VG5050"][_d] = _lv
+    apx = {k: ast["px"][k] for k in ("IVE", "IVW")}
+    agrid = {d: i for i, d in enumerate(ast["dates"])}
     ex = inp["exec_date"]
     cache = {}
 
@@ -43,7 +52,9 @@ def main():
             p = os.path.join(DATA, "sd", t + ".json")
             if not os.path.exists(p):
                 p = os.path.join(DATA, "sd", t.replace(".", "-") + ".json")
-            if not os.path.exists(p):
+            if not os.path.exists(p) and t in apx:      # ETF(가치·성장)는 assets.json 에서 격자 맞춤
+                cache[t] = [apx[t][agrid[d]] if d in agrid else None for d in pdates]
+            elif not os.path.exists(p):
                 cache[t] = None
             else:
                 s = load(p)["pxd"]

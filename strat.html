@@ -538,7 +538,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   <p class="lede">나스닥 100 · S&amp;P 500 에서 검증을 마친 전략들을 한 화면에서 봅니다. 각 전략은 <b>월말 종가로 판단</b>하고
     <b>다음 거래일 종가에 체결</b>한 뒤 다음 판단까지 보유를 그대로 둡니다. 이 화면은 그 목표 포트폴리오를 매 거래일 종가로 평가해
     <b>지수 대비 누적 초과수익</b>을 보여 줍니다 — 백테스트가 아니라 표본 밖 추적입니다.
-    S&amp;P 500 성장 전환은 <a href="sgc.html">전용 화면</a>에서 따로 추적합니다.</p>
+    S&amp;P 500 성장 전환은 <a href="sgc.html">전용 화면</a>에서 따로 추적합니다. 금리 국면 스타일 로테이션의 비교 기준은 지수가 아니라 가치·성장 50 / 50 입니다.</p>
   <div class="note" id="hd">불러오는 중…</div>
 
   <section aria-labelledby="t-h">
@@ -573,9 +573,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function pc(v,d){return v==null?'—':(v>0?'+':'')+v.toFixed(d==null?2:d)+'%';}
   function wp(v,d){return v==null?'—':(v>0?'+':'')+(v*100).toFixed(d==null?2:d)+'%p';}
   function cls(v){return v==null?'':(v>0?'up':(v<0?'dn':''));}
-  var COL=['#C98A00','#2C6E8F','#0C7A4A','#7A5AA6','#A35510','#3D8FA8','#A64B3B','#646B74'];
-  var UN={SPX:'S&amp;P 500',NDX:'나스닥 100'};
-  function tag(s){return '<span class="tag '+(s==='운용'?'live':(s.indexOf('쓰지')>=0?'no':''))+'">'+esc(s)+'</span>';}
+  var COL=['#C98A00','#B5487A','#2C6E8F','#0C7A4A','#7A5AA6','#A35510','#3D8FA8','#A64B3B','#646B74'];
+  var UN={SPX:'S&amp;P 500',NDX:'나스닥 100',VG:'가치·성장 50/50'};
+  function tag(s){return '<span class="tag '+(s==='운용'||s.indexOf('합격')>=0?'live':(s.indexOf('쓰지')>=0?'no':''))+'">'+esc(s)+'</span>';}
 
   fetch('data/strat_track.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
     if(!j){el('hd').innerHTML='<b>불러오지 못했습니다</b> — data/strat_track.json 이 아직 없습니다.';return;}
@@ -626,7 +626,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       return '<div class="stc" id="'+s.id+'"><h3><span class="sw" style="background:'+COL[i%8]+'"></span>'+esc(s.name)+tag(s.status)+'</h3>'+
         '<p class="rule">'+esc(s.rule)+' · 지수 '+UN[s.univ]+' · 보유 '+s.n_hold+'종 · 적극 비중 '+(s.active_share*100).toFixed(1)+'%'+
         (L?' · 체결 이후 초과 <b class="'+cls(L.ex)+'">'+pp(L.ex)+'</b>':'')+
-        ' · <a href="https://github.com/ydyoon4578/'+esc(s.repo)+'">전략 저장소</a></p>'+
+        (s.repo?' · <a href="https://github.com/ydyoon4578/'+esc(s.repo)+'">전략 저장소</a>':'')+'</p>'+
         '<div class="grid"><div><h4>'+(s.mode==='long'?'보유 상위 15':'적극 비중 큰 15종목')+'</h4>'+tb(big,hasRet)+'</div>'+
         '<div><h4>체결 이후 기여 상위</h4>'+tb(R.best,true)+'<h4>체결 이후 기여 하위</h4>'+tb(R.worst,true)+
         (secs.length?'<h4>섹터별 기여</h4><table class="gt"><tbody>'+secs.map(function(x){return '<tr><td>'+esc(x[0])+'</td><td class="r '+cls(x[1])+'">'+pp(x[1],3)+'</td></tr>';}).join('')+'</tbody></table>':'')+
