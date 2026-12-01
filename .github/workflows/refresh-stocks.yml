@@ -48,7 +48,7 @@ jobs:
       - id: decide
         run: |
           python build/should_refresh.py data/stocks.json \
-            "${{ github.event_name }}" "${{ github.event.schedule }}"             --session=data/stocks.json --after-close=40 >> "$GITHUB_OUTPUT"
+            "${{ github.event_name }}" "${{ github.event.schedule }}"             --session=data/stocks.json --after-close=40 --skip-main-if-fresh >> "$GITHUB_OUTPUT"
 
   refresh:
     needs: gate

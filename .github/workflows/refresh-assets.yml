@@ -96,7 +96,7 @@ jobs:
           #   «오늘 이미 갱신됐다» 며 건너뛰어 스타일만 하루 뒤처진 채 굳었다.
           python build/should_refresh.py data/assets.json \
             "${{ github.event_name }}" "${{ github.event.schedule }}" \
-            --behind=data/style_perf.json:data/stocks.json --after-close=40 >> "$GITHUB_OUTPUT"
+            --behind=data/style_perf.json:data/stocks.json --after-close=40 --skip-main-if-fresh >> "$GITHUB_OUTPUT"
 
   refresh:
     needs: gate

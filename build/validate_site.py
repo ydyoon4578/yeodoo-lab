@@ -3901,6 +3901,9 @@ try:
         if not re.search(r"^\s{2}gate:\s*$", _txt, re.M):
             continue
         _crons = re.findall(r"-\s*cron:\s*['\"]([^'\"]+)['\"]", _txt)
+        # 2026-12-01 — 백업 슬롯 없이 «본 슬롯도 오늘 받았으면 건너뜀»(--skip-main-if-fresh) 만 쓰는 gate 는 헛돌지 않는다.
+        if "--skip-main-if-fresh" in _txt and not any(c in _tbl for c in _crons):
+            continue
         if not any(c in _tbl for c in _crons):
             errors.append("%s 에 gate 잡이 있는데 그 크론(%s) 중 어느 것도 BACKUP_CRONS 에 "
                           "없다 — 관문이 늘 통과시켜 백업이 헛돈다" % (_fn, ", ".join(_crons)))

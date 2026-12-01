@@ -33,7 +33,7 @@ jobs:
         run: |
           python build/should_refresh.py data/sentiment.json \
             "${{ github.event_name }}" "${{ github.event.schedule }}" \
-            --session=data/sentiment.json >> "$GITHUB_OUTPUT"
+            --session=data/sentiment.json --skip-main-if-fresh >> "$GITHUB_OUTPUT"
 
   refresh:
     needs: gate

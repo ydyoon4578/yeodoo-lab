@@ -253,7 +253,23 @@ def main() -> int:
               file=sys.stderr)
         return 0
     # 본 슬롯은 언제나 돈다. 판정 대상은 백업 슬롯뿐이다.
+    # 🚨 2026-12-01 — 예외 하나: --skip-main-if-fresh 를 단 잡은 본 슬롯도 «오늘 이미 받았고 뒤처지지 않았으면» 건너뛴다.
+    #   왜: 예약 실행이 실측 4~8시간 늦게(10~14시 KST) 뜨고, 12-01 엔 하루 통째로 빠졌다. 그래서 이 PC 의
+    #   감시 작업(ops/yeodoo_dispatch, KB_YeodooWatchdog)이 아침에 workflow_dispatch 로 먼저 받는다. 그 뒤 늦게 뜬
+    #   본 슬롯이 무조건 돌면 같은 자료를 하루 두 번 받는다(야후 쓰로틀 · data/sd 518파일 이중 커밋).
+    #   건너뛰는 조건은 백업 슬롯과 같다 — 산출물이 입력보다 뒤처졌거나(--behind) 기대 미국 세션이 없으면(--session)
+    #   오늘 커밋이 있어도 돈다. 판정을 못 하면(커밋 날짜 못 읽음) 도는 쪽이다.
     if cron.strip() not in BACKUP_CRONS:
+        if "--skip-main-if-fresh" in sys.argv[1:]:
+            today = datetime.now(KST).strftime("%Y-%m-%d")
+            b = behind(pairs)
+            sb = next((x for x in (session_behind(p) for p in sess) if x), None)
+            last = last_commit_kst_date(path)
+            if last == today and not b and not sb:
+                print("run=false")
+                print(f"::notice::본 슬롯({cron}) — {path} 가 오늘({today}) 이미 갱신됐고 뒤처지지 않았다"
+                      "(아침 감시 작업이 먼저 받음). 건너뛴다", file=sys.stderr)
+                return 0
         print("run=true")
         print(f"::notice::본 슬롯({cron}) — 수집한다", file=sys.stderr)
         return 0
