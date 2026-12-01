@@ -2091,6 +2091,11 @@ def main() -> int:
     _seen |= _ls
     _TRIALS_N = len(_seen)
 
+    # 🚨 2026-12-01 사용자 «샤프가 비교지수보다 낮은 전략 다 없애» — 표시 계층에서만 뺀다.
+    #   Δ샤프(전략 − 비교지수) < 0 인 항목. 측정 기록·다중검정 N 은 그대로(원본 파일 불변).
+    _lowsh = [r for r in rows if r.get("d_sharpe") is not None and r["d_sharpe"] < 0]
+    rows = [r for r in rows if not (r.get("d_sharpe") is not None and r["d_sharpe"] < 0)]
+    print("  샤프가 비교지수보다 낮은 %d종을 목록에서 제외" % len(_lowsh))
     doc = {
         "note": "전 전략 통합 목록. 파일 출처가 아니라 **성격**(무엇을 하는 전략인가)으로 묶는다. "
                 "수치는 원본에서 그대로 옮긴 것이며 여기서 계산하지 않는다. "
@@ -2144,10 +2149,14 @@ def main() -> int:
         "n": len(rows),
         # 의도적으로 목록에서 뺀 것들. validate 의 '원본 합계와 맞나' 가드가 이 수를 더해
         # 검사하므로, 여기 기록하지 않으면 낡은 목록 검출이 무력해진다.
-        "n_hidden": len(_hidden) + len(_hid2) + len(_mcf),
+        "n_hidden": len(_hidden) + len(_hid2) + len(_mcf) + len(_lowsh),
         "hidden": ([{"name": _n, "sharpe": _s} for _n, _s in sorted(_hidden, key=lambda x: -x[1])]
                    + [{"name": _n, "role": _r} for _n, _r in sorted(_hid2, key=lambda x: (x[1], x[0]))]
-                   + [{"name": _n, "why": "시총 하한 변형"} for _n in sorted(_mcf)]),
+                   + [{"name": _n, "why": "시총 하한 변형"} for _n in sorted(_mcf)]
+                   + [{"name": r["name"], "why": "샤프 < 비교지수", "d_sharpe": r["d_sharpe"]} for r in sorted(_lowsh, key=lambda r: r["d_sharpe"])]),
+        "hidden_note_lowsharpe": ("샤프가 비교지수보다 낮은 %d종을 목록에서 뺐다(사용자 결정 2026-12-01). "
+                                  "측정 기록에서 지운 것은 아니다 — 원본 파일은 그대로이고 다중검정 N 도 줄이지 않는다."
+                                  % len(_lowsh)) if _lowsh else None,
         # ⚠ 이 문구를 반드시 남긴다. 넷이 화면에서 사라지면 다음 사람은 밑동의 CAGR 53% 만
         #   보게 되는데, 그 값의 44%p 가 생존편향이라는 사실이 이 줄에만 남는다.
         "hidden_note_mcf": (
