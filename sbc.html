@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="나스닥 100 주식 보상 기울임 전략(지수 90 · 선별 10)의 보유를 매 거래일 종가로 평가 — 누적 초과수익 · 금리/추세 신호 · 기간별 성과.">
-<title>여두 · 나스닥 100 주식 보상 기울임 추적</title>
+<meta name="description" content="나스닥 100 · S&amp;P 500 주식 보상 기울임 — 이번 달 판단, 종목별 주식 보상 발행(비용 · 주식 수 · 평균 주가), 표본 밖 추적과 10년 성과">
+<title>여두 · 주식 보상 기울임 추적</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232A2621'/%3E%3Cpath d='M6 22 L13 15 L18 19 L26 8' fill='none' stroke='%23FFBC00' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='8' r='2.4' fill='%23FFBC00'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://ydyoon4578.github.io/yeodoo-lab/sbc.html">
 <meta property="og:url" content="https://ydyoon4578.github.io/yeodoo-lab/sbc.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="여두 전략 랩">
-<meta property="og:title" content="여두 · 나스닥 100 주식 보상 기울임 추적">
-<meta property="og:description" content="나스닥 100 주식 보상 기울임 전략(지수 90 · 선별 10)의 보유를 매 거래일 종가로 평가 — 누적 초과수익 · 금리/추세 신호 · 기간별 성과.">
+<meta property="og:title" content="여두 · 주식 보상 기울임 추적">
+<meta property="og:description" content="나스닥 100 · S&amp;P 500 주식 보상 기울임 — 이번 달 판단, 종목별 주식 보상 발행(비용 · 주식 수 · 평균 주가), 표본 밖 추적과 10년 성과">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="여두 · 나스닥 100 주식 보상 기울임 추적">
-<meta name="twitter:description" content="나스닥 100 주식 보상 기울임 전략(지수 90 · 선별 10)의 보유를 매 거래일 종가로 평가 — 누적 초과수익 · 금리/추세 신호 · 기간별 성과.">
+<meta name="twitter:title" content="여두 · 주식 보상 기울임 추적">
+<meta name="twitter:description" content="나스닥 100 · S&amp;P 500 주식 보상 기울임 — 이번 달 판단, 종목별 주식 보상 발행(비용 · 주식 수 · 평균 주가), 표본 밖 추적과 10년 성과">
 <script>try{var s=localStorage.getItem('yeouido-theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 <!-- SHELLFONT:BEGIN --><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><!-- SHELLFONT:END -->
 <style>
@@ -408,7 +408,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         <div class="mmpanel" id="mm-track" hidden role="group" aria-label="전략 추적">
           <a class="mmi" href="strategies.html" data-nav="strategies.html"><span class="mmn">완성 전략 한눈에</span></a>
           <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">S&amp;P 500 성장 전환 추적</span></a>
-          <a class="mmi" href="sbc.html" data-nav="sbc.html"><span class="mmn">나스닥 100 주식 보상 기울임 추적</span></a>
+          <a class="mmi" href="sbc.html" data-nav="sbc.html"><span class="mmn">주식 보상 기울임 추적</span></a>
           <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 추적</span></a>
           <a class="mmi" href="rd.html" data-nav="rd.html"><span class="mmn">S&amp;P 500 R&amp;D 자본 기울임 추적</span></a>
         </div>
@@ -543,9 +543,11 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .pbtn button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
 </style>
 <main class="wrap wide" id="main">
-  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 나스닥 100 주식 보상 기울임</nav>
-  <h1>나스닥 100 주식 보상 기울임 · 일간 추적</h1>
-  <p class="lede"><b>선별 종목만 100%</b> 들고 가는 전략 기준입니다. 나스닥 100 지수 비중을 <b>주식 보상 발행 순위</b>로 기울인 50종목에서 비중 <b>10% 미만(펀드 NAV 1% 미만)은 덜어 낸</b> 종목들입니다. 기울임 세기는 신호로 정합니다 — 실질금리와 추세 신호가 함께 켜지면 세기 0(시총 상위 50 그대로), 금리만 켜지면 1, 그 밖에는 2. 월말 종가로 판단하고 다음 거래일 종가에 체결합니다. 비교 기준은 나스닥 100 TR 입니다. 펀드 2Z30 은 이 전략을 NAV 의 10% 로 담고 나머지 90% 는 지수를 복제합니다.</p>
+  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 주식 보상 기울임</nav>
+  <h1>주식 보상 기울임 · 일간 추적</h1>
+  <p class="lede"><b>주식 보상을 많이 발행한 회사</b>의 비중을 지수보다 늘리는 전략입니다. 성과는 모두 <b>전략만 100%</b> 들고 간 기준이고, 기울임 세기는 신호로 정합니다 — 실질금리와 추세 신호가 함께 켜지면 세기 0, 금리만 켜지면 1, 그 밖에는 2. 월말 종가로 판단하고 다음 거래일 종가에 체결합니다.</p>
+  <div class="pbtn" id="utab"><button data-u="ndx">나스닥 100</button><button data-u="spx">S&amp;P 500</button></div>
+  <div class="note" id="unote"></div>
   <div class="note" id="hd">불러오는 중…</div>
   <div id="warns"></div>
   <div class="tally" id="kpi"></div>
@@ -566,7 +568,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
   .gd .one{font-size:.92rem;margin:0 0 4px}
 </style>
-<details class="gd" open><summary>전략 설명서 — 규칙 · 근거 논문 · 약점</summary><div class="gb"><p class="one">주식 보상을 많이 주는 회사의 비중을 늘리고, 금리가 오르고 추세가 꺾이면 기울임을 끕니다.</p><h3>규칙</h3><table><tr><td class="k">유니버스</td><td>판단 월말 나스닥 100 구성 종목</td></tr><tr><td class="k">신호</td><td>주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (지난 4년 평균 주가 × 주식 수). SEC 첫 공시 값, 회계연도 말 + 3개월부터 사용</td></tr><tr><td class="k">비중</td><td>선별 종목 100%. 신호 상위 50종목의 지수 비중 × (1 + k(2p − 1)), 전략 안 비중 10% 미만은 덜어 냄. 펀드 2Z30 은 이 전략을 NAV 10% 로 담고 90% 는 나스닥 100 복제</td></tr><tr><td class="k">스위치 k</td><td>평소 2 · 실질금리 한 달 +0.10%p 이상이면 1 · 여기에 나스닥 100 TR 이 12개월 평균 아래까지면 0(시총 상위 50종목 지수 비중)</td></tr><tr><td class="k">매매</td><td>월말 종가 판단, 다음 거래일 종가 체결. 계속 보유 종목은 차이가 전략의 1% 이상일 때만</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Sloan, Wang (2026)<br><span style="color:var(--muted);font-size:.78rem">원고 2026-10</span></td><td>주식 보상을 많이 발행한 회사의 뒤 1 ~ 3년 수익이 높다(상위 − 하위 3년 +16.19%)</td><td>신호 정의 그대로</td></tr></table><h3>약점, 언제 지나</h3><ul><li>빅테크가 강한 해에 수익이 몰린다. 상위 3종목(TSLA, AVGO, MU)을 빼면 IR 이 1.23 → 0.89 로 떨어진다.</li><li>금리가 오르는 해에 약하다(2022년 유일한 패배). 스위치는 기울임을 끄는 데까지만 막는다.</li><li>근거 논문이 한 편이고 아직 원고 단계다. 미국 전체 시장 결과를 대형 기술주 100종목에 적용한 것.</li></ul></div></details>
+<details class="gd" open><summary>전략 설명서 — 규칙 · 근거 논문 · 약점</summary><div class="gb"><p class="one">주식 보상을 많이 주는 회사의 비중을 늘리고, 금리가 오르고 추세가 꺾이면 기울임을 줄입니다. 나스닥 100 판은 펀드 2Z30 이 운용하고, S&amp;P 500 판은 후보로 추적합니다.</p><h3>규칙</h3><table><tr><td class="k">유니버스</td><td>판단 월말 나스닥 100 또는 S&amp;P 500 구성 종목</td></tr><tr><td class="k">신호</td><td>주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (회계연도 초 주식 수 × 회계연도 말 4개 종가 평균). SEC 첫 공시 값, 회계연도 말 + 3개월부터, 456일 지나면 없음</td></tr><tr><td class="k">비중 (나스닥 100)</td><td>신호 상위 50종목의 지수 비중 × (1 + k(2p − 1)), 한 종목 20% 상한, 전략 안 비중 10% 미만은 덜어 냄(규칙 1.2). 펀드 2Z30 은 NAV 10% 로 담고 90% 는 지수 복제</td></tr><tr><td class="k">비중 (S&amp;P 500)</td><td>지수 전 종목의 비중 × max(0, 1 + k(2p − 1)), 한 종목 20% 상한(규칙 1.1, 평균 약 380종목). 지수 비중은 시가총액 비례로 대신</td></tr><tr><td class="k">스위치 k</td><td>평소 2 · 실질금리 한 달 +0.10%p 이상이면 1 · 여기에 지수 TR 이 12개월 평균 아래까지면 0</td></tr><tr><td class="k">매매</td><td>월말 종가 판단, 다음 거래일 종가 체결</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Sloan, Wang (2026)<br><span style="color:var(--muted);font-size:.78rem">원고(SSRN), 2026-10</span></td><td>미국 전체 상장 주식(Compustat · CRSP, 2006 ~ 2023, 주가 5달러 이상, 4만 4,822 회사-해)을 주식 보상 발행으로 <b>십분위</b>로 나눠 회계연도 말 4개월 뒤부터 보유하면, 같은 비중 기준 <b>상위 10% − 하위 10%</b> 3년 누적 수익 차이가 +16.19%(t 3.22). 시가총액 가중 +14.88%, 업종 안 +12.12%</td><td>신호 정의 그대로</td></tr><tr><td>Hochberg, Lindsey (2010)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies 23(11)</span></td><td>임원이 아닌 직원에게 넓게 준 스톡옵션의 유인이 클수록 뒤 영업 성과가 좋다. 직원이 적고 성장 기회가 큰 회사에서 뚜렷</td><td>주식 보상이 성과로 이어지는 기전</td></tr><tr><td>Chang, Fu, Low, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics 115(1)</span></td><td>일반 직원 스톡옵션이 많은 회사일수록 특허 수와 인용이 많다. 주로 위험을 감수하게 만드는 유인 때문</td><td>주식 보상 → 혁신</td></tr><tr><td>Eisfeldt, Papanikolaou (2013)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 68(4)</span></td><td>핵심 인재에 붙은 조직 자본이 큰 회사는 인재 이탈 위험만큼 기대수익이 높다</td><td>주식 보상 = 인재 붙잡기 비용, 그 위험 프리미엄</td></tr><tr><td>Eisfeldt, Falato, Xiaolan (2023)<br><span style="color:var(--muted);font-size:.78rem">NBER Macroeconomics Annual 37</span></td><td>고숙련 인재는 주식 보상으로 회사의 일부 주주가 된다. 이를 넣으면 고숙련 노동 몫의 감소가 거의 사라진다</td><td>주식 보상이 인적 자본 몫이라는 해석</td></tr></table><h3>약점, 언제 지나</h3><ul><li>빅테크가 강한 해에 수익이 몰린다. 나스닥 100 판은 상위 3종목(TSLA, AVGO, MU)을 빼면 IR 이 1.23 → 0.89.</li><li>금리가 오르는 해에 약하다(2022년 두 판 모두 유일한 패배). 스위치는 기울임을 끄는 데까지만 막고, S&amp;P 500 판에서는 10년 동안 스위치 몫이 오히려 연 −0.04%p 였다.</li><li>S&amp;P 500 판 이득의 약 63% 는 규모 · 업종 쏠림이다(크기 중립으로 만들면 연 +0.41 → +0.13%p, 펀드 기준). 성장 전환과 상관 0.51.</li><li>수익을 직접 예측한 근거는 원고 한 편이다. 나머지 논문은 기전을 받친다.</li></ul></div></details>
 <!-- GUIDE:END -->
 
   <section aria-labelledby="m-h">
@@ -586,6 +588,14 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     <p class="lblnote">비중은 전략 100% 대비, 기여 = 비중 × 체결 이후 수익(%p).</p>
     <div class="tblwrap"><table class="gt" id="hold"></table></div>
     <button class="more" id="morebtn" hidden>전체 보기</button>
+  </section>
+
+  <section aria-labelledby="g-h">
+    <h2 class="lbl" id="g-h">종목별 주식 보상 발행 <span class="sub" id="g-sub"></span></h2>
+    <p class="lblnote">주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (회계연도 초 주식 수 × 회계연도 말 4개 종가 평균). 순위 1 = 가장 많이 발행. 백분위는 신호 있는 종목 안 순위, 배수 = max(0, 1 + 세기 × (2 × 백분위 − 1)). 원천 SEC 10-K(판단일 전날까지 제출된 첫 값), Yahoo 종가.</p>
+    <div class="pbtn"><input id="gq" type="search" placeholder="티커, 종목명 검색" style="font:inherit;font-size:12.5px;padding:5px 9px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--ink)"> <label class="mu" style="font-size:12.5px"><input type="checkbox" id="gh"> 보유 종목만</label></div>
+    <div class="tblwrap"><table class="gt" id="sigt"></table></div>
+    <button class="more" id="gbtn">전체 보기</button>
   </section>
 
   <section aria-labelledby="b-h">
@@ -628,9 +638,20 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function onoff(b){return b?'<span class="pill on">켜짐</span>':'<span class="pill">꺼짐</span>';}
   function sgn(v,d){return (v>0?'+':'')+v.toFixed(d==null?2:d);}
 
-  fetch('data/sbc_track.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+  var U=(location.hash.match(/u=(ndx|spx)/)||[])[1]||'ndx';
+  var UI={ndx:{nm:'나스닥 100',px:'QQQ',k0:'0 (시총 상위 50)',
+      note:'<b>나스닥 100 판</b> (펀드 2Z30 운용) — 주식 보상 발행 상위 50종목의 지수 비중을 순위로 기울이고, 전략 안 비중 10% 미만은 덜어 냅니다(규칙 1.2). 세기 0 이면 시총 상위 50종목을 지수 비중대로.'},
+    spx:{nm:'S&P 500',px:'SPY',k0:'0 (지수 비중 그대로)',
+      note:'<b>S&amp;P 500 판</b> (후보, 2026-12 판단부터 표본 밖 추적) — 지수 전 종목의 비중을 주식 보상 발행 순위로 기울입니다(규칙 1.1, 연구 검정 판 그대로, 평균 약 380종목). 지수 비중은 Yahoo 시가총액 비례로 대신합니다. 10년 기록은 2016-10 ~ 2026-09 연구 백테스트입니다.'}};
+  function go(u){U=u;try{history.replaceState(null,'','#u='+u);}catch(e){}
+    [].forEach.call(document.querySelectorAll('#utab button'),function(b){b.className=b.getAttribute('data-u')===u?'on':'';});
+    el('unote').innerHTML=UI[u].note; load(u);}
+  [].forEach.call(document.querySelectorAll('#utab button'),function(b){b.onclick=function(){go(b.getAttribute('data-u'));};});
+  function load(u){var IX=UI[u].nm;
+  fetch('data/sbc/sig_'+u+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(drawSig).catch(function(){el('sigt').innerHTML='';});
+  fetch(u==='spx'?'data/sbc_track_spx.json':'data/sbc_track.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
     if(!j){el('hd').innerHTML='<b>불러오지 못했습니다</b>';return;}
-    var S=j.since, KN={0:'0 (시총 상위 50)',1:'1 (약하게)',2:'2 (강하게)'};
+    var S=j.since, KN={0:UI[u].k0,1:'1 (약하게)',2:'2 (강하게)'};
     el('hd').innerHTML='판단 <b>'+esc(j.decision_date)+'</b> → 체결 <b>'+esc(j.exec_date)+'</b> 종가'+(j.started?' · 평가 '+esc(j.as_of)+' 종가':' · <b>체결 대기</b>(체결일 종가가 들어오면 다음 거래일부터 쌓입니다)')+' · 다음 판단 '+esc(j.next_decision_month||'—')+' 월말';
     el('warns').innerHTML=(j.warn||[]).map(function(x){return '<div class="note warn">⚠ '+esc(x)+'</div>';}).join('');
     var day=j.day||{};
@@ -646,7 +667,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     el('sig').innerHTML='<thead><tr><th>신호</th><th>켜지는 조건</th><th>이번 판단 ('+esc(j.decision_date)+')</th><th>오늘 값으로 미리 보면</th></tr></thead><tbody>'+
       '<tr><td>금리</td><td>10년 실질금리 1개월 변화 ≥ +0.10%p</td><td>'+D.R.value.toFixed(2)+'% − '+D.R.base.toFixed(2)+'% = <b>'+sgn(D.R.change)+'%p</b> '+onoff(D.R.on)+'</td>'+
         '<td>'+P.rate.value.toFixed(2)+'% ('+esc(P.rate.date)+') − '+P.rate.base.toFixed(2)+'% = <b>'+sgn(P.rate.change)+'%p</b> '+onoff(P.rate.on)+'</td></tr>'+
-      '<tr><td>추세</td><td>나스닥 100 TR 이 최근 12개 월말 평균 아래</td><td>평균 대비 <b>'+sgn(D.T.gap_pct!=null?D.T.gap_pct:(D.T.lev/D.T.avg-1)*100)+'%</b> '+onoff(D.T.on)+'</td><td>평균 대비 <b>'+sgn(P.trend.gap_pct)+'%</b> '+onoff(P.trend.on)+' <span class="mu">(QQQ)</span></td></tr>'+
+      '<tr><td>추세</td><td>'+IX+' TR 이 최근 12개 월말 평균 아래</td><td>평균 대비 <b>'+sgn(D.T.gap_pct!=null?D.T.gap_pct:(D.T.lev/D.T.avg-1)*100)+'%</b> '+onoff(D.T.on)+'</td><td>평균 대비 <b>'+sgn(P.trend.gap_pct)+'%</b> '+onoff(P.trend.on)+' <span class="mu">('+UI[u].px+')</span></td></tr>'+
       '<tr><td>결과</td><td>둘 다 → 세기 0 · 금리만 → 1 · 그 밖 → 2</td><td><b>세기 '+j.k+'</b></td><td>세기 '+P.k+' <span class="mu">(월말 확정)</span></td></tr></tbody>';
 
     // ── 차트 ──
@@ -679,22 +700,22 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       el('morebtn').hidden=Hd.length<=15; el('morebtn').textContent=showAll?'상위 15만 보기':'전체 '+Hd.length+'종 보기';
     }
     el('morebtn').onclick=function(){showAll=!showAll;drawHold();}; drawHold();
-    el('h-sub').textContent=Hd.length+'종 · 선별 몫 안 비중 1% 미만은 지수로 · 종목 상한 20%';
+    el('h-sub').textContent=Hd.length+'종 · '+(u==='ndx'?'전략 안 비중 10% 미만은 덜어 냄 · ':'지수 전체 기울임 · ')+'종목 상한 20%';
 
     // ── 최근 10년 요약 ──
     var Y=j.bt_sum||{}, y10=Y.y10, y3=Y.y3;
     if(y10){el('b-sub').textContent=y10.from+' ~ '+y10.to+' ('+y10.n+'개월'+')';
       function c2(f){return '<td class="r">'+f(y10)+'</td><td class="r">'+(y3?f(y3):'—')+'</td>';}
       var f2=function(v){return (v>0?'+':'')+v.toFixed(2);};
-      el('bt').innerHTML='<thead><tr><th>나스닥 100 TR 대비</th><th class="r">최근 10년 '+y10.from+' ~ '+y10.to+'</th><th class="r">최근 3년 '+(y3?y3.from+' ~ '+y3.to:'')+'</th></tr></thead><tbody>'+
-        '<tr><td>연 수익률 (전략 / 나스닥 100 TR)</td>'+c2(function(o){return o.cagr.toFixed(2)+'% / '+o.b_cagr.toFixed(2)+'%';})+'</tr>'+
+      el('bt').innerHTML='<thead><tr><th>'+IX+' TR 대비</th><th class="r">최근 10년 '+y10.from+' ~ '+y10.to+'</th><th class="r">최근 3년 '+(y3?y3.from+' ~ '+y3.to:'')+'</th></tr></thead><tbody>'+
+        '<tr><td>연 수익률 (전략 / '+IX+' TR)</td>'+c2(function(o){return o.cagr.toFixed(2)+'% / '+o.b_cagr.toFixed(2)+'%';})+'</tr>'+
         '<tr><td>연 초과수익</td>'+c2(function(o){return f2(o.ex)+'%p';})+'</tr>'+
         '<tr><td>추적오차</td>'+c2(function(o){return o.te.toFixed(2)+'%';})+'</tr>'+
         '<tr><td>정보비율</td>'+c2(function(o){return o.ir.toFixed(2);})+'</tr>'+
         '<tr><td>월 승률 (지수 대비)</td>'+c2(function(o){return o.win.toFixed(1)+'%';})+'</tr>'+
-        '<tr><td>최대 낙폭 (전략 / 나스닥 100 TR)</td>'+c2(function(o){return o.mdd.toFixed(2)+'% / '+o.b_mdd.toFixed(2)+'%';})+'</tr></tbody>';}
+        '<tr><td>최대 낙폭 (전략 / '+IX+' TR)</td>'+c2(function(o){return o.mdd.toFixed(2)+'% / '+o.b_mdd.toFixed(2)+'%';})+'</tr></tbody>';}
     // ── 기간별 누적 성과 ──
-    var MA=(j.monthly||[]).slice(), PER=[['3개월',3],['6개월',6],['1년',12],['3년',36],['5년',60],['10년',120]];
+    var MA=(j.monthly||[]).slice(), PER=[['1개월',1],['3개월',3],['6개월',6],['1년',12],['3년',36],['5년',60],['10년',120]];
     var ytdN=MA.filter(function(r){return r.m.slice(0,4)===MA[MA.length-1].m.slice(0,4);}).length; PER.splice(2,0,['올해',ytdN]);
     var cur=120;
     function pstat(rows){var f=1,b=1,mx=1,mb=1,dd=0,db=0;rows.forEach(function(r){f*=1+r.fund/100;b*=1+r.bench/100;mx=Math.max(mx,f);mb=Math.max(mb,b);dd=Math.min(dd,f/mx-1);db=Math.min(db,b/mb-1);});
@@ -720,7 +741,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       el('pchart').innerHTML='<svg class="ch" viewBox="0 0 '+W+' '+(H+ex)+'" role="img">'+g+'</svg>';
       el('p-sub').textContent=rows[0].m+' ~ '+rows[n-1].m+' · '+n+'개월';
     }
-    el('ptbl').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">나스닥 100 TR</th><th class="r">초과</th><th class="r">정보비율</th><th class="r">월 승률</th><th class="r">최대 낙폭 (전략 / TR)</th></tr></thead><tbody>'+
+    el('ptbl').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">'+IX+' TR</th><th class="r">초과</th><th class="r">정보비율</th><th class="r">월 승률</th><th class="r">최대 낙폭 (전략 / TR)</th></tr></thead><tbody>'+
       PER.map(function(p){var q=pstat(MA.slice(-p[1]));return '<tr><td>'+p[0]+' <span class="mu">('+MA.slice(-p[1])[0].m+'~)</span></td><td class="r '+cls(q.f)+'">'+pct(q.f)+'</td><td class="r">'+pct(q.b)+'</td><td class="r '+cls(q.f-q.b)+'"><b>'+pp(q.f-q.b)+'</b></td><td class="r">'+(q.n>=12&&q.ir!=null?q.ir.toFixed(2):'—')+'</td><td class="r">'+(q.win*100).toFixed(0)+'%</td><td class="r">'+pct(q.dd,1)+' / '+pct(q.db,1)+'</td></tr>';}).join('')+'</tbody>';
     pdraw();
 
@@ -728,7 +749,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var ml=(j.monthly||[]).slice().reverse(); if(S)ml.unshift({m:j.exec_date.slice(0,7)+' (진행 중)',fund:S.fund*100,bench:S.bench*100,ex:S.excess*100,k:j.k});
     var allM=false;
     function drawMon(){var rows=allM?ml:ml.slice(0,12);
-      el('mon').innerHTML='<thead><tr><th>보유 달</th><th>세기</th><th class="r">전략</th><th class="r">나스닥 100 TR</th><th class="r">초과</th></tr></thead><tbody>'+
+      el('mon').innerHTML='<thead><tr><th>보유 달</th><th>세기</th><th class="r">전략</th><th class="r">'+IX+' TR</th><th class="r">초과</th></tr></thead><tbody>'+
         rows.map(function(h){return '<tr><td>'+esc(h.m)+'</td><td>'+(h.k!=null?h.k:'—')+'</td><td class="r '+cls(h.fund)+'">'+pct(h.fund/100)+'</td><td class="r">'+pct(h.bench/100)+'</td><td class="r '+cls(h.ex)+'"><b>'+pp(h.ex/100)+'</b></td></tr>';}).join('')+'</tbody>';
       el('monbtn').textContent=allM?'최근 12개월만 보기':'전체 '+ml.length+'개월 보기';}
     el('monbtn').onclick=function(){allM=!allM;drawMon();}; drawMon();
@@ -738,6 +759,23 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       (j.approx?'이번 달 보유는 '+esc(j.approx)+'입니다. ':'')+'신호 미리보기는 오늘 값이라 월말까지 바뀔 수 있습니다.'+
       (j.missing&&j.missing.length?' ⚠ 가격을 못 찾아 지수로 센 종목: '+esc(j.missing.join(', ')):'')+' · 생성 '+esc(j.generated);
   }).catch(function(e){el('hd').innerHTML='<b>오류</b> — '+esc(e);});
+  }
+  // ── 종목별 주식 보상 발행 ──
+  var G=null, gAll=false;
+  function f2(v,d){return v==null?'—':Number(v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function drawSig(g){G=g; if(!g){el('sigt').innerHTML='';return;}
+    el('g-sub').textContent=g.decision_date+' 판단 · '+g.n+'종목 중 신호 '+g.n_sig+' · 세기 '+g.k; drawG();}
+  function drawG(){if(!G)return; var q=el('gq').value.trim().toUpperCase(), ho=el('gh').checked;
+    var R=G.rows.filter(function(r){return (!ho||r.w>0)&&(!q||r.t.toUpperCase().indexOf(q)>=0||String(r.name||'').toUpperCase().indexOf(q)>=0);});
+    var rows=(gAll||q)?R:R.slice(0,30);
+    el('sigt').innerHTML='<thead><tr><th class="r">순위</th><th>종목</th><th>업종</th><th>회계연도 말</th><th class="r">주식 보상 비용<br>($백만)</th><th class="r">연초 주식 수<br>(백만 주)</th><th class="r">4년 평균 주가<br>($)</th><th class="r">주식 보상 발행</th><th class="r">백분위</th><th class="r">배수</th><th class="r">전략 비중</th></tr></thead><tbody>'+
+      rows.map(function(r){return '<tr><td class="r">'+(r.rank||'—')+'</td><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sec)+'</td>'+
+        (r.o!=null?'<td>'+esc(r.fy)+' <span class="mu">(제출 '+esc(r.filed)+')</span></td><td class="r">'+f2(r.sbc,1)+'</td><td class="r">'+f2(r.n,1)+'</td><td class="r">'+f2(r.pbar,2)+'</td><td class="r"><b>'+r.o.toFixed(2)+'%</b></td><td class="r">'+(r.p*100).toFixed(0)+'</td>'
+                   :'<td colspan="6" class="mu">신호 없음 — '+esc(r.why||'')+' (배수 1)</td>')+
+        '<td class="r">'+(r.mult!=null?r.mult.toFixed(2):'—')+'</td><td class="r">'+(r.w?w(r.w):'—')+'</td></tr>';}).join('')+'</tbody>';
+    el('gbtn').hidden=q||R.length<=30; el('gbtn').textContent=gAll?'상위 30만 보기':'전체 '+R.length+'종 보기';}
+  el('gbtn').onclick=function(){gAll=!gAll;drawG();}; el('gq').oninput=drawG; el('gh').onchange=drawG;
+  go(U);
 })();
 </script>
 

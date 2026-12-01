@@ -7,7 +7,8 @@
   펀드 NAV_t = (1 − Σw)·Q_t/Q_0 + Σ w_i · P_i,t / P_i,0     w = NAV 대비 종목 비중(data/sbc/inputs.json hold_nav)
   지수 = QQQ 수정 종가(배당 포함, 나스닥 100 TR 대용)
 월별 기록 = 저장소 엔진 백테스트(월) + 실제 보유 달(hist). 요약 = 최근 120 · 36개월.
-  python build/sbc_track.py   → data/sbc_track.json
+  python build/sbc_track.py   → data/sbc_track.json(나스닥 100) + data/sbc_track_spx.json(S&P 500, 2026-12-02 추가)
+S&P 500 판 = 지수 전체 기울임(F3 1.1, 연구 spx_sbc_f3_1020 V0) · 보유 data/sbc/inputs_spx.json(ops/strat_month/sbc_sig.py) · 지수 SPY · 신호 상태는 sgc_track 의 S&P 500 판단 값.
 """
 from __future__ import annotations
 import datetime as dt
@@ -45,10 +46,18 @@ def summ(rows):
             "win": round(sum(1 for v in ex if v > 0) / n * 100, 1), "mdd": round(mdd(fr), 2), "b_mdd": round(mdd(br), 2)}
 
 
-def main():
-    inp = load(os.path.join(DATA, "sbc", "inputs.json"))
+UNIV = {"ndx": ("inputs.json", "QQQ", "sbc_track.json"), "spx": ("inputs_spx.json", "SPY", "sbc_track_spx.json")}
+
+
+def main(u="ndx"):
+    fin, PX_, fout = UNIV[u]
+    OUT = os.path.join(DATA, fout)
+    inp = load(os.path.join(DATA, "sbc", fin))
+    if u == "spx":     # 신호 상태 = 성장 전환(같은 실질금리 · S&P 500 TR 추세) 판단 값
+        sd = load(os.path.join(DATA, "sgc_track.json"))["states"]["decision"]
+        inp["states"] = {"R": {k: sd["R"][k] for k in ("value", "base", "change", "on", "value_date", "base_date")}, "T": {"gap_pct": sd["TR"]["gap_pct"], "on": sd["TR"]["on"]}}
     stk = load(os.path.join(DATA, "stocks.json")); pdates = stk["pxd_dates"]; meta = {x["t"]: x for x in stk["stocks"]}
-    ast = load(os.path.join(DATA, "assets.json")); Q = dict(zip(ast["dates"], ast["px"]["QQQ"]))
+    ast = load(os.path.join(DATA, "assets.json")); Q = dict(zip(ast["dates"], ast["px"][PX_]))
     ex = inp["exec_date"]; started = ex in pdates and ex in Q
     i0 = pdates.index(ex) if started else len(pdates) - 1
     days = [d for d in pdates[i0:] if d in Q] if started else []
@@ -101,11 +110,13 @@ def main():
                        "trend": {"date": qd[-1], "gap_pct": (Q[qd[-1]] / ma - 1) * 100, "on": T_on},
                        "k": 0 if (R_on and T_on) else (1 if R_on else 2)},
            "monthly": ml, "bt_sum": {"y10": summ(ml[-120:]), "y3": summ(ml[-36:])},
-           "approx": inp.get("approx"), "warn": inp.get("warn", [])}
+           "approx": inp.get("approx"), "warn": inp.get("warn", []), "univ": u}
     from sleeve100 import to_strategy; to_strategy(out)   # 2026-12-01 100% 전략 기준
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{out['as_of']} · 체결 {ex} {'이후 초과 %+.2f%%p' % ((f - b) * 100) if series else '대기'} · 보유 {len(px)}종 · 없음 {miss}")
 
 
 if __name__ == "__main__":
-    main()
+    main("ndx")
+    if os.path.exists(os.path.join(DATA, "sbc", "inputs_spx.json")):
+        main("spx")

@@ -163,7 +163,7 @@ MAIN = r"""<main class="wrap wide" id="main">
     else{el('bt').innerHTML='';}
 
     // 기간별 누적
-    var PER=[['3개월',3],['6개월',6],['1년',12],['3년',36],['5년',60],['전체',MA.length]];
+    var PER=[['1개월',1],['3개월',3],['6개월',6],['1년',12],['3년',36],['5년',60],['전체',MA.length]];
     var ytdN=MA.length?MA.filter(function(r){return r.m.slice(0,4)===MA[MA.length-1].m.slice(0,4);}).length:0; PER.splice(2,0,['올해',ytdN]);
     var pc=MA.length;
     function pstat(rows){var f=1,b=1,mx=1,mb=1,dd=0,db=0;rows.forEach(function(r){f*=1+r.fund/100;b*=1+r.bench/100;mx=Math.max(mx,f);mb=Math.max(mb,b);dd=Math.min(dd,f/mx-1);db=Math.min(db,b/mb-1);});
