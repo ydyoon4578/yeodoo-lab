@@ -1080,14 +1080,21 @@ def main():
         #   일봉 재시도는 같은 NaN 을 돌려주므로 이 경우엔 건너뛴다(호출 절약).
         _alld = sorted({d for df_ in px.values() if len(df_) for d in df_.index[-5:]})
         _d2 = _alld[-2] if len(_alld) >= 2 else None
-        _mass_tail = bool(_stale) and _d2 is not None and all(px[t].index.max() == _d2 for t in _stale)
-        if _stale and (len(_stale) <= 40 or _mass_tail):
+        # ⚠ 같은 날 SNDK 처럼 **며칠째** 끊긴 종목이 1~2개 섞여 있었다 — «전부 하루만 빔» 으로 판정하면 그 하나 때문에
+        #   79종이 통째로 건너뛰어졌다(첫 수정 b2cd30daa 가 그랬다). 하루만 빈 무리(_one)와 나머지(_rest)를 나눈다:
+        #   _one 은 개수 상한 없이 60분봉으로, _rest 는 예전처럼 40종 이하일 때만 개별 재수집한다.
+        _one = [t for t in _stale if _d2 is not None and px[t].index.max() == _d2]
+        _rest = [t for t in _stale if t not in _one]
+        _mass_tail = len(_stale) > 40 and len(_one) > 0
+        _todo = _stale if len(_stale) <= 40 else (_one + (_rest if len(_rest) <= 40 else []))
+        if _todo:
             _fixed = []
-            if _mass_tail and len(_stale) > 40:
-                print("  [꼬리 잘림] %d종이 모두 %s 에서 끝남(마지막 하루만 빔) — 60분봉 보조 경로로 그날만 붙인다"
-                      % (len(_stale), pd.Timestamp(_d2).date()))
-            for t in _stale:
-                if not _mass_tail:
+            if _mass_tail:
+                print("  [꼬리 잘림] %d종 중 %d종이 %s 에서 끝남(마지막 하루만 빔) — 60분봉 보조 경로로 그날만 붙인다 · 나머지 %d종 %s"
+                      % (len(_stale), len(_one), pd.Timestamp(_d2).date(), len(_rest), "개별 재수집" if len(_rest) <= 40 else "생략(너무 많음)"))
+            for t in _todo:
+                _quick = _mass_tail and t in _one           # 일봉은 같은 NaN — 바로 60분봉으로
+                if not _quick:
                     try:
                         _d1 = yf.download(_yf(t), period=PX_PERIOD, auto_adjust=True, progress=False, threads=False)
                         if isinstance(_d1.columns, pd.MultiIndex):
@@ -1102,7 +1109,7 @@ def main():
                 #   이미 있는 날짜는 건드리지 않는다.
                 try:
                     _last = px[t].index.max()
-                    if _mass_tail:
+                    if _quick:
                         _add = pd.DataFrame()           # 일봉은 같은 NaN — 바로 60분봉으로
                     else:
                         _h = yf.Ticker(_yf(t)).history(period="3mo", auto_adjust=True)
@@ -1125,8 +1132,8 @@ def main():
                         _fixed.append(t + "(보조)")
                 except Exception:
                     continue
-            print("  [꼬리 잘림] 배치 마지막 거래일 %s 보다 일찍 끝난 %d종 개별 재수집 → %d종 복구 %s"
-                  % (pd.Timestamp(_lastall).date(), len(_stale), len(_fixed), ", ".join(_fixed[:10])))
+            print("  [꼬리 잘림] 배치 마지막 거래일 %s 보다 일찍 끝난 %d종 중 %d종 재수집 → %d종 복구 %s"
+                  % (pd.Timestamp(_lastall).date(), len(_stale), len(_todo), len(_fixed), ", ".join(_fixed[:10])))
         elif _stale:
             print("  [꼬리 잘림] %d종 — 너무 많아 개별 재수집 생략(배치 전체 문제 의심)" % len(_stale))
     except Exception as _e:
