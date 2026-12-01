@@ -631,7 +631,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         return '<tr><td>'+r[0]+'</td><td class="r">'+f(s)+'</td><td class="r">'+f(n)+'</td></tr>';}).join('')+'</tbody>';
       el('btc').innerHTML=IX.map(function(x){var o=B.idx[x[1]];return '<div class="chartbox"><h3>'+x[2]+' 백테스트 누적 초과(%p)</h3>'+chart(o.cum.map(function(c){return {d:c[0],a:c[1],b:c[2]};}),['a','b'],['헤지 포함','잔고 일수 단독'],['%p','%p'])+'</div>';}).join('');
       var ys=Object.keys(s.years);el('yr').innerHTML='<thead><tr><th>해마다 초과(%p)</th>'+ys.map(function(y){return '<th class="r">'+y+'</th>';}).join('')+'</tr></thead><tbody>'+
-        IX.map(function(x){var o=B.idx[x[1]];return '<tr><td>'+x[2]+'</td>'+ys.map(function(y){var v=(o.years[y]||[])[1];return '<td class="r '+cls(v)+'">'+pp(v,1)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody>';}
+        IX.map(function(x){var o=B.idx[x[1]];return '<tr><td>'+x[2]+'</td>'+ys.map(function(y){var v=(o.years[y]||[])[0];return '<td class="r '+cls(v)+'">'+pp(v,1)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody>';}
     el('limits').innerHTML='<b>읽는 법과 한계</b> — 초과 = Σ 적극 비중 × 체결 이후 종목 수익(수정 종가), 거래비용 미차감. 지수 수익은 SPY · QQQ 로 대신 보여 줍니다. '+
       '잔고 일수는 FINRA 공매도 잔고(공개 지연 규칙 적용), 무형 몫은 SEC 공시 접수일 기준입니다. 무형 몫이 계산되는 종목은 S&amp;P 약 92% · 나스닥 약 83% 입니다(외국 기업 등은 중립 처리). '+
       '백테스트 숫자는 여러 짝 신호를 시험한 뒤 고른 결과라 표본 밖 성과는 낮을 수 있습니다. 목표는 매달 첫 거래일 아침 자동 갱신합니다. 생성 '+esc(j.generated);
