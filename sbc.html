@@ -541,6 +541,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .warn{border-left-color:var(--hot)}
   .pbtn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px} .pbtn button{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5px 11px;color:var(--ink-2);cursor:pointer}
   .pbtn button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+  .gt tr.trd>td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+  .tdb{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:2px;border:1px solid}
+  .tdb.tn{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)} .tdb.tu{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 45%,transparent)} .tdb.td{color:var(--deploy);border-color:color-mix(in srgb,var(--deploy) 45%,transparent)}
 </style>
 <main class="wrap wide" id="main">
   <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 주식 보상 기울임</nav>
@@ -586,6 +589,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   <section aria-labelledby="h-h">
     <h2 class="lbl" id="h-h">선별 종목 <span class="sub" id="h-sub"></span></h2>
     <p class="lblnote">비중은 전략 100% 대비, 기여 = 비중 × 체결 이후 수익(%p).</p>
+    <p class="lblnote" id="tradeline"></p>
     <div class="tblwrap"><table class="gt" id="hold"></table></div>
     <button class="more" id="morebtn" hidden>전체 보기</button>
   </section>
@@ -694,13 +698,15 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var Hd=j.holdings, showAll=false;
     function drawHold(){
       var rows=showAll?Hd:Hd.slice(0,15);
-      el('hold').innerHTML='<thead><tr><th>종목</th><th>섹터</th><th class="r">비중</th><th class="r">오늘</th><th class="r">체결 이후</th><th class="r">기여</th></tr></thead><tbody>'+
-        rows.map(function(r){return '<tr><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sector)+'</td>'+
-          '<td class="r">'+w(r.w_now!=null?r.w_now:r.w0)+'</td><td class="r '+cls(r.ret_1d)+'">'+pct(r.ret_1d)+'</td><td class="r '+cls(r.ret)+'">'+pct(r.ret)+'</td><td class="r '+cls(r.contrib)+'">'+pp(r.contrib,3)+'</td></tr>';}).join('')+'</tbody>';
+      el('hold').innerHTML='<thead><tr><th>종목</th><th>섹터</th><th>이번 달 매매</th><th class="r">비중</th><th class="r">오늘</th><th class="r">체결 이후</th><th class="r">기여</th></tr></thead><tbody>'+
+        rows.map(function(r){return '<tr'+(r.trade?' class="trd"':'')+'><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sector)+'</td>'+
+          '<td>'+(r.trade?'<span class="tdb t'+({'신규':'n','늘림':'u','줄임':'d'}[r.trade]||'n')+'">'+esc(r.trade)+'</span>':'<span class="mu">유지</span>')+'</td><td class="r">'+w(r.w_now!=null?r.w_now:r.w0)+'</td><td class="r '+cls(r.ret_1d)+'">'+pct(r.ret_1d)+'</td><td class="r '+cls(r.ret)+'">'+pct(r.ret)+'</td><td class="r '+cls(r.contrib)+'">'+pp(r.contrib,3)+'</td></tr>';}).join('')+'</tbody>';
       el('morebtn').hidden=Hd.length<=15; el('morebtn').textContent=showAll?'상위 15만 보기':'전체 '+Hd.length+'종 보기';
     }
     el('morebtn').onclick=function(){showAll=!showAll;drawHold();}; drawHold();
     el('h-sub').textContent=Hd.length+'종 · '+(u==='ndx'?'상위 50 · 1% 매매 문턱 · ':'상위 250 · 1% 매매 문턱 · ')+'종목 상한 20%';
+    var TC=j.trade_counts||{}; el('tradeline').innerHTML=j.n_trade!=null?('<b>이번 달 실제 매매 '+j.n_trade+'종목</b> — 신규 '+(TC['신규']||0)+' · 늘림 '+(TC['늘림']||0)+' · 줄임 '+(TC['줄임']||0)+' · 매도 '+(TC['매도']||0)+
+      '. 계속 보유 종목은 목표와 차이가 전략 안 1% 이상일 때만 매매하고, 나머지는 비중을 그대로 둡니다(표에서 음영 = 매매 종목).'+((j.exits||[]).length?' 매도: '+j.exits.map(esc).join(', ')+'.':'')+(Hd.every(function(r){return r.trade==='신규';})?' 이번 달은 이 규칙의 첫 판단이라 전부 신규입니다.':'')):'';
 
     // ── 최근 10년 요약 ──
     var Y=j.bt_sum||{}, y10=Y.y10, y3=Y.y3;

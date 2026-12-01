@@ -87,7 +87,7 @@ def main(u="ndx"):
                 j = pdates.index(days[-2]); r1 = (v / px[t][j] - 1) if px[t][j] else None
         rows.append({"t": t, "name": nm.get("name") or meta.get(t, {}).get("name", t), "sector": nm.get("sector") or meta.get(t, {}).get("sector", ""),
                      "w0": w, "w_now": (w * (1 + r) / series[-1]["fund"]) if r is not None else None, "ret": r, "ret_1d": r1,
-                     "contrib": w * r if r is not None else None})
+                     "contrib": w * r if r is not None else None, "trade": (inp.get("trade") or {}).get(t)})
     # 신호 미리보기(오늘 값으로 «지금 월말이라면»)
     rt = load(os.path.join(DATA, "rates.json")); pairs = [(d, v) for d, v in zip(rt["dates"], rt["series"]["DFII10"]) if v is not None]
     rd, rv = pairs[-1]; bd, bv = [p for p in pairs if p[0][:7] < rd[:7]][-1]
@@ -110,7 +110,9 @@ def main(u="ndx"):
                        "trend": {"date": qd[-1], "gap_pct": (Q[qd[-1]] / ma - 1) * 100, "on": T_on},
                        "k": 0 if (R_on and T_on) else (1 if R_on else 2)},
            "monthly": ml, "bt_sum": {"y10": summ(ml[-120:]), "y3": summ(ml[-36:])},
-           "approx": inp.get("approx"), "warn": inp.get("warn", []), "univ": u}
+           "approx": inp.get("approx"), "warn": inp.get("warn", []), "univ": u,
+           "thr": inp.get("thr"), "n_trade": inp.get("n_trade"), "exits": sorted(t for t, f in (inp.get("trade") or {}).items() if f == "매도"),
+           "trade_counts": {f: sum(1 for x in (inp.get("trade") or {}).values() if x == f) for f in ("신규", "늘림", "줄임", "매도")}}
     from sleeve100 import to_strategy; to_strategy(out)   # 2026-12-01 100% 전략 기준
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{out['as_of']} · 체결 {ex} {'이후 초과 %+.2f%%p' % ((f - b) * 100) if series else '대기'} · 보유 {len(px)}종 · 없음 {miss}")
