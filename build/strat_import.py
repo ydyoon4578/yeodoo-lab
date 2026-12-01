@@ -28,8 +28,8 @@ STRATS = [
     dict(id="ndx_sbc", key="2Z30_F3_v1.2", name="나스닥 100 주식 보상 기울임", univ="NDX", status="운용",
          rule="주식 보상 발행 순위 상위 50종목, 지수 비중을 순위로 기울임, 실질금리와 추세 신호로 세기 조절(지금 세기 0)",
          repo="NDX100-SBC-Tilt-Strategy", hist="2Z30 나스닥100 주식 보상 기울임 F3"),
-    dict(id="rate_rot", key="RATE_ROT", name="금리 국면 스타일 로테이션", univ="VG", status="확인 검정 합격",
-         rule="10년 실질금리 3개월 변화 +0.20%p 이상 → 가치 70 / 성장 30, −0.20%p 이하 → 30 / 70, 그 사이 50 / 50 (S&P 500 가치 IVE · 성장 IVW), 비교 = 50 / 50",
+    dict(id="rate_rot", key="RATE_ROT", name="금리 국면 스타일 로테이션", univ="SPX", status="관찰(지수 대비 유의 미달)", force_long=True,
+         rule="10년 실질금리 3개월 변화 +0.20%p 이상 → 가치 70 / 성장 30, −0.20%p 이하 → 30 / 70, 그 사이 50 / 50 (S&P 500 가치 IVE · 성장 IVW)",
          repo="", hist=None),
     dict(id="ndx_dtc", key="DTC_NDX_V60T", name="나스닥 100 잔고 일수 기울임", univ="NDX", status="표본 밖 추적",
          rule="섹터 안에서 잔고 일수(공매도 잔고 ÷ 60일 거래량) 낮은 종목 비중 확대, 기울임 1%",
@@ -93,14 +93,14 @@ def main():
         held = t[t["w"] > 0]
         # 집중형(적극 비중 30% 넘음)은 보유 비중만 담는다 — 적극 비중을 담으면 지수 비중이 통째로 드러난다.
         #   그때 초과 = Σ w·(P/P0) − 지수 대용(SPY·QQQ) 수익.
-        mode = "long" if t["active"].abs().sum() / 2 > 0.3 and s["univ"] != "VG" else "tilt"
+        mode = "long" if (t["active"].abs().sum() / 2 > 0.3 or s.get("force_long")) else "tilt"
         col = t["w"] if mode == "long" else t["active"]
         act = {k.replace("-", "."): round(float(v), 6) for k, v in col.items() if abs(v) >= 5e-6}
         sec = {k.replace("-", "."): v for k, v in t["sector"].items() if k.replace("-", ".") in act}
         h = {x["m"]: x for x in prev_hist.get(s["id"], [])}
         for x in hist.get(s["hist"], []) if s["hist"] else []:
             h[x["m"]] = x
-        d = {k: v for k, v in s.items() if k not in ("key", "hist")}
+        d = {k: v for k, v in s.items() if k not in ("key", "hist", "force_long")}
         d.update(mode=mode, n_hold=int(len(held)), active_share=round(float(t["active"].abs().sum() / 2), 4),
                  active=act, sector=sec, hist=[h[m] for m in sorted(h)])
         out.append(d)
