@@ -91,12 +91,11 @@ def main() -> int:
     stk = load(os.path.join(DATA, "stocks.json"))
     pdates = stk["pxd_dates"]
     ex = inp["exec_date"]
-    if ex not in pdates:
-        sys.exit(f"체결일 {ex} 이 가격 격자에 없다")
-    i0 = pdates.index(ex)
     trmap = dict(zip(tr["dates"], tr["px"]))
-    days = [d for d in pdates[i0:] if d in trmap]
-    tr0 = trmap[ex]
+    started = ex in pdates and ex in trmap          # 체결일 종가가 아직 없으면 보유만 싣고 평가는 비운다
+    i0 = pdates.index(ex) if started else len(pdates) - 1
+    days = [d for d in pdates[i0:] if d in trmap] if started else []
+    tr0 = trmap[ex] if started else 1.0
 
     hold = inp["hold_nav"]
     px, miss = {}, []
@@ -125,14 +124,14 @@ def main() -> int:
         series.append({"d": d, "fund": round(nav, 6), "bench": round(b, 6)})
 
     meta = {x["t"]: x for x in stk["stocks"]}
-    di = pdates.index(days[-1])
+    di = pdates.index(days[-1]) if days else i0
     rows = []
     for t, w in sorted(hold.items(), key=lambda kv: -kv[1]):
         nm = dict(inp["names"].get(t, {}))
         if nm.get("name", t) == t and t in meta:                # 목표에서 빠지고 보유만 남은 이름
             nm.update(name=meta[t].get("name", t), sector=meta[t].get("sector", ""))
         r = None
-        if t in px and px[t][i0]:
+        if started and t in px and px[t][i0]:
             v = px[t][di] if px[t][di] is not None else last_px.get(t)
             r = v / px[t][i0] - 1
         prev_r = None
@@ -164,11 +163,12 @@ def main() -> int:
     trend_on = tr["px"][-1] < ma
     v_share = 0.5 * rate_on * (1 + trend_on)
 
-    f, b = series[-1]["fund"], series[-1]["bench"]
+    f, b = (series[-1]["fund"], series[-1]["bench"]) if series else (1.0, 1.0)
     out = {
         "note": "build/sgc_track.py 생성. 마지막 체결일 종가의 실제 보유를 매 거래일 종가로 평가한다. 백테스트 숫자가 아니라 표본 밖 추적이다.",
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "as_of": days[-1],
+        "as_of": days[-1] if days else pdates[-1], "started": started,
+        "hist": inp.get("hist", []), "approx": inp.get("approx"), "warn": inp.get("warn", []),
         "bench_src": tr_src,
         "decision_date": inp["decision_date"], "exec_date": ex,
         "next_decision_month": inp.get("next_decision_month"),
@@ -176,7 +176,7 @@ def main() -> int:
         "states": inp["states"],
         "book_nm": inp["book_nm"], "n_target": inp["n_target"],
         "w_index": w_idx, "w_sleeve": 1 - w_idx, "n_hold": len(px), "missing": miss,
-        "since": {"fund": f - 1, "bench": b - 1, "excess": f - b},
+        "since": ({"fund": f - 1, "bench": b - 1, "excess": f - b} if series else None),
         "day": ({"fund": f / series[-2]["fund"] - 1, "bench": b / series[-2]["bench"] - 1}
                 if len(series) > 1 else None),
         "series": series,
@@ -193,7 +193,7 @@ def main() -> int:
     }
     with open(OUT, "w", encoding="utf-8") as fo:
         json.dump(out, fo, ensure_ascii=False, separators=(",", ":"))
-    print(f"{days[-1]} · 체결 {ex} 이후 전략 {100*(f-1):+.2f}% · TR {100*(b-1):+.2f}% · 초과 {100*(f-b):+.2f}%p · 보유 {len(px)}종 (없음 {miss})")
+    print(f"{(days or ['체결 대기'])[-1]} · 체결 {ex} 이후 전략 {100*(f-1):+.2f}% · TR {100*(b-1):+.2f}% · 초과 {100*(f-b):+.2f}%p · 보유 {len(px)}종 (없음 {miss})")
     print(f"미리보기: 금리 {r_chg:+.2f}%p {'켜짐' if rate_on else '꺼짐'} · 추세 {(tr['px'][-1]/ma-1)*100:+.2f}% {'켜짐' if trend_on else '꺼짐'} · 가치주 몫 {v_share:.0%}")
     return 0
 

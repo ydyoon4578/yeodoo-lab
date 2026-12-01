@@ -519,53 +519,63 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 </script>
 <!-- 방문 통계(GoatCounter · 쿠키 없음 · ydyoon4578.goatcounter.com). 메뉴 블록에 있어 전 페이지에 같이 실린다. -->
 <script data-goatcounter="https://ydyoon4578.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<!-- NAV:END -->
 
+<style>
+  .ch .ln{fill:none;stroke-width:2.2;stroke:var(--accent)} .ch .l2{fill:none;stroke-width:1.4;stroke-dasharray:5 4;stroke:var(--ink-2)} .ch .gl{stroke:var(--line-soft)} .ch .zl{stroke:var(--line)}
+  .ch .ax{font-size:11px;fill:var(--muted);font-family:var(--mono)} .ch .lab{font-size:11px;font-family:var(--sans);font-weight:700}
+  .ch .bu{fill:var(--deploy);opacity:.7} .ch .bd{fill:var(--hot);opacity:.7}
+  .mix{display:flex;height:26px;border-radius:2px;overflow:hidden;border:1px solid var(--line);margin:6px 0 4px;font-size:12px;font-weight:700}
+  .mix div{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap}
+  .mixE{background:var(--champ)} .mixV{background:var(--marg)} .mixI{background:var(--panel-2);color:var(--ink-2)!important}
+  .more{margin-top:8px;font-size:12.5px;background:none;border:1px solid var(--line);border-radius:2px;padding:5px 12px;color:var(--ink-2);cursor:pointer}
+  .more:hover{border-color:var(--accent);color:var(--accent)}
+  .warn{border-left-color:var(--hot)}
+</style>
 <main class="wrap wide" id="main">
   <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · S&amp;P 500 성장 전환</nav>
-  <h1>S&amp;P 500 성장 전환 전략 · 일간 추적</h1>
-  <p class="lede">NAV 90% 는 S&amp;P 500, 10% 는 <b>기대성장 상위 40</b> 에 담고, 실질금리 · 추세 신호가 켜지면
-    10% 몫을 <b>가치주 40</b> 으로 옮기는 전략입니다. 월말에 판단해 다음 거래일 종가에 체결하고, 그 사이에는 보유를 그대로 둡니다.
-    이 화면은 <b>마지막 체결일 종가의 실제 보유</b>를 매 거래일 종가로 평가합니다 — 백테스트가 아니라 표본 밖 추적입니다.</p>
+  <h1>S&amp;P 500 성장 전환 · 일간 추적</h1>
+  <p class="lede">NAV <b>90% 는 S&amp;P 500</b>, <b>10% 는 선별 종목</b>에 담습니다. 선별 몫은 평소 <b>기대성장 상위 40</b>이고,
+    실질금리가 오르면 절반을, 금리와 추세 신호가 함께 켜지면 전부를 <b>가치주 40</b>으로 옮깁니다. 월말 종가로 판단하고 다음 거래일 종가에 체결합니다.</p>
   <div class="note" id="hd">불러오는 중…</div>
-
+  <div id="warns"></div>
   <div class="tally" id="kpi"></div>
 
-  <section aria-labelledby="c-h">
-    <h2 class="lbl" id="c-h">체결일 이후 누적 수익 <span class="sub" id="c-sub"></span></h2>
-    <p class="lblnote">체결일 종가 = 0%. 실선은 전략, 점선은 비교 기준 S&amp;P 500 TR(배당 재투자), 아래 막대는 누적 초과(%p)입니다.</p>
-    <div class="chartbox"><svg id="chart" role="img" aria-label="누적 수익 차트"></svg></div>
-  </section>
-
-  <section aria-labelledby="s-h">
-    <h2 class="lbl" id="s-h">신호 · 지금 월말이라면</h2>
-    <p class="lblnote">확정은 월말 종가입니다. 왼쪽은 지난 판단(지금 보유의 근거), 오른쪽은 오늘 값으로 미리 계산한 다음 판단입니다.</p>
+  <section aria-labelledby="m-h">
+    <h2 class="lbl" id="m-h">이번 달 구성 <span class="sub" id="m-sub"></span></h2>
+    <div id="mix"></div>
     <div class="tblwrap"><table class="gt" id="sig"></table></div>
   </section>
 
-  <section aria-labelledby="h-h">
-    <h2 class="lbl" id="h-h">보유 종목 <span class="sub" id="h-sub"></span></h2>
-    <p class="lblnote">비중은 펀드 NAV 대비입니다. 기여 = 체결 비중 × 체결 이후 수익(%p). 나머지는 S&amp;P 500 지수 몫입니다.</p>
-    <div class="tblwrap"><table class="gt" id="hold"></table></div>
+  <section aria-labelledby="c-h">
+    <h2 class="lbl" id="c-h">체결일 이후 성과 <span class="sub" id="c-sub"></span></h2>
+    <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 S&amp;P 500 TR(배당 재투자), 아래 막대는 날마다 누적 초과(%p).</p>
+    <div class="chartbox" id="chart"></div>
   </section>
 
-  <section aria-labelledby="d-h">
-    <h2 class="lbl" id="d-h">일별 기록</h2>
-    <div class="tblwrap"><table class="gt" id="daily"></table></div>
+  <section aria-labelledby="h-h">
+    <h2 class="lbl" id="h-h">선별 종목 <span class="sub" id="h-sub"></span></h2>
+    <p class="lblnote">비중은 펀드 NAV 대비, 기여 = 비중 × 체결 이후 수익(%p). 나머지 약 90% 는 S&amp;P 500 지수입니다.</p>
+    <div class="tblwrap"><table class="gt" id="hold"></table></div>
+    <button class="more" id="morebtn" hidden>전체 보기</button>
+  </section>
+
+  <section aria-labelledby="r-h">
+    <h2 class="lbl" id="r-h">보유 달 기록</h2>
+    <p class="lblnote">달마다 체결일 → 다음 체결일 사이 성과입니다.</p>
+    <div class="tblwrap"><table class="gt" id="mon"></table></div>
   </section>
 
   <section aria-labelledby="b-h">
     <h2 class="lbl" id="b-h">백테스트 요약 <span class="sub" id="b-sub"></span></h2>
-    <p class="lblnote">전략 저장소의 모의 운용 기록입니다(시점정확 · 월말 판단 · 다음 거래일 체결). 위 일간 추적과 섞지 않습니다.</p>
+    <p class="lblnote">전략 저장소의 모의 운용 기록(시점정확 · 월말 판단 · 다음 거래일 체결)입니다. 위 표본 밖 추적과 섞지 않습니다.</p>
     <div class="tblwrap"><table class="gt" id="bt"></table></div>
   </section>
 
   <div class="note" id="limits" style="margin-top:22px"></div>
-
   <footer>
-    <a href="index.html">← 전략 랩 홈</a> · <a href="explorer.html">전략 랩</a> ·
+    <a href="index.html">← 전략 랩 홈</a> · <a href="strat.html">완성 전략 일간 추적</a> ·
     <a href="https://github.com/ydyoon4578/SP500-Growth-Conversion-Strategy">전략 저장소</a>
-    <br>보유 · 판단 <code>data/sgc/inputs.json</code>(build/sgc_import.py) · 일간 평가 <code>build/sgc_track.py</code> · 종가 data/sd · 실질금리 FRED DFII10 · 비교 기준 ^SP500TR
+    <br>보유 · 판단 <code>data/sgc/inputs.json</code>(매달 첫 거래일 자동 갱신) · 일간 평가 <code>build/sgc_track.py</code> · 실질금리 FRED DFII10 · 비교 기준 ^SP500TR
   </footer>
 </main>
 
@@ -578,79 +588,80 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function w(v,d){return v==null?'—':(v*100).toFixed(d==null?2:d)+'%';}
   function cls(v){return v==null?'':(v>0?'up':(v<0?'dn':''));}
   function onoff(b){return b?'<span class="pill on">켜짐</span>':'<span class="pill">꺼짐</span>';}
-  function shares(s,nm){return esc(nm.E)+' '+w(s.E,0)+' · '+esc(nm.V)+' '+w(s.V,0);}
+  function sgn(v,d){return (v>0?'+':'')+v.toFixed(d==null?2:d);}
 
   fetch('data/sgc_track.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
-    if(!j){el('hd').innerHTML='<b>불러오지 못했습니다</b> — data/sgc_track.json 이 아직 없습니다.';return;}
-    var S=j.since, N=j.book_nm;
-    el('hd').innerHTML='<b>'+esc(j.as_of)+'</b> 종가 기준 · 판단 '+esc(j.decision_date)+' → 체결 <b>'+esc(j.exec_date)+'</b> 종가 · '+
-      '선별 몫 '+shares(j.shares,N)+' · 다음 판단 '+esc(j.next_decision_month||'—')+' 월말';
+    if(!j){el('hd').innerHTML='<b>불러오지 못했습니다</b>';return;}
+    var N=j.book_nm, S=j.since, sh=j.shares;
+    el('hd').innerHTML='판단 <b>'+esc(j.decision_date)+'</b> → 체결 <b>'+esc(j.exec_date)+'</b> 종가'+(j.started?' · 평가 '+esc(j.as_of)+' 종가':' · <b>체결 대기</b>(체결일 종가가 들어오면 다음 거래일부터 쌓입니다)')+' · 다음 판단 '+esc(j.next_decision_month||'—')+' 월말';
+    el('warns').innerHTML=(j.warn||[]).map(function(x){return '<div class="note warn">⚠ '+esc(x)+'</div>';}).join('');
     var day=j.day||{};
     el('kpi').innerHTML=[
-      ['체결 이후 전략',pct(S.fund),cls(S.fund),'S&P 500 TR '+pct(S.bench)],
-      ['초과수익',pp(S.excess),cls(S.excess),'전략 − S&P 500 TR'],
-      ['오늘',pct(day.fund),cls(day.fund),'S&P 500 TR '+pct(day.bench)],
-      ['보유',j.n_hold+'종',''," 선별 "+w(j.w_sleeve)+' · 지수 '+w(j.w_index)]
+      ['체결 이후 초과',S?pp(S.excess):'—',S?cls(S.excess):'',S?'전략 '+pct(S.fund)+' · TR '+pct(S.bench):'체결 대기'],
+      ['오늘 초과',day.fund!=null?pp(day.fund-day.bench):'—',day.fund!=null?cls(day.fund-day.bench):'',day.fund!=null?'전략 '+pct(day.fund)+' · TR '+pct(day.bench):''],
+      ['선별 몫 구성',w(sh.E,0)+' / '+w(sh.V,0),'',esc(N.E)+' / '+esc(N.V)],
+      ['선별 종목',j.n_hold+'종','','NAV의 '+w(j.w_sleeve,1)+' · 지수 '+w(j.w_index,1)]
     ].map(function(k){return '<div class="ty"><span>'+k[0]+'</span><b class="'+k[2]+'">'+k[1]+'</b><em>'+k[3]+'</em></div>';}).join('');
 
-    // ── 차트 ──
-    var s=j.series, W=900, H=300, pl=52, pr=14, pt=14, pb=64, ex=60;
-    var svg=el('chart'); svg.setAttribute('viewBox','0 0 '+W+' '+(H+ex));
-    var ys=[]; s.forEach(function(r){ys.push(r.fund-1,r.bench-1);});
-    var lo=Math.min.apply(null,ys.concat([0])), hi=Math.max.apply(null,ys.concat([0])); var pad=(hi-lo)*.12||.005; lo-=pad; hi+=pad;
-    var n=s.length, X=function(i){return pl+(n<2?0:(W-pl-pr)*i/(n-1));}, Y=function(v){return pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));};
-    var g='';
-    for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4;g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gl"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" class="ax" text-anchor="end">'+(v*100).toFixed(1)+'%</text>';}
-    g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" class="zl"/>';
-    function path(key){return s.map(function(r,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(r[key]-1).toFixed(1);}).join('');}
-    g+='<path d="'+path('bench')+'" class="lb"/><path d="'+path('fund')+'" class="lf"/>';
-    var exs=s.map(function(r){return r.fund-r.bench;}), em=Math.max.apply(null,exs.map(Math.abs).concat([1e-4]));
-    var by=H-pb+22+ex/2, bw=Math.max(2,(W-pl-pr)/Math.max(n,1)*.6);
-    g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+by+'" y2="'+by+'" class="zl"/><text x="'+(pl-6)+'" y="'+(by+4)+'" class="ax" text-anchor="end">초과</text>';
-    exs.forEach(function(v,i){var h=Math.abs(v)/em*(ex/2-4);g+='<rect x="'+(X(i)-bw/2)+'" y="'+(v>=0?by-h:by)+'" width="'+bw+'" height="'+Math.max(h,.5)+'" class="'+(v>=0?'bu':'bd')+'"><title>'+s[i].d+' '+pp(v)+'</title></rect>';});
-    var step=Math.max(1,Math.ceil(n/8));
-    s.forEach(function(r,i){if(i%step===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(H-pb+14)+'" class="ax" text-anchor="middle">'+r.d.slice(5)+'</text>';});
-    var L=s[n-1];
-    var up=L.fund>=L.bench, yf=Y(L.fund-1), yb=Y(L.bench-1);
-    if(Math.abs(yf-yb)<18){var m=(yf+yb)/2; yf=up?m-10:m+10; yb=up?m+10:m-10;}
-    g+='<circle cx="'+X(n-1)+'" cy="'+Y(L.fund-1)+'" r="3.5" class="df"/><text x="'+(X(n-1)-8)+'" y="'+(yf+(up?-6:14))+'" class="lab" text-anchor="end">전략 '+pct(L.fund-1)+'</text>';
-    g+='<text x="'+(X(n-1)-8)+'" y="'+(yb+(up?14:-6))+'" class="lab mu" text-anchor="end">S&amp;P 500 TR '+pct(L.bench-1)+'</text>';
-    svg.innerHTML=g;
-    el('c-sub').textContent=j.exec_date+' ~ '+j.as_of+' · '+n+'거래일';
-
-    // ── 신호 ──
+    // ── 이번 달 구성 ──
+    var ws=j.w_sleeve||.1, wi=1-ws;
+    el('mix').innerHTML='<div class="mix"><div class="mixI" style="width:'+(wi*100)+'%">S&amp;P 500 '+w(wi,0)+'</div>'+
+      (sh.E>0?'<div class="mixE" style="width:'+(ws*sh.E*100)+'%;min-width:34px" title="'+esc(N.E)+'">E</div>':'')+(sh.V>0?'<div class="mixV" style="width:'+(ws*sh.V*100)+'%;min-width:34px" title="'+esc(N.V)+'">V</div>':'')+'</div>'+
+      '<p class="lblnote">E = '+esc(N.E)+' '+w(ws*sh.E,1)+' · V = '+esc(N.V)+' '+w(ws*sh.V,1)+' (NAV 대비). 지난달 '+w(j.shares_prev.E,0)+' / '+w(j.shares_prev.V,0)+'.</p>';
     var D=j.states.decision, P=j.preview;
-    el('sig').innerHTML='<thead><tr><th>신호</th><th>규칙</th><th>지난 판단 '+esc(j.decision_date)+'</th><th>오늘 '+esc(j.as_of)+' 미리보기</th></tr></thead><tbody>'+
-      '<tr><td>금리</td><td>10년 실질금리(DFII10) 1개월 변화 ≥ +0.10%p</td><td>'+D.R.value.toFixed(2)+'% (직전 월말 '+D.R.base.toFixed(2)+'%) · <b>'+(D.R.change>0?'+':'')+D.R.change.toFixed(2)+'%p</b> '+onoff(D.R.on)+'</td>'+
-        '<td>'+P.rate.value.toFixed(2)+'% ('+esc(P.rate.date)+') − '+P.rate.base.toFixed(2)+'% ('+esc(P.rate.base_date)+') = <b>'+(P.rate.change>0?'+':'')+P.rate.change.toFixed(2)+'%p</b> '+onoff(P.rate.on)+'</td></tr>'+
-      '<tr><td>추세</td><td>S&amp;P 500 TR &lt; 최근 12개 월말 평균</td><td>'+D.TR.px.toFixed(2)+' (평균 '+D.TR.ma.toFixed(2)+' · '+(D.TR.gap_pct>0?'+':'')+D.TR.gap_pct.toFixed(2)+'%) '+onoff(D.TR.on)+'</td>'+
-        '<td>'+P.trend.px.toFixed(2)+' (평균 '+P.trend.ma.toFixed(2)+' · '+(P.trend.gap_pct>0?'+':'')+P.trend.gap_pct.toFixed(2)+'%) '+onoff(P.trend.on)+'</td></tr>'+
-      '<tr><td>선별 몫</td><td>금리만 → 가치주 ½ · 금리+추세 → 가치주 전부</td><td>'+shares(j.shares,N)+'</td><td><b>'+shares(P.shares,N)+'</b></td></tr></tbody>';
+    el('m-sub').textContent=j.decision_date+' 판단';
+    el('sig').innerHTML='<thead><tr><th>신호</th><th>켜지는 조건</th><th>이번 판단 ('+esc(j.decision_date)+')</th><th>오늘 값으로 미리 보면</th></tr></thead><tbody>'+
+      '<tr><td>금리</td><td>10년 실질금리 1개월 변화 ≥ +0.10%p</td><td>'+D.R.value.toFixed(2)+'% − '+D.R.base.toFixed(2)+'% = <b>'+sgn(D.R.change)+'%p</b> '+onoff(D.R.on)+'</td>'+
+        '<td>'+P.rate.value.toFixed(2)+'% ('+esc(P.rate.date)+') − '+P.rate.base.toFixed(2)+'% = <b>'+sgn(P.rate.change)+'%p</b> '+onoff(P.rate.on)+'</td></tr>'+
+      '<tr><td>추세</td><td>S&amp;P 500 TR 이 최근 12개 월말 평균 아래</td><td>평균 대비 <b>'+sgn(D.TR.gap_pct)+'%</b> '+onoff(D.TR.on)+'</td><td>평균 대비 <b>'+sgn(P.trend.gap_pct)+'%</b> '+onoff(P.trend.on)+'</td></tr>'+
+      '<tr><td>결과</td><td>금리만 → V ½ · 둘 다 → V 전부 · 한 달 변화 ½ 이하</td><td><b>E '+w(sh.E,0)+' / V '+w(sh.V,0)+'</b></td><td>E '+w(P.shares.E,0)+' / V '+w(P.shares.V,0)+' <span class="mu">(월말 확정)</span></td></tr></tbody>';
 
-    // ── 보유 ──
-    var H2=j.holdings;
-    el('h-sub').textContent=j.n_hold+'종 · 목표 '+j.n_target+'종 중 체결 문턱(선별의 1%)을 넘은 이름';
-    el('hold').innerHTML='<thead><tr><th>종목</th><th>이름</th><th>묶음</th><th>섹터</th><th class="r">체결 비중</th><th class="r">현재 비중</th><th class="r">오늘</th><th class="r">체결 이후</th><th class="r">기여</th></tr></thead><tbody>'+
-      H2.map(function(r){return '<tr><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a></td><td class="nm">'+esc(r.name)+'</td><td>'+r.books.map(function(b){return '<span class="bk bk'+b+'">'+esc(N[b])+'</span>';}).join(' ')+'</td><td class="mu">'+esc(r.sector)+'</td>'+
-        '<td class="r">'+w(r.w0)+'</td><td class="r">'+w(r.w_now)+'</td><td class="r '+cls(r.ret_1d)+'">'+pct(r.ret_1d)+'</td><td class="r '+cls(r.ret)+'">'+pct(r.ret)+'</td><td class="r '+cls(r.contrib)+'">'+pp(r.contrib,3)+'</td></tr>';}).join('')+
-      '<tr class="sum"><td colspan="4">S&amp;P 500 지수 몫(90% + 체결하지 않은 선별 몫)</td><td class="r">'+w(j.w_index)+'</td><td></td><td></td><td class="r '+cls(S.bench)+'">'+pct(S.bench)+'</td><td class="r">'+pp(j.w_index*S.bench,3)+'</td></tr></tbody>';
+    // ── 차트 ──
+    var s=j.series||[], n=s.length;
+    if(n<2){el('chart').innerHTML='<p class="lblnote" style="padding:30px;text-align:center">체결 후 거래일이 쌓이면 그려집니다.</p>';el('c-sub').textContent='';}
+    else{
+      var W=900,H=280,pl=52,pr=14,pt=14,pb=64,ex=56,ys=[0];s.forEach(function(r){ys.push(r.fund-1,r.bench-1);});
+      var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=(hi-lo)*.12||.005;lo-=pad;hi+=pad;
+      var X=function(i){return pl+(W-pl-pr)*i/(n-1);},Y=function(v){return pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));},g='';
+      for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4;g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gl"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" class="ax" text-anchor="end">'+(v*100).toFixed(1)+'%</text>';}
+      function path(key){return s.map(function(r,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(r[key]-1).toFixed(1);}).join('');}
+      g+='<path d="'+path('bench')+'" class="l2"/><path d="'+path('fund')+'" class="ln"/>';
+      var exs=s.map(function(r){return r.fund-r.bench;}),em=Math.max.apply(null,exs.map(Math.abs).concat([1e-4])),by=H-pb+22+ex/2,bw=Math.max(2,(W-pl-pr)/n*.6);
+      g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+by+'" y2="'+by+'" class="zl"/><text x="'+(pl-6)+'" y="'+(by+4)+'" class="ax" text-anchor="end">초과</text>';
+      exs.forEach(function(v,i){var h=Math.abs(v)/em*(ex/2-4);g+='<rect x="'+(X(i)-bw/2)+'" y="'+(v>=0?by-h:by)+'" width="'+bw+'" height="'+Math.max(h,.5)+'" class="'+(v>=0?'bu':'bd')+'"><title>'+s[i].d+' '+pp(v)+'</title></rect>';});
+      var st=Math.max(1,Math.ceil(n/8));s.forEach(function(r,i){if(i%st===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(H-pb+14)+'" class="ax" text-anchor="middle">'+r.d.slice(5)+'</text>';});
+      var L=s[n-1],yf=Y(L.fund-1),yb=Y(L.bench-1),up=L.fund>=L.bench;if(Math.abs(yf-yb)<20){var mm=(yf+yb)/2;yf=up?mm-10:mm+10;yb=up?mm+10:mm-10;}
+      g+='<text x="'+(X(n-1)-6)+'" y="'+(up?yf-8:yf+16)+'" class="lab" text-anchor="end" style="fill:var(--accent)">전략 '+pct(L.fund-1)+'</text><text x="'+(X(n-1)-6)+'" y="'+(up?yb+16:yb-8)+'" class="lab" text-anchor="end" style="fill:var(--ink-2)">TR '+pct(L.bench-1)+'</text>';
+      el('chart').innerHTML='<svg class="ch" viewBox="0 0 '+W+' '+(H+ex)+'" role="img">'+g+'</svg>';
+      el('c-sub').textContent=j.exec_date+' ~ '+j.as_of+' · '+(n-1)+'거래일';
+    }
 
-    // ── 일별 ──
-    var rows=[]; for(var i=s.length-1;i>=1;i--){var a=s[i],b=s[i-1];var f=a.fund/b.fund-1,bb=a.bench/b.bench-1;
-      rows.push('<tr><td>'+a.d+'</td><td class="r '+cls(f)+'">'+pct(f)+'</td><td class="r '+cls(bb)+'">'+pct(bb)+'</td><td class="r '+cls(f-bb)+'">'+pp(f-bb)+'</td><td class="r '+cls(a.fund-1)+'">'+pct(a.fund-1)+'</td><td class="r '+cls(a.bench-1)+'">'+pct(a.bench-1)+'</td><td class="r '+cls(a.fund-a.bench)+'">'+pp(a.fund-a.bench)+'</td></tr>');}
-    el('daily').innerHTML='<thead><tr><th>날짜</th><th class="r">전략</th><th class="r">S&amp;P 500 TR</th><th class="r">초과</th><th class="r">누적 전략</th><th class="r">누적 TR</th><th class="r">누적 초과</th></tr></thead><tbody>'+rows.join('')+'</tbody>';
+    // ── 선별 종목 ──
+    var Hd=j.holdings, showAll=false;
+    function drawHold(){
+      var rows=showAll?Hd:Hd.slice(0,15);
+      el('hold').innerHTML='<thead><tr><th>종목</th><th>묶음</th><th>섹터</th><th class="r">비중</th><th class="r">오늘</th><th class="r">체결 이후</th><th class="r">기여</th></tr></thead><tbody>'+
+        rows.map(function(r){return '<tr><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td>'+r.books.map(function(b){return '<span class="bk bk'+b+'">'+b+'</span>';}).join(' ')+'</td><td class="mu">'+esc(r.sector)+'</td>'+
+          '<td class="r">'+w(r.w_now!=null?r.w_now:r.w0)+'</td><td class="r '+cls(r.ret_1d)+'">'+pct(r.ret_1d)+'</td><td class="r '+cls(r.ret)+'">'+pct(r.ret)+'</td><td class="r '+cls(r.contrib)+'">'+pp(r.contrib,3)+'</td></tr>';}).join('')+'</tbody>';
+      el('morebtn').hidden=Hd.length<=15; el('morebtn').textContent=showAll?'상위 15만 보기':'전체 '+Hd.length+'종 보기';
+    }
+    el('morebtn').onclick=function(){showAll=!showAll;drawHold();}; drawHold();
+    var nE=Hd.filter(function(r){return r.books.indexOf('E')>=0;}).length, nV=Hd.filter(function(r){return r.books.indexOf('V')>=0;}).length;
+    el('h-sub').textContent=Hd.length+'종 (E '+nE+' · V '+nV+') · 종목 상한 선별의 10%';
+
+    // ── 보유 달 기록 ──
+    var hs=(j.hist||[]).slice(); if(S)hs.push({m:j.exec_date.slice(0,7)+' (진행 중)',fund:S.fund*100,bench:S.bench*100,ex:S.excess*100,shares:sh});
+    el('mon').innerHTML='<thead><tr><th>보유 달</th><th>구성 E / V</th><th class="r">전략</th><th class="r">S&amp;P 500 TR</th><th class="r">초과</th><th>메모</th></tr></thead><tbody>'+
+      (hs.length?hs.map(function(h){return '<tr><td>'+esc(h.m)+'</td><td>'+(h.shares?w(h.shares.E,0)+' / '+w(h.shares.V,0):'—')+'</td><td class="r '+cls(h.fund)+'">'+pct(h.fund/100)+'</td><td class="r">'+pct(h.bench/100)+'</td><td class="r '+cls(h.ex)+'"><b>'+pp(h.ex/100)+'</b></td><td class="mu">'+esc(h.note||'')+'</td></tr>';}).join(''):'<tr><td colspan="6" class="mu">아직 기록이 없습니다.</td></tr>')+'</tbody>';
 
     // ── 백테스트 ──
     var B=j.backtest; el('b-sub').textContent=B.window+' · 거래비용 '+B.cost;
     el('bt').innerHTML='<thead><tr><th>S&amp;P 500 TR 대비</th>'+B.cols.map(function(c){return '<th class="r">'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
       B.rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="r">'+esc(r[1])+'</td><td class="r">'+esc(r[2])+'</td></tr>';}).join('')+'</tbody>';
 
-    el('limits').innerHTML='<b>읽는 법과 한계</b> — 평가는 수정 종가(배당 · 분할 조정)로 하고 거래비용은 빼지 않았습니다. '+
-      '월중에는 매매하지 않으므로 종목 비중은 가격에 따라 흘러갑니다. 보유는 전략 저장소의 월말 판단이 나오면 갱신합니다'+
-      '(<code>python build/sgc_import.py --src …</code>) — 그 전까지는 이전 판단의 보유를 계속 평가합니다. '+
-      '비교 기준: '+esc(j.bench_src)+'. 신호 미리보기는 오늘 값이라 월말까지 바뀔 수 있습니다.'+
-      (j.missing&&j.missing.length?' ⚠ 가격을 못 찾아 지수로 센 종목: '+esc(j.missing.join(', ')):'')+
-      ' · 생성 '+esc(j.generated);
+    el('limits').innerHTML='<b>읽는 법과 한계</b> — 평가는 수정 종가(배당 · 분할 조정), 거래비용 미차감. 월중에는 매매하지 않아 비중이 가격 따라 흘러갑니다. '+
+      (j.approx?'이번 달 보유는 '+esc(j.approx)+'입니다. ':'')+'신호 미리보기는 오늘 값이라 월말까지 바뀔 수 있습니다.'+
+      (j.missing&&j.missing.length?' ⚠ 가격을 못 찾아 지수로 센 종목: '+esc(j.missing.join(', ')):'')+' · 생성 '+esc(j.generated);
   }).catch(function(e){el('hd').innerHTML='<b>오류</b> — '+esc(e);});
 })();
 </script>
