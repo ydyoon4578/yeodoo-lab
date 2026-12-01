@@ -177,6 +177,16 @@
           "verdict": "unverified",
           "effort": "S",
           "verdict_note": "2026-10-16 신설 — 표본 밖 추적이 체결일(2026-10-01)부터 시작이라 아직 판정할 길이가 없다."
+        },
+        {
+          "name": "완성 전략 일간 추적",
+          "file": "strat.html",
+          "status": "existing",
+          "desc": "나스닥 100 · S&P 500 완성 전략 8개의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 기여 종목",
+          "src": "model",
+          "verdict": "unverified",
+          "effort": "S",
+          "verdict_note": "2026-12-01 신설 — 2026-11-30 판단 · 12-01 체결부터 표본 밖 추적."
         }
       ]
     },
