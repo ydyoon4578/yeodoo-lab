@@ -544,8 +544,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 <main class="wrap wide" id="main">
   <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · S&amp;P 500 성장 전환</nav>
   <h1>S&amp;P 500 성장 전환 · 일간 추적</h1>
-  <p class="lede">NAV <b>90% 는 S&amp;P 500</b>, <b>10% 는 선별 종목</b>에 담습니다. 선별 몫은 평소 <b>기대성장 상위 40</b>이고,
-    실질금리가 오르면 절반을, 금리와 추세 신호가 함께 켜지면 전부를 <b>가치주 40</b>으로 옮깁니다. 월말 종가로 판단하고 다음 거래일 종가에 체결합니다.</p>
+  <p class="lede"><b>선별 종목만 100%</b> 들고 가는 전략 기준입니다. 평소 <b>기대성장 상위 40</b>이고, 실질금리가 오르면 절반을, 금리와 추세 신호가 함께 켜지면 전부를 <b>가치주 40</b>으로 옮깁니다. 월말 종가로 판단하고 다음 거래일 종가에 체결합니다. 비교 기준은 S&amp;P 500 TR 입니다. 펀드 2A81 은 이 전략을 NAV 의 10% 로 담고 나머지 90% 는 지수를 복제합니다.</p>
   <div class="note" id="hd">불러오는 중…</div>
   <div id="warns"></div>
   <div class="tally" id="kpi"></div>
@@ -566,7 +565,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
   .gd .one{font-size:.92rem;margin:0 0 4px}
 </style>
-<details class="gd" open><summary>전략 설명서 — 규칙 · 근거 논문 · 약점</summary><div class="gb"><p class="one">평소에는 앞으로 투자가 늘 회사(기대성장 상위 40)에, 실질금리가 오르면 가치주 40으로 옮겨 탑니다.</p><h3>규칙</h3><table><tr><td class="k">유니버스</td><td>판단 월말 S&amp;P 500 구성 종목</td></tr><tr><td class="k">선정</td><td>기대성장 점수(토빈 q · 현금 영업수익성 · 최근 투자 변화로 다음 해 투자 증가를 예측) 상위 40종목 = E 묶음, B/P · E/P · S/P 평균 상위 40종목 = V 묶음</td></tr><tr><td class="k">비중</td><td>NAV 90% S&amp;P 500 + 10% 선별 몫. 선별 몫 안은 시가총액 가중, 한 종목 최대 20%</td></tr><tr><td class="k">스위치</td><td>10년 실질금리(DFII10) 한 달 +0.10%p 이상 상승 → E · V 반반, 여기에 S&amp;P 500 TR 이 12개월 평균 아래(하락 추세)까지 겹치면 → V 전부</td></tr><tr><td class="k">매매</td><td>월말 종가로 판단, 다음 거래일 종가 체결. 비용 편도 10bp</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Hou, Mo, Xue, Zhang (2021)<br><span style="color:var(--muted);font-size:.78rem">Review of Finance</span></td><td>다음 해 투자 증가가 높을 것으로 예측되는 회사의 기대수익이 높다(q5 기대성장 요인)</td><td>E 묶음의 점수 정의</td></tr><tr><td>Hou, Xue, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies</span></td><td>투자 계획과 주가 수익의 관계를 설명하는 q-이론 요인 모형</td><td>왜 투자 증가가 수익을 부르는지의 이론</td></tr><tr><td>Tobin (1969)<br><span style="color:var(--muted);font-size:.78rem">Journal of Money, Credit and Banking</span></td><td>시장 가치 ÷ 대체 비용(q)이 높을수록 투자가 늘어난다</td><td>점수 지표 1 (log q)</td></tr><tr><td>Ball, Gerakos, Linnainmaa, Nikolaev (2016)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics</span></td><td>현금 기준 영업수익성이 미래 수익을 예측한다</td><td>점수 지표 2 (현금 영업수익성)</td></tr></table><h3>약점, 언제 지나</h3><ul><li>가치주 강세 해(2016, 2022)에 E 묶음이 진다. 실질금리 스위치가 이 손실을 줄이려는 장치지만 금리가 한 달에 0.10%p 넘게 오르지 않고 서서히 오르면 늦게 켜진다.</li><li>금리 스위치는 논문이 아니라 하우스 규칙이다(성장주의 금리 민감도라는 상식에 기댄 방어 장치).</li><li>나스닥 100에 옮겨 심으면 통하지 않았다(IR −0.02). S&amp;P 500 전용 전략이다.</li></ul></div></details>
+<details class="gd" open><summary>전략 설명서 — 규칙 · 근거 논문 · 약점</summary><div class="gb"><p class="one">평소에는 앞으로 투자가 늘 회사(기대성장 상위 40)에, 실질금리가 오르면 가치주 40으로 옮겨 탑니다.</p><h3>규칙</h3><table><tr><td class="k">유니버스</td><td>판단 월말 S&amp;P 500 구성 종목</td></tr><tr><td class="k">선정</td><td>기대성장 점수(토빈 q · 현금 영업수익성 · 최근 투자 변화로 다음 해 투자 증가를 예측) 상위 40종목 = E 묶음, B/P · E/P · S/P 평균 상위 40종목 = V 묶음</td></tr><tr><td class="k">비중</td><td>선별 종목 100%, 시가총액 가중, 한 종목 최대 20%. 펀드 2A81 은 이 전략을 NAV 10% 로 담고 90% 는 S&amp;P 500 복제</td></tr><tr><td class="k">스위치</td><td>10년 실질금리(DFII10) 한 달 +0.10%p 이상 상승 → E · V 반반, 여기에 S&amp;P 500 TR 이 12개월 평균 아래(하락 추세)까지 겹치면 → V 전부</td></tr><tr><td class="k">매매</td><td>월말 종가로 판단, 다음 거래일 종가 체결. 비용 편도 10bp</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Hou, Mo, Xue, Zhang (2021)<br><span style="color:var(--muted);font-size:.78rem">Review of Finance</span></td><td>다음 해 투자 증가가 높을 것으로 예측되는 회사의 기대수익이 높다(q5 기대성장 요인)</td><td>E 묶음의 점수 정의</td></tr><tr><td>Hou, Xue, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies</span></td><td>투자 계획과 주가 수익의 관계를 설명하는 q-이론 요인 모형</td><td>왜 투자 증가가 수익을 부르는지의 이론</td></tr><tr><td>Tobin (1969)<br><span style="color:var(--muted);font-size:.78rem">Journal of Money, Credit and Banking</span></td><td>시장 가치 ÷ 대체 비용(q)이 높을수록 투자가 늘어난다</td><td>점수 지표 1 (log q)</td></tr><tr><td>Ball, Gerakos, Linnainmaa, Nikolaev (2016)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics</span></td><td>현금 기준 영업수익성이 미래 수익을 예측한다</td><td>점수 지표 2 (현금 영업수익성)</td></tr></table><h3>약점, 언제 지나</h3><ul><li>가치주 강세 해(2016, 2022)에 E 묶음이 진다. 실질금리 스위치가 이 손실을 줄이려는 장치지만 금리가 한 달에 0.10%p 넘게 오르지 않고 서서히 오르면 늦게 켜진다.</li><li>금리 스위치는 논문이 아니라 하우스 규칙이다(성장주의 금리 민감도라는 상식에 기댄 방어 장치).</li><li>나스닥 100에 옮겨 심으면 통하지 않았다(IR −0.02). S&amp;P 500 전용 전략이다.</li></ul></div></details>
 <!-- GUIDE:END -->
 
   <section aria-labelledby="m-h">
@@ -583,14 +582,14 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
   <section aria-labelledby="h-h">
     <h2 class="lbl" id="h-h">선별 종목 <span class="sub" id="h-sub"></span></h2>
-    <p class="lblnote">비중은 펀드 NAV 대비, 기여 = 비중 × 체결 이후 수익(%p). 나머지 약 90% 는 S&amp;P 500 지수입니다.</p>
+    <p class="lblnote">비중은 전략 100% 대비, 기여 = 비중 × 체결 이후 수익(%p).</p>
     <div class="tblwrap"><table class="gt" id="hold"></table></div>
     <button class="more" id="morebtn" hidden>전체 보기</button>
   </section>
 
   <section aria-labelledby="b-h">
     <h2 class="lbl" id="b-h">최근 10년 성과 <span class="sub" id="b-sub"></span></h2>
-    <p class="lblnote">아래 월별 기록으로 계산합니다(시점정확 · 월말 판단 · 다음 거래일 체결 · 비용 편도 10bp). 매달 한 달씩 밀립니다. 비교 기준 S&amp;P 500 TR. 반반 달은 묶음별 점수 순위 상위 20종목 규칙(기대성장 = 기대성장 점수, 가치주 = 가치 점수)으로 다시 계산한 값입니다(전략 저장소의 40 + 40 계열에 20종목판과의 차이를 더한 근사).</p>
+    <p class="lblnote">아래 월별 기록으로 계산합니다(시점정확 · 월말 판단 · 다음 거래일 체결 · 비용 편도 10bp). 매달 한 달씩 밀립니다. 비교 기준 S&amp;P 500 TR. 반반 달은 묶음별 점수 순위 상위 20종목 규칙(기대성장 = 기대성장 점수, 가치주 = 가치 점수)으로 다시 계산한 값입니다(전략 저장소의 40 + 40 계열에 20종목판과의 차이를 더한 근사). 사이트 값은 <b>전략 100% 기준</b>으로, 펀드(지수 90 + 선별 10) 월 기록에서 선별 몫을 되풀어 낸 값입니다(전략 = 지수 + 펀드 초과 ÷ 0.1, 비용 포함). 정보비율과 승률은 펀드 기준과 같습니다.</p>
     <div class="tblwrap"><table class="gt" id="bt"></table></div>
   </section>
 
@@ -638,14 +637,14 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       ['체결 이후 초과',S?pp(S.excess):'—',S?cls(S.excess):'',S?'전략 '+pct(S.fund)+' · TR '+pct(S.bench):'체결 대기'],
       ['오늘 초과',day.fund!=null?pp(day.fund-day.bench):'—',day.fund!=null?cls(day.fund-day.bench):'',day.fund!=null?'전략 '+pct(day.fund)+' · TR '+pct(day.bench):''],
       ['선별 몫 구성',w(sh.E,0)+' / '+w(sh.V,0),'',esc(N.E)+' / '+esc(N.V)],
-      ['선별 종목',j.n_hold+'종','','NAV의 '+w(j.w_sleeve,1)+' · 지수 '+w(j.w_index,1)]
+      ['선별 종목',j.n_hold+'종','','전략 100% (펀드에는 NAV 10%)']
     ].map(function(k){return '<div class="ty"><span>'+k[0]+'</span><b class="'+k[2]+'">'+k[1]+'</b><em>'+k[3]+'</em></div>';}).join('');
 
     // ── 이번 달 구성 ──
     var ws=j.w_sleeve||.1, wi=1-ws;
     el('mix').innerHTML='<div class="mix"><div class="mixI" style="width:'+(wi*100)+'%">S&amp;P 500 '+w(wi,0)+'</div>'+
       (sh.E>0?'<div class="mixE" style="width:'+(ws*sh.E*100)+'%;min-width:34px" title="'+esc(N.E)+'">E</div>':'')+(sh.V>0?'<div class="mixV" style="width:'+(ws*sh.V*100)+'%;min-width:34px" title="'+esc(N.V)+'">V</div>':'')+'</div>'+
-      '<p class="lblnote">E = '+esc(N.E)+' '+w(ws*sh.E,1)+' · V = '+esc(N.V)+' '+w(ws*sh.V,1)+' (NAV 대비). 지난달 '+w(j.shares_prev.E,0)+' / '+w(j.shares_prev.V,0)+'.</p>';
+      '<p class="lblnote">E = '+esc(N.E)+' '+w(ws*sh.E,1)+' · V = '+esc(N.V)+' '+w(ws*sh.V,1)+' (전략 100% 대비). 지난달 '+w(j.shares_prev.E,0)+' / '+w(j.shares_prev.V,0)+'.</p>';
     var D=j.states.decision, P=j.preview;
     el('m-sub').textContent=j.decision_date+' 판단';
     el('sig').innerHTML='<thead><tr><th>신호</th><th>켜지는 조건</th><th>이번 판단 ('+esc(j.decision_date)+')</th><th>오늘 값으로 미리 보면</th></tr></thead><tbody>'+

@@ -102,6 +102,7 @@ def main():
                        "k": 0 if (R_on and T_on) else (1 if R_on else 2)},
            "monthly": ml, "bt_sum": {"y10": summ(ml[-120:]), "y3": summ(ml[-36:])},
            "approx": inp.get("approx"), "warn": inp.get("warn", [])}
+    from sleeve100 import to_strategy; to_strategy(out)   # 2026-12-01 100% 전략 기준
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{out['as_of']} · 체결 {ex} {'이후 초과 %+.2f%%p' % ((f - b) * 100) if series else '대기'} · 보유 {len(px)}종 · 없음 {miss}")
 

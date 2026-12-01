@@ -214,6 +214,7 @@ def main() -> int:
         "backtest": inp["backtest"], "monthly": ml, "bt_sum": bt_sum,
         "src_repo": inp["src_repo"], "src_files": inp["src_files"],
     }
+    from sleeve100 import to_strategy; to_strategy(out)   # 2026-12-01 100% 전략 기준
     with open(OUT, "w", encoding="utf-8") as fo:
         json.dump(out, fo, ensure_ascii=False, separators=(",", ":"))
     print(f"{(days or ['체결 대기'])[-1]} · 체결 {ex} 이후 전략 {100*(f-1):+.2f}% · TR {100*(b-1):+.2f}% · 초과 {100*(f-b):+.2f}%p · 보유 {len(px)}종 (없음 {miss})")
