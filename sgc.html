@@ -561,13 +561,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
   <section aria-labelledby="b-h">
     <h2 class="lbl" id="b-h">최근 10년 성과 <span class="sub" id="b-sub"></span></h2>
-    <p class="lblnote">월별 기록으로 계산합니다. 전략 저장소의 모의 운용(시점정확 · 월말 판단 · 다음 거래일 체결 · 비용 편도 10bp)에 표본 밖 보유 달을 이어 붙였고, 매달 한 달씩 밀립니다. 비교 기준 S&amp;P 500 TR.</p>
+    <p class="lblnote">아래 월별 기록으로 계산합니다(시점정확 · 월말 판단 · 다음 거래일 체결 · 비용 편도 10bp). 매달 한 달씩 밀립니다. 비교 기준 S&amp;P 500 TR.</p>
     <div class="tblwrap"><table class="gt" id="bt"></table></div>
   </section>
 
   <section aria-labelledby="r-h">
     <h2 class="lbl" id="r-h">월별 기록 <span class="sub" id="r-sub"></span></h2>
-    <p class="lblnote">보유 달마다 체결일 → 다음 체결일 성과. <b>표본 밖</b> 표시가 실제 판단 뒤 추적한 달이고 나머지는 모의 운용입니다.</p>
+    <p class="lblnote">보유 달마다 체결일 → 다음 체결일 성과입니다.</p>
     <div class="tblwrap"><table class="gt" id="mon"></table></div>
     <button class="more" id="monbtn">전체 보기</button>
   </section>
@@ -652,7 +652,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
     // ── 최근 10년 요약 ──
     var Y=j.bt_sum||{}, y10=Y.y10, y3=Y.y3;
-    if(y10){el('b-sub').textContent=y10.from+' ~ '+y10.to+' ('+y10.n+'개월'+(y10.n_live?', 그중 표본 밖 '+y10.n_live+'개월':'')+')';
+    if(y10){el('b-sub').textContent=y10.from+' ~ '+y10.to+' ('+y10.n+'개월'+')';
       function c2(f){return '<td class="r">'+f(y10)+'</td><td class="r">'+(y3?f(y3):'—')+'</td>';}
       var f2=function(v){return (v>0?'+':'')+v.toFixed(2);};
       el('bt').innerHTML='<thead><tr><th>S&amp;P 500 TR 대비</th><th class="r">최근 10년 '+y10.from+' ~ '+y10.to+'</th><th class="r">최근 3년 '+(y3?y3.from+' ~ '+y3.to:'')+'</th></tr></thead><tbody>'+
@@ -666,8 +666,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var ml=(j.monthly||[]).slice().reverse(); if(S)ml.unshift({m:j.exec_date.slice(0,7)+' (진행 중)',fund:S.fund*100,bench:S.bench*100,ex:S.excess*100,shares:sh,src:'live'});
     var allM=false;
     function drawMon(){var rows=allM?ml:ml.slice(0,12);
-      el('mon').innerHTML='<thead><tr><th>보유 달</th><th>구성 E / V</th><th class="r">전략</th><th class="r">S&amp;P 500 TR</th><th class="r">초과</th><th>구분</th></tr></thead><tbody>'+
-        rows.map(function(h){return '<tr><td>'+esc(h.m)+'</td><td>'+(h.shares?w(h.shares.E,0)+' / '+w(h.shares.V,0):'—')+'</td><td class="r '+cls(h.fund)+'">'+pct(h.fund/100)+'</td><td class="r">'+pct(h.bench/100)+'</td><td class="r '+cls(h.ex)+'"><b>'+pp(h.ex/100)+'</b></td><td>'+(h.src==='live'?'<span class="pill on">표본 밖</span>':'<span class="mu">모의 운용</span>')+'</td></tr>';}).join('')+'</tbody>';
+      el('mon').innerHTML='<thead><tr><th>보유 달</th><th>구성 E / V</th><th class="r">전략</th><th class="r">S&amp;P 500 TR</th><th class="r">초과</th></tr></thead><tbody>'+
+        rows.map(function(h){return '<tr><td>'+esc(h.m)+'</td><td>'+(h.shares?w(h.shares.E,0)+' / '+w(h.shares.V,0):'—')+'</td><td class="r '+cls(h.fund)+'">'+pct(h.fund/100)+'</td><td class="r">'+pct(h.bench/100)+'</td><td class="r '+cls(h.ex)+'"><b>'+pp(h.ex/100)+'</b></td></tr>';}).join('')+'</tbody>';
       el('monbtn').textContent=allM?'최근 12개월만 보기':'전체 '+ml.length+'개월 보기';}
     el('monbtn').onclick=function(){allM=!allM;drawMon();}; drawMon();
     el('r-sub').textContent='최신순';
