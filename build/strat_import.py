@@ -68,6 +68,19 @@ def main():
                     {"m": r["month"], "fund": r["strategy_ret_pct"], "bench": r["bench_ret_pct"], "ex": r["excess_pct"]})
     prev = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     prev_hist = {s["id"]: s.get("hist", []) for s in prev.get("strats", [])}
+    # 지난 보유 달의 실현 기록을 추적 결과에서 옮겨 적는다(체결일 종가 → 마지막 종가)
+    tp = os.path.join(ROOT, "data", "strat_track.json")
+    if prev and os.path.exists(tp) and prev.get("exec_date") != a.ex:
+        tr = json.load(open(tp, encoding="utf-8"))
+        if tr.get("exec_date") == prev.get("exec_date"):
+            hm = prev["exec_date"][:7]
+            for s in tr["strats"]:
+                if s["series"]:
+                    L = s["series"][-1]
+                    fund = None if L["bench"] is None else round(L["bench"] + L["ex"], 3)
+                    prev_hist.setdefault(s["id"], [])
+                    prev_hist[s["id"]] = [x for x in prev_hist[s["id"]] if x["m"] != hm] + [
+                        {"m": hm, "fund": fund, "bench": L["bench"], "ex": round(L["ex"], 3), "live": True}]
     out = []
     for s in STRATS:
         p = os.path.join(a.src, f"tgt{tag}_{s['key']}.csv")
