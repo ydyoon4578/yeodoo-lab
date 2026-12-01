@@ -546,7 +546,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 주식 보상 기울임</nav>
   <h1>주식 보상 기울임 · 일간 추적</h1>
   <p class="lede"><b>주식 보상을 많이 발행한 회사</b>의 비중을 지수보다 늘리는 전략입니다. 성과는 모두 <b>전략만 100%</b> 들고 간 기준이고, 기울임 세기는 신호로 정합니다 — 실질금리와 추세 신호가 함께 켜지면 세기 0, 금리만 켜지면 1, 그 밖에는 2. 월말 종가로 판단하고 다음 거래일 종가에 체결합니다.</p>
-  <div class="pbtn" id="utab"><button data-u="ndx">나스닥 100</button><button data-u="spx">S&amp;P 500</button></div>
+  <div class="pbtn" id="utab"><button data-u="spx">S&amp;P 500</button><button data-u="ndx">나스닥 100</button></div>
   <div class="note" id="unote"></div>
   <div class="note" id="hd">불러오는 중…</div>
   <div id="warns"></div>
@@ -638,7 +638,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function onoff(b){return b?'<span class="pill on">켜짐</span>':'<span class="pill">꺼짐</span>';}
   function sgn(v,d){return (v>0?'+':'')+v.toFixed(d==null?2:d);}
 
-  var U=(location.hash.match(/u=(ndx|spx)/)||[])[1]||'ndx';
+  var U=(location.hash.match(/u=(ndx|spx)/)||[])[1]||'spx';
   var UI={ndx:{nm:'나스닥 100',px:'QQQ',k0:'0 (시총 상위 50)',
       note:'<b>나스닥 100 판</b> (펀드 2Z30 운용) — 주식 보상 발행 상위 50종목의 지수 비중을 순위로 기울이고, 전략 안 비중 10% 미만은 덜어 냅니다(규칙 1.2). 세기 0 이면 시총 상위 50종목을 지수 비중대로.'},
     spx:{nm:'S&P 500',px:'SPY',k0:'0 (지수 비중 그대로)',
