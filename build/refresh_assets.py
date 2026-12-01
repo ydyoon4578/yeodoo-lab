@@ -297,6 +297,20 @@ def main() -> int:
     # 검증 기록도 그쪽에 있다(깨지기 전 저장본과 14종 대조, 최대 괴리 0.0188%).
     # ⚠ 분봉은 최근 구간만 제공되므로 최근 7행만 본다. 정상일에는 _miss 가 비어 비용이 0이다.
     _miss = [d for d in close.index[-7:] if pd.isna(close["SPY"].get(d))]
+    # 🚨 2026-12-01 — SPY 는 멀쩡한데 **일부 종목만** 최근 하루 종가가 빈 경우(실측 11-30 XLC·XLRE: 일봉 행은 있고
+    #   Close 만 NaN · 60분봉은 온전). 위 판정은 SPY 만 봐서 그날을 안 고쳤고, 하류 market_board 가 «섹터 결손» 으로
+    #   잡을 세웠다(캘린더 지수 등락률이 담긴 home_flow 까지 같이 멈춤). SPY 가 있는 평일 중 다른 종목이 빈 날도 고친다.
+    #   이미 값이 있는 칸은 건드리지 않는다(아래 루프가 NaN 칸만 채운다).
+    _part = [d for d in close.index[-7:] if pd.Timestamp(d).weekday() < 5 and d not in _miss
+             and pd.notna(close["SPY"].get(d))
+             and any(_t in close.columns and pd.isna(close.loc[d, _t])
+                     and close[_t].loc[:d].iloc[:-1].last_valid_index() is not None
+                     and (pd.Timestamp(d) - close[_t].loc[:d].iloc[:-1].last_valid_index()).days <= 5   # 오래 끊긴 계열(^VIX3M 등)은 제외
+                     for _t in TICK if not _t.endswith("-USD"))]
+    if _part:
+        print("  [종가결측] SPY 는 있는데 일부 종목 종가가 빈 최근 거래일 %d개 — 60분봉으로 그 칸만 복구 시도: %s"
+              % (len(_part), ", ".join(str(pd.Timestamp(d).date()) for d in _part)))
+        _miss = _miss + _part
     if _miss:
         print("  [종가결측] 일봉 종가 없는 최근 거래일 %d개 — 60분봉으로 복구 시도: %s"
               % (len(_miss), ", ".join(str(pd.Timestamp(d).date()) for d in _miss)))

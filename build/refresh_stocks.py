@@ -1073,28 +1073,43 @@ def main():
     try:
         _lastall = max(df_.index.max() for df_ in px.values() if len(df_))
         _stale = [t for t, df_ in px.items() if t != "SPY" and len(df_) and df_.index.max() < _lastall]
-        if _stale and len(_stale) <= 40:
+        # 🚨 2026-12-01 — 야후가 11-30 일봉 종가를 79종(15%)만 NaN 으로 줬다(행은 있고 Close 만 빔 ·
+        #   로컬 PC 도 같음 · 개별 일봉도 NaN · 60분봉은 온전). 40종 상한에 걸려 «배치 전체 문제» 로 보고
+        #   건너뛰었고, 뒤의 결측 관문이 잡을 두 번 세웠다. **마지막 하루만 빈** 경우는 배치가 흘린 게
+        #   아니라 벤더 일봉 집계가 늦은 것이다 — 상한 없이 60분봉 보조 경로로 그날만 붙인다(사용자 결정).
+        #   일봉 재시도는 같은 NaN 을 돌려주므로 이 경우엔 건너뛴다(호출 절약).
+        _alld = sorted({d for df_ in px.values() if len(df_) for d in df_.index[-5:]})
+        _d2 = _alld[-2] if len(_alld) >= 2 else None
+        _mass_tail = bool(_stale) and _d2 is not None and all(px[t].index.max() == _d2 for t in _stale)
+        if _stale and (len(_stale) <= 40 or _mass_tail):
             _fixed = []
+            if _mass_tail and len(_stale) > 40:
+                print("  [꼬리 잘림] %d종이 모두 %s 에서 끝남(마지막 하루만 빔) — 60분봉 보조 경로로 그날만 붙인다"
+                      % (len(_stale), pd.Timestamp(_d2).date()))
             for t in _stale:
-                try:
-                    _d1 = yf.download(_yf(t), period=PX_PERIOD, auto_adjust=True, progress=False, threads=False)
-                    if isinstance(_d1.columns, pd.MultiIndex):
-                        _d1.columns = _d1.columns.get_level_values(0)
-                    _d1 = _closed(_d1.dropna(how="all"))
-                    if len(_d1) and _d1.index.max() > px[t].index.max():
-                        px[t] = _d1; _fixed.append(t); continue
-                except Exception:
-                    pass
+                if not _mass_tail:
+                    try:
+                        _d1 = yf.download(_yf(t), period=PX_PERIOD, auto_adjust=True, progress=False, threads=False)
+                        if isinstance(_d1.columns, pd.MultiIndex):
+                            _d1.columns = _d1.columns.get_level_values(0)
+                        _d1 = _closed(_d1.dropna(how="all"))
+                        if len(_d1) and _d1.index.max() > px[t].index.max():
+                            px[t] = _d1; _fixed.append(t); continue
+                    except Exception:
+                        pass
                 # 🚨 2026-11-30 — 러너에서는 SNDK 를 개별로 받아도 11-19 에서 끊겼다(로컬 PC 는 11-27 까지 온다,
                 #   8:1 분할 직후 벤더 일봉 캐시 문제로 보임). 다른 끝점(Ticker.history) → 60분봉 집계 순으로 꼬리만 붙인다.
                 #   이미 있는 날짜는 건드리지 않는다.
                 try:
                     _last = px[t].index.max()
-                    _h = yf.Ticker(_yf(t)).history(period="3mo", auto_adjust=True)
-                    if getattr(_h.index, "tz", None) is not None:
-                        _h.index = _h.index.tz_localize(None)
-                    _h = _closed(_h[["Open", "High", "Low", "Close", "Volume"]].dropna(how="all"))
-                    _add = _h[_h.index > _last]
+                    if _mass_tail:
+                        _add = pd.DataFrame()           # 일봉은 같은 NaN — 바로 60분봉으로
+                    else:
+                        _h = yf.Ticker(_yf(t)).history(period="3mo", auto_adjust=True)
+                        if getattr(_h.index, "tz", None) is not None:
+                            _h.index = _h.index.tz_localize(None)
+                        _h = _closed(_h[["Open", "High", "Low", "Close", "Volume"]].dropna(how="all"))
+                        _add = _h[_h.index > _last]
                     if not len(_add):
                         _m = yf.Ticker(_yf(t)).history(period="1mo", interval="60m", auto_adjust=True)
                         if getattr(_m.index, "tz", None) is not None:
