@@ -23,7 +23,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 🚨 2026-12-01 — 이 PC 아침 감시 작업(ops/yeodoo_dispatch, 평일 08:40)이 먼저 받은 날, 늦게(실측 10~14시) 뜬 본 슬롯이
+  #   같은 일을 또 하지 않게 한다. 수동 실행은 무조건 통과, 본 슬롯은 «오늘 data/rates.json 커밋이 있으면» 건너뛴다.
+  #   (백업 슬롯이 없는 잡이라 BACKUP_CRONS 에는 안 넣는다 — validate_site 는 --skip-main-if-fresh 를 단 gate 를 허용한다.)
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - id: decide
+        run: |
+          python build/should_refresh.py data/rates.json             "${{ github.event_name }}" "${{ github.event.schedule }}" --skip-main-if-fresh >> "$GITHUB_OUTPUT"
+
   refresh:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
