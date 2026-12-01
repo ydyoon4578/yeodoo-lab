@@ -536,7 +536,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 <main class="wrap wide" id="main">
   <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 나스닥 100 주식 보상 기울임</nav>
   <h1>나스닥 100 주식 보상 기울임 · 일간 추적</h1>
-  <p class="lede">NAV <b>90% 는 나스닥 100</b>, <b>10% 는 선별 몫</b>에 담습니다. 선별 몫은 나스닥 100 지수 비중을 <b>주식 보상 발행 순위</b>로 기울인 50종목입니다.
+  <p class="lede">NAV <b>90% 는 나스닥 100</b>, <b>10% 는 선별 몫</b>에 담습니다. 선별 몫은 나스닥 100 지수 비중을 <b>주식 보상 발행 순위</b>로 기울인 50종목에서 선별 몫 안 비중 <b>1% 미만은 지수로 돌린</b> 종목들입니다.
     기울임 세기는 신호로 정합니다 — 실질금리와 추세 신호가 함께 켜지면 세기 0(시총 상위 50 그대로), 금리만 켜지면 1, 그 밖에는 2. 월말 종가로 판단하고 다음 거래일 종가에 체결합니다.</p>
   <div class="note" id="hd">불러오는 중…</div>
   <div id="warns"></div>
@@ -563,7 +563,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
   <section aria-labelledby="b-h">
     <h2 class="lbl" id="b-h">최근 10년 성과 <span class="sub" id="b-sub"></span></h2>
-    <p class="lblnote">아래 월별 기록으로 계산합니다(시점정확 · 월말 판단 · 다음 거래일 체결 · 비용 편도 10bp). 매달 한 달씩 밀립니다. 비교 기준 나스닥 100 TR. 전략 저장소 엔진(운용 판 1.2 · 선별 고정 50종목)으로 다시 계산한 값과 실제 보유 달입니다.</p>
+    <p class="lblnote">아래 월별 기록으로 계산합니다(시점정확 · 월말 판단 · 다음 거래일 체결 · 비용 편도 10bp). 매달 한 달씩 밀립니다. 비교 기준 나스닥 100 TR. 전략 저장소 엔진(운용 판 1.2 · 선별 고정 50종목 · 선별 몫 안 1% 미만은 지수로)으로 다시 계산한 값과 실제 보유 달입니다.</p>
     <div class="tblwrap"><table class="gt" id="bt"></table></div>
   </section>
 
@@ -652,7 +652,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       el('morebtn').hidden=Hd.length<=15; el('morebtn').textContent=showAll?'상위 15만 보기':'전체 '+Hd.length+'종 보기';
     }
     el('morebtn').onclick=function(){showAll=!showAll;drawHold();}; drawHold();
-    el('h-sub').textContent=Hd.length+'종 · 종목 상한 선별의 20%';
+    el('h-sub').textContent=Hd.length+'종 · 선별 몫 안 비중 1% 미만은 지수로 · 종목 상한 20%';
 
     // ── 최근 10년 요약 ──
     var Y=j.bt_sum||{}, y10=Y.y10, y3=Y.y3;

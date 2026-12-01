@@ -26,8 +26,8 @@ OUT = os.path.join(ROOT, "data", "strat", "inputs.json")
 # 키 → 화면 정보. hist = 지난 달 기록의 전략 이름(같은 규칙의 재생성 성과)
 STRATS = [
     dict(id="ndx_sbc", key="2Z30_F3_v1.2", name="나스닥 100 주식 보상 기울임", univ="NDX", status="운용",
-         rule="주식 보상 발행 순위 상위 50종목, 지수 비중을 순위로 기울임, 실질금리와 추세 신호로 세기 조절(지금 세기 0)",
-         repo="NDX100-SBC-Tilt-Strategy", hist="2Z30 나스닥100 주식 보상 기울임 F3", scale=0.10),
+         rule="주식 보상 발행 순위 상위 50종목, 지수 비중을 순위로 기울임(선별 몫 안 1% 미만은 지수로), 실질금리와 추세 신호로 세기 조절",
+         repo="NDX100-SBC-Tilt-Strategy", hist="2Z30 나스닥100 주식 보상 기울임 F3", scale=0.10, floor=0.01),
     dict(id="ndx_dtc", key="DTC_NDX_V60T", name="나스닥 100 잔고 일수 기울임", univ="NDX", status="표본 밖 추적",
          rule="섹터 안에서 잔고 일수(공매도 잔고 ÷ 60일 거래량) 낮은 종목 비중 확대, 기울임 1%",
          repo="Days-To-Cover-Tilt-Strategy", hist="잔고 일수 NDX V60T"),
@@ -87,6 +87,9 @@ def main():
         if not os.path.exists(p):
             print("⚠ 없음:", p); continue
         t = pd.read_csv(p, index_col=0)
+        if s.get("floor"):                          # 선별 몫 안 비중 하한 미만은 지수 줄로(2026-12-01 사용자 결정 1%)
+            wf = t["w"].where(t["w"] >= s["floor"], 0.0)
+            t["w"] = wf + (1 - wf.sum()) * t["bench"]; t["active"] = t["w"] - t["bench"]
         held = t[t["w"] > 0]
         # 집중형(적극 비중 30% 넘음)은 보유 비중만 담는다 — 적극 비중을 담으면 지수 비중이 통째로 드러난다.
         #   그때 초과 = Σ w·(P/P0) − 지수 대용(SPY·QQQ) 수익.
@@ -98,7 +101,7 @@ def main():
         h = {x["m"]: x for x in prev_hist.get(s["id"], [])}
         for x in hist.get(s["hist"], []) if s["hist"] else []:
             h[x["m"]] = x
-        d = {k: v for k, v in s.items() if k not in ("key", "hist", "force_long", "scale")}
+        d = {k: v for k, v in s.items() if k not in ("key", "hist", "force_long", "scale", "floor")}
         d.update(mode=mode, n_hold=int(len(held)), active_share=round(float(t["active"].abs().sum() / 2) * s.get("scale", 1.0), 4),
                  active=act, sector=sec, hist=[h[m] for m in sorted(h)])
         out.append(d)
