@@ -1,0 +1,110 @@
+# -*- coding: utf-8 -*-
+"""build/sbc_track.py — 나스닥 100 주식 보상 기울임 전략(sbc.html)을 **매 거래일** 추적한다.
+
+구조(전략 저장소 NDX100-SBC-Tilt-Strategy README): NAV 90% 나스닥 100 + 10% 선별 몫(지수 비중을 주식 보상 발행 순위로
+기울인 50종목). 기울임 세기 k = 금리(DFII10 1개월 변화 ≥ +0.10%p) · 추세(나스닥 100 TR < 최근 12개 월말 평균)로
+둘 다 → k 0(시총 상위 50) · 금리만 → k 1 · 그 밖 → k 2. 월말 판단 · 다음 거래일 종가 체결.
+  펀드 NAV_t = (1 − Σw)·Q_t/Q_0 + Σ w_i · P_i,t / P_i,0     w = NAV 대비 종목 비중(data/sbc/inputs.json hold_nav)
+  지수 = QQQ 수정 종가(배당 포함, 나스닥 100 TR 대용)
+월별 기록 = 저장소 엔진 백테스트(월) + 실제 보유 달(hist). 요약 = 최근 120 · 36개월.
+  python build/sbc_track.py   → data/sbc_track.json
+"""
+from __future__ import annotations
+import datetime as dt
+import json
+import math
+import os
+import sys
+
+try: sys.stdout.reconfigure(encoding="utf-8")
+except Exception: pass
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+OUT = os.path.join(DATA, "sbc_track.json")
+
+
+def load(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def summ(rows):
+    if len(rows) < 12:
+        return None
+    fr = [r["fund"] / 100 for r in rows]; br = [r["bench"] / 100 for r in rows]; ex = [a - b for a, b in zip(fr, br)]
+    n = len(rows); cg = lambda x: (math.prod(1 + v for v in x) ** (12 / n) - 1) * 100
+    mu = sum(ex) / n; sd = (sum((v - mu) ** 2 for v in ex) / (n - 1)) ** .5
+    def mdd(x):
+        lv = pk = 1.0; m = 0.0
+        for v in x:
+            lv *= 1 + v; pk = max(pk, lv); m = min(m, lv / pk - 1)
+        return m * 100
+    return {"from": rows[0]["m"], "to": rows[-1]["m"], "n": n, "cagr": round(cg(fr), 2), "b_cagr": round(cg(br), 2),
+            "ex": round(cg(fr) - cg(br), 2), "te": round(sd * 12 ** .5 * 100, 2), "ir": round(mu / sd * 12 ** .5, 2) if sd else None,
+            "win": round(sum(1 for v in ex if v > 0) / n * 100, 1), "mdd": round(mdd(fr), 2), "b_mdd": round(mdd(br), 2)}
+
+
+def main():
+    inp = load(os.path.join(DATA, "sbc", "inputs.json"))
+    stk = load(os.path.join(DATA, "stocks.json")); pdates = stk["pxd_dates"]; meta = {x["t"]: x for x in stk["stocks"]}
+    ast = load(os.path.join(DATA, "assets.json")); Q = dict(zip(ast["dates"], ast["px"]["QQQ"]))
+    ex = inp["exec_date"]; started = ex in pdates and ex in Q
+    i0 = pdates.index(ex) if started else len(pdates) - 1
+    days = [d for d in pdates[i0:] if d in Q] if started else []
+    hold = inp["hold_nav"]; px, miss = {}, []
+    for t in hold:
+        p = next((os.path.join(DATA, "sd", n + ".json") for n in (t, t.replace(".", "-"), t.replace("-", "."))
+                  if os.path.exists(os.path.join(DATA, "sd", n + ".json"))), None)
+        if not p:
+            miss.append(t); continue
+        s = load(p)["pxd"]; px[t] = [None] * (len(pdates) - len(s)) + s
+    w_idx = 1.0 - sum(hold[t] for t in px)
+    series, last = [], {}
+    for d in days:
+        i = pdates.index(d); b = Q[d] / Q[ex]; nav = w_idx * b
+        for t, s in px.items():
+            v = s[i] if s[i] is not None else last.get(t, s[i0]); last[t] = v
+            nav += hold[t] * v / s[i0] if s[i0] else hold[t] * b
+        series.append({"d": d, "fund": round(nav, 6), "bench": round(b, 6)})
+    di = pdates.index(days[-1]) if days else i0
+    rows = []
+    for t, w in sorted(hold.items(), key=lambda kv: -kv[1]):
+        nm = inp.get("names", {}).get(t, {})
+        r = r1 = None
+        if started and t in px and px[t][i0]:
+            v = px[t][di] if px[t][di] is not None else last.get(t); r = v / px[t][i0] - 1
+            if len(days) > 1:
+                j = pdates.index(days[-2]); r1 = (v / px[t][j] - 1) if px[t][j] else None
+        rows.append({"t": t, "name": nm.get("name") or meta.get(t, {}).get("name", t), "sector": nm.get("sector") or meta.get(t, {}).get("sector", ""),
+                     "w0": w, "w_now": (w * (1 + r) / series[-1]["fund"]) if r is not None else None, "ret": r, "ret_1d": r1,
+                     "contrib": w * r if r is not None else None})
+    # 신호 미리보기(오늘 값으로 «지금 월말이라면»)
+    rt = load(os.path.join(DATA, "rates.json")); pairs = [(d, v) for d, v in zip(rt["dates"], rt["series"]["DFII10"]) if v is not None]
+    rd, rv = pairs[-1]; bd, bv = [p for p in pairs if p[0][:7] < rd[:7]][-1]
+    qd = [d for d in ast["dates"] if d in Q and Q[d]]; me = [d for k, d in enumerate(qd) if k + 1 == len(qd) or qd[k + 1][:7] != d[:7]]
+    done = [d for d in me if d[:7] < qd[-1][:7]][-11:]; vals = [Q[d] for d in done] + [Q[qd[-1]]]; ma = sum(vals) / len(vals)
+    R_on = rv - bv >= 0.10 - 1e-12; T_on = Q[qd[-1]] < ma
+    mons = {x["m"]: x for x in inp.get("bt_monthly", [])}
+    for x in inp.get("hist", []):
+        mons[x["m"]] = x
+    ml = [mons[k] for k in sorted(mons)]
+    f, b = (series[-1]["fund"], series[-1]["bench"]) if series else (1.0, 1.0)
+    out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "as_of": days[-1] if days else pdates[-1], "started": started,
+           "decision_date": inp["decision_date"], "exec_date": ex, "next_decision_month": inp.get("next_decision_month"),
+           "k": inp["k"], "k_prev": inp.get("k_prev"), "states": inp["states"], "n_hold": len(px), "missing": miss,
+           "w_index": w_idx, "w_sleeve": 1 - w_idx,
+           "since": ({"fund": f - 1, "bench": b - 1, "excess": f - b} if series else None),
+           "day": ({"fund": f / series[-2]["fund"] - 1, "bench": b / series[-2]["bench"] - 1} if len(series) > 1 else None),
+           "series": series, "holdings": rows,
+           "preview": {"rate": {"date": rd, "value": rv, "base_date": bd, "base": bv, "change": rv - bv, "on": R_on},
+                       "trend": {"date": qd[-1], "gap_pct": (Q[qd[-1]] / ma - 1) * 100, "on": T_on},
+                       "k": 0 if (R_on and T_on) else (1 if R_on else 2)},
+           "monthly": ml, "bt_sum": {"y10": summ(ml[-120:]), "y3": summ(ml[-36:])},
+           "approx": inp.get("approx"), "warn": inp.get("warn", [])}
+    json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"{out['as_of']} · 체결 {ex} {'이후 초과 %+.2f%%p' % ((f - b) * 100) if series else '대기'} · 보유 {len(px)}종 · 없음 {miss}")
+
+
+if __name__ == "__main__":
+    main()

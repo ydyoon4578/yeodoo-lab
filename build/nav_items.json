@@ -179,6 +179,16 @@
           "verdict_note": "2026-10-16 신설 — 표본 밖 추적이 체결일(2026-10-01)부터 시작이라 아직 판정할 길이가 없다."
         },
         {
+          "name": "나스닥 100 주식 보상 기울임 추적",
+          "file": "sbc.html",
+          "status": "existing",
+          "desc": "지수 90 · 주식 보상 순위 기울임 선별 10 전략의 보유를 매 거래일 종가로 평가 — 신호 · 기간별 성과 · 월별 기록",
+          "src": "model",
+          "verdict": "unverified",
+          "effort": "S",
+          "verdict_note": "2026-12-01 신설 — 나스닥 펀드 운용 전략, 2026-11-30 판단부터 랩 추적."
+        },
+        {
           "name": "완성 전략 일간 추적",
           "file": "strat.html",
           "status": "existing",

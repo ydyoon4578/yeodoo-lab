@@ -27,7 +27,7 @@ OUT = os.path.join(ROOT, "data", "strat", "inputs.json")
 STRATS = [
     dict(id="ndx_sbc", key="2Z30_F3_v1.2", name="나스닥 100 주식 보상 기울임", univ="NDX", status="운용",
          rule="주식 보상 발행 순위 상위 50종목, 지수 비중을 순위로 기울임, 실질금리와 추세 신호로 세기 조절(지금 세기 0)",
-         repo="NDX100-SBC-Tilt-Strategy", hist="2Z30 나스닥100 주식 보상 기울임 F3"),
+         repo="NDX100-SBC-Tilt-Strategy", hist="2Z30 나스닥100 주식 보상 기울임 F3", scale=0.10),
     dict(id="ndx_dtc", key="DTC_NDX_V60T", name="나스닥 100 잔고 일수 기울임", univ="NDX", status="표본 밖 추적",
          rule="섹터 안에서 잔고 일수(공매도 잔고 ÷ 60일 거래량) 낮은 종목 비중 확대, 기울임 1%",
          repo="Days-To-Cover-Tilt-Strategy", hist="잔고 일수 NDX V60T"),
@@ -92,13 +92,14 @@ def main():
         #   그때 초과 = Σ w·(P/P0) − 지수 대용(SPY·QQQ) 수익.
         mode = "long" if (t["active"].abs().sum() / 2 > 0.3 or s.get("force_long")) else "tilt"
         col = t["w"] if mode == "long" else t["active"]
+        col = col * s.get("scale", 1.0)          # 선별 몫만 기울이는 전략(NAV 90 지수 + 10 선별)은 NAV 기준으로
         act = {k.replace("-", "."): round(float(v), 6) for k, v in col.items() if abs(v) >= 5e-6}
         sec = {k.replace("-", "."): v for k, v in t["sector"].items() if k.replace("-", ".") in act}
         h = {x["m"]: x for x in prev_hist.get(s["id"], [])}
         for x in hist.get(s["hist"], []) if s["hist"] else []:
             h[x["m"]] = x
-        d = {k: v for k, v in s.items() if k not in ("key", "hist", "force_long")}
-        d.update(mode=mode, n_hold=int(len(held)), active_share=round(float(t["active"].abs().sum() / 2), 4),
+        d = {k: v for k, v in s.items() if k not in ("key", "hist", "force_long", "scale")}
+        d.update(mode=mode, n_hold=int(len(held)), active_share=round(float(t["active"].abs().sum() / 2) * s.get("scale", 1.0), 4),
                  active=act, sector=sec, hist=[h[m] for m in sorted(h)])
         out.append(d)
         print(f"{s['id']:12s} 보유 {len(held):3d} 적극 {len(act):3d} 적극 비중 {d['active_share']:.1%}")
