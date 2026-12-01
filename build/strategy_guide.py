@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """완성 전략 설명서 (2026-12-01 신설).
 
-전략 추적 메뉴의 완성 전략 3개(성장 전환 · 주식 보상 기울임 · 잔고 일수 + 무형자산 헤지)를 같은 틀로 보여 준다.
+전략 추적 메뉴의 완성 전략 4개(성장 전환 · 주식 보상 기울임 · 잔고 일수 + 무형자산 헤지)를 같은 틀로 보여 준다.
   1) strategies.html  첫 화면 — 전략마다 카드 하나(이번 달 판단 · 표본 밖 추적 · 10년 백테스트) + 공통 설명서
   2) sgc.html · sbc.html · dtck.html 의 <!-- GUIDE:BEGIN --> ~ <!-- GUIDE:END --> 구간 — 같은 설명서(규칙 · 근거 논문 · 약점)
 
@@ -80,6 +80,25 @@ GUIDES = [
          "잔고 일수만으로는 하락장에서 약하다(나스닥 100 하락장 월 −1.92%p). 무형자산 다리가 이걸 −0.90%p 로 줄이지만 없애지는 못한다.",
          "FINRA 공매도 잔고가 2 ~ 3주 늦게 공개된다. 월말 판단에는 그 앞 기준일 값을 쓴다.",
      ]},
+    {"id": "rd", "file": "rd.html", "univ": "S&P 500", "fund": "",
+     "name": "S&P 500 R&D 자본 기울임",
+     "one": "섹터 안에서 지난 5년 R&D 지출을 쌓은 자본이 큰 회사의 비중을 늘립니다. 회계가 비용으로 털어 내 장부에 안 잡히는 무형 투자를 시장이 덜 쳐준다는 데 기댑니다.",
+     "rules": [
+         ("유니버스", "판단 월말 S&P 500 구성 종목"),
+         ("신호", "R&D 자본 = Σ(1 − 0.2k) × 연간 R&D(t−k), k = 0 ~ 4, ÷ 총자산. SEC 10-K 처음 접수 값, 접수일이 판단일 이전, 450일 이내. 없으면 중간값"),
+         ("비중", "지수 전체를 들고 섹터 안 순위로 기울임(섹터 중립). 능동 비중 10%, 공매도 없음"),
+         ("매매", "월말 판단, 다음 거래일 종가 체결, 보유 1개월, 비용 편도 10bp"),
+     ],
+     "papers": [
+         ("Lev, Sougiannis (1996)", "Journal of Accounting and Economics", "R&D 를 자본으로 쌓아 상각하면(5년 안팎) 주가와 이익을 더 잘 설명하고, 쌓인 R&D 자본이 뒤 수익을 예측한다", "R&D 자본 정의(5년, 연 20% 상각)"),
+         ("Chan, Lakonishok, Sougiannis (2001)", "Journal of Finance", "R&D 집약도가 높은 회사, 특히 과거 주가가 나빴던 회사의 뒤 수익이 높다", "R&D ÷ 규모 신호의 근거"),
+         ("Eberhart, Maxwell, Siddique (2004)", "Journal of Finance", "R&D 를 크게 늘린 회사가 뒤 5년 초과수익을 낸다, 시장이 R&D 이득을 늦게 반영", "왜 수익이 늦게 오는지의 근거"),
+     ],
+     "weak": [
+         "14개 신호를 동시에 검정해 하나만 통과했다(IR 0.67, t 2.10). 우연일 가능성이 있어 표본 밖 12개월 누적이 0보다 커야 유지한다(사전등록).",
+         "S&P 500 에서만 통과했다. 나스닥 100 은 대부분 R&D 기업이라 차이가 안 난다.",
+         "능동 비중 10% 짜리 기울임이라 초과수익이 연 1%p 안팎으로 작다.",
+     ]},
 ]
 
 CSS = """<style>
@@ -132,7 +151,7 @@ HUB_MAIN = """
   <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 전략 추적</nav>
   <h1>완성 전략</h1>
   <p class="lede">사전에 정한 확인 검정을 통과하고 <b>표본 밖 추적</b>을 시작한 전략만 여기에 둡니다. 성과는 모두 <b>전략 100% 기준</b>입니다. 성장 전환과 주식 보상 기울임은 선별 종목만 들고 간 값이고(펀드는 이를 NAV 10% 로 담음),
-    잔고 일수 + 무형자산은 지수 전체를 섹터 안에서 기울인 포트폴리오 그 자체입니다. 아직 후보인 전략은 연구실 메뉴의 <a href="strat.html">후보 전략 일간 추적</a>에 있습니다.</p>
+    잔고 일수 + 무형자산과 R&amp;D 자본은 지수 전체를 섹터 안에서 기울인 포트폴리오 그 자체입니다. 아직 후보인 전략은 연구실 메뉴의 <a href="strat.html">후보 전략 일간 추적</a>에 있습니다.</p>
   <div class="cards" id="cards"><p>불러오는 중…</p></div>
   <h2 class="lbl">전략 설명서</h2>
   @@GUIDES@@
@@ -151,7 +170,7 @@ HUB_MAIN = """
       '<div class="nums"><div><span>표본 밖 누적 초과</span><b>'+o.live+'</b></div><div><span>10년 연 초과</span><b>'+o.ex+'</b></div><div><span>10년 IR</span><b>'+o.ir+'</b></div></div>'+
       '<p class="go">일간 추적 보기 →</p></a>';
   }
-  Promise.all(['sgc_track','sbc_track','strat_track','dtck_bt'].map(function(n){
+  Promise.all(['sgc_track','sbc_track','strat_track','tilt_bt'].map(function(n){
     return fetch('data/'+n+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); }))
   .then(function(D){
     var sg=D[0],sb=D[1],st=D[2],bt=D[3],out=[];
@@ -164,13 +183,20 @@ HUB_MAIN = """
       out.push(card({file:'sbc.html',univ:'나스닥 100',fund:'2Z30',name:'나스닥 100 주식 보상 기울임',
         state:(kd[sb.k]||('k '+sb.k))+' · '+(sb.n_hold||'—')+'종목 ('+esc(sb.exec_date||'')+' 체결)',
         live:l2?f(l2.ex)+'%p <small>'+l2.n+'개월</small>':'시작 전', ex:f(y2.ex)+'%p', ir:y2.ir==null?'—':y2.ir.toFixed(2)})); }
-    if(st&&bt){ ['NDX','SPX'].forEach(function(u){
-      var s=(st.strats||[]).filter(function(x){return x.id===u.toLowerCase()+'_dtck';})[0], b=(bt.idx||{})[u]||{};
-      var ser=(s&&s.series)||[], last=ser.length?ser[ser.length-1]:null, lv=null;
-      if(last){ lv=Array.isArray(last)?last[last.length-1]:(last.ex!=null?last.ex:null); }
-      out.push(card({file:'dtck.html',univ:u==='NDX'?'나스닥 100':'S&P 500',fund:'',name:'잔고 일수 + 무형자산 헤지',
-        state:'섹터 중립 기울임 · 능동 '+(s&&s.active_share!=null?(s.active_share*100).toFixed(1)+'%':'—')+(st.exec_date?' ('+esc(st.exec_date)+' 체결)':''),
-        live:lv==null?'시작 전':f(lv)+'%p', ex:f(b.ex)+'%p <small>'+(b.window?b.window[0].slice(0,4)+'~':'')+'</small>', ir:b.ir==null?'—':b.ir.toFixed(2)})); }); }
+    function tstat(id){ var mm={}; (((bt||{}).s||{})[id]||[]).forEach(function(r){mm[r.m]={f:r.bench+r.ex,b:r.bench};});
+      var s=(st.strats||[]).filter(function(x){return x.id===id;})[0]||{}; (s.hist||[]).forEach(function(r){mm[r.m]={f:r.fund,b:r.bench};});
+      var ks=Object.keys(mm).sort().slice(-120), n=ks.length; if(n<12) return {s:s};
+      var F=1,B=1,ex=[]; ks.forEach(function(k){F*=1+mm[k].f/100;B*=1+mm[k].b/100;ex.push((mm[k].f-mm[k].b)/100);});
+      var mu=ex.reduce(function(a,c){return a+c;},0)/n, sd=Math.sqrt(ex.reduce(function(a,c){return a+(c-mu)*(c-mu);},0)/(n-1));
+      var lc=1,lb=1,ln=(s.hist||[]).length; (s.hist||[]).forEach(function(r){lc*=1+r.fund/100;lb*=1+r.bench/100;});
+      return {s:s, ex:(Math.pow(F,12/n)-Math.pow(B,12/n))*100, ir:sd?mu/sd*Math.sqrt(12):null, from:ks[0], n:n, live:ln?{n:ln,ex:(lc-lb)*100}:null}; }
+    function tcard(id,file,univ,name){ var o=tstat(id), s=o.s;
+      out.push(card({file:file,univ:univ,fund:'',name:name,
+        state:'섹터 중립 기울임 · 능동 '+(s.active_share!=null?(s.active_share*100).toFixed(1)+'%':'—')+(st.exec_date?' ('+esc(st.exec_date)+' 체결)':''),
+        live:o.live?f(o.live.ex)+'%p <small>'+o.live.n+'개월</small>':'시작 전',
+        ex:o.ex==null?'—':f(o.ex)+'%p'+(o.n<120?' <small>'+o.from.slice(0,4)+'~</small>':''), ir:o.ir==null?'—':o.ir.toFixed(2)})); }
+    if(st&&bt){ tcard('ndx_dtck','dtck.html','나스닥 100','잔고 일수 + 무형자산 헤지'); tcard('spx_dtck','dtck.html','S&P 500','잔고 일수 + 무형자산 헤지');
+      tcard('spx_rd','rd.html','S&P 500','R&D 자본 기울임'); }
     $('cards').innerHTML=out.join('')||'<p>자료를 불러오지 못했습니다.</p>';
   });
 })();
@@ -198,11 +224,11 @@ def hub():
     src = io.open(os.path.join(ROOT, "short.html"), encoding="utf-8").read()
     s = src.replace("short.html", "strategies.html")
     s = re.sub(r"<title>[^<]*</title>", "<title>여두 · 완성 전략</title>", s, count=1)
-    s = re.sub(r'(<meta name="description" content=")[^"]*', r"\1완성 전략 3개의 이번 달 판단, 규칙, 근거 논문, 표본 밖 추적과 약점", s, count=1)
+    s = re.sub(r'(<meta name="description" content=")[^"]*', r"\1완성 전략 4개의 이번 달 판단, 규칙, 근거 논문, 표본 밖 추적과 약점", s, count=1)
     s = re.sub(r'(<meta property="og:title" content=")[^"]*', r"\1여두 · 완성 전략", s, count=1)
-    s = re.sub(r'(<meta property="og:description" content=")[^"]*', r"\1완성 전략 3개의 이번 달 판단, 규칙, 근거 논문, 표본 밖 추적과 약점", s, count=1)
+    s = re.sub(r'(<meta property="og:description" content=")[^"]*', r"\1완성 전략 4개의 이번 달 판단, 규칙, 근거 논문, 표본 밖 추적과 약점", s, count=1)
     s = re.sub(r'(<meta name="twitter:title" content=")[^"]*', r"\1여두 · 완성 전략", s, count=1)
-    s = re.sub(r'(<meta name="twitter:description" content=")[^"]*', r"\1완성 전략 3개의 이번 달 판단, 규칙, 근거 논문, 표본 밖 추적과 약점", s, count=1)
+    s = re.sub(r'(<meta name="twitter:description" content=")[^"]*', r"\1완성 전략 4개의 이번 달 판단, 규칙, 근거 논문, 표본 밖 추적과 약점", s, count=1)
     # 페이지 전용 마지막 <style> 를 허브 것으로
     i = s.rindex("<style>", 0, s.index("</head>")); j = s.index("</style>", i) + len("</style>")
     s = s[:i] + HUB_CSS + "\n" + CSS + s[j:]
@@ -217,4 +243,4 @@ if __name__ == "__main__":
         inject(g)
     hub()
     import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "build", "sync_nav.py")], check=True, capture_output=True)   # 허브는 short.html 셸을 복사하므로 메뉴를 정본으로 다시 맞춘다
-    print("strategies.html + 설명서 3곳 갱신")
+    print("strategies.html + 설명서 %d곳 갱신" % len(GUIDES))

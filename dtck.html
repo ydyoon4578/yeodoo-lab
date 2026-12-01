@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="잔고 일수 + 무형자산 헤지 섹터 중립 기울임 전략(S&amp;P 500 · 나스닥 100)의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 적극 비중 · 백테스트 요약.">
+<meta name="description" content="S&P 500, 나스닥 100 섹터 중립 기울임 — 공매도 적은 종목과 무형자산 대비 싼 종목을 더 담는 완성 전략의 이번 달 기울임, 표본 밖 추적, 10년 성과">
 <title>여두 · 잔고 일수 + 무형자산 헤지 추적</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232A2621'/%3E%3Cpath d='M6 22 L13 15 L18 19 L26 8' fill='none' stroke='%23FFBC00' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='8' r='2.4' fill='%23FFBC00'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://ydyoon4578.github.io/yeodoo-lab/dtck.html">
@@ -12,10 +12,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="여두 전략 랩">
 <meta property="og:title" content="여두 · 잔고 일수 + 무형자산 헤지 추적">
-<meta property="og:description" content="잔고 일수 + 무형자산 헤지 섹터 중립 기울임 전략(S&amp;P 500 · 나스닥 100)의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 적극 비중 · 백테스트 요약.">
+<meta property="og:description" content="S&P 500, 나스닥 100 섹터 중립 기울임 — 공매도 적은 종목과 무형자산 대비 싼 종목을 더 담는 완성 전략의 이번 달 기울임, 표본 밖 추적, 10년 성과">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="여두 · 잔고 일수 + 무형자산 헤지 추적">
-<meta name="twitter:description" content="잔고 일수 + 무형자산 헤지 섹터 중립 기울임 전략(S&amp;P 500 · 나스닥 100)의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 적극 비중 · 백테스트 요약.">
+<meta name="twitter:description" content="S&P 500, 나스닥 100 섹터 중립 기울임 — 공매도 적은 종목과 무형자산 대비 싼 종목을 더 담는 완성 전략의 이번 달 기울임, 표본 밖 추적, 10년 성과">
 <script>try{var s=localStorage.getItem('yeouido-theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 <!-- SHELLFONT:BEGIN --><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><!-- SHELLFONT:END -->
 <style>
@@ -126,7 +126,7 @@
   a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
 
-  /* ── sgc.html 고유 ── */
+  /* ── dtck.html 고유 ── */
   .crumb{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:26px 0 8px} .crumb a{color:var(--accent);text-decoration:none}
   .sub{font-weight:500;color:var(--muted);letter-spacing:0;text-transform:none;margin-left:6px}
   .ty b.up,td.up{color:var(--deploy)} .ty b.dn,td.dn{color:var(--hot)}
@@ -410,6 +410,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
           <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">S&amp;P 500 성장 전환 추적</span></a>
           <a class="mmi" href="sbc.html" data-nav="sbc.html"><span class="mmn">나스닥 100 주식 보상 기울임 추적</span></a>
           <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 추적</span></a>
+          <a class="mmi" href="rd.html" data-nav="rd.html"><span class="mmn">S&amp;P 500 R&amp;D 자본 기울임 추적</span></a>
         </div>
       </li>
       <li class="navcat" data-cat="strategy">
@@ -527,21 +528,25 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 <!-- 방문 통계(GoatCounter · 쿠키 없음 · ydyoon4578.goatcounter.com). 메뉴 블록에 있어 전 페이지에 같이 실린다. -->
 <script data-goatcounter="https://ydyoon4578.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!-- NAV:END -->
+
 <style>
-  .ch .ln{fill:none;stroke-width:2.2} .ch .l2{fill:none;stroke-width:1.4;stroke-dasharray:5 4} .ch .gl{stroke:var(--line-soft)} .ch .zl{stroke:var(--line)}
+  .ch .ln{fill:none;stroke-width:2.2;stroke:var(--accent)} .ch .l2{fill:none;stroke-width:1.4;stroke-dasharray:5 4;stroke:var(--ink-2)} .ch .gl{stroke:var(--line-soft)} .ch .zl{stroke:var(--line)}
   .ch .ax{font-size:11px;fill:var(--muted);font-family:var(--mono)} .ch .lab{font-size:11px;font-family:var(--sans);font-weight:700}
-  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
-  @media(max-width:520px){.two{grid-template-columns:1fr}}
-  .two h3{font-size:14px;margin:4px 0 8px} .two>div{min-width:0}
-  td.up,b.up{color:var(--deploy)} td.dn,b.dn{color:var(--hot)}
+  .ch .bu{fill:var(--deploy);opacity:.7} .ch .bd{fill:var(--hot);opacity:.7}
+  .mix{display:flex;height:26px;border-radius:2px;overflow:hidden;border:1px solid var(--line);margin:6px 0 4px;font-size:12px;font-weight:700}
+  .mix div{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap}
+  .mixE{background:var(--champ)} .mixV{background:var(--marg)} .mixI{background:var(--panel-2);color:var(--ink-2)!important}
+  .more{margin-top:8px;font-size:12.5px;background:none;border:1px solid var(--line);border-radius:2px;padding:5px 12px;color:var(--ink-2);cursor:pointer}
+  .more:hover{border-color:var(--accent);color:var(--accent)}
+  .warn{border-left-color:var(--hot)}
+  .pbtn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px} .pbtn button{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5px 11px;color:var(--ink-2);cursor:pointer}
+  .pbtn button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
 </style>
 <main class="wrap wide" id="main">
-  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 잔고 일수 + 무형자산 헤지</nav>
+  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · <a href="strategies.html">전략 추적</a> · 잔고 일수 + 무형자산 헤지</nav>
   <h1>잔고 일수 + 무형자산 헤지 · 일간 추적</h1>
-  <p class="lede">지수를 그대로 들고 가되, 섹터 안에서 <b>잔고 일수(공매도 잔고 ÷ 60일 거래량)가 낮은 종목</b>과
-    <b>무형자산(R&amp;D · 판관비로 쌓인 자본)에 비해 주가가 싼 종목</b>의 비중을 조금 늘리고 반대쪽을 줄입니다.
-    월말에 판단해 다음 거래일 종가에 체결하고, 그 사이에는 비중을 그대로 둡니다. S&amp;P 500 · 나스닥 100 두 판을 나란히 추적합니다.
-    이 화면은 <b>체결일 이후 지수 대비 초과</b>를 매 거래일 종가로 평가합니다 — 백테스트가 아니라 표본 밖 추적입니다.</p>
+  <p class="lede">지수 전체를 그대로 들고 가되, 섹터 안에서 <b>잔고 일수(공매도 잔고 ÷ 60일 거래량)가 낮은 종목</b>과 <b>무형자산(R&amp;D, 판관비로 쌓은 자본)에 비해 싼 종목</b>의 비중을 늘리고 반대쪽을 줄입니다. 그 자체로 <b>100% 포트폴리오</b>이고 지수와 다른 비중(능동 비중)은 약 10% 입니다. 월말에 판단해 다음 거래일 종가에 체결합니다. 나스닥 100, S&amp;P 500 두 판을 따로 운용합니다.</p>
+  <div class="pbtn" id="utab"></div>
   <div class="note" id="hd">불러오는 중…</div>
   <div class="tally" id="kpi"></div>
 
@@ -564,104 +569,167 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 <details class="gd" open><summary>전략 설명서 — 규칙 · 근거 논문 · 약점</summary><div class="gb"><p class="one">섹터 안에서 공매도가 적은 종목과 무형자산에 비해 싼 종목을 조금 더 담아, 공매도 신호의 하락장 약점을 무형자산 가치로 메웁니다.</p><h3>규칙</h3><table><tr><td class="k">유니버스</td><td>판단 월말 S&amp;P 500, 나스닥 100 구성 종목(두 판을 따로 운용)</td></tr><tr><td class="k">신호</td><td>잔고 일수 점수(공매도 잔고 ÷ 60일 평균 거래량, 낮을수록 +) + 0.5 × 무형자산 몫 점수(R&amp;D · 판관비로 쌓은 자본 대비 시가총액, 쌀수록 +)</td></tr><tr><td class="k">비중</td><td>지수 전체를 들고 섹터 안에서만 기울임(섹터 중립). 이미 100% 포트폴리오이며 지수와 다른 비중(능동 비중)이 약 10%</td></tr><tr><td class="k">매매</td><td>월말 판단, 다음 거래일 종가 체결, 0.1%p 미만 변화는 매매하지 않음</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Hong, Li, Ni, Scheinkman, Yan (2015)<br><span style="color:var(--muted);font-size:.78rem">NBER</span></td><td>공매도 잔고를 거래량으로 나눈 잔고 일수가 공매도 비율보다 미래 수익을 더 잘 예측한다</td><td>잔고 일수 정의</td></tr><tr><td>Boehmer, Jones, Zhang (2008)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance</span></td><td>공매도자는 정보가 있는 투자자, 공매도가 몰린 종목은 뒤에 진다</td><td>낮은 잔고 일수 쪽에 더 담는 근거</td></tr><tr><td>Rapach, Ringgenberg, Zhou (2016)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics</span></td><td>시장 전체 공매도는 강력한 하락 예측 신호</td><td>하락장에서 잔고 일수 신호가 약해지는 이유</td></tr><tr><td>Eisfeldt, Kim, Papanikolaou (2022)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies</span></td><td>무형자산을 장부에 넣으면 가치 요인이 다시 작동한다</td><td>헤지 다리(무형자산 몫)</td></tr></table><h3>약점, 언제 지나</h3><ul><li>확인 검정의 부트스트랩은 통과했지만 결합 비율 0.5는 사전에 정한 값 하나뿐이다. 다른 비율은 보지 않았다.</li><li>잔고 일수만으로는 하락장에서 약하다(나스닥 100 하락장 월 −1.92%p). 무형자산 다리가 이걸 −0.90%p 로 줄이지만 없애지는 못한다.</li><li>FINRA 공매도 잔고가 2 ~ 3주 늦게 공개된다. 월말 판단에는 그 앞 기준일 값을 쓴다.</li></ul></div></details>
 <!-- GUIDE:END -->
 
-  <section aria-labelledby="c-h">
-    <h2 class="lbl" id="c-h">체결일 이후 누적 초과 <span class="sub" id="c-sub"></span></h2>
-    <p class="lblnote">체결일 종가 = 0. 실선은 지수 대비 누적 초과(%p), 점선은 지수 수익(%, SPY · QQQ 배당 포함)입니다.</p>
-    <div class="two" id="live"></div>
-  </section>
-
-  <section aria-labelledby="h-h">
-    <h2 class="lbl" id="h-h">지금 기울임 <span class="sub">적극 비중 = 목표 − 지수 비중 · 기여 = 적극 비중 × 체결 이후 수익</span></h2>
-    <div class="two" id="hold"></div>
-  </section>
-
   <section aria-labelledby="m-h">
-    <h2 class="lbl" id="m-h">보유 달 기록</h2>
-    <p class="lblnote">달마다 그 달 체결일 → 다음 체결일 사이 지수 대비 초과입니다. 2026-10 · 11 은 판단 당시 저장 자료로 다시 만든 값(표본 밖 실현 아님), 2026-12 부터가 표본 밖입니다.</p>
-    <div class="tblwrap"><table class="gt" id="mon"></table></div>
+    <h2 class="lbl" id="m-h">이번 달 기울임 <span class="sub" id="m-sub"></span></h2>
+    <p class="lblnote">지수 대비 비중 차이가 큰 종목입니다. + 는 지수보다 더 담은 것, − 는 덜 담은 것. 기여 = 비중 차이 × 체결 이후 수익(%p).</p>
+    <div class="tblwrap"><table class="gt" id="hold"></table></div>
+    <button class="more" id="morebtn" hidden>전체 보기</button>
+  </section>
+
+  <section aria-labelledby="c-h">
+    <h2 class="lbl" id="c-h">체결일 이후 성과 <span class="sub" id="c-sub"></span></h2>
+    <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 지수(ETF 수정 종가 대용), 아래 막대는 날마다 누적 초과(%p).</p>
+    <div class="chartbox" id="chart"></div>
   </section>
 
   <section aria-labelledby="b-h">
-    <h2 class="lbl" id="b-h">백테스트 요약 <span class="sub" id="b-sub"></span></h2>
-    <p class="lblnote">사전등록 확인 검정(시점정확 지수 구성 · 월말 판단 · 다음 달 보유 · 비용 편도 10bp)입니다. 위 일간 추적과 섞지 않습니다.</p>
+    <h2 class="lbl" id="b-h">최근 10년 성과 <span class="sub" id="b-sub"></span></h2>
+    <p class="lblnote">아래 월별 기록으로 계산합니다(시점정합 지수 구성 · 월말 판단 · 다음 거래일 체결 · 비용 편도 10bp). 전략 수익 = 지수 TR + 월 초과. 표본 밖 달은 실제 판단 기록으로 덮습니다.</p>
     <div class="tblwrap"><table class="gt" id="bt"></table></div>
-    <div class="two" id="btc" style="margin-top:12px"></div>
-    <div class="tblwrap" style="margin-top:12px"><table class="gt" id="yr"></table></div>
+  </section>
+
+  <section aria-labelledby="p-h">
+    <h2 class="lbl" id="p-h">기간별 누적 성과 <span class="sub" id="p-sub"></span></h2>
+    <p class="lblnote">월별 기록을 이어 붙인 누적 수익입니다. 실선 전략, 점선 지수 TR, 아래 막대는 달마다 초과(%p).</p>
+    <div class="pbtn" id="pbtn"></div>
+    <div class="chartbox" id="pchart"></div>
+    <div class="tblwrap" style="margin-top:10px"><table class="gt" id="ptbl"></table></div>
+  </section>
+
+  <section aria-labelledby="r-h">
+    <h2 class="lbl" id="r-h">월별 기록 <span class="sub" id="r-sub"></span></h2>
+    <div class="tblwrap"><table class="gt" id="mon"></table></div>
+    <button class="more" id="monbtn">전체 보기</button>
   </section>
 
   <div class="note" id="limits" style="margin-top:22px"></div>
   <footer>
-    <a href="index.html">← 전략 랩 홈</a> · <a href="strat.html">완성 전략 일간 추적</a> ·
-    <a href="https://github.com/ydyoon4578/Days-To-Cover-Tilt-Strategy">전략 저장소</a>
-    <br>목표 <code>data/strat/inputs.json</code> · 일간 평가 <code>data/strat_track.json</code>(build/strat_track.py) · 백테스트 <code>data/dtck_bt.json</code>
+    <a href="strategies.html">← 완성 전략</a> · <a href="strat.html">후보 전략 일간 추적</a>
+    <br>기울임 = 확인 검정(사전등록 PREREG_DTCK) 규칙 그대로 · 일간 평가 <code>build/strat_track.py</code> · 백테스트 월 기록 <code>data/tilt_bt.json</code> · 공매도 잔고 FINRA
   </footer>
 </main>
 
 <script>
 (function(){
+  var IDS=["ndx_dtck", "spx_dtck"], UN={NDX:'나스닥 100',SPX:'S&P 500'};
   var el=function(i){return document.getElementById(i);};
   function esc(x){return (x==null?'':String(x)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function pp(v,d){return v==null?'—':(v>0?'+':'')+(+v).toFixed(d==null?2:d)+'%p';}
-  function pc(v,d){return v==null?'—':(v>0?'+':'')+(+v).toFixed(d==null?2:d)+'%';}
-  function wp(v){return v==null?'—':(v>0?'+':'')+(v*100).toFixed(2)+'%p';}
+  function pct(v,d){return v==null?'—':(v>0?'+':'')+(v*100).toFixed(d==null?2:d)+'%';}
+  function pp(v,d){return v==null?'—':(v>0?'+':'')+(v*100).toFixed(d==null?2:d)+'%p';}
+  function w(v,d){return v==null?'—':(v*100).toFixed(d==null?2:d)+'%';}
   function cls(v){return v==null?'':(v>0?'up':(v<0?'dn':''));}
-  var IX=[['spx_dtck','SPX','S&amp;P 500','SPY'],['ndx_dtck','NDX','나스닥 100','QQQ']];
-  function chart(pts,keys,labels,unit){
-    var W=560,H=230,pl=46,pr=14,pt=12,pb=26,n=pts.length,ys=[0];
-    if(n<2)return '<svg class="ch" viewBox="0 0 '+W+' 80"><text x="'+W/2+'" y="44" text-anchor="middle" class="ax">체결 후 거래일이 쌓이면 그려집니다</text></svg>';
-    pts.forEach(function(p){keys.forEach(function(k){if(p[k]!=null)ys.push(p[k]);});});
-    var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=(hi-lo)*.1||.1;lo-=pad;hi+=pad;
-    var X=function(i){return pl+(W-pl-pr)*i/(n-1);},Y=function(v){return pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));},g='';
-    for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4;g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gl"/><text x="'+(pl-5)+'" y="'+(Y(v)+4)+'" class="ax" text-anchor="end">'+v.toFixed(1)+'</text>';}
-    g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" class="zl"/>';
-    var st=Math.max(1,Math.ceil(n/6));pts.forEach(function(p,i){if(i%st===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(H-8)+'" class="ax" text-anchor="middle">'+esc(String(p.d).slice(String(p.d).length>7?5:0))+'</text>';});
-    keys.forEach(function(k,j){var d=pts.map(function(p,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(p[k]==null?0:p[k]).toFixed(1);}).join('');
-      g+='<path d="'+d+'" class="'+(j?'l2':'ln')+'" style="stroke:'+(j?'var(--ink-2)':'var(--accent)')+'"/>';
-      var L=pts[n-1][k];g+='<text x="'+(X(n-1)-4)+'" y="'+(Y(L)+(j?14:-6))+'" class="lab" text-anchor="end" style="fill:'+(j?'var(--ink-2)':'var(--accent)')+'">'+labels[j]+' '+(+L).toFixed(2)+unit[j]+'</text>';});
-    return '<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img">'+g+'</svg>';
-  }
-  function rowsTbl(r,ret){if(!r||!r.length)return '<p class="lblnote">체결 후 채워집니다.</p>';
-    return '<div class="tblwrap"><table class="gt"><thead><tr><th>종목</th><th>섹터</th><th class="r">적극 비중</th>'+(ret?'<th class="r">체결 이후</th><th class="r">기여</th>':'')+'</tr></thead><tbody>'+
-      r.map(function(x){return '<tr><td><a href="stocks.html#t='+encodeURIComponent(x.t)+'"><b>'+esc(x.t)+'</b></a> <span class="mu">'+esc(x.name)+'</span></td><td class="mu">'+esc(x.sector)+'</td><td class="r '+cls(x.a)+'">'+wp(x.a)+'</td>'+
-        (ret?'<td class="r '+cls(x.ret)+'">'+pc(x.ret)+'</td><td class="r '+cls(x.c)+'">'+pp(x.c,3)+'</td>':'')+'</tr>';}).join('')+'</tbody></table></div>';}
+  var T=null,BT=null,cur=IDS[0];
+  function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  Promise.all([get('data/strat_track.json'),get('data/tilt_bt.json')]).then(function(a){T=a[0];BT=a[1];
+    if(!T||!BT){el('hd').innerHTML='<b>불러오지 못했습니다</b>';return;}
+    if(IDS.length>1){el('utab').innerHTML=IDS.map(function(id){var s=strat(id);return '<button data-id="'+id+'">'+esc(UN[s.univ]||s.univ)+'</button>';}).join('');
+      [].forEach.call(el('utab').querySelectorAll('button'),function(b){b.onclick=function(){cur=b.getAttribute('data-id');draw();};});}
+    draw();});
+  function strat(id){return (T.strats||[]).filter(function(x){return x.id===id;})[0];}
 
-  Promise.all([fetch('data/strat_track.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}),
-               fetch('data/dtck_bt.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;})]).then(function(a){
-    var j=a[0],B=a[1]; if(!j){el('hd').innerHTML='<b>불러오지 못했습니다</b>';return;}
-    var S={};j.strats.forEach(function(s){S[s.id]=s;});
-    el('hd').innerHTML=(j.started?'<b>'+esc(j.as_of)+'</b> 종가 기준 · ':'')+'판단 '+esc(j.decision_date)+' → 체결 <b>'+esc(j.exec_date)+'</b> 종가'+(j.started?'':' (체결 대기 — 체결일 종가가 들어오면 다음 거래일부터 쌓입니다)')+' · 상태 표본 밖 추적(12개월 뒤 누적 초과 &gt; 0 이고 IR ≥ 0.3 이면 채택 확인)';
-    var k=[];IX.forEach(function(x){var s=S[x[0]];if(!s)return;var L=s.series.length?s.series[s.series.length-1]:{};
-      k.push(['<b>'+x[2]+'</b> 체결 이후 초과',pp(L.ex),cls(L.ex),x[3]+' '+pc(L.bench)]);
-      k.push([x[2]+' 오늘 초과',pp(s.day_ex),cls(s.day_ex),'보유 '+s.n_hold+'종 · 적극 비중 '+(s.active_share*100).toFixed(1)+'%']);});
-    el('kpi').innerHTML=k.map(function(q){return '<div class="ty"><span>'+q[0]+'</span><b class="'+q[2]+'">'+q[1]+'</b><em>'+q[3]+'</em></div>';}).join('');
-    el('live').innerHTML=IX.map(function(x){var s=S[x[0]];return '<div class="chartbox"><h3>'+x[2]+'</h3>'+chart(s?s.series:[],['ex','bench'],['초과','지수'],['%p','%'])+'</div>';}).join('');
-    el('c-sub').textContent=j.started?(j.exec_date+' ~ '+j.as_of):'';
-    el('hold').innerHTML=IX.map(function(x){var s=S[x[0]];if(!s)return '';var R=s.rows||{},big=R.big||[],has=big.length&&big[0].ret!=null;
-      var ow=big.filter(function(r){return r.a>0;}).slice(0,8),uw=big.filter(function(r){return r.a<0;}).slice(0,8);
-      return '<div><h3>'+x[2]+'</h3><h4 class="lblnote">비중 늘린 쪽</h4>'+rowsTbl(ow,has)+'<h4 class="lblnote">비중 줄인 쪽</h4>'+rowsTbl(uw,has)+
-        ((s.sectors||[]).length?'<h4 class="lblnote">섹터별 기여</h4><table class="gt"><tbody>'+s.sectors.filter(function(q){return Math.abs(q[1])>=.005;}).map(function(q){return '<tr><td>'+esc(q[0])+'</td><td class="r '+cls(q[1])+'">'+pp(q[1],3)+'</td></tr>';}).join('')+'</tbody></table>':'')+'</div>';}).join('');
-    var ms={};IX.forEach(function(x){var s=S[x[0]];(s&&s.hist||[]).forEach(function(h){(ms[h.m]=ms[h.m]||{})[x[1]]=h;});
-      if(s&&s.series.length){var L=s.series[s.series.length-1];(ms[j.exec_date.slice(0,7)+' (진행 중)']=ms[j.exec_date.slice(0,7)+' (진행 중)']||{})[x[1]]={ex:L.ex,bench:L.bench};}});
-    var mk=Object.keys(ms).sort();
-    el('mon').innerHTML='<thead><tr><th>보유 달</th><th class="r">S&amp;P 500 초과</th><th class="r">SPY</th><th class="r">나스닥 100 초과</th><th class="r">QQQ</th></tr></thead><tbody>'+
-      (mk.length?mk.map(function(m){var a=ms[m].SPX||{},b=ms[m].NDX||{};return '<tr><td>'+esc(m)+'</td><td class="r '+cls(a.ex)+'">'+pp(a.ex)+'</td><td class="r">'+pc(a.bench)+'</td><td class="r '+cls(b.ex)+'">'+pp(b.ex)+'</td><td class="r">'+pc(b.bench)+'</td></tr>';}).join(''):'<tr><td colspan="5" class="mu">2026-12 보유부터 기록됩니다.</td></tr>')+'</tbody>';
-    if(B){var s=B.idx.SPX,n=B.idx.NDX;el('b-sub').textContent=s.window[0]+' ~ '+s.window[1]+' 보유월';
-      var R2=[['정보비율(IR) · t','IR','t',function(v,w){return v+' (t '+w+')';}],
-        ['잔고 일수 단독 IR','ir_dtc'],['연 초과수익','ex',null,pp],['잔고 일수 단독 연 초과','ex_dtc',null,pp],['추적오차','te',null,function(v){return v+'%';}],
-        ['연 수익률 (전략 / 지수)','fund_cagr','bench_cagr',function(v,w){return v+'% / '+w+'%';}],['샤프 (전략 / 지수)','fund_sharpe','bench_sharpe',function(v,w){return v+' / '+w;}],
-        ['최대 낙폭 (전략 / 지수)','fund_mdd','bench_mdd',function(v,w){return v+'% / '+w+'%';}],['월 승률 (지수 대비)','winrate',null,function(v){return v+'%';}],
-        ['하락장 달 연환산 초과 (헤지 / 단독)','down','down_dtc',function(v,w){return pp(v)+' / '+pp(w);}],['전반 / 후반 IR','h1','h2',function(v,w){return v+' / '+w;}],
-        ['1개월 지연 IR','lag_ir'],['IR 개선 부트스트랩 p','p_boot'],['잔고 일수와 무형 몫 상관','corr']];
-      el('bt').innerHTML='<thead><tr><th>지수 대비</th><th class="r">S&amp;P 500</th><th class="r">나스닥 100</th></tr></thead><tbody>'+R2.map(function(r){
-        function f(o){var a=r[1]==='IR'?o.ir:o[r[1]],b=r[1]==='IR'?o.t:(r[2]?o[r[2]]:null);return r[3]?r[3](a,b):a;}
-        return '<tr><td>'+r[0]+'</td><td class="r">'+f(s)+'</td><td class="r">'+f(n)+'</td></tr>';}).join('')+'</tbody>';
-      el('btc').innerHTML=IX.map(function(x){var o=B.idx[x[1]];return '<div class="chartbox"><h3>'+x[2]+' 백테스트 누적 초과(%p)</h3>'+chart(o.cum.map(function(c){return {d:c[0],a:c[1],b:c[2]};}),['a','b'],['헤지 포함','잔고 일수 단독'],['%p','%p'])+'</div>';}).join('');
-      var ys=Object.keys(s.years);el('yr').innerHTML='<thead><tr><th>해마다 초과(%p)</th>'+ys.map(function(y){return '<th class="r">'+y+'</th>';}).join('')+'</tr></thead><tbody>'+
-        IX.map(function(x){var o=B.idx[x[1]];return '<tr><td>'+x[2]+'</td>'+ys.map(function(y){var v=(o.years[y]||[])[0];return '<td class="r '+cls(v)+'">'+pp(v,1)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody>';}
-    el('limits').innerHTML='<b>읽는 법과 한계</b> — 초과 = Σ 적극 비중 × 체결 이후 종목 수익(수정 종가), 거래비용 미차감. 지수 수익은 SPY · QQQ 로 대신 보여 줍니다. '+
-      '잔고 일수는 FINRA 공매도 잔고(공개 지연 규칙 적용), 무형 몫은 SEC 공시 접수일 기준입니다. 무형 몫이 계산되는 종목은 S&amp;P 약 92% · 나스닥 약 83% 입니다(외국 기업 등은 중립 처리). '+
-      '백테스트 숫자는 여러 짝 신호를 시험한 뒤 고른 결과라 표본 밖 성과는 낮을 수 있습니다. 목표는 매달 첫 거래일 아침 자동 갱신합니다. 생성 '+esc(j.generated);
-  }).catch(function(e){el('hd').innerHTML='<b>오류</b> — '+esc(e);});
+  function draw(){
+    var s=strat(cur); if(!s){el('hd').innerHTML='자료 없음';return;}
+    [].forEach.call(el('utab').querySelectorAll('button'),function(b){b.className=b.getAttribute('data-id')===cur?'on':'';});
+    var UNm=UN[s.univ]||s.univ, ser=s.series||[], L=ser.length?ser[ser.length-1]:null;
+    el('hd').innerHTML='판단 <b>'+esc(T.decision_date)+'</b> → 체결 <b>'+esc(T.exec_date)+'</b> 종가'+(T.started&&L?' · 평가 '+esc(T.as_of)+' 종가':' · <b>체결 대기</b>(체결일 종가가 들어오면 다음 거래일부터 쌓입니다)')+' · 비교 '+esc(UNm)+' ('+esc(s.bench_proxy)+' 대용)';
+    var ex=L?L.ex/100:null, b=L&&L.bench!=null?L.bench/100:null;
+    el('kpi').innerHTML=[
+      ['체결 이후 초과',L?pp(ex):'—',L?cls(ex):'',L?'전략 '+pct((b||0)+ex)+' · 지수 '+pct(b):'체결 대기'],
+      ['오늘 초과',s.day_ex!=null?pp(s.day_ex/100):'—',s.day_ex!=null?cls(s.day_ex):'',''],
+      ['능동 비중',w(s.active_share,1),'','지수와 다른 비중의 합 ÷ 2'],
+      ['보유 종목',s.n_hold+'종','',UNm+' 전체 (섹터 중립)']
+    ].map(function(k){return '<div class="ty"><span>'+k[0]+'</span><b class="'+k[2]+'">'+k[1]+'</b><em>'+k[3]+'</em></div>';}).join('');
+
+    // 이번 달 기울임
+    var R=s.rows||{}, big=(R.big||[]), all=false;
+    el('m-sub').textContent=T.decision_date+' 판단 · 지수 대비 차이 큰 '+big.length+'종';
+    function drawHold(){var rows=all?big:big.slice(0,10);
+      el('hold').innerHTML='<thead><tr><th>종목</th><th>섹터</th><th class="r">지수 대비 비중</th><th class="r">오늘</th><th class="r">체결 이후</th><th class="r">기여</th></tr></thead><tbody>'+
+        rows.map(function(r){return '<tr><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sector)+'</td>'+
+          '<td class="r '+cls(r.a)+'"><b>'+(r.a>0?'+':'')+(r.a*100).toFixed(2)+'%p</b></td><td class="r '+cls(r.ret_1d)+'">'+(r.ret_1d==null?'—':pct(r.ret_1d/100))+'</td>'+
+          '<td class="r '+cls(r.ret)+'">'+(r.ret==null?'—':pct(r.ret/100))+'</td><td class="r '+cls(r.c)+'">'+(r.c==null?'—':pp(r.c/100,3))+'</td></tr>';}).join('')+'</tbody>';
+      el('morebtn').hidden=big.length<=10; el('morebtn').textContent=all?'상위 10만 보기':'전체 '+big.length+'종 보기';}
+    el('morebtn').onclick=function(){all=!all;drawHold();}; drawHold();
+
+    // 체결 이후 차트
+    var n=ser.length;
+    if(n<2){el('chart').innerHTML='<p class="lblnote" style="padding:30px;text-align:center">체결 후 거래일이 쌓이면 그려집니다.</p>';el('c-sub').textContent='';}
+    else{var S=ser.map(function(r){var bb=(r.bench||0)/100;return {d:r.d,f:bb+r.ex/100,b:bb};});
+      var W=900,H=280,pl=52,pr=14,pt=14,pb=64,exh=56,ys=[0];S.forEach(function(r){ys.push(r.f,r.b);});
+      var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=(hi-lo)*.12||.005;lo-=pad;hi+=pad;
+      var X=function(i){return pl+(W-pl-pr)*i/(n-1);},Y=function(v){return pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));},g='';
+      for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4;g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gl"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" class="ax" text-anchor="end">'+(v*100).toFixed(1)+'%</text>';}
+      function path(key){return S.map(function(r,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(r[key]).toFixed(1);}).join('');}
+      g+='<path d="'+path('b')+'" class="l2"/><path d="'+path('f')+'" class="ln"/>';
+      var exs=S.map(function(r){return r.f-r.b;}),em=Math.max.apply(null,exs.map(Math.abs).concat([1e-4])),by=H-pb+22+exh/2,bw=Math.max(2,(W-pl-pr)/n*.6);
+      g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+by+'" y2="'+by+'" class="zl"/><text x="'+(pl-6)+'" y="'+(by+4)+'" class="ax" text-anchor="end">초과</text>';
+      exs.forEach(function(v,i){var h=Math.abs(v)/em*(exh/2-4);g+='<rect x="'+(X(i)-bw/2)+'" y="'+(v>=0?by-h:by)+'" width="'+bw+'" height="'+Math.max(h,.5)+'" class="'+(v>=0?'bu':'bd')+'"><title>'+S[i].d+' '+pp(v)+'</title></rect>';});
+      var st=Math.max(1,Math.ceil(n/8));S.forEach(function(r,i){if(i%st===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(H-pb+14)+'" class="ax" text-anchor="middle">'+r.d.slice(5)+'</text>';});
+      el('chart').innerHTML='<svg class="ch" viewBox="0 0 '+W+' '+(H+exh)+'" role="img">'+g+'</svg>';
+      el('c-sub').textContent=T.exec_date+' ~ '+T.as_of+' · '+(n-1)+'거래일';}
+
+    // 월 기록 = 백테스트 + 표본 밖(hist 가 덮음)
+    var mm={}; ((BT.s||{})[cur]||[]).forEach(function(r){mm[r.m]={m:r.m,fund:r.bench+r.ex,bench:r.bench,ex:r.ex,src:'bt'};});
+    (s.hist||[]).forEach(function(r){mm[r.m]={m:r.m,fund:r.fund,bench:r.bench,ex:r.ex,src:'live'};});
+    var MA=Object.keys(mm).sort().map(function(k){return mm[k];});
+    function summ(rows){if(rows.length<12)return null;var n=rows.length,f=1,b=1,mf=1,mb=1,df=0,db=0,ex=[];
+      rows.forEach(function(r){f*=1+r.fund/100;b*=1+r.bench/100;mf=Math.max(mf,f);mb=Math.max(mb,b);df=Math.min(df,f/mf-1);db=Math.min(db,b/mb-1);ex.push((r.fund-r.bench)/100);});
+      var mu=ex.reduce(function(a,c){return a+c;},0)/n,sd=Math.sqrt(ex.reduce(function(a,c){return a+(c-mu)*(c-mu);},0)/(n-1));
+      var cf=Math.pow(f,12/n)-1,cb=Math.pow(b,12/n)-1;
+      return {from:rows[0].m,to:rows[n-1].m,n:n,cagr:cf,b_cagr:cb,ex:cf-cb,te:sd*Math.sqrt(12),ir:sd?mu/sd*Math.sqrt(12):null,win:ex.filter(function(v){return v>0;}).length/n,mdd:df,b_mdd:db,live:rows.filter(function(r){return r.src==='live';}).length};}
+    var y10=summ(MA.slice(-120)),y3=summ(MA.slice(-36));
+    if(y10){el('b-sub').textContent=y10.from+' ~ '+y10.to+' ('+y10.n+'개월'+(y10.n<120?', 검정 기간 전부':'')+')';
+      function c2(f){return '<td class="r">'+f(y10)+'</td><td class="r">'+(y3?f(y3):'—')+'</td>';}
+      el('bt').innerHTML='<thead><tr><th>'+esc(UNm)+' TR 대비</th><th class="r">'+(y10.n<120?'전체':'최근 10년')+' '+y10.from+' ~ '+y10.to+'</th><th class="r">최근 3년 '+(y3?y3.from+' ~ '+y3.to:'')+'</th></tr></thead><tbody>'+
+        '<tr><td>연 수익률 (전략 / 지수 TR)</td>'+c2(function(o){return w(o.cagr)+' / '+w(o.b_cagr);})+'</tr>'+
+        '<tr><td>연 초과수익</td>'+c2(function(o){return pp(o.ex);})+'</tr>'+
+        '<tr><td>추적오차</td>'+c2(function(o){return w(o.te);})+'</tr>'+
+        '<tr><td>정보비율</td>'+c2(function(o){return o.ir==null?'—':o.ir.toFixed(2);})+'</tr>'+
+        '<tr><td>월 승률 (지수 대비)</td>'+c2(function(o){return (o.win*100).toFixed(1)+'%';})+'</tr>'+
+        '<tr><td>최대 낙폭 (전략 / 지수 TR)</td>'+c2(function(o){return pct(o.mdd)+' / '+pct(o.b_mdd);})+'</tr></tbody>';}
+    else{el('bt').innerHTML='';}
+
+    // 기간별 누적
+    var PER=[['3개월',3],['6개월',6],['1년',12],['3년',36],['5년',60],['전체',MA.length]];
+    var ytdN=MA.length?MA.filter(function(r){return r.m.slice(0,4)===MA[MA.length-1].m.slice(0,4);}).length:0; PER.splice(2,0,['올해',ytdN]);
+    var pc=MA.length;
+    function pstat(rows){var f=1,b=1,mx=1,mb=1,dd=0,db=0;rows.forEach(function(r){f*=1+r.fund/100;b*=1+r.bench/100;mx=Math.max(mx,f);mb=Math.max(mb,b);dd=Math.min(dd,f/mx-1);db=Math.min(db,b/mb-1);});
+      var ex=rows.map(function(r){return (r.fund-r.bench)/100;}),n=ex.length,mu=ex.reduce(function(a,c){return a+c;},0)/n,sd=Math.sqrt(ex.reduce(function(a,c){return a+(c-mu)*(c-mu);},0)/Math.max(n-1,1));
+      return {f:f-1,b:b-1,ir:sd?mu/sd*Math.sqrt(12):null,win:ex.filter(function(v){return v>0;}).length/n,dd:dd,db:db,n:n};}
+    function pdraw(){var rows=MA.slice(-pc),n=rows.length;if(!n)return;
+      el('pbtn').innerHTML=PER.map(function(p){return '<button data-n="'+p[1]+'" class="'+(p[1]===pc?'on':'')+'">'+p[0]+'</button>';}).join('');
+      [].forEach.call(el('pbtn').querySelectorAll('button'),function(b){b.onclick=function(){pc=+b.getAttribute('data-n');pdraw();};});
+      var W=900,H=260,pl=52,pr=14,pt=14,pb=60,exh=56,cf=[0],cb=[0],a=1,c=1;rows.forEach(function(r){a*=1+r.fund/100;c*=1+r.bench/100;cf.push(a-1);cb.push(c-1);});
+      var ys=cf.concat(cb),lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=(hi-lo)*.1||.01;lo-=pad;hi+=pad;
+      var X=function(i){return pl+(W-pl-pr)*i/n;},Y=function(v){return pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));},g='';
+      for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4;g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gl"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" class="ax" text-anchor="end">'+(v*100).toFixed(Math.abs(v*100)>=100?0:1)+'%</text>';}
+      g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" class="zl"/>';
+      function path(a){return a.map(function(v,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);}).join('');}
+      g+='<path d="'+path(cb)+'" class="l2"/><path d="'+path(cf)+'" class="ln"/>';
+      var exs=rows.map(function(r){return (r.fund-r.bench)/100;}),em=Math.max.apply(null,exs.map(Math.abs).concat([1e-4])),by=H-pb+22+exh/2,bw=Math.max(1.5,(W-pl-pr)/n*.7);
+      g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+by+'" y2="'+by+'" class="zl"/><text x="'+(pl-6)+'" y="'+(by+4)+'" class="ax" text-anchor="end">초과</text>';
+      exs.forEach(function(v,i){var h=Math.abs(v)/em*(exh/2-4);g+='<rect x="'+(X(i+.5)-bw/2)+'" y="'+(v>=0?by-h:by)+'" width="'+bw+'" height="'+Math.max(h,.5)+'" class="'+(v>=0?'bu':'bd')+'"><title>'+rows[i].m+' '+pp(v)+'</title></rect>';});
+      var st=Math.max(1,Math.ceil(n/8));rows.forEach(function(r,i){if(i%st===0)g+='<text x="'+X(i+.5)+'" y="'+(H-pb+14)+'" class="ax" text-anchor="middle">'+(n>24?r.m.slice(0,4):r.m.slice(2))+'</text>';});
+      var yf=Y(cf[n]),yb=Y(cb[n]),up=cf[n]>=cb[n];if(Math.abs(yf-yb)<20){var md=(yf+yb)/2;yf=up?md-10:md+10;yb=up?md+10:md-10;}
+      g+='<text x="'+(X(n)-6)+'" y="'+(up?yf-8:yf+16)+'" class="lab" text-anchor="end" style="fill:var(--accent)">전략 '+pct(cf[n],1)+'</text><text x="'+(X(n)-6)+'" y="'+(up?yb+16:yb-8)+'" class="lab" text-anchor="end" style="fill:var(--ink-2)">TR '+pct(cb[n],1)+'</text>';
+      el('pchart').innerHTML='<svg class="ch" viewBox="0 0 '+W+' '+(H+exh)+'" role="img">'+g+'</svg>';
+      el('p-sub').textContent=rows[0].m+' ~ '+rows[n-1].m+' · '+n+'개월';}
+    el('ptbl').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">지수 TR</th><th class="r">초과</th><th class="r">정보비율</th><th class="r">월 승률</th><th class="r">최대 낙폭 (전략 / TR)</th></tr></thead><tbody>'+
+      PER.filter(function(p){return p[1]>0;}).map(function(p){var rr=MA.slice(-p[1]),q=pstat(rr);return '<tr><td>'+p[0]+' <span class="mu">('+rr[0].m+'~)</span></td><td class="r '+cls(q.f)+'">'+pct(q.f)+'</td><td class="r">'+pct(q.b)+'</td><td class="r '+cls(q.f-q.b)+'"><b>'+pp(q.f-q.b)+'</b></td><td class="r">'+(q.n>=12&&q.ir!=null?q.ir.toFixed(2):'—')+'</td><td class="r">'+(q.win*100).toFixed(0)+'%</td><td class="r">'+pct(q.dd,1)+' / '+pct(q.db,1)+'</td></tr>';}).join('')+'</tbody>';
+    pdraw();
+
+    // 월별 기록
+    var ml=MA.slice().reverse(); if(L) ml.unshift({m:T.exec_date.slice(0,7)+' (진행 중)',fund:((L.bench||0)+L.ex),bench:L.bench||0,ex:L.ex,src:'live'});
+    var allM=false;
+    function drawMon(){var rows=allM?ml:ml.slice(0,12);
+      el('mon').innerHTML='<thead><tr><th>보유 달</th><th>구분</th><th class="r">전략</th><th class="r">지수 TR</th><th class="r">초과</th></tr></thead><tbody>'+
+        rows.map(function(h){return '<tr><td>'+esc(h.m)+'</td><td class="mu">'+(h.src==='live'?'표본 밖':'백테스트')+'</td><td class="r '+cls(h.fund)+'">'+pct(h.fund/100)+'</td><td class="r">'+pct(h.bench/100)+'</td><td class="r '+cls(h.ex)+'"><b>'+pp(h.ex/100)+'</b></td></tr>';}).join('')+'</tbody>';
+      el('monbtn').textContent=allM?'최근 12개월만 보기':'전체 '+ml.length+'개월 보기';}
+    el('monbtn').onclick=function(){allM=!allM;drawMon();}; drawMon();
+    el('r-sub').textContent='최신순';
+    el('limits').innerHTML='<b>읽는 법과 한계</b> — 체결 이후 평가는 수정 종가(배당 · 분할 조정), 거래비용 미차감, 지수는 ETF 대용. 월중에는 매매하지 않아 비중이 가격 따라 흘러갑니다. '+
+      '백테스트 월 기록은 비용 차감 후입니다.'+(s.missing&&s.missing.length?' ⚠ 가격을 못 찾은 종목: '+esc(s.missing.join(', ')):'')+' · 생성 '+esc(T.generated);
+  }
 })();
 </script>
 

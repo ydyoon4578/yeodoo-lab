@@ -1,6 +1,6 @@
 {
  "note": "메뉴 정본(build/nav_items.json)에서 생성. 직접 고치지 말 것.",
- "generated_from": "7117c8799b860049",
+ "generated_from": "9abc536b1faf5b62",
  "categories": [
   {
    "name": "시장",
@@ -136,7 +136,7 @@
      "name": "완성 전략 한눈에",
      "file": "strategies.html",
      "status": "existing",
-     "desc": "들고 가는 완성 전략 3개 — 이번 달 판단 · 규칙 · 근거 논문 · 표본 밖 추적 · 약점을 같은 틀로",
+     "desc": "들고 가는 완성 전략 4개 — 이번 달 판단 · 규칙 · 근거 논문 · 표본 밖 추적 · 약점을 같은 틀로",
      "verdict": "na",
      "src": "model",
      "effort": "S",
@@ -166,7 +166,17 @@
      "name": "잔고 일수 + 무형자산 헤지 추적",
      "file": "dtck.html",
      "status": "existing",
-     "desc": "S&P 500 · 나스닥 100 섹터 중립 기울임의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 적극 비중 · 백테스트 요약",
+     "desc": "S&P 500 · 나스닥 100 섹터 중립 기울임 — 이번 달 기울임 · 표본 밖 추적 · 10년 성과 · 월별 기록",
+     "verdict": "unverified",
+     "src": "model",
+     "effort": "S",
+     "live": true
+    },
+    {
+     "name": "S&P 500 R&D 자본 기울임 추적",
+     "file": "rd.html",
+     "status": "existing",
+     "desc": "S&P 500 섹터 중립 기울임 — 쌓인 R&D 자본이 큰 종목을 더 담는다 · 이번 달 기울임 · 표본 밖 추적 · 10년 성과",
      "verdict": "unverified",
      "src": "model",
      "effort": "S",
