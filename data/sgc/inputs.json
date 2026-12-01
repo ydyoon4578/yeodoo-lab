@@ -11,8 +11,8 @@
   "V": 0.5
  },
  "shares_prev": {
-  "E": 0.5,
-  "V": 0.5
+  "E": 1.0,
+  "V": 0.0
  },
  "states": {
   "decision": {
@@ -36,32 +36,33 @@
   },
   "previous": {
    "R": {
-    "month": "2026-09",
-    "value": 2.93,
-    "value_date": "2026-09-30",
-    "base_month": "2026-08",
-    "base": 2.44,
-    "base_date": "2026-08-31",
-    "change": 0.4900000000000002,
+    "month": "2026-10",
+    "value": 2.6,
+    "value_date": "2026-10-30",
+    "base_month": "2026-09",
+    "base": 2.93,
+    "base_date": "2026-09-30",
+    "change": -0.33000000000000007,
     "threshold": 0.1,
-    "distance": 0.39000000000000024,
+    "distance": -0.43000000000000005,
     "rule": "1개월 ≥ +0.10%p",
-    "on": true,
-    "code": "value",
-    "on3": true,
-    "change3": 0.73,
-    "base3_month": "2026-06",
-    "base3": 2.2
+    "on": false,
+    "code": "neutral",
+    "on3": false,
+    "change3": 0.1299999999999999,
+    "base3_month": "2026-07",
+    "base3": 2.47
    },
    "TR": {
-    "month": "2026-09",
-    "date": "2026-09-30",
-    "px": 17160.41015625,
-    "ma": 15989.415771484375,
+    "month": "2026-10",
+    "date": "2026-10-30",
+    "px": 17011.140625,
+    "ma": 16142.514973958334,
     "n": 12,
-    "gap_pct": 7.323559544020264,
+    "gap_pct": 5.380980921764444,
     "on": false,
     "month_ends": [
+     "2026-10-30",
      "2026-09-30",
      "2026-08-31",
      "2026-07-31",
@@ -72,11 +73,10 @@
      "2026-02-27",
      "2026-01-30",
      "2025-12-31",
-     "2025-11-28",
-     "2025-10-31"
+     "2025-11-28"
     ],
     "partial": false,
-    "file_last": "2026-10-09",
+    "file_last": "2026-11-04",
     "rule": "S&P 500 TR 판단 월말 < 그 달 포함 최근 12개 월말 평균 → 켜짐"
    }
   }
@@ -84,167 +84,89 @@
  "next_decision_month": "2026-12",
  "hold_nav": {
   "AAPL": 0.01,
-  "GOOGL": 0.00933396,
-  "MSFT": 0.00918008,
-  "NVDA": 0.00781355,
-  "VZ": 0.00640171,
-  "T": 0.00521195,
-  "META": 0.00410096,
-  "CMCSA": 0.00296867,
-  "ELV": 0.00276283,
-  "GM": 0.0024957,
-  "CI": 0.00232609,
-  "ALL": 0.00224722,
-  "MU": 0.00193819,
-  "DAL": 0.00179176,
-  "F": 0.00161359,
-  "DVN": 0.00144316,
-  "AIG": 0.00142017,
-  "DHI": 0.00139945,
-  "PRU": 0.00138864,
-  "ACGL": 0.00123622,
-  "HIG": 0.0012311,
-  "UAL": 0.00113292,
-  "PLTR": 0.00107521,
-  "ADM": 0.00106349,
-  "PCG": 0.00106288,
-  "FISV": 0.00101572,
-  "CINF": 0.00096038,
-  "OMC": 0.00082605,
-  "PHM": 0.000807,
-  "EIX": 0.00078932,
-  "L": 0.00073616,
-  "EXE": 0.00067637,
-  "LEN": 0.00063546,
-  "LRCX": 0.00060755,
-  "CHTR": 0.00059174,
-  "BG": 0.00057161,
-  "EG": 0.00054295,
-  "SMCI": 0.00053468,
-  "TXT": 0.00047258,
-  "QCOM": 0.00046587,
-  "FIS": 0.0004635,
-  "MKC": 0.00042127,
-  "HRL": 0.00039864,
-  "LULU": 0.00037068,
-  "UHS": 0.0003629,
-  "LMT": 0.00035905,
-  "AES": 0.00034907,
-  "WDC": 0.00030885,
-  "SNDK": 0.00027733,
-  "FTNT": 0.00026993,
-  "ABNB": 0.00026884,
-  "NCLH": 0.00026402,
-  "MPC": 0.00025688,
-  "SKYD": 0.00023793,
-  "ADBE": 0.00022889,
-  "MOS": 0.00021716,
-  "CL": 0.00020288,
-  "EOG": 0.00019867,
-  "HON": 0.00018171,
-  "FAST": 0.00015218,
-  "IDXX": 0.00014328,
-  "CMG": 0.00011886,
-  "LYV": 0.00010966,
-  "ODFL": 9.05e-05,
-  "NTAP": 8.368e-05,
-  "ECHO": 8.269e-05,
-  "DXCM": 7.97e-05,
-  "EXPE": 7.733e-05,
-  "DLTR": 7.318e-05,
-  "TPR": 6.611e-05,
-  "EXPD": 6.498e-05,
-  "WSM": 6.131e-05,
-  "JBHT": 5.505e-05,
-  "CF": 4.661e-05,
-  "TPL": 4.517e-05,
-  "APA": 4.028e-05,
-  "HAS": 3.97e-05,
-  "IT": 2.993e-05,
-  "DECK": 2.867e-05
+  "GOOGL": 0.00964219,
+  "T": 0.00959136,
+  "MSFT": 0.00948322,
+  "NVDA": 0.00807157,
+  "CMCSA": 0.00546313,
+  "GM": 0.00459274,
+  "CI": 0.00428061,
+  "META": 0.00423638,
+  "ALL": 0.00413548,
+  "DAL": 0.0032973,
+  "F": 0.00296943,
+  "PRU": 0.00255546,
+  "UAL": 0.00208488,
+  "MU": 0.00200219,
+  "PCG": 0.00195597,
+  "FISV": 0.00186919,
+  "EIX": 0.00145256,
+  "EXE": 0.0012447,
+  "LEN": 0.00116941,
+  "PLTR": 0.00111071,
+  "CHTR": 0.00108895,
+  "BG": 0.00105191,
+  "EG": 0.00099917,
+  "UHS": 0.00066783,
+  "AES": 0.00064239,
+  "LRCX": 0.00062761,
+  "QCOM": 0.00048125,
+  "SKYD": 0.00043785,
+  "LMT": 0.00037091,
+  "WDC": 0.00031905,
+  "SNDK": 0.00028648,
+  "FTNT": 0.00027884,
+  "ABNB": 0.00027772,
+  "MPC": 0.00026537,
+  "ADBE": 0.00023645,
+  "CL": 0.00020958,
+  "EOG": 0.00020523,
+  "HON": 0.00018771,
+  "FAST": 0.0001572
  },
  "target_nav": {
   "AAPL": 0.01,
-  "GOOGL": 0.00933396,
-  "MSFT": 0.00918008,
-  "NVDA": 0.00781355,
-  "VZ": 0.00640171,
-  "T": 0.00521195,
-  "META": 0.00410096,
-  "CMCSA": 0.00296867,
-  "ELV": 0.00276283,
-  "GM": 0.0024957,
-  "CI": 0.00232609,
-  "ALL": 0.00224722,
-  "MU": 0.00193819,
-  "DAL": 0.00179176,
-  "F": 0.00161359,
-  "DVN": 0.00144316,
-  "AIG": 0.00142017,
-  "DHI": 0.00139945,
-  "PRU": 0.00138864,
-  "ACGL": 0.00123622,
-  "HIG": 0.0012311,
-  "UAL": 0.00113292,
-  "PLTR": 0.00107521,
-  "ADM": 0.00106349,
-  "PCG": 0.00106288,
-  "FISV": 0.00101572,
-  "CINF": 0.00096038,
-  "OMC": 0.00082605,
-  "PHM": 0.000807,
-  "EIX": 0.00078932,
-  "L": 0.00073616,
-  "EXE": 0.00067637,
-  "LEN": 0.00063546,
-  "LRCX": 0.00060755,
-  "CHTR": 0.00059174,
-  "BG": 0.00057161,
-  "EG": 0.00054295,
-  "SMCI": 0.00053468,
-  "TXT": 0.00047258,
-  "QCOM": 0.00046587,
-  "FIS": 0.0004635,
-  "MKC": 0.00042127,
-  "HRL": 0.00039864,
-  "LULU": 0.00037068,
-  "UHS": 0.0003629,
-  "LMT": 0.00035905,
-  "AES": 0.00034907,
-  "WDC": 0.00030885,
-  "SNDK": 0.00027733,
-  "FTNT": 0.00026993,
-  "ABNB": 0.00026884,
-  "NCLH": 0.00026402,
-  "MPC": 0.00025688,
-  "SKYD": 0.00023793,
-  "ADBE": 0.00022889,
-  "MOS": 0.00021716,
-  "CL": 0.00020288,
-  "EOG": 0.00019867,
-  "HON": 0.00018171,
-  "FAST": 0.00015218,
-  "IDXX": 0.00014328,
-  "CMG": 0.00011886,
-  "LYV": 0.00010966,
-  "ODFL": 9.05e-05,
-  "NTAP": 8.368e-05,
-  "ECHO": 8.269e-05,
-  "DXCM": 7.97e-05,
-  "EXPE": 7.733e-05,
-  "DLTR": 7.318e-05,
-  "TPR": 6.611e-05,
-  "EXPD": 6.498e-05,
-  "WSM": 6.131e-05,
-  "JBHT": 5.505e-05,
-  "CF": 4.661e-05,
-  "TPL": 4.517e-05,
-  "APA": 4.028e-05,
-  "HAS": 3.97e-05,
-  "IT": 2.993e-05,
-  "DECK": 2.867e-05
+  "GOOGL": 0.00964219,
+  "T": 0.00959136,
+  "MSFT": 0.00948322,
+  "NVDA": 0.00807157,
+  "CMCSA": 0.00546313,
+  "GM": 0.00459274,
+  "CI": 0.00428061,
+  "META": 0.00423638,
+  "ALL": 0.00413548,
+  "DAL": 0.0032973,
+  "F": 0.00296943,
+  "PRU": 0.00255546,
+  "UAL": 0.00208488,
+  "MU": 0.00200219,
+  "PCG": 0.00195597,
+  "FISV": 0.00186919,
+  "EIX": 0.00145256,
+  "EXE": 0.0012447,
+  "LEN": 0.00116941,
+  "PLTR": 0.00111071,
+  "CHTR": 0.00108895,
+  "BG": 0.00105191,
+  "EG": 0.00099917,
+  "UHS": 0.00066783,
+  "AES": 0.00064239,
+  "LRCX": 0.00062761,
+  "QCOM": 0.00048125,
+  "SKYD": 0.00043785,
+  "LMT": 0.00037091,
+  "WDC": 0.00031905,
+  "SNDK": 0.00028648,
+  "FTNT": 0.00027884,
+  "ABNB": 0.00027772,
+  "MPC": 0.00026537,
+  "ADBE": 0.00023645,
+  "CL": 0.00020958,
+  "EOG": 0.00020523,
+  "HON": 0.00018771,
+  "FAST": 0.0001572
  },
- "n_target": 79,
+ "n_target": 40,
  "names": {
   "AAPL": {
    "name": "APPLE INC",
@@ -258,6 +180,13 @@
    "sector": "Communication Services",
    "books": [
     "E"
+   ]
+  },
+  "T": {
+   "name": "AT&T INC",
+   "sector": "Communication Services",
+   "books": [
+    "V"
    ]
   },
   "MSFT": {
@@ -274,37 +203,9 @@
     "E"
    ]
   },
-  "VZ": {
-   "name": "VERIZON COMMUNICATIONS INC",
-   "sector": "Communication Services",
-   "books": [
-    "V"
-   ]
-  },
-  "T": {
-   "name": "AT&T INC",
-   "sector": "Communication Services",
-   "books": [
-    "V"
-   ]
-  },
-  "META": {
-   "name": "META PLATFORMS INC-CLASS A",
-   "sector": "Communication Services",
-   "books": [
-    "E"
-   ]
-  },
   "CMCSA": {
    "name": "COMCAST CORP-CLASS A",
    "sector": "Communication Services",
-   "books": [
-    "V"
-   ]
-  },
-  "ELV": {
-   "name": "ELEVANCE HEALTH INC",
-   "sector": "Health Care",
    "books": [
     "V"
    ]
@@ -323,18 +224,18 @@
     "V"
    ]
   },
+  "META": {
+   "name": "META PLATFORMS INC-CLASS A",
+   "sector": "Communication Services",
+   "books": [
+    "E"
+   ]
+  },
   "ALL": {
    "name": "ALLSTATE CORP",
    "sector": "Financials",
    "books": [
     "V"
-   ]
-  },
-  "MU": {
-   "name": "MICRON TECHNOLOGY INC",
-   "sector": "Information Technology",
-   "books": [
-    "E"
    ]
   },
   "DAL": {
@@ -351,44 +252,8 @@
     "V"
    ]
   },
-  "DVN": {
-   "name": "DEVON ENERGY CORP",
-   "sector": "Energy",
-   "books": [
-    "E",
-    "V"
-   ]
-  },
-  "AIG": {
-   "name": "AMERICAN INTERNATIONAL GROUP",
-   "sector": "Financials",
-   "books": [
-    "V"
-   ]
-  },
-  "DHI": {
-   "name": "DR HORTON INC",
-   "sector": "Consumer Discretionary",
-   "books": [
-    "V"
-   ]
-  },
   "PRU": {
    "name": "PRUDENTIAL FINANCIAL INC",
-   "sector": "Financials",
-   "books": [
-    "V"
-   ]
-  },
-  "ACGL": {
-   "name": "ARCH CAPITAL GROUP LTD",
-   "sector": "Financials",
-   "books": [
-    "V"
-   ]
-  },
-  "HIG": {
-   "name": "HARTFORD INSURANCE GROUP INC",
    "sector": "Financials",
    "books": [
     "V"
@@ -401,18 +266,11 @@
     "V"
    ]
   },
-  "PLTR": {
-   "name": "PALANTIR TECHNOLOGIES INC-A",
+  "MU": {
+   "name": "MICRON TECHNOLOGY INC",
    "sector": "Information Technology",
    "books": [
     "E"
-   ]
-  },
-  "ADM": {
-   "name": "ARCHER-DANIELS-MIDLAND CO",
-   "sector": "Consumer Staples",
-   "books": [
-    "V"
    ]
   },
   "PCG": {
@@ -429,37 +287,9 @@
     "V"
    ]
   },
-  "CINF": {
-   "name": "CINCINNATI FINANCIAL CORP",
-   "sector": "Financials",
-   "books": [
-    "V"
-   ]
-  },
-  "OMC": {
-   "name": "OMNICOM GROUP",
-   "sector": "Communication Services",
-   "books": [
-    "V"
-   ]
-  },
-  "PHM": {
-   "name": "PULTEGROUP INC",
-   "sector": "Consumer Discretionary",
-   "books": [
-    "V"
-   ]
-  },
   "EIX": {
    "name": "EDISON INTERNATIONAL",
    "sector": "Utilities",
-   "books": [
-    "V"
-   ]
-  },
-  "L": {
-   "name": "LOEWS CORP",
-   "sector": "Financials",
    "books": [
     "V"
    ]
@@ -478,8 +308,8 @@
     "V"
    ]
   },
-  "LRCX": {
-   "name": "LAM RESEARCH CORP",
+  "PLTR": {
+   "name": "PALANTIR TECHNOLOGIES INC-A",
    "sector": "Information Technology",
    "books": [
     "E"
@@ -506,18 +336,25 @@
     "V"
    ]
   },
-  "SMCI": {
-   "name": "SUPER MICRO COMPUTER INC",
-   "sector": "Information Technology",
+  "UHS": {
+   "name": "UNIVERSAL HEALTH SERVICES-B",
+   "sector": "Health Care",
    "books": [
     "V"
    ]
   },
-  "TXT": {
-   "name": "TEXTRON INC",
-   "sector": "Industrials",
+  "AES": {
+   "name": "AES CORP",
+   "sector": "Utilities",
    "books": [
     "V"
+   ]
+  },
+  "LRCX": {
+   "name": "LAM RESEARCH CORP",
+   "sector": "Information Technology",
+   "books": [
+    "E"
    ]
   },
   "QCOM": {
@@ -527,37 +364,9 @@
     "E"
    ]
   },
-  "FIS": {
-   "name": "FIDELITY NATIONAL INFO SERV",
-   "sector": "Financials",
-   "books": [
-    "V"
-   ]
-  },
-  "MKC": {
-   "name": "MCCORMICK & CO-NON VTG SHRS",
-   "sector": "Consumer Staples",
-   "books": [
-    "V"
-   ]
-  },
-  "HRL": {
-   "name": "HORMEL FOODS CORP",
-   "sector": "Consumer Staples",
-   "books": [
-    "V"
-   ]
-  },
-  "LULU": {
-   "name": "LULULEMON ATHLETICA INC",
-   "sector": "Consumer Discretionary",
-   "books": [
-    "V"
-   ]
-  },
-  "UHS": {
-   "name": "UNIVERSAL HEALTH SERVICES-B",
-   "sector": "Health Care",
+  "SKYD": {
+   "name": "Skydance Corporation",
+   "sector": "Communication Services",
    "books": [
     "V"
    ]
@@ -567,13 +376,6 @@
    "sector": "Industrials",
    "books": [
     "E"
-   ]
-  },
-  "AES": {
-   "name": "AES CORP",
-   "sector": "Utilities",
-   "books": [
-    "V"
    ]
   },
   "WDC": {
@@ -604,13 +406,6 @@
     "E"
    ]
   },
-  "NCLH": {
-   "name": "NORWEGIAN CRUISE LINE HOLDIN",
-   "sector": "Consumer Discretionary",
-   "books": [
-    "V"
-   ]
-  },
   "MPC": {
    "name": "MARATHON PETROLEUM CORP",
    "sector": "Energy",
@@ -618,25 +413,11 @@
     "E"
    ]
   },
-  "SKYD": {
-   "name": "Skydance Corporation",
-   "sector": "Communication Services",
-   "books": [
-    "V"
-   ]
-  },
   "ADBE": {
    "name": "ADOBE INC",
    "sector": "Information Technology",
    "books": [
     "E"
-   ]
-  },
-  "MOS": {
-   "name": "MOSAIC CO/THE",
-   "sector": "Materials",
-   "books": [
-    "V"
    ]
   },
   "CL": {
@@ -663,139 +444,6 @@
   "FAST": {
    "name": "FASTENAL CO",
    "sector": "Industrials",
-   "books": [
-    "E"
-   ]
-  },
-  "IDXX": {
-   "name": "IDEXX LABORATORIES INC",
-   "sector": "Health Care",
-   "books": [
-    "E"
-   ]
-  },
-  "CMG": {
-   "name": "CHIPOTLE MEXICAN GRILL INC",
-   "sector": "Consumer Discretionary",
-   "books": [
-    "E"
-   ]
-  },
-  "LYV": {
-   "name": "LIVE NATION ENTERTAINMENT IN",
-   "sector": "Communication Services",
-   "books": [
-    "E"
-   ]
-  },
-  "ODFL": {
-   "name": "OLD DOMINION FREIGHT LINE",
-   "sector": "Industrials",
-   "books": [
-    "E"
-   ]
-  },
-  "NTAP": {
-   "name": "NETAPP INC",
-   "sector": "Information Technology",
-   "books": [
-    "E"
-   ]
-  },
-  "ECHO": {
-   "name": "ECHOSTAR CORP-A",
-   "sector": "Communication Services",
-   "books": [
-    "E"
-   ]
-  },
-  "DXCM": {
-   "name": "DEXCOM INC",
-   "sector": "Health Care",
-   "books": [
-    "E"
-   ]
-  },
-  "EXPE": {
-   "name": "EXPEDIA GROUP INC",
-   "sector": "Consumer Discretionary",
-   "books": [
-    "E"
-   ]
-  },
-  "DLTR": {
-   "name": "DOLLAR TREE INC",
-   "sector": "Consumer Staples",
-   "books": [
-    "E"
-   ]
-  },
-  "TPR": {
-   "name": "TAPESTRY INC",
-   "sector": "Consumer Discretionary",
-   "books": [
-    "E"
-   ]
-  },
-  "EXPD": {
-   "name": "EXPEDITORS INTL WASH INC",
-   "sector": "Industrials",
-   "books": [
-    "E"
-   ]
-  },
-  "WSM": {
-   "name": "WILLIAMS-SONOMA INC",
-   "sector": "Consumer Discretionary",
-   "books": [
-    "E"
-   ]
-  },
-  "JBHT": {
-   "name": "HUNT (JB) TRANSPRT SVCS INC",
-   "sector": "Industrials",
-   "books": [
-    "E"
-   ]
-  },
-  "CF": {
-   "name": "CF INDUSTRIES HOLDINGS INC",
-   "sector": "Materials",
-   "books": [
-    "E"
-   ]
-  },
-  "TPL": {
-   "name": "TEXAS PACIFIC LAND CORP",
-   "sector": "Energy",
-   "books": [
-    "E"
-   ]
-  },
-  "APA": {
-   "name": "APA CORP",
-   "sector": "Energy",
-   "books": [
-    "E"
-   ]
-  },
-  "HAS": {
-   "name": "HASBRO INC",
-   "sector": "Consumer Discretionary",
-   "books": [
-    "E"
-   ]
-  },
-  "IT": {
-   "name": "GARTNER INC",
-   "sector": "Information Technology",
-   "books": [
-    "E"
-   ]
-  },
-  "DECK": {
-   "name": "DECKERS OUTDOOR CORP",
-   "sector": "Consumer Discretionary",
    "books": [
     "E"
    ]
@@ -871,7 +519,7 @@
    "src": "live"
   }
  ],
- "approx": "E 는 2026-10-30 명단의 표류 비중, V 는 2026-10-30 가치주 40 명단의 시총 표류(도구는 매달 다시 지음) — 근사",
+ "approx": "E 는 2026-10-30 명단의 표류 비중 상위 20, V 는 2026-10-30 가치주 명단 순위 상위 20 의 시총 표류(도구는 매달 다시 지음) — 근사",
  "warn": [],
  "bt_monthly": [
   {
