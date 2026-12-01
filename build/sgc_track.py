@@ -164,6 +164,29 @@ def main() -> int:
     v_share = 0.5 * rate_on * (1 + trend_on)
 
     f, b = (series[-1]["fund"], series[-1]["bench"]) if series else (1.0, 1.0)
+    # ── 월별 기록 = 저장소 백테스트(월) + 표본 밖 보유 달(hist) · 요약은 최근 120개월 ──
+    mons = {x["m"]: x for x in inp.get("bt_monthly", [])}
+    for x in inp.get("hist", []):
+        mons[x["m"]] = x
+    ml = [mons[k] for k in sorted(mons)]
+
+    def summ(rows):
+        import math
+        if len(rows) < 12:
+            return None
+        fr = [r["fund"] / 100 for r in rows]; br = [r["bench"] / 100 for r in rows]; ex = [a - b for a, b in zip(fr, br)]
+        n = len(rows); cg = lambda x: (math.prod(1 + v for v in x) ** (12 / n) - 1) * 100
+        mu = sum(ex) / n; sd = (sum((v - mu) ** 2 for v in ex) / (n - 1)) ** .5
+        def mdd(x):
+            lv = pk = 1.0; m = 0.0
+            for v in x:
+                lv *= 1 + v; pk = max(pk, lv); m = min(m, lv / pk - 1)
+            return m * 100
+        return {"from": rows[0]["m"], "to": rows[-1]["m"], "n": n, "cagr": round(cg(fr), 2), "b_cagr": round(cg(br), 2),
+                "ex": round(cg(fr) - cg(br), 2), "te": round(sd * 12 ** .5 * 100, 2), "ir": round(mu / sd * 12 ** .5, 2) if sd else None,
+                "win": round(sum(1 for v in ex if v > 0) / n * 100, 1), "mdd": round(mdd(fr), 2), "b_mdd": round(mdd(br), 2),
+                "n_live": sum(1 for r in rows if r.get("src") == "live")}
+    bt_sum = {"y10": summ(ml[-120:]), "y3": summ(ml[-36:])}
     out = {
         "note": "build/sgc_track.py 생성. 마지막 체결일 종가의 실제 보유를 매 거래일 종가로 평가한다. 백테스트 숫자가 아니라 표본 밖 추적이다.",
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -188,7 +211,7 @@ def main() -> int:
                       "gap_pct": (tr["px"][-1] / ma - 1) * 100, "on": trend_on},
             "shares": {"E": 1 - v_share, "V": v_share},
         },
-        "backtest": inp["backtest"],
+        "backtest": inp["backtest"], "monthly": ml, "bt_sum": bt_sum,
         "src_repo": inp["src_repo"], "src_files": inp["src_files"],
     }
     with open(OUT, "w", encoding="utf-8") as fo:
