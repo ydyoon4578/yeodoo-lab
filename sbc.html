@@ -403,17 +403,24 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
           <a class="mmi" href="rrg.html" data-nav="rrg.html"><span class="mmn">종목 RRG 로테이션</span></a>
         </div>
       </li>
+      <li class="navcat" data-cat="track">
+        <button aria-expanded="false" aria-controls="mm-track">추적<span class="cv" aria-hidden="true">▼</span></button>
+        <div class="mmpanel" id="mm-track" hidden role="group" aria-label="전략 추적">
+          <a class="mmi" href="strategies.html" data-nav="strategies.html"><span class="mmn">완성 전략 한눈에</span></a>
+          <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">S&amp;P 500 성장 전환 추적</span></a>
+          <a class="mmi" href="sbc.html" data-nav="sbc.html"><span class="mmn">나스닥 100 주식 보상 기울임 추적</span></a>
+          <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 추적</span></a>
+        </div>
+      </li>
       <li class="navcat" data-cat="strategy">
-        <button aria-expanded="false" aria-controls="mm-strategy">전략<span class="cv" aria-hidden="true">▼</span></button>
-        <div class="mmpanel" id="mm-strategy" hidden role="group" aria-label="전략">
+        <button aria-expanded="false" aria-controls="mm-strategy">연구실<span class="cv" aria-hidden="true">▼</span></button>
+        <div class="mmpanel" id="mm-strategy" hidden role="group" aria-label="연구실">
           <a class="mmi" href="explorer.html" data-nav="explorer.html"><span class="mmn">전략 랩</span></a>
+          <a class="mmi" href="strat.html" data-nav="strat.html"><span class="mmn">후보 전략 일간 추적</span></a>
           <a class="mmi" href="kpi.html" data-nav="kpi.html"><span class="mmn">모니터링 전략</span></a>
           <a class="mmi" href="style.html" data-nav="style.html"><span class="mmn">스타일 전략</span></a>
           <a class="mmi" href="guru.html" data-nav="guru.html"><span class="mmn">거장 포트폴리오·매매</span></a>
           <a class="mmi" href="rotation.html" data-nav="rotation.html"><span class="mmn">전략 탐색 풀</span></a>
-          <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">S&amp;P 500 성장 전환 추적</span></a>
-          <a class="mmi" href="strat.html" data-nav="strat.html"><span class="mmn">완성 전략 일간 추적</span></a>
-          <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 추적</span></a>
         </div>
       </li>
       <li class="navcat" data-cat="ledger">
@@ -519,6 +526,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 </script>
 <!-- 방문 통계(GoatCounter · 쿠키 없음 · ydyoon4578.goatcounter.com). 메뉴 블록에 있어 전 페이지에 같이 실린다. -->
 <script data-goatcounter="https://ydyoon4578.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- NAV:END -->
 
 <style>
   .ch .ln{fill:none;stroke-width:2.2;stroke:var(--accent)} .ch .l2{fill:none;stroke-width:1.4;stroke-dasharray:5 4;stroke:var(--ink-2)} .ch .gl{stroke:var(--line-soft)} .ch .zl{stroke:var(--line)}
@@ -541,6 +549,25 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   <div class="note" id="hd">불러오는 중…</div>
   <div id="warns"></div>
   <div class="tally" id="kpi"></div>
+
+  <!-- GUIDE:BEGIN -->
+<style>
+  .gd{border:1px solid var(--line);background:var(--panel);margin:0 0 22px}
+  .gd>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}
+  .gd>summary::-webkit-details-marker{display:none}
+  .gd>summary:after{content:'펼치기 ▾';float:right;font-weight:400;font-size:.8rem;color:var(--muted)}
+  .gd[open]>summary:after{content:'접기 ▴'}
+  .gd .gb{padding:0 16px 14px}
+  .gd h3{font-size:.86rem;margin:14px 0 6px;color:var(--ink)}
+  .gd table{border-collapse:collapse;width:100%;font-size:.86rem}
+  .gd td,.gd th{border-top:1px solid var(--line-soft);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.6}
+  .gd th{color:var(--muted);font-weight:600;font-size:.78rem;white-space:nowrap}
+  .gd td.k{white-space:nowrap;font-weight:600;width:6.5em}
+  .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
+  .gd .one{font-size:.92rem;margin:0 0 4px}
+</style>
+<details class="gd" open><summary>전략 설명서 — 규칙 · 근거 논문 · 약점</summary><div class="gb"><p class="one">주식 보상을 많이 주는 회사의 비중을 늘리고, 금리가 오르고 추세가 꺾이면 기울임을 끕니다.</p><h3>규칙</h3><table><tr><td class="k">유니버스</td><td>판단 월말 나스닥 100 구성 종목</td></tr><tr><td class="k">신호</td><td>주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (지난 4년 평균 주가 × 주식 수). SEC 첫 공시 값, 회계연도 말 + 3개월부터 사용</td></tr><tr><td class="k">비중</td><td>NAV 90% 나스닥 100 + 10% 선별 몫. 신호 상위 50종목의 지수 비중 × (1 + k(2p − 1)), 선별 몫 안 1% 미만은 지수로</td></tr><tr><td class="k">스위치 k</td><td>평소 2 · 실질금리 한 달 +0.10%p 이상이면 1 · 여기에 나스닥 100 TR 이 12개월 평균 아래까지면 0(시총 상위 50종목 지수 비중)</td></tr><tr><td class="k">매매</td><td>월말 종가 판단, 다음 거래일 종가 체결. 계속 보유 종목은 차이가 선별 몫의 1% 이상일 때만</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Sloan, Wang (2026)<br><span style="color:var(--muted);font-size:.78rem">원고 2026-10</span></td><td>주식 보상을 많이 발행한 회사의 뒤 1 ~ 3년 수익이 높다(상위 − 하위 3년 +16.19%)</td><td>신호 정의 그대로</td></tr></table><h3>약점, 언제 지나</h3><ul><li>빅테크가 강한 해에 수익이 몰린다. 상위 3종목(TSLA, AVGO, MU)을 빼면 IR 이 1.23 → 0.89 로 떨어진다.</li><li>금리가 오르는 해에 약하다(2022년 유일한 패배). 스위치는 기울임을 끄는 데까지만 막는다.</li><li>근거 논문이 한 편이고 아직 원고 단계다. 미국 전체 시장 결과를 대형 기술주 100종목에 적용한 것.</li></ul></div></details>
+<!-- GUIDE:END -->
 
   <section aria-labelledby="m-h">
     <h2 class="lbl" id="m-h">이번 달 구성 <span class="sub" id="m-sub"></span></h2>

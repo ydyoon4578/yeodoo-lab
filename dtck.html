@@ -403,18 +403,24 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
           <a class="mmi" href="rrg.html" data-nav="rrg.html"><span class="mmn">종목 RRG 로테이션</span></a>
         </div>
       </li>
+      <li class="navcat" data-cat="track">
+        <button aria-expanded="false" aria-controls="mm-track">추적<span class="cv" aria-hidden="true">▼</span></button>
+        <div class="mmpanel" id="mm-track" hidden role="group" aria-label="전략 추적">
+          <a class="mmi" href="strategies.html" data-nav="strategies.html"><span class="mmn">완성 전략 한눈에</span></a>
+          <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">S&amp;P 500 성장 전환 추적</span></a>
+          <a class="mmi" href="sbc.html" data-nav="sbc.html"><span class="mmn">나스닥 100 주식 보상 기울임 추적</span></a>
+          <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 추적</span></a>
+        </div>
+      </li>
       <li class="navcat" data-cat="strategy">
-        <button aria-expanded="false" aria-controls="mm-strategy">전략<span class="cv" aria-hidden="true">▼</span></button>
-        <div class="mmpanel" id="mm-strategy" hidden role="group" aria-label="전략">
+        <button aria-expanded="false" aria-controls="mm-strategy">연구실<span class="cv" aria-hidden="true">▼</span></button>
+        <div class="mmpanel" id="mm-strategy" hidden role="group" aria-label="연구실">
           <a class="mmi" href="explorer.html" data-nav="explorer.html"><span class="mmn">전략 랩</span></a>
+          <a class="mmi" href="strat.html" data-nav="strat.html"><span class="mmn">후보 전략 일간 추적</span></a>
           <a class="mmi" href="kpi.html" data-nav="kpi.html"><span class="mmn">모니터링 전략</span></a>
           <a class="mmi" href="style.html" data-nav="style.html"><span class="mmn">스타일 전략</span></a>
           <a class="mmi" href="guru.html" data-nav="guru.html"><span class="mmn">거장 포트폴리오·매매</span></a>
           <a class="mmi" href="rotation.html" data-nav="rotation.html"><span class="mmn">전략 탐색 풀</span></a>
-          <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">S&amp;P 500 성장 전환 추적</span></a>
-          <a class="mmi" href="sbc.html" data-nav="sbc.html"><span class="mmn">나스닥 100 주식 보상 기울임 추적</span></a>
-          <a class="mmi" href="strat.html" data-nav="strat.html"><span class="mmn">완성 전략 일간 추적</span></a>
-          <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 추적</span></a>
         </div>
       </li>
       <li class="navcat" data-cat="ledger">
@@ -538,6 +544,25 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     이 화면은 <b>체결일 이후 지수 대비 초과</b>를 매 거래일 종가로 평가합니다 — 백테스트가 아니라 표본 밖 추적입니다.</p>
   <div class="note" id="hd">불러오는 중…</div>
   <div class="tally" id="kpi"></div>
+
+  <!-- GUIDE:BEGIN -->
+<style>
+  .gd{border:1px solid var(--line);background:var(--panel);margin:0 0 22px}
+  .gd>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}
+  .gd>summary::-webkit-details-marker{display:none}
+  .gd>summary:after{content:'펼치기 ▾';float:right;font-weight:400;font-size:.8rem;color:var(--muted)}
+  .gd[open]>summary:after{content:'접기 ▴'}
+  .gd .gb{padding:0 16px 14px}
+  .gd h3{font-size:.86rem;margin:14px 0 6px;color:var(--ink)}
+  .gd table{border-collapse:collapse;width:100%;font-size:.86rem}
+  .gd td,.gd th{border-top:1px solid var(--line-soft);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.6}
+  .gd th{color:var(--muted);font-weight:600;font-size:.78rem;white-space:nowrap}
+  .gd td.k{white-space:nowrap;font-weight:600;width:6.5em}
+  .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
+  .gd .one{font-size:.92rem;margin:0 0 4px}
+</style>
+<details class="gd" open><summary>전략 설명서 — 규칙 · 근거 논문 · 약점</summary><div class="gb"><p class="one">섹터 안에서 공매도가 적은 종목과 무형자산에 비해 싼 종목을 조금 더 담아, 공매도 신호의 하락장 약점을 무형자산 가치로 메웁니다.</p><h3>규칙</h3><table><tr><td class="k">유니버스</td><td>판단 월말 S&amp;P 500, 나스닥 100 구성 종목(두 판을 따로 운용)</td></tr><tr><td class="k">신호</td><td>잔고 일수 점수(공매도 잔고 ÷ 60일 평균 거래량, 낮을수록 +) + 0.5 × 무형자산 몫 점수(R&amp;D · 판관비로 쌓은 자본 대비 시가총액, 쌀수록 +)</td></tr><tr><td class="k">비중</td><td>지수 비중을 섹터 안에서만 기울임(섹터 중립). 능동 비중 약 10%</td></tr><tr><td class="k">매매</td><td>월말 판단, 다음 거래일 종가 체결, 0.1%p 미만 변화는 매매하지 않음</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Hong, Li, Ni, Scheinkman, Yan (2015)<br><span style="color:var(--muted);font-size:.78rem">NBER</span></td><td>공매도 잔고를 거래량으로 나눈 잔고 일수가 공매도 비율보다 미래 수익을 더 잘 예측한다</td><td>잔고 일수 정의</td></tr><tr><td>Boehmer, Jones, Zhang (2008)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance</span></td><td>공매도자는 정보가 있는 투자자, 공매도가 몰린 종목은 뒤에 진다</td><td>낮은 잔고 일수 쪽에 더 담는 근거</td></tr><tr><td>Rapach, Ringgenberg, Zhou (2016)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics</span></td><td>시장 전체 공매도는 강력한 하락 예측 신호</td><td>하락장에서 잔고 일수 신호가 약해지는 이유</td></tr><tr><td>Eisfeldt, Kim, Papanikolaou (2022)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies</span></td><td>무형자산을 장부에 넣으면 가치 요인이 다시 작동한다</td><td>헤지 다리(무형자산 몫)</td></tr></table><h3>약점, 언제 지나</h3><ul><li>확인 검정의 부트스트랩은 통과했지만 결합 비율 0.5는 사전에 정한 값 하나뿐이다. 다른 비율은 보지 않았다.</li><li>잔고 일수만으로는 하락장에서 약하다(나스닥 100 하락장 월 −1.92%p). 무형자산 다리가 이걸 −0.90%p 로 줄이지만 없애지는 못한다.</li><li>FINRA 공매도 잔고가 2 ~ 3주 늦게 공개된다. 월말 판단에는 그 앞 기준일 값을 쓴다.</li></ul></div></details>
+<!-- GUIDE:END -->
 
   <section aria-labelledby="c-h">
     <h2 class="lbl" id="c-h">체결일 이후 누적 초과 <span class="sub" id="c-sub"></span></h2>

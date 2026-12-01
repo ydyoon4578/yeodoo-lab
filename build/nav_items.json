@@ -118,9 +118,55 @@
       ]
     },
     {
-      "name": "전략",
+      "name": "전략 추적",
+      "slug": "track",
+      "short": "추적",
+      "tools": [
+        {
+          "name": "완성 전략 한눈에",
+          "file": "strategies.html",
+          "status": "existing",
+          "desc": "들고 가는 완성 전략 3개 — 이번 달 판단 · 규칙 · 근거 논문 · 표본 밖 추적 · 약점을 같은 틀로",
+          "src": "model",
+          "verdict": "na",
+          "effort": "S"
+        },
+        {
+          "name": "S&P 500 성장 전환 추적",
+          "file": "sgc.html",
+          "status": "existing",
+          "desc": "지수 90 · 기대성장/가치주 10 전략의 실제 보유를 매 거래일 종가로 평가 — 누적 초과 · 신호 미리보기",
+          "src": "model",
+          "verdict": "unverified",
+          "effort": "S",
+          "verdict_note": "2026-10-16 신설 — 표본 밖 추적이 체결일(2026-10-01)부터 시작이라 아직 판정할 길이가 없다."
+        },
+        {
+          "name": "나스닥 100 주식 보상 기울임 추적",
+          "file": "sbc.html",
+          "status": "existing",
+          "desc": "지수 90 · 주식 보상 순위 기울임 선별 10 전략의 보유를 매 거래일 종가로 평가 — 신호 · 기간별 성과 · 월별 기록",
+          "src": "model",
+          "verdict": "unverified",
+          "effort": "S",
+          "verdict_note": "2026-12-01 신설 — 나스닥 펀드 운용 전략, 2026-11-30 판단부터 랩 추적."
+        },
+        {
+          "name": "잔고 일수 + 무형자산 헤지 추적",
+          "file": "dtck.html",
+          "status": "existing",
+          "desc": "S&P 500 · 나스닥 100 섹터 중립 기울임의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 적극 비중 · 백테스트 요약",
+          "src": "model",
+          "verdict": "unverified",
+          "effort": "S",
+          "verdict_note": "2026-12-01 신설 — 확인 검정 합격(IR 1.37 · 1.38), 2026-12 보유부터 표본 밖 추적."
+        }
+      ]
+    },
+    {
+      "name": "연구실",
       "slug": "strategy",
-      "short": "전략",
+      "short": "연구실",
       "tools": [
         {
           "name": "전략 랩",
@@ -131,6 +177,16 @@
           "verdict": "unverified",
           "effort": "S",
           "verdict_note": "2026-08-19 — pass → unverified. 배포 등급이 0종이 됐다. 수동 반출 곡선을 걷고 같은 규칙을 랩이 매일 굽게 했는데, 이 랩은 게시 문턱을 두지 않으므로 전부 «측정만» 이다 — 배지가 «통과» 라 적으면 원장(verdicts.json deploy_n=0)과 어긋난다."
+        },
+        {
+          "name": "후보 전략 일간 추적",
+          "file": "strat.html",
+          "status": "existing",
+          "desc": "나스닥 100 · S&P 500 완성 전략 8개의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 기여 종목",
+          "src": "model",
+          "verdict": "unverified",
+          "effort": "S",
+          "verdict_note": "2026-12-01 신설 — 2026-11-30 판단 · 12-01 체결부터 표본 밖 추적."
         },
         {
           "name": "모니터링 전략",
@@ -167,46 +223,6 @@
           "src": "ext",
           "verdict": "unverified",
           "effort": "S"
-        },
-        {
-          "name": "S&P 500 성장 전환 추적",
-          "file": "sgc.html",
-          "status": "existing",
-          "desc": "지수 90 · 기대성장/가치주 10 전략의 실제 보유를 매 거래일 종가로 평가 — 누적 초과 · 신호 미리보기",
-          "src": "model",
-          "verdict": "unverified",
-          "effort": "S",
-          "verdict_note": "2026-10-16 신설 — 표본 밖 추적이 체결일(2026-10-01)부터 시작이라 아직 판정할 길이가 없다."
-        },
-        {
-          "name": "나스닥 100 주식 보상 기울임 추적",
-          "file": "sbc.html",
-          "status": "existing",
-          "desc": "지수 90 · 주식 보상 순위 기울임 선별 10 전략의 보유를 매 거래일 종가로 평가 — 신호 · 기간별 성과 · 월별 기록",
-          "src": "model",
-          "verdict": "unverified",
-          "effort": "S",
-          "verdict_note": "2026-12-01 신설 — 나스닥 펀드 운용 전략, 2026-11-30 판단부터 랩 추적."
-        },
-        {
-          "name": "완성 전략 일간 추적",
-          "file": "strat.html",
-          "status": "existing",
-          "desc": "나스닥 100 · S&P 500 완성 전략 8개의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 기여 종목",
-          "src": "model",
-          "verdict": "unverified",
-          "effort": "S",
-          "verdict_note": "2026-12-01 신설 — 2026-11-30 판단 · 12-01 체결부터 표본 밖 추적."
-        },
-        {
-          "name": "잔고 일수 + 무형자산 헤지 추적",
-          "file": "dtck.html",
-          "status": "existing",
-          "desc": "S&P 500 · 나스닥 100 섹터 중립 기울임의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 적극 비중 · 백테스트 요약",
-          "src": "model",
-          "verdict": "unverified",
-          "effort": "S",
-          "verdict_note": "2026-12-01 신설 — 확인 검정 합격(IR 1.37 · 1.38), 2026-12 보유부터 표본 밖 추적."
         }
       ]
     },

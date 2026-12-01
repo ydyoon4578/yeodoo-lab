@@ -1,0 +1,219 @@
+# -*- coding: utf-8 -*-
+"""완성 전략 설명서 (2026-12-01 신설).
+
+전략 추적 메뉴의 완성 전략 3개(성장 전환 · 주식 보상 기울임 · 잔고 일수 + 무형자산 헤지)를 같은 틀로 보여 준다.
+  1) strategies.html  첫 화면 — 전략마다 카드 하나(이번 달 판단 · 표본 밖 추적 · 10년 백테스트) + 공통 설명서
+  2) sgc.html · sbc.html · dtck.html 의 <!-- GUIDE:BEGIN --> ~ <!-- GUIDE:END --> 구간 — 같은 설명서(규칙 · 근거 논문 · 약점)
+
+설명서 글은 이 파일의 GUIDES 가 정본이다. 숫자(판단 · 성과)는 페이지가 data/*.json 에서 읽는다.
+    python build/strategy_guide.py
+"""
+import html
+import io
+import os
+import re
+import sys
+
+try: sys.stdout.reconfigure(encoding="utf-8")
+except Exception: pass
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+B, E = "<!-- GUIDE:BEGIN -->", "<!-- GUIDE:END -->"
+
+GUIDES = [
+    {"id": "sgc", "file": "sgc.html", "univ": "S&P 500", "fund": "2A81",
+     "name": "S&P 500 성장 전환",
+     "one": "평소에는 앞으로 투자가 늘 회사(기대성장 상위 40)에, 실질금리가 오르면 가치주 40으로 옮겨 탑니다.",
+     "rules": [
+         ("유니버스", "판단 월말 S&P 500 구성 종목"),
+         ("선정", "기대성장 점수(토빈 q · 현금 영업수익성 · 최근 투자 변화로 다음 해 투자 증가를 예측) 상위 40종목 = E 묶음, B/P · E/P · S/P 평균 상위 40종목 = V 묶음"),
+         ("비중", "NAV 90% S&P 500 + 10% 선별 몫. 선별 몫 안은 시가총액 가중, 한 종목 최대 20%"),
+         ("스위치", "10년 실질금리(DFII10) 한 달 +0.10%p 이상 상승 → E · V 반반, 여기에 S&P 500 TR 이 12개월 평균 아래(하락 추세)까지 겹치면 → V 전부"),
+         ("매매", "월말 종가로 판단, 다음 거래일 종가 체결. 비용 편도 10bp"),
+     ],
+     "papers": [
+         ("Hou, Mo, Xue, Zhang (2021)", "Review of Finance", "다음 해 투자 증가가 높을 것으로 예측되는 회사의 기대수익이 높다(q5 기대성장 요인)", "E 묶음의 점수 정의"),
+         ("Hou, Xue, Zhang (2015)", "Review of Financial Studies", "투자 계획과 주가 수익의 관계를 설명하는 q-이론 요인 모형", "왜 투자 증가가 수익을 부르는지의 이론"),
+         ("Tobin (1969)", "Journal of Money, Credit and Banking", "시장 가치 ÷ 대체 비용(q)이 높을수록 투자가 늘어난다", "점수 지표 1 (log q)"),
+         ("Ball, Gerakos, Linnainmaa, Nikolaev (2016)", "Journal of Financial Economics", "현금 기준 영업수익성이 미래 수익을 예측한다", "점수 지표 2 (현금 영업수익성)"),
+     ],
+     "weak": [
+         "가치주 강세 해(2016, 2022)에 E 묶음이 진다. 실질금리 스위치가 이 손실을 줄이려는 장치지만 금리가 한 달에 0.10%p 넘게 오르지 않고 서서히 오르면 늦게 켜진다.",
+         "금리 스위치는 논문이 아니라 하우스 규칙이다(성장주의 금리 민감도라는 상식에 기댄 방어 장치).",
+         "나스닥 100에 옮겨 심으면 통하지 않았다(IR −0.02). S&P 500 전용 전략이다.",
+     ]},
+    {"id": "sbc", "file": "sbc.html", "univ": "나스닥 100", "fund": "2Z30",
+     "name": "나스닥 100 주식 보상 기울임",
+     "one": "주식 보상을 많이 주는 회사의 비중을 늘리고, 금리가 오르고 추세가 꺾이면 기울임을 끕니다.",
+     "rules": [
+         ("유니버스", "판단 월말 나스닥 100 구성 종목"),
+         ("신호", "주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (지난 4년 평균 주가 × 주식 수). SEC 첫 공시 값, 회계연도 말 + 3개월부터 사용"),
+         ("비중", "NAV 90% 나스닥 100 + 10% 선별 몫. 신호 상위 50종목의 지수 비중 × (1 + k(2p − 1)), 선별 몫 안 1% 미만은 지수로"),
+         ("스위치 k", "평소 2 · 실질금리 한 달 +0.10%p 이상이면 1 · 여기에 나스닥 100 TR 이 12개월 평균 아래까지면 0(시총 상위 50종목 지수 비중)"),
+         ("매매", "월말 종가 판단, 다음 거래일 종가 체결. 계속 보유 종목은 차이가 선별 몫의 1% 이상일 때만"),
+     ],
+     "papers": [
+         ("Sloan, Wang (2026)", "원고 2026-10", "주식 보상을 많이 발행한 회사의 뒤 1 ~ 3년 수익이 높다(상위 − 하위 3년 +16.19%)", "신호 정의 그대로"),
+     ],
+     "weak": [
+         "빅테크가 강한 해에 수익이 몰린다. 상위 3종목(TSLA, AVGO, MU)을 빼면 IR 이 1.23 → 0.89 로 떨어진다.",
+         "금리가 오르는 해에 약하다(2022년 유일한 패배). 스위치는 기울임을 끄는 데까지만 막는다.",
+         "근거 논문이 한 편이고 아직 원고 단계다. 미국 전체 시장 결과를 대형 기술주 100종목에 적용한 것.",
+     ]},
+    {"id": "dtck", "file": "dtck.html", "univ": "S&P 500 · 나스닥 100", "fund": "",
+     "name": "잔고 일수 + 무형자산 헤지",
+     "one": "섹터 안에서 공매도가 적은 종목과 무형자산에 비해 싼 종목을 조금 더 담아, 공매도 신호의 하락장 약점을 무형자산 가치로 메웁니다.",
+     "rules": [
+         ("유니버스", "판단 월말 S&P 500, 나스닥 100 구성 종목(두 판을 따로 운용)"),
+         ("신호", "잔고 일수 점수(공매도 잔고 ÷ 60일 평균 거래량, 낮을수록 +) + 0.5 × 무형자산 몫 점수(R&D · 판관비로 쌓은 자본 대비 시가총액, 쌀수록 +)"),
+         ("비중", "지수 비중을 섹터 안에서만 기울임(섹터 중립). 능동 비중 약 10%"),
+         ("매매", "월말 판단, 다음 거래일 종가 체결, 0.1%p 미만 변화는 매매하지 않음"),
+     ],
+     "papers": [
+         ("Hong, Li, Ni, Scheinkman, Yan (2015)", "NBER", "공매도 잔고를 거래량으로 나눈 잔고 일수가 공매도 비율보다 미래 수익을 더 잘 예측한다", "잔고 일수 정의"),
+         ("Boehmer, Jones, Zhang (2008)", "Journal of Finance", "공매도자는 정보가 있는 투자자, 공매도가 몰린 종목은 뒤에 진다", "낮은 잔고 일수 쪽에 더 담는 근거"),
+         ("Rapach, Ringgenberg, Zhou (2016)", "Journal of Financial Economics", "시장 전체 공매도는 강력한 하락 예측 신호", "하락장에서 잔고 일수 신호가 약해지는 이유"),
+         ("Eisfeldt, Kim, Papanikolaou (2022)", "Review of Financial Studies", "무형자산을 장부에 넣으면 가치 요인이 다시 작동한다", "헤지 다리(무형자산 몫)"),
+     ],
+     "weak": [
+         "확인 검정의 부트스트랩은 통과했지만 결합 비율 0.5는 사전에 정한 값 하나뿐이다. 다른 비율은 보지 않았다.",
+         "잔고 일수만으로는 하락장에서 약하다(나스닥 100 하락장 월 −1.92%p). 무형자산 다리가 이걸 −0.90%p 로 줄이지만 없애지는 못한다.",
+         "FINRA 공매도 잔고가 2 ~ 3주 늦게 공개된다. 월말 판단에는 그 앞 기준일 값을 쓴다.",
+     ]},
+]
+
+CSS = """<style>
+  .gd{border:1px solid var(--line);background:var(--panel);margin:0 0 22px}
+  .gd>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}
+  .gd>summary::-webkit-details-marker{display:none}
+  .gd>summary:after{content:'펼치기 ▾';float:right;font-weight:400;font-size:.8rem;color:var(--muted)}
+  .gd[open]>summary:after{content:'접기 ▴'}
+  .gd .gb{padding:0 16px 14px}
+  .gd h3{font-size:.86rem;margin:14px 0 6px;color:var(--ink)}
+  .gd table{border-collapse:collapse;width:100%;font-size:.86rem}
+  .gd td,.gd th{border-top:1px solid var(--line-soft);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.6}
+  .gd th{color:var(--muted);font-weight:600;font-size:.78rem;white-space:nowrap}
+  .gd td.k{white-space:nowrap;font-weight:600;width:6.5em}
+  .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
+  .gd .one{font-size:.92rem;margin:0 0 4px}
+</style>"""
+
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+
+def guide_html(g, open_=True):
+    r = "".join('<tr><td class="k">%s</td><td>%s</td></tr>' % (esc(a), esc(b)) for a, b in g["rules"])
+    p = "".join('<tr><td>%s<br><span style="color:var(--muted);font-size:.78rem">%s</span></td><td>%s</td><td>%s</td></tr>'
+                % (esc(a), esc(j), esc(f), esc(u)) for a, j, f, u in g["papers"])
+    w = "".join("<li>%s</li>" % esc(x) for x in g["weak"])
+    return ('<details class="gd"%s><summary>전략 설명서 — 규칙 · 근거 논문 · 약점</summary><div class="gb">'
+            '<p class="one">%s</p>'
+            '<h3>규칙</h3><table>%s</table>'
+            '<h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr>%s</table>'
+            '<h3>약점, 언제 지나</h3><ul>%s</ul></div></details>') % (" open" if open_ else "", esc(g["one"]), r, p, w)
+
+
+def inject(g):
+    p = os.path.join(ROOT, g["file"])
+    s = io.open(p, encoding="utf-8").read()
+    block = B + "\n" + CSS + "\n" + guide_html(g) + "\n" + E
+    if B in s:
+        s = re.sub(re.escape(B) + ".*?" + re.escape(E), lambda m: block, s, flags=re.S)
+    else:  # 첫 설치 — 첫 <section 앞에
+        i = s.index("<section", s.index('id="main"'))
+        s = s[:i] + block + "\n\n  " + s[i:]
+    io.open(p, "w", encoding="utf-8", newline="\n").write(s)
+
+
+HUB_MAIN = """
+<main class="wrap wide" id="main">
+  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 전략 추적</nav>
+  <h1>완성 전략</h1>
+  <p class="lede">사전에 정한 확인 검정을 통과하고 <b>표본 밖 추적</b>을 시작한 전략만 여기에 둡니다. 세 전략 모두 지수를 그대로 들고 가면서 일부만 기울이는 구조라
+    초과수익은 연 1%p 안팎으로 작지만, 추적오차도 작아 정보비율이 1을 넘습니다. 아직 후보인 전략은 연구실 메뉴의 <a href="strat.html">후보 전략 일간 추적</a>에 있습니다.</p>
+  <div class="cards" id="cards"><p>불러오는 중…</p></div>
+  <h2 class="lbl">전략 설명서</h2>
+  @@GUIDES@@
+  <p class="foot">백테스트 = 시점정합 구성 종목, 월말 판단 다음 거래일 체결, 비용 차감. 표본 밖 = 체결일 이후 실제 판단으로 쌓은 기록. 운용 참고용이며 투자 권유가 아닙니다.</p>
+</main>
+<script>
+(function(){
+  function $(i){ return document.getElementById(i); }
+  function f(v,d){ return v==null?'—':(v>0?'+':'')+Number(v).toFixed(d==null?2:d); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+  function live(m){ var a=(m||[]).filter(function(x){return x.src==='live';}); if(!a.length) return null;
+    var c=1,b=1; a.forEach(function(x){ c*=1+x.fund/100; b*=1+x.bench/100; }); return {n:a.length, ex:(c-b)*100, from:a[0].m}; }
+  function card(o){
+    return '<a class="card" href="'+o.file+'"><div class="ct"><span class="u">'+esc(o.univ)+'</span>'+(o.fund?'<span class="u">'+o.fund+'</span>':'')+'</div>'+
+      '<h3>'+esc(o.name)+'</h3><p class="st"><b>이번 달</b> '+o.state+'</p>'+
+      '<div class="nums"><div><span>표본 밖 누적 초과</span><b>'+o.live+'</b></div><div><span>10년 연 초과</span><b>'+o.ex+'</b></div><div><span>10년 IR</span><b>'+o.ir+'</b></div></div>'+
+      '<p class="go">일간 추적 보기 →</p></a>';
+  }
+  Promise.all(['sgc_track','sbc_track','strat_track','dtck_bt'].map(function(n){
+    return fetch('data/'+n+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); }))
+  .then(function(D){
+    var sg=D[0],sb=D[1],st=D[2],bt=D[3],out=[];
+    if(sg){ var sh=sg.shares||{}, l=live(sg.monthly), y=(sg.bt_sum||{}).y10||{};
+      var e=Math.round((sh.E||0)*100), v=Math.round((sh.V||0)*100);
+      out.push(card({file:'sgc.html',univ:'S&P 500',fund:'2A81',name:'S&P 500 성장 전환',
+        state:'기대성장 '+e+'% · 가치주 '+v+'% ('+esc(sg.exec_date||'')+' 체결)',
+        live:l?f(l.ex)+'%p <small>'+l.n+'개월</small>':'시작 전', ex:f(y.ex)+'%p', ir:y.ir==null?'—':y.ir.toFixed(2)})); }
+    if(sb){ var l2=live(sb.monthly), y2=(sb.bt_sum||{}).y10||{}, kd={0:'기울임 끔(시총 상위 50)',1:'약하게(k 1)',2:'평소(k 2)'};
+      out.push(card({file:'sbc.html',univ:'나스닥 100',fund:'2Z30',name:'나스닥 100 주식 보상 기울임',
+        state:(kd[sb.k]||('k '+sb.k))+' · '+(sb.n_hold||'—')+'종목 ('+esc(sb.exec_date||'')+' 체결)',
+        live:l2?f(l2.ex)+'%p <small>'+l2.n+'개월</small>':'시작 전', ex:f(y2.ex)+'%p', ir:y2.ir==null?'—':y2.ir.toFixed(2)})); }
+    if(st&&bt){ ['NDX','SPX'].forEach(function(u){
+      var s=(st.strats||[]).filter(function(x){return x.id===u.toLowerCase()+'_dtck';})[0], b=(bt.idx||{})[u]||{};
+      var ser=(s&&s.series)||[], last=ser.length?ser[ser.length-1]:null, lv=null;
+      if(last){ lv=Array.isArray(last)?last[last.length-1]:(last.ex!=null?last.ex:null); }
+      out.push(card({file:'dtck.html',univ:u==='NDX'?'나스닥 100':'S&P 500',fund:'',name:'잔고 일수 + 무형자산 헤지',
+        state:'섹터 중립 기울임 · 능동 '+(s&&s.active_share!=null?(s.active_share*100).toFixed(1)+'%':'—')+(st.exec_date?' ('+esc(st.exec_date)+' 체결)':''),
+        live:lv==null?'시작 전':f(lv)+'%p', ex:f(b.ex)+'%p <small>'+(b.window?b.window[0].slice(0,4)+'~':'')+'</small>', ir:b.ir==null?'—':b.ir.toFixed(2)})); }); }
+    $('cards').innerHTML=out.join('')||'<p>자료를 불러오지 못했습니다.</p>';
+  });
+})();
+</script>
+"""
+
+HUB_CSS = """<style>
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:8px 0 28px}
+  .card{display:block;border:1px solid var(--line);background:var(--panel);padding:14px 16px;color:inherit;text-decoration:none}
+  .card:hover{border-color:var(--accent)}
+  .card .ct{display:flex;gap:6px}
+  .card .u{font-size:.72rem;color:var(--muted);border:1px solid var(--line);padding:1px 6px}
+  .card h3{font-size:1.05rem;margin:8px 0 6px}
+  .card .st{font-size:.84rem;color:var(--ink-2);margin:0 0 10px;min-height:2.6em}
+  .card .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--line-soft);padding-top:10px}
+  .card .nums span{display:block;font-size:.7rem;color:var(--muted)}
+  .card .nums b{font-family:var(--mono);font-size:1.02rem}
+  .card .nums small{font-size:.68rem;color:var(--muted);font-weight:400}
+  .card .go{font-size:.8rem;color:var(--accent);margin:10px 0 0}
+  .foot{color:var(--muted);font-size:.8rem;margin-top:14px;line-height:1.7}
+</style>"""
+
+
+def hub():
+    src = io.open(os.path.join(ROOT, "short.html"), encoding="utf-8").read()
+    s = src.replace("short.html", "strategies.html")
+    s = re.sub(r"<title>[^<]*</title>", "<title>여두 · 완성 전략</title>", s, count=1)
+    s = re.sub(r'(<meta name="description" content=")[^"]*', r"\1완성 전략 3개의 이번 달 판단, 규칙, 근거 논문, 표본 밖 추적과 약점", s, count=1)
+    s = re.sub(r'(<meta property="og:title" content=")[^"]*', r"\1여두 · 완성 전략", s, count=1)
+    s = re.sub(r'(<meta property="og:description" content=")[^"]*', r"\1완성 전략 3개의 이번 달 판단, 규칙, 근거 논문, 표본 밖 추적과 약점", s, count=1)
+    s = re.sub(r'(<meta name="twitter:title" content=")[^"]*', r"\1여두 · 완성 전략", s, count=1)
+    s = re.sub(r'(<meta name="twitter:description" content=")[^"]*', r"\1완성 전략 3개의 이번 달 판단, 규칙, 근거 논문, 표본 밖 추적과 약점", s, count=1)
+    # 페이지 전용 마지막 <style> 를 허브 것으로
+    i = s.rindex("<style>", 0, s.index("</head>")); j = s.index("</style>", i) + len("</style>")
+    s = s[:i] + HUB_CSS + "\n" + CSS + s[j:]
+    i = s.index("<main"); j = s.index("</body>")
+    guides = "\n  ".join('<h3 style="margin:18px 0 6px">%s</h3>' % esc(g["name"]) + guide_html(g, open_=False) for g in GUIDES)
+    s = s[:i] + HUB_MAIN.replace("@@GUIDES@@", guides).strip() + "\n\n" + s[j:]
+    io.open(os.path.join(ROOT, "strategies.html"), "w", encoding="utf-8", newline="\n").write(s)
+
+
+if __name__ == "__main__":
+    for g in GUIDES:
+        inject(g)
+    hub()
+    print("strategies.html + 설명서 3곳 갱신")
