@@ -29,7 +29,7 @@ def one(X, ETF, pdates, A):
     prior = [d for d in pdates if d < hm and d in Q]
     if not prior: return None
     d0 = prior[-1]; days = [d0] + [d for d in pdates if d[:7] == hm and d in Q]
-    w = bk["w"]; px, miss = {}, []
+    sw = sum(bk["w"].values()) or 1.0; w = {t: v / sw for t, v in bk["w"].items()}; px, miss = {}, []   # 반올림 합 ≠ 1 보정
     for t in w:
         if t == "IDX": continue
         s = sdpx(t)
