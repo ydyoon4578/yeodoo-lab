@@ -1,6 +1,6 @@
 {
  "note": "메뉴 정본(build/nav_items.json)에서 생성. 직접 고치지 말 것.",
- "generated_from": "0b9b10e537ad8e22",
+ "generated_from": "d8d5b3609d982182",
  "categories": [
   {
    "name": "시장",
@@ -128,7 +128,7 @@
    ]
   },
   {
-   "name": "전략 추적",
+   "name": "전략",
    "slug": "track",
    "short": "추적",
    "tools": [

@@ -32,7 +32,7 @@ PAGES = [
 ]
 
 MAIN = r"""<main class="wrap wide" id="main">
-  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · <a href="strategies.html">전략 추적</a> · @@TITLE@@</nav>
+  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · <a href="strategies.html">전략</a> · @@TITLE@@</nav>
   <h1>@@TITLE@@</h1>
   <p class="lede">@@LEDE@@</p>
   <div class="pbtn" id="utab"@@TABHIDE@@></div>

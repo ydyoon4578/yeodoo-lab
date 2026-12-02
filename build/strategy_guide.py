@@ -197,7 +197,7 @@ def inject(g, gs=None):
 
 HUB_MAIN = """
 <main class="wrap wide" id="main">
-  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 전략 추적</nav>
+  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 전략</nav>
   <h1>완성 전략</h1>
   <p class="lede">사전에 정한 확인 검정을 통과하고 <b>표본 밖 추적</b>을 시작한 전략만 여기에 둡니다. 성과는 모두 <b>전략 100% 기준</b>입니다. 성장 전환과 주식 보상 전략은 선별 종목만 들고 간 값이고(펀드는 이를 NAV 10% 로 담음),
     잔고 일수 + 무형자산과 R&amp;D 자본은 지수 전체를 섹터 안에서 기울인 포트폴리오 그 자체입니다. 아직 후보인 전략은 연구실 메뉴의 <a href="strat.html">후보 전략 일간 추적</a>에 있습니다.</p>
