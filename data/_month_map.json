@@ -79,7 +79,7 @@
   "top5_carry_pct": 12.333333333333334,
   "random_pct": 5.780622969615899,
   "rank_rho_median": -0.018700110692869518,
-  "rank_rho_mean": -0.004048868585503854
+  "rank_rho_mean": -0.0041615611925419635
  },
  "kinds": [
   {
@@ -3679,7 +3679,7 @@
     {
      "sid": "a-credit-gate",
      "name": "신용 레짐 게이트 (HYG/LQD 프록시)",
-     "ex": -2.71
+     "ex": -2.7
     },
     {
      "sid": "t-x-echo",
