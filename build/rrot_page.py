@@ -16,3 +16,4 @@ body = io.open(os.path.join(ROOT, "build", "rrot_body.html"), encoding="utf-8").
 io.open(os.path.join(ROOT, "rrot.html"), "w", encoding="utf-8", newline="\n").write(head + "\n" + body)
 import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "build", "sync_nav.py")], check=True, capture_output=True)   # 머리를 sbc.html 에서 가져오므로 메뉴 정본으로 다시 맞춤
 print("rrot.html ok")
+import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "build", "pdf_kit.py")], check=True, capture_output=True)   # PDF 버튼(머리 구간)

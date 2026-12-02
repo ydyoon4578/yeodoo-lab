@@ -1,0 +1,82 @@
+# -*- coding: utf-8 -*-
+"""추적 전략 페이지에 'PDF 로 저장' 버튼 + 인쇄용 CSS 를 넣는다(<head> 의 <!-- PDF:BEGIN --> ~ <!-- PDF:END -->).
+
+<head> 에 두는 이유: tilt_pages.py 는 <main> ~ </body> 를, rrot_page.py 는 <main> 이하를 갈아 끼우므로
+본문에 넣으면 다음 재생성 때 사라진다. 머리는 sgc.html / sbc.html 에서 그대로 복사되어 살아남는다.
+strategy_guide.py 와 rrot_page.py 가 끝에 이 스크립트를 부른다. 멱등.
+
+버튼을 누르면: 접힌 설명서를 다 펴고, 라이트 테마로 바꾸고, 파일 이름을 '여두_전략명_탭_날짜' 로 정한 뒤 인쇄 창을 연다
+(인쇄 창에서 대상 = 'PDF 로 저장'). 끝나면 원래대로 되돌린다.
+"""
+import io, os, re, sys
+try: sys.stdout.reconfigure(encoding="utf-8")
+except Exception: pass
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FILES = ["sgc.html", "sbc.html", "dtck.html", "rd.html", "rrot.html", "strategies.html"]
+B, E = "<!-- PDF:BEGIN -->", "<!-- PDF:END -->"
+
+BLOCK = r"""<style>
+  .pdfbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 12px;border:1px solid var(--line,#ccd);
+    border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
+  .pdfbtn:hover{border-color:currentColor}
+  @media print{
+    @page{size:A4;margin:12mm 10mm}
+    html,body{background:#fff!important;color:#111!important}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .topnav,.skiplink,.pdfbtn,.themebtn,.navtoggle,#monbtn,button.more{display:none!important}
+    .wrap,main{max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
+    section,table,tr,.card,.kpi,.tile,canvas,svg,figure{break-inside:avoid;page-break-inside:avoid}
+    h1,h2,h3{break-after:avoid;page-break-after:avoid}
+    .tblwrap{overflow:visible!important;max-height:none!important}
+    a{color:inherit!important;text-decoration:none!important}
+    canvas{max-width:100%!important;height:auto!important}
+  }
+</style>
+<script>
+(function(){
+  function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
+  ready(function(){
+    var main=document.getElementById('main')||document.body, h=main.querySelector('h1');
+    var b=document.createElement('button'); b.type='button'; b.className='pdfbtn'; b.textContent='⤓ PDF 로 저장';
+    b.title='인쇄 창에서 대상을 \'PDF 로 저장\' 으로 고르세요';
+    if(h&&h.parentNode) h.parentNode.insertBefore(b,h.nextSibling); else main.insertBefore(b,main.firstChild);
+    var saved=null;
+    function before(){
+      var de=document.documentElement, t=document.title, opened=[];
+      document.querySelectorAll('details:not([open])').forEach(function(d){ d.setAttribute('open',''); opened.push(d); });
+      var tab=document.querySelector('button[data-u].on, [role=tab][aria-selected=true], .tab.on, .tabs .on'), nm=(h?h.textContent:t).trim();
+      var d=new Date(), ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+      saved={theme:de.getAttribute('data-theme'), title:t, opened:opened};
+      de.setAttribute('data-theme','light');
+      document.title=('여두_'+nm+(tab?'_'+tab.textContent.trim():'')+'_'+ds).replace(/[\\\/:*?"<>|\s]+/g,'_');
+      window.dispatchEvent(new Event('resize'));
+    }
+    function after(){
+      if(!saved) return; var de=document.documentElement;
+      if(saved.theme==null) de.removeAttribute('data-theme'); else de.setAttribute('data-theme',saved.theme);
+      document.title=saved.title; saved.opened.forEach(function(d){ d.removeAttribute('open'); }); saved=null;
+      window.dispatchEvent(new Event('resize'));
+    }
+    window.addEventListener('afterprint',after);
+    b.addEventListener('click',function(){ before(); setTimeout(function(){ window.print(); setTimeout(after,500); },300); });
+  });
+})();
+</script>"""
+
+
+def apply(fn):
+    p = os.path.join(ROOT, fn)
+    if not os.path.exists(p): return False
+    s = io.open(p, encoding="utf-8").read()
+    blk = B + "\n" + BLOCK + "\n" + E
+    if B in s:
+        n = re.sub(re.escape(B) + ".*?" + re.escape(E), lambda m: blk, s, flags=re.S)
+    else:
+        i = s.index("</head>"); n = s[:i] + blk + "\n" + s[i:]
+    if n != s: io.open(p, "w", encoding="utf-8", newline="\n").write(n)
+    return n != s
+
+
+if __name__ == "__main__":
+    ch = [f for f in FILES if apply(f)]
+    print("PDF 버튼: %d곳 갱신%s" % (len(ch), (" (" + ", ".join(ch) + ")") if ch else ""))

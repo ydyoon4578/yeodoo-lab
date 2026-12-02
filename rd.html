@@ -373,6 +373,55 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   @media(prefers-reduced-motion:reduce){.navcat .cv{transition:none}}
 </style>
 <!-- NAVCSS:END -->
+<!-- PDF:BEGIN -->
+<style>
+  .pdfbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 12px;border:1px solid var(--line,#ccd);
+    border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
+  .pdfbtn:hover{border-color:currentColor}
+  @media print{
+    @page{size:A4;margin:12mm 10mm}
+    html,body{background:#fff!important;color:#111!important}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .topnav,.skiplink,.pdfbtn,.themebtn,.navtoggle,#monbtn,button.more{display:none!important}
+    .wrap,main{max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
+    section,table,tr,.card,.kpi,.tile,canvas,svg,figure{break-inside:avoid;page-break-inside:avoid}
+    h1,h2,h3{break-after:avoid;page-break-after:avoid}
+    .tblwrap{overflow:visible!important;max-height:none!important}
+    a{color:inherit!important;text-decoration:none!important}
+    canvas{max-width:100%!important;height:auto!important}
+  }
+</style>
+<script>
+(function(){
+  function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
+  ready(function(){
+    var main=document.getElementById('main')||document.body, h=main.querySelector('h1');
+    var b=document.createElement('button'); b.type='button'; b.className='pdfbtn'; b.textContent='⤓ PDF 로 저장';
+    b.title='인쇄 창에서 대상을 \'PDF 로 저장\' 으로 고르세요';
+    if(h&&h.parentNode) h.parentNode.insertBefore(b,h.nextSibling); else main.insertBefore(b,main.firstChild);
+    var saved=null;
+    function before(){
+      var de=document.documentElement, t=document.title, opened=[];
+      document.querySelectorAll('details:not([open])').forEach(function(d){ d.setAttribute('open',''); opened.push(d); });
+      var tab=document.querySelector('button[data-u].on, [role=tab][aria-selected=true], .tab.on, .tabs .on'), nm=(h?h.textContent:t).trim();
+      var d=new Date(), ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+      saved={theme:de.getAttribute('data-theme'), title:t, opened:opened};
+      de.setAttribute('data-theme','light');
+      document.title=('여두_'+nm+(tab?'_'+tab.textContent.trim():'')+'_'+ds).replace(/[\\\/:*?"<>|\s]+/g,'_');
+      window.dispatchEvent(new Event('resize'));
+    }
+    function after(){
+      if(!saved) return; var de=document.documentElement;
+      if(saved.theme==null) de.removeAttribute('data-theme'); else de.setAttribute('data-theme',saved.theme);
+      document.title=saved.title; saved.opened.forEach(function(d){ d.removeAttribute('open'); }); saved=null;
+      window.dispatchEvent(new Event('resize'));
+    }
+    window.addEventListener('afterprint',after);
+    b.addEventListener('click',function(){ before(); setTimeout(function(){ window.print(); setTimeout(after,500); },300); });
+  });
+})();
+</script>
+<!-- PDF:END -->
 </head>
 <body data-tool="rd.html">
 <!-- NAV:BEGIN -->
