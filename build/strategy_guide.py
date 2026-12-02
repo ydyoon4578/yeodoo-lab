@@ -144,6 +144,26 @@ GUIDES = [
          "S&P 500 에서만 통과했다. 나스닥 100 은 대부분 R&D 기업이라 차이가 안 난다.",
          "능동 비중 10% 짜리 기울임이라 초과수익이 연 1%p 안팎으로 작다.",
      ]},
+    {"id": "rrot", "file": "rrot.html", "univ": "S&P 500 · 나스닥 100", "fund": "", "noinject": True,
+     "name": "실질금리 가치/성장 전환",
+     "one": "10년 실질금리가 3개월 동안 크게 오르면 가치 30종목, 크게 내리면 성장 30종목, 그 사이면 반씩 들고 갑니다. 금리가 오르면 먼 미래 현금흐름에 기대는 성장주가 더 깎인다는 듀레이션 기전에 기댑니다. 후보 전략(2026-11 보유부터 표본 밖 추적).",
+     "rules": [
+         ("1. 유니버스", "판단 월말 지수 구성 종목(S&P 500 판, 나스닥 100 판 따로). 한 회사의 두 번째 종류주(GOOG, FOX, NWS)는 뺌"),
+         ("2. 점수", "가치 = 장부가, 이익, 매출 ÷ 주가 / 성장 = 3년 매출 성장, 3년 주당이익 변화 ÷ 주가, 12개월 모멘텀(최근 1개월 제외). 각각 상하위 10% 자르고 표준화해 평균(S&P U.S. Style 산식). 판단 월말 S&P 팩터 값"),
+         ("3. 바구니", "점수 상위 30종목씩, 시가총액 가중, 한 종목 20% 상한"),
+         ("4. 국면", "DFII10 판단 월말 − 3개월 전 월말 ≥ +0.20%p → 가치 100%, ≤ −0.20%p → 성장 100%, 그 사이 → 반반"),
+         ("5. 매매", "월말 판단, 다음 달 보유. 비용 편도 10bp"),
+     ],
+     "papers": [
+         ("Lettau, Wachter (2007)", "Journal of Finance", "성장주 = 긴 듀레이션 자산이라 할인율 충격에 더 크게 움직인다는 설명으로 가치 프리미엄을 모형화", "금리가 오르면 가치, 내리면 성장의 기전"),
+         ("Dechow, Sloan, Soliman (2004)", "Review of Accounting Studies", "재무제표로 잰 주식 듀레이션이 길수록 할인율에 민감", "성장 바구니 = 긴 듀레이션"),
+     ],
+     "weak": [
+         "문턱 ±0.20%p 는 랩 확인 검정에서 정한 값이고 바구니 크기, 비중 방식은 변형 8개 중 고른 조합이다.",
+         "신호를 한 달 늦추면 S&P 500 IR 1.01 → 0.48. 타이밍에 민감하다.",
+         "성장 국면 이득의 상당 부분이 NVDA 한 종목이다(20% 상한 뒤에도).",
+         "나스닥 100 판은 IR 0.45 로 약하다.",
+     ]},
 ]
 
 CSS = """<style>
@@ -200,7 +220,7 @@ HUB_MAIN = """
   <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 전략</nav>
   <h1>완성 전략</h1>
   <p class="lede">사전에 정한 확인 검정을 통과하고 <b>표본 밖 추적</b>을 시작한 전략만 여기에 둡니다. 성과는 모두 <b>전략 100% 기준</b>입니다. 성장 전환과 주식 보상 전략은 선별 종목만 들고 간 값이고(펀드는 이를 NAV 10% 로 담음),
-    잔고 일수 + 무형자산과 R&amp;D 자본은 지수 전체를 섹터 안에서 기울인 포트폴리오 그 자체입니다. 아직 후보인 전략은 연구실 메뉴의 <a href="strat.html">후보 전략</a>에 있습니다.</p>
+    잔고 일수 + 무형자산과 R&amp;D 자본은 지수 전체를 섹터 안에서 기울인 포트폴리오 그 자체입니다. 실질금리 가치/성장 전환은 후보 단계로, 30종목 바구니 그 자체입니다. 아직 후보인 전략은 연구실 메뉴의 <a href="strat.html">후보 전략</a>에 있습니다.</p>
   <div class="cards" id="cards"><p>불러오는 중…</p></div>
   <h2 class="lbl">전략 설명서</h2>
   @@GUIDES@@
@@ -219,7 +239,7 @@ HUB_MAIN = """
       '<div class="nums"><div><span>표본 밖 누적 초과</span><b>'+o.live+'</b></div><div><span>10년 연 초과</span><b>'+o.ex+'</b></div><div><span>10년 IR</span><b>'+o.ir+'</b></div></div>'+
       '<p class="go">전략 보기 →</p></a>';
   }
-  Promise.all(['sgc_track','sbc_track','strat_track','tilt_bt'].map(function(n){
+  Promise.all(['sgc_track','sbc_track','strat_track','tilt_bt','rrot'].map(function(n){
     return fetch('data/'+n+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); }))
   .then(function(D){
     var sg=D[0],sb=D[1],st=D[2],bt=D[3],out=[];
@@ -246,6 +266,15 @@ HUB_MAIN = """
         ex:o.ex==null?'—':f(o.ex)+'%p'+(o.n<120?' <small>'+o.from.slice(0,4)+'~</small>':''), ir:o.ir==null?'—':o.ir.toFixed(2)})); }
     if(st&&bt){ tcard('ndx_dtck','dtck.html','나스닥 100','잔고 일수 + 무형자산 헤지'); tcard('spx_dtck','dtck.html','S&P 500','잔고 일수 + 무형자산 헤지');
       tcard('spx_rd','rd.html','S&P 500','R&D 자본 기울임'); }
+    var rr=D[4], TXR={'가치':'가치 30종목','성장':'성장 30종목','가치+성장':'가치 · 성장 반반'};
+    if(rr) [['SPX','S&P 500','spx'],['NDX','나스닥 100','ndx']].forEach(function(a){ var X=rr[a[0]]; if(!X) return;
+      var R=X.rows.slice(-120), n=R.length, F=1,B=1,ex=[]; R.forEach(function(r){F*=1+r.fund/100;B*=1+r.bench/100;ex.push((r.fund-r.bench)/100);});
+      var mu=ex.reduce(function(x,c){return x+c;},0)/n, sd=Math.sqrt(ex.reduce(function(x,c){return x+(c-mu)*(c-mu);},0)/(n-1));
+      var L=X.rows.filter(function(r){return r.src==='추적';}), lc=1,lb=1; L.forEach(function(r){lc*=1+r.fund/100;lb*=1+r.bench/100;}); var d=X.decision||{};
+      out.push(card({file:'rrot.html#u='+a[2],univ:a[1],fund:'후보',name:'실질금리 가치/성장 전환',
+        state:(TXR[d.pick]||'—')+' · 실질금리 3개월 '+f(d.d3)+'%p ('+esc(d.hold_month||'')+' 보유)',
+        live:L.length?f((lc-lb)*100)+'%p <small>'+L.length+'개월</small>':'시작 전',
+        ex:f((Math.pow(F,12/n)-Math.pow(B,12/n))*100)+'%p', ir:sd?(mu/sd*Math.sqrt(12)).toFixed(2):'—'})); });
     $('cards').innerHTML=out.join('')||'<p>자료를 불러오지 못했습니다.</p>';
   });
 })();
@@ -289,7 +318,8 @@ def hub():
 
 if __name__ == "__main__":
     byf = {}
-    for g in GUIDES: byf.setdefault(g["file"], []).append(g)
+    for g in GUIDES:
+        if not g.get("noinject"): byf.setdefault(g["file"], []).append(g)   # rrot.html 은 페이지 안에 자기 설명서가 있음
     for f, gs in byf.items(): inject(gs[0], gs)
     hub()
     import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "build", "sync_nav.py")], check=True, capture_output=True)   # 허브는 short.html 셸을 복사하므로 메뉴를 정본으로 다시 맞춘다
