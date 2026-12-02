@@ -4,6 +4,7 @@
   .tblwrap{overflow-x:auto} .up{color:var(--deploy)} .dn{color:var(--hot)}
   .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
   .two h3{font-size:13px;margin:0 0 6px} .two .act h3{color:var(--accent)}
+  @media print{ #hold{gap:10px} #hold table{font-size:8.5px;line-height:1.2} #hold td,#hold th{padding:1.5px 4px!important} #hold .mu{font-size:8px} }
   .pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:2px;border:1px solid var(--line);color:var(--ink-2)}
   .pill.v{color:var(--champ);border-color:var(--champ)} .pill.g{color:var(--rp);border-color:var(--rp)}
   .gd{border:1px solid var(--line);background:var(--panel);margin:22px 0}
@@ -27,19 +28,16 @@
 
   <section aria-labelledby="b-h">
     <h2 class="lbl" id="b-h">최근 10년 성과 <span class="sub" id="b-sub"></span></h2>
-    <p class="lblnote">월말 판단, 다음 달 보유, 매매 비용 0(미반영). 회전율 = 매달 Σ|목표 비중 − 지난 보유 비중| ÷ 2(편도), 지수 보유 달은 지수 구성 비중 기준, 연 = 월평균 × 12(첫 달 제외). 비교 기준 <span class="ixn"></span> 구성 종목 시가총액 가중(배당 포함). 시점정합 백테스트입니다.</p>
     <div class="tblwrap"><table class="gt" id="bt"></table></div>
   </section>
 
   <section aria-labelledby="q-h">
     <h2 class="lbl" id="q-h">기간별 성과 <span class="sub" id="q-sub"></span></h2>
-    <p class="lblnote">마지막 기록 달 기준으로 거슬러 올라간 누적 수익입니다. 1년 넘는 기간은 연율도 함께 봅니다.</p>
     <div class="tblwrap"><table class="gt" id="per"></table></div>
   </section>
 
   <section aria-labelledby="p-h">
     <h2 class="lbl" id="p-h">누적 성과</h2>
-    <p class="lblnote">실선 전략, 점선 <span class="ixn"></span>. 배경색은 그달 보유(파랑 가치, 보라 성장, 없음 지수).</p>
     <div class="chartbox" id="pchart"></div>
   </section>
 
@@ -75,7 +73,6 @@
 
   <section aria-labelledby="h-h">
     <h2 class="lbl" id="h-h">이번 달 바구니 <span class="sub" id="h-sub"></span></h2>
-    <p class="lblnote">순서 = 점수 순위(1 = 가장 가치, 가장 성장). 비중 = 바구니 안 비중. 강조된 쪽이 그달 보유 바구니이고, 지수 국면이면 둘 다 참고용입니다.</p>
     <div class="two" id="hold"></div>
   </section>
 
