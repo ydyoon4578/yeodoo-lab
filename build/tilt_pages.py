@@ -39,25 +39,9 @@ MAIN = r"""<main class="wrap wide" id="main">
   <div class="note" id="hd">불러오는 중…</div>
   <div class="tally" id="kpi"></div>
 
-  <!-- GUIDE:BEGIN -->
-  <!-- GUIDE:END -->
-
-  <section aria-labelledby="m-h">
-    <h2 class="lbl" id="m-h">이번 달 기울임 <span class="sub" id="m-sub"></span></h2>
-    <p class="lblnote">지수 대비 비중 차이가 큰 종목입니다. + 는 지수보다 더 담은 것, − 는 덜 담은 것. 기여 = 비중 차이 × 체결 이후 수익(%p).</p>
-    <div class="tblwrap"><table class="gt" id="hold"></table></div>
-    <button class="more" id="morebtn" hidden>전체 보기</button>
-  </section>
-
-  <section aria-labelledby="c-h">
-    <h2 class="lbl" id="c-h">체결일 이후 성과 <span class="sub" id="c-sub"></span></h2>
-    <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 지수(ETF 수정 종가 대용), 아래 막대는 날마다 누적 초과(%p).</p>
-    <div class="chartbox" id="chart"></div>
-  </section>
-
   <section aria-labelledby="b-h">
     <h2 class="lbl" id="b-h">최근 10년 성과 <span class="sub" id="b-sub"></span></h2>
-    <p class="lblnote">아래 월별 기록으로 계산합니다(시점정합 지수 구성 · 월말 판단 · 다음 거래일 체결 · 비용 편도 10bp). 전략 수익 = 지수 TR + 월 초과. 표본 밖 달은 실제 판단 기록으로 덮습니다.</p>
+    <p class="lblnote">월말 판단 다음 거래일 체결, 비용 편도 10bp. 비교 기준 지수 TR.</p>
     <div class="tblwrap"><table class="gt" id="bt"></table></div>
   </section>
 
@@ -69,16 +53,31 @@ MAIN = r"""<main class="wrap wide" id="main">
     <div class="tblwrap" style="margin-top:10px"><table class="gt" id="ptbl"></table></div>
   </section>
 
+  <!-- GUIDE:BEGIN -->
+  <!-- GUIDE:END -->
+
+  <section aria-labelledby="m-h">
+    <h2 class="lbl" id="m-h">지수 대비 비중 <span class="sub" id="m-sub"></span></h2>
+    <p class="lblnote">지수 대비 비중 차이가 큰 종목입니다. + 는 지수보다 더 담은 것, − 는 덜 담은 것. 기여 = 비중 차이 × 체결 이후 수익(%p).</p>
+    <div class="tblwrap"><table class="gt" id="hold"></table></div>
+    <button class="more" id="morebtn" hidden>전체 보기</button>
+  </section>
+
+  <section aria-labelledby="c-h">
+    <h2 class="lbl" id="c-h">체결일 이후 성과 <span class="sub" id="c-sub"></span></h2>
+    <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 지수(ETF 수정 종가 대용), 아래 막대는 날마다 누적 초과(%p).</p>
+    <div class="chartbox" id="chart"></div>
+  </section>
+
+
   <section aria-labelledby="r-h">
     <h2 class="lbl" id="r-h">월별 기록 <span class="sub" id="r-sub"></span></h2>
     <div class="tblwrap"><table class="gt" id="mon"></table></div>
     <button class="more" id="monbtn">전체 보기</button>
   </section>
 
-  <div class="note" id="limits" style="margin-top:22px"></div>
   <footer>
     <a href="strategies.html">← 완성 전략</a> · <a href="strat.html">후보 전략 일간 추적</a>
-    <br>@@FOOT@@
   </footer>
 </main>
 
@@ -104,7 +103,7 @@ MAIN = r"""<main class="wrap wide" id="main">
     var s=strat(cur); if(!s){el('hd').innerHTML='자료 없음';return;}
     [].forEach.call(el('utab').querySelectorAll('button'),function(b){b.className=b.getAttribute('data-id')===cur?'on':'';});
     var UNm=UN[s.univ]||s.univ, ser=s.series||[], L=ser.length?ser[ser.length-1]:null;
-    el('hd').innerHTML='판단 <b>'+esc(T.decision_date)+'</b> → 체결 <b>'+esc(T.exec_date)+'</b> 종가'+(T.started&&L?' · 평가 '+esc(T.as_of)+' 종가':' · <b>체결 대기</b>(체결일 종가가 들어오면 다음 거래일부터 쌓입니다)')+' · 비교 '+esc(UNm)+' ('+esc(s.bench_proxy)+' 대용)';
+    el('hd').innerHTML='기준일 <b>'+esc(T.decision_date)+'</b> 종가로 판단, <b>'+esc(T.exec_date)+'</b> 종가에 체결'+(T.started&&L?', 성과는 '+esc(T.as_of)+' 종가까지':'')+'. 비교 '+esc(UNm)+' ('+esc(s.bench_proxy)+' 대용).';
     var ex=L?L.ex/100:null, b=L&&L.bench!=null?L.bench/100:null;
     el('kpi').innerHTML=[
       ['체결 이후 초과',L?pp(ex):'—',L?cls(ex):'',L?'전략 '+pct((b||0)+ex)+' · 지수 '+pct(b):'체결 대기'],
@@ -115,9 +114,11 @@ MAIN = r"""<main class="wrap wide" id="main">
 
     // 이번 달 기울임
     var R=s.rows||{}, big=(R.big||[]), all=false;
-    el('m-sub').textContent=T.decision_date+' 판단 · 지수 대비 차이 큰 '+big.length+'종';
+    el('m-sub').textContent='기준일 '+T.decision_date+' · 지수 대비 차이 큰 '+big.length+'종';
+    function sumrow(){var up=0,dn=0,c=0;big.forEach(function(r){if(r.a>0)up+=r.a;else dn+=r.a;c+=r.c||0;});
+      return '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">(아래 '+big.length+'종)</span></td><td class="mu">능동 비중 '+w(s.active_share,1)+'</td><td class="r">더 담음 <span class="up">+'+(up*100).toFixed(2)+'%p</span> / 덜 담음 <span class="dn">'+(dn*100).toFixed(2)+'%p</span></td><td></td><td></td><td class="r '+cls(c)+'">'+pp(c/100,3)+'</td></tr>';}
     function drawHold(){var rows=all?big:big.slice(0,10);
-      el('hold').innerHTML='<thead><tr><th>종목</th><th>섹터</th><th class="r">지수 대비 비중</th><th class="r">오늘</th><th class="r">체결 이후</th><th class="r">기여</th></tr></thead><tbody>'+
+      el('hold').innerHTML='<thead><tr><th>종목</th><th>섹터</th><th class="r">지수 대비 비중</th><th class="r">오늘</th><th class="r">체결 이후</th><th class="r">기여</th></tr></thead><tbody>'+sumrow()+
         rows.map(function(r){return '<tr><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sector)+'</td>'+
           '<td class="r '+cls(r.a)+'"><b>'+(r.a>0?'+':'')+(r.a*100).toFixed(2)+'%p</b></td><td class="r '+cls(r.ret_1d)+'">'+(r.ret_1d==null?'—':pct(r.ret_1d/100))+'</td>'+
           '<td class="r '+cls(r.ret)+'">'+(r.ret==null?'—':pct(r.ret/100))+'</td><td class="r '+cls(r.c)+'">'+(r.c==null?'—':pp(r.c/100,3))+'</td></tr>';}).join('')+'</tbody>';
@@ -203,8 +204,6 @@ MAIN = r"""<main class="wrap wide" id="main">
       el('monbtn').textContent=allM?'최근 12개월만 보기':'전체 '+ml.length+'개월 보기';}
     el('monbtn').onclick=function(){allM=!allM;drawMon();}; drawMon();
     el('r-sub').textContent='최신순';
-    el('limits').innerHTML='<b>읽는 법과 한계</b> — 체결 이후 평가는 수정 종가(배당 · 분할 조정), 거래비용 미차감, 지수는 ETF 대용. 월중에는 매매하지 않아 비중이 가격 따라 흘러갑니다. '+
-      '백테스트 월 기록은 비용 차감 후입니다.'+(s.missing&&s.missing.length?' ⚠ 가격을 못 찾은 종목: '+esc(s.missing.join(', ')):'')+' · 생성 '+esc(T.generated);
   }
 })();
 </script>
