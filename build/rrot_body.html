@@ -65,7 +65,7 @@
       <li>국면 문턱 ±0.20%p 는 랩 확인 검정에서 정한 값이고 논문 값이 아니다.</li>
       <li>신호를 한 달 더 늦게 쓰면 IR 이 크게 떨어진다(<span id="lag2"></span>). 타이밍에 민감하다.</li>
       <li>성장 바구니는 시가총액 상위 기술주, 특히 NVDA 쏠림이 크다. 상한 없이는 한 종목이 최대 67% 까지 갔다. 20% 상한 뒤에도 2024 ~ 2025 초과의 상당 부분이 NVDA 다.</li>
-      <li>이득은 금리가 크게 움직인 달(10년 중 약 60%)에서만 나온다. 나머지 달은 지수 그대로라 초과가 0 이다.</li><li>반반 대신 지수를 드는 규칙은 반반 국면 성과(S&amp;P 500 연 +2.0%p t 0.44, 나스닥 100 −4.6%p t −1.45)를 본 뒤 바꾼 것이고 논문 근거가 없다. 바꾸기 전 IR: S&amp;P 500 1.01, 나스닥 100 0.45.</li>
+      <li>이득은 금리가 크게 움직인 달(10년 중 약 60%)에서만 나온다. 나머지 달은 지수 그대로라 초과가 0 이다.</li><li>반반 대신 지수를 드는 규칙은 반반 국면 성과(S&amp;P 500 연 +2.0%p t 0.44, 나스닥 100 −4.6%p t −1.45)를 본 뒤 바꾼 것이고 논문 근거가 없다. 바꾸기 전 IR: S&amp;P 500 1.01, 나스닥 100 0.43.</li>
       <li>나스닥 100 판은 S&amp;P 500 판보다 약하고 t 2 에 못 미친다. 2018 ~ 2019 처럼 금리가 조용한 해에 진다.</li>
       <li>바구니 크기 30, 시가총액 가중, 지수 안 고르기는 변형 8개 가운데 고른 조합이라 표본 밖 추적으로 확인해야 한다.</li>
     </ul>
@@ -142,7 +142,7 @@
     el('m-sub').textContent='최근 12개월';
     el('sig').innerHTML='<thead><tr><th>보유 달</th><th>판단 월말</th><th class="r">실질금리 3개월 변화</th><th>보유</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th></tr></thead><tbody>'+sh.map(function(r){var y=+r.m.slice(0,4),mo=+r.m.slice(5)-1;if(mo===0){y--;mo=12;}var pms=y+'-'+(mo<10?'0':'')+mo;
       return '<tr'+(r.now?' class="sum"':'')+'><td>'+esc(r.m)+(r.now?' (이번 달)':'')+'</td><td>'+pms+'</td><td class="r">'+sg(r.d3)+'</td><td>'+NM[r.sig]+'</td><td class="r">'+(r.now?'—':p1(r.fund))+'</td><td class="r">'+(r.now?'—':p1(r.bench))+'</td></tr>';}).join('')+'</tbody>';
-    var hm=X.hold_month||d.hold_month, wait=X.basket_wait; el('h-sub').textContent=hm+' 보유 바구니 · 팩터와 구성 종목 '+X.factor_month+' 말 기준'+(wait?' · '+d.hold_month+' 바구니는 '+wait+' 말 S&P 팩터 적재 대기(국면 판단은 끝남)':'');
+    var hm=X.hold_month||d.hold_month, wait=X.basket_wait; el('h-sub').textContent=hm+' 보유 바구니 · 팩터와 구성 종목 '+X.factor_month+' 말 기준'+(wait?' · '+d.hold_month+' 바구니는 '+wait+' 말 S&P 팩터 적재 대기(국면 판단은 끝남'+(X.basket_cov?', 지금 구성 종목의 '+X.basket_cov+' 적재, 95% 이상이면 만듦':'')+')':'');
     el('hold').innerHTML=['가치','성장'].map(function(k){var pk=hm===d.hold_month?d.pick:((X.book||{})[hm]||{}).pick||d.pick, on=pk.indexOf(k)>=0;return '<div class="tblwrap'+(on?' act':'')+'"><h3>'+NM[k]+' 30종목 '+(on?'— '+hm+' 보유':'— '+hm+' 미보유')+'</h3><table class="gt"><thead><tr><th class="r">#</th><th>종목</th><th class="r">바구니 비중</th></tr></thead><tbody>'+
       X.hold[k].map(function(h,i){return '<tr><td class="r">'+(i+1)+'</td><td><a href="stocks.html#t='+encodeURIComponent(h.t)+'"><b>'+esc(h.t)+'</b></a></td><td class="r">'+(h.w*100).toFixed(1)+'%</td></tr>';}).join('')+'</tbody></table></div>';}).join('');
     drawMon();}
