@@ -217,7 +217,7 @@ HUB_MAIN = """
     return '<a class="card" href="'+o.file+'"><div class="ct"><span class="u">'+esc(o.univ)+'</span>'+(o.fund?'<span class="u">'+o.fund+'</span>':'')+'</div>'+
       '<h3>'+esc(o.name)+'</h3><p class="st"><b>이번 달</b> '+o.state+'</p>'+
       '<div class="nums"><div><span>표본 밖 누적 초과</span><b>'+o.live+'</b></div><div><span>10년 연 초과</span><b>'+o.ex+'</b></div><div><span>10년 IR</span><b>'+o.ir+'</b></div></div>'+
-      '<p class="go">일간 추적 보기 →</p></a>';
+      '<p class="go">전략 보기 →</p></a>';
   }
   Promise.all(['sgc_track','sbc_track','strat_track','tilt_bt'].map(function(n){
     return fetch('data/'+n+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); }))

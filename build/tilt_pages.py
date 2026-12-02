@@ -77,7 +77,7 @@ MAIN = r"""<main class="wrap wide" id="main">
   </section>
 
   <footer>
-    <a href="strategies.html">← 완성 전략</a> · <a href="strat.html">후보 전략 일간 추적</a>
+    <a href="strategies.html">← 완성 전략</a> · <a href="strat.html">후보 전략</a>
   </footer>
 </main>
 
