@@ -20,7 +20,7 @@ BLOCK = r"""<style>
     border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
   .pdfbtn:hover{border-color:currentColor}
   @media print{
-    @page{size:A4;margin:12mm 10mm}
+    @page{size:A4 landscape;margin:10mm 10mm}
     html,body{background:#fff!important;color:#111!important}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .topnav,.skiplink,.pdfbtn,.themebtn,.navtoggle,#monbtn,button.more{display:none!important}
