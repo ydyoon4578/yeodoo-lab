@@ -44,7 +44,19 @@ def one(X, ETF, pdates, A):
             if not s or not s[i0]: nav += v * b; continue
             p = s[i] if s[i] is not None else last.get(t, s[i0]); last[t] = p; nav += v * p / s[i0]
         ser.append({"d": d, "fund": round((nav - 1) * 100, 3), "bench": round((b - 1) * 100, 3)})
-    return {"month": hm, "pick": bk.get("pick"), "base": d0, "as_of": ser[-1]["d"], "series": ser, "missing": miss,
+    # 종목별: 보유 비중, 날마다 수익률(%), 이번 달 누적, 기여(%p = 비중 × 누적)
+    hold = []
+    for t, v in sorted(w.items(), key=lambda kv: -kv[1]):
+        if t == "IDX": continue
+        s = px.get(t); dr = []
+        for k in range(1, len(days)):
+            a_, b_ = pdates.index(days[k - 1]), pdates.index(days[k])
+            pa = s[a_] if s else None; pb = s[b_] if s else None
+            dr.append(round((pb / pa - 1) * 100, 2) if pa and pb else None)
+        cum = (s[pdates.index(days[-1])] / s[i0] - 1) * 100 if s and s[i0] and s[pdates.index(days[-1])] else None
+        hold.append({"t": t, "w": round(v, 5), "d": dr, "cum": round(cum, 2) if cum is not None else None, "ctb": round(v * cum, 3) if cum is not None else None})
+    bd = [round((Q[days[k]] / Q[days[k - 1]] - 1) * 100, 2) for k in range(1, len(days))]
+    return {"hold": hold, "bench_d": bd, "days": days[1:], "w_idx": w.get("IDX", 0), "month": hm, "pick": bk.get("pick"), "base": d0, "as_of": ser[-1]["d"], "series": ser, "missing": miss,
             "prov": X.get("basket_prov")}
 
 

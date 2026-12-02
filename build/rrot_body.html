@@ -30,6 +30,8 @@
     <h2 class="lbl" id="d-h">이번 달 일간 누적 성과 <span class="sub" id="d-sub"></span></h2>
     <div class="tally" id="dkpi"></div>
     <div class="chartbox" id="dchart"></div>
+    <h3 style="font-size:13px;margin:14px 0 6px">종목별 <span class="mu" style="font-weight:400">기여 = 보유 비중 × 이번 달 누적 수익, 합 ≈ 전략 수익</span></h3>
+    <div class="tblwrap"><table class="gt" id="dhold"></table></div>
   </section>
 
   <section aria-labelledby="b-h">
@@ -136,9 +138,9 @@
     var bg=R.map(function(r,i){return r.sig==='가치+성장'?'':'<rect x="'+xs(i)+'" y="8" width="'+((W-pad-10)/R.length+.5)+'" height="'+(Hh-32)+'" fill="var(--'+(r.sig==='가치'?'champ':'rp')+')" opacity=".12"/>';}).join('');
     var path=function(A){return A.map(function(v,i){return (i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1);}).join('');};
     function pp0(x){var v=(x-1)*100;return (v>=0?'+':'')+v.toFixed(0);}
-    var yt=[1,2,4,8].filter(function(v){return v<=mx;}).map(function(v){return '<line x1="'+pad+'" x2="'+(W-10)+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="var(--line-soft)"/><text x="'+(pad-6)+'" y="'+(ys(v)+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+(v===1?'0':'+'+((v-1)*100))+'%</text>';}).join('');
-    var xt=R.map(function(r,i){return r.m.slice(5)==='01'?'<text x="'+xs(i)+'" y="'+(Hh-6)+'" font-size="11" fill="var(--muted)">'+r.m.slice(0,4)+'</text>':'';}).join('');
-    el('pchart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="누적 성과">'+bg+yt+xt+'<path d="'+path(B)+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="'+path(F)+'" fill="none" stroke="var(--accent)" stroke-width="2.2"/><text x="'+(W-12)+'" y="'+(ys(lf)-6)+'" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent)">전략 '+pp0(lf)+'%</text><text x="'+(W-12)+'" y="'+(ys(lb)+16)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+esc(IX)+' '+pp0(lb)+'%</text></svg>';
+    var yt=[1,2,4,8].filter(function(v){return v<=mx;}).map(function(v){return '<line x1="'+pad+'" x2="'+(W-10)+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="var(--line-soft)"/><text x="'+(pad-6)+'" y="'+(ys(v)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+(v===1?'0':'+'+((v-1)*100))+'%</text>';}).join('');
+    var xt=R.map(function(r,i){return r.m.slice(5)==='01'?'<text x="'+xs(i)+'" y="'+(Hh-6)+'" font-size="9" fill="var(--muted)">'+r.m.slice(0,4)+'</text>':'';}).join('');
+    el('pchart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="누적 성과">'+bg+yt+xt+'<path d="'+path(B)+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="'+path(F)+'" fill="none" stroke="var(--accent)" stroke-width="2.2"/><text x="'+(W-12)+'" y="'+(ys(lf)-6)+'" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">전략 '+pp0(lf)+'%</text><text x="'+(W-12)+'" y="'+(ys(lb)+16)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IX)+' '+pp0(lb)+'%</text></svg>';
     var Y={};R.forEach(function(r){(Y[r.m.slice(0,4)]=Y[r.m.slice(0,4)]||[]).push(r);});
     el('yr').innerHTML='<thead><tr><th>해</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th></tr></thead><tbody>'+Object.keys(Y).sort().map(function(y){var a=Y[y],f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1,b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;
       return '<tr><td>'+y+(a.length<12?' <span class="mu">('+a.length+'개월)</span>':'')+'</td><td class="r">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td></tr>';}).join('')+'</tbody>';
@@ -168,12 +170,19 @@
     var W=900,Hh=260,pl=48,pr=12,pt=14,pb=26,n=S.length, all=[].concat(S.map(function(r){return r.fund;}),S.map(function(r){return r.bench;}),[0]);
     var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all); if(hi-lo<1){var c=(hi+lo)/2;lo=c-.5;hi=c+.5;} var m=(hi-lo)*.08; lo-=m; hi+=m;
     function X(i){return pl+(W-pl-pr)*i/Math.max(1,n-1);} function Y(v){return pt+(Hh-pt-pb)*(hi-v)/(hi-lo);}
-    var g='', st=(hi-lo)/4; for(var k=0;k<=4;k++){var v=lo+st*k; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line-soft)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+(v>0?'+':'')+v.toFixed(1)+'%</text>';}
+    var g='', st=(hi-lo)/4; for(var k=0;k<=4;k++){var v=lo+st*k; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line-soft)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+(v>0?'+':'')+v.toFixed(1)+'%</text>';}
     g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--muted)" stroke-width="1"/>';
-    var sp=Math.max(1,Math.ceil(n/10)); S.forEach(function(r,i){if(i%sp===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(Hh-8)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+r.d.slice(5)+'</text>';});
+    var sp=Math.max(1,Math.ceil(n/10)); S.forEach(function(r,i){if(i%sp===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(Hh-8)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+r.d.slice(5)+'</text>';});
     function path(f){return S.map(function(r,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(f(r)).toFixed(1);}).join('');}
     g+='<path d="'+path(function(r){return r.bench;})+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="'+path(function(r){return r.fund;})+'" fill="none" stroke="var(--accent)" stroke-width="2.2"/>';
-    g+='<text x="'+(X(n-1)-4)+'" y="'+(Y(L.fund)+(L.fund>=L.bench?-8:16))+'" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent)">전략 '+p2(L.fund)+'</text><text x="'+(X(n-1)-4)+'" y="'+(Y(L.bench)+(L.fund>=L.bench?16:-8))+'" text-anchor="end" font-size="12" fill="var(--muted)">'+esc(IX)+' '+p2(L.bench)+'</text>';
+    g+='<text x="'+(X(n-1)-4)+'" y="'+(Y(L.fund)+(L.fund>=L.bench?-8:16))+'" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">전략 '+p2(L.fund)+'</text><text x="'+(X(n-1)-4)+'" y="'+(Y(L.bench)+(L.fund>=L.bench?16:-8))+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IX)+' '+p2(L.bench)+'</text>';
+    var NM={}; ['가치','성장'].forEach(function(k){((J&&J[UI[U].k].hold||{})[k]||[]).forEach(function(h){NM[h.t]=h;});});
+    var DS=o.days||[], H=o.hold||[];
+    function c2(v){return v==null?'—':'<span class="'+cls(v)+'">'+(v>0?'+':'')+v.toFixed(2)+'</span>';}
+    el('dhold').innerHTML=H.length?'<thead><tr><th>종목</th><th>섹터</th><th class="r">비중</th>'+DS.map(function(d){return '<th class="r">'+d.slice(5)+'</th>';}).join('')+'<th class="r">누적 %</th><th class="r">기여 %p</th></tr></thead><tbody>'+
+      '<tr><td><b>'+esc(IX)+'</b> <span class="mu">지수</span></td><td></td><td class="r">—</td>'+(o.bench_d||[]).map(function(v){return '<td class="r">'+c2(v)+'</td>';}).join('')+'<td class="r">'+c2(L.bench)+'</td><td class="r">—</td></tr>'+
+      '<tr><td><b>전략</b></td><td></td><td class="r">100%</td>'+S.slice(1).map(function(r,i){var a=S[i];return '<td class="r">'+c2(((1+r.fund/100)/(1+a.fund/100)-1)*100)+'</td>';}).join('')+'<td class="r">'+c2(L.fund)+'</td><td class="r">'+c2(L.fund)+'</td></tr>'+
+      H.map(function(h){var n=NM[h.t]||{};return '<tr><td><b>'+esc(h.t)+'</b>'+(n.name?' <span class="mu">'+esc(n.name)+'</span>':'')+'</td><td class="mu">'+esc(n.sec||'')+'</td><td class="r">'+(h.w*100).toFixed(1)+'%</td>'+h.d.map(function(v){return '<td class="r">'+c2(v)+'</td>';}).join('')+'<td class="r">'+c2(h.cum)+'</td><td class="r">'+c2(h.ctb)+'</td></tr>';}).join('')+'</tbody>':'';
     el('dchart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="이번 달 일간 누적 성과">'+g+'</svg>';}
   fetch('data/rrot_track.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){T=j;drawDay();}).catch(function(){});
   window.addEventListener('hashchange',function(){var u=(location.hash.match(/u=(ndx|spx)/)||[])[1];if(u&&u!==U)go(u);});
