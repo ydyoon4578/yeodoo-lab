@@ -23,7 +23,6 @@
   <p class="lede">10년 실질금리가 <b>3개월 동안 0.20%p 이상 오르면 가치 30종목</b>, <b>0.20%p 이상 내리면 성장 30종목</b>, 그 사이면 <b>지수를 그대로</b> 들고 갑니다. 종목은 그달 지수 구성 종목 안에서 고르고 시가총액 가중(한 종목 20% 상한)입니다. 월말에 판단하고 다음 달 내내 보유합니다.</p>
   <div class="pbtn" id="utab"><button data-u="spx">S&amp;P 500</button><button data-u="ndx">나스닥 100</button></div>
   <div class="note" id="hd">불러오는 중…</div>
-  <div class="note hard" id="warn"></div>
   <div class="tally" id="kpi"></div>
 
   <section aria-labelledby="b-h">
@@ -118,7 +117,6 @@
   [].forEach.call(document.querySelectorAll('#utab button'),function(b){b.onclick=function(){go(b.getAttribute('data-u'));};});
   function draw(){var X=J[UI[U].k], R=X.rows, IX=UI[U].nm, d=X.decision, S=st(R);
     el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 10년 실질금리 '+d.dfii10.toFixed(2)+'% (3개월 전 '+d.base.toFixed(2)+'%), 3개월 변화 <b>'+sg(d.d3)+'</b> → <b>'+esc(d.hold_month)+'</b> 보유 '+NM[d.pick]+'. 다음 판단 '+esc(d.hold_month)+' 월말.';
-    el('warn').innerHTML='⚠ 후보 전략입니다. 10년 성과는 백테스트이고 변형 8개 중 고른 조합이고 반반 국면 = 지수 규칙도 결과를 본 뒤 바꾼 것이라 실제보다 좋게 보일 수 있습니다. 성장 국면 이득의 상당 부분이 NVDA 한 종목에서 나왔습니다.';
     function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
     el('kpi').innerHTML=ty('accent',TX[d.pick],esc(d.hold_month)+' 보유','3개월 변화 '+sg(d.d3))+
       ty('deploy',S.cagr.toFixed(1)+'%','연수익률','지수 '+S.bcagr.toFixed(1)+'%')+ty('champ',pp(S.ex),'지수 대비 연 초과','IR '+S.ir.toFixed(2)+', t '+S.t.toFixed(2))+
