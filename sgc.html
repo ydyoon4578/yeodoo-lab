@@ -384,7 +384,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .topnav,.skiplink,.pdfbtn,.themebtn,.navtoggle,#monbtn,button.more{display:none!important}
     .wrap,main{max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
-    section,table,tr,.card,.kpi,.tile,canvas,svg,figure{break-inside:avoid;page-break-inside:avoid}
+    tr,.card,.kpi,.tile,canvas,svg,figure,.tally{break-inside:avoid;page-break-inside:avoid}
+    /* 항목마다 새 쪽: 1쪽 = 제목 + 요약 칸 + 첫 성과표, 그 뒤 섹션 / 설명서는 각각 새 쪽에서 시작 */
+    #main > section ~ section, #main > section ~ details, #main > section ~ .gu, #main > h3{break-before:page;page-break-before:always}
+    #main > section, #main > details, #main > .gu{margin-top:0!important}
     h1,h2,h3{break-after:avoid;page-break-after:avoid}
     .tblwrap{overflow:visible!important;max-height:none!important}
     a{color:inherit!important;text-decoration:none!important}
