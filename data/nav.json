@@ -1,6 +1,6 @@
 {
  "note": "메뉴 정본(build/nav_items.json)에서 생성. 직접 고치지 말 것.",
- "generated_from": "59e143e92b6beba1",
+ "generated_from": "c2a3e5a80aa21e63",
  "categories": [
   {
    "name": "시장",
@@ -177,6 +177,16 @@
      "file": "rd.html",
      "status": "existing",
      "desc": "S&P 500 섹터 중립 기울임 — 쌓인 R&D 자본이 큰 종목을 더 담는다 · 이번 달 기울임 · 표본 밖 추적 · 10년 성과",
+     "verdict": "unverified",
+     "src": "model",
+     "effort": "S",
+     "live": true
+    },
+    {
+     "name": "실질금리 가치/성장 전환 전략",
+     "file": "rrot.html",
+     "status": "existing",
+     "desc": "10년 실질금리 3개월 변화로 가치 30, 성장 30 바구니를 갈아탐 · 이번 달 판단 · 바구니 · 10년 성과",
      "verdict": "unverified",
      "src": "model",
      "effort": "S",

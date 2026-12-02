@@ -169,6 +169,15 @@
           "src": "model",
           "verdict": "unverified",
           "effort": "S"
+        },
+        {
+          "name": "실질금리 가치/성장 전환 전략",
+          "file": "rrot.html",
+          "status": "existing",
+          "desc": "10년 실질금리 3개월 변화로 가치 30, 성장 30 바구니를 갈아탐 · 이번 달 판단 · 바구니 · 10년 성과",
+          "src": "model",
+          "verdict": "unverified",
+          "effort": "S"
         }
       ]
     },
