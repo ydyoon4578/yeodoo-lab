@@ -159,6 +159,8 @@ MAIN = r"""<main class="wrap wide" id="main">
         '<tr><td>추적오차</td>'+c2(function(o){return w(o.te);})+'</tr>'+
         '<tr><td>정보비율</td>'+c2(function(o){return o.ir==null?'—':o.ir.toFixed(2);})+'</tr>'+
         '<tr><td>월 승률 (지수 대비)</td>'+c2(function(o){return (o.win*100).toFixed(1)+'%';})+'</tr>'+
+        '<tr><td>상승월 승률 (지수 오른 달)</td><td class="r">'+udw(MA.slice(-120)).up+'</td><td class="r">'+(y3?udw(MA.slice(-36)).up:'—')+'</td></tr>'+
+        '<tr><td>하락월 승률 (지수 내린 달)</td><td class="r">'+udw(MA.slice(-120)).dn+'</td><td class="r">'+(y3?udw(MA.slice(-36)).dn:'—')+'</td></tr>'+
         '<tr><td>최대 낙폭 (전략 / 지수 TR)</td>'+c2(function(o){return pct(o.mdd)+' / '+pct(o.b_mdd);})+'</tr></tbody>';}
     else{el('bt').innerHTML='';}
 
@@ -166,6 +168,7 @@ MAIN = r"""<main class="wrap wide" id="main">
     var PER=[['1개월',1],['3개월',3],['6개월',6],['1년',12],['3년',36],['5년',60],['전체',MA.length]];
     var ytdN=MA.length?MA.filter(function(r){return r.m.slice(0,4)===MA[MA.length-1].m.slice(0,4);}).length:0; PER.splice(2,0,['올해',ytdN]);
     var pc=MA.length;
+    function udw(rows){var u=rows.filter(function(r){return r.bench>0;}),d=rows.filter(function(r){return r.bench<=0;});function w_(a){return a.length?(a.filter(function(r){return r.fund>r.bench;}).length/a.length*100).toFixed(0)+'% <span class="mu">('+a.length+'달)</span>':'—';}return {up:w_(u),dn:w_(d)};}
     function pstat(rows){var f=1,b=1,mx=1,mb=1,dd=0,db=0;rows.forEach(function(r){f*=1+r.fund/100;b*=1+r.bench/100;mx=Math.max(mx,f);mb=Math.max(mb,b);dd=Math.min(dd,f/mx-1);db=Math.min(db,b/mb-1);});
       var ex=rows.map(function(r){return (r.fund-r.bench)/100;}),n=ex.length,mu=ex.reduce(function(a,c){return a+c;},0)/n,sd=Math.sqrt(ex.reduce(function(a,c){return a+(c-mu)*(c-mu);},0)/Math.max(n-1,1));
       return {f:f-1,b:b-1,ir:sd?mu/sd*Math.sqrt(12):null,win:ex.filter(function(v){return v>0;}).length/n,dd:dd,db:db,n:n};}
@@ -187,8 +190,8 @@ MAIN = r"""<main class="wrap wide" id="main">
       g+='<text x="'+(X(n)-6)+'" y="'+(up?yf-8:yf+16)+'" class="lab" text-anchor="end" style="fill:var(--accent)">전략 '+pct(cf[n],1)+'</text><text x="'+(X(n)-6)+'" y="'+(up?yb+16:yb-8)+'" class="lab" text-anchor="end" style="fill:var(--ink-2)">TR '+pct(cb[n],1)+'</text>';
       el('pchart').innerHTML='<svg class="ch" viewBox="0 0 '+W+' '+(H+exh)+'" role="img">'+g+'</svg>';
       el('p-sub').textContent=rows[0].m+' ~ '+rows[n-1].m+' · '+n+'개월';}
-    el('ptbl').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">지수 TR</th><th class="r">초과</th><th class="r">정보비율</th><th class="r">월 승률</th><th class="r">최대 낙폭 (전략 / TR)</th></tr></thead><tbody>'+
-      PER.filter(function(p){return p[1]>0;}).map(function(p){var rr=MA.slice(-p[1]),q=pstat(rr);return '<tr><td>'+p[0]+' <span class="mu">('+rr[0].m+'~)</span></td><td class="r '+cls(q.f)+'">'+pct(q.f)+'</td><td class="r">'+pct(q.b)+'</td><td class="r '+cls(q.f-q.b)+'"><b>'+pp(q.f-q.b)+'</b></td><td class="r">'+(q.n>=12&&q.ir!=null?q.ir.toFixed(2):'—')+'</td><td class="r">'+(q.win*100).toFixed(0)+'%</td><td class="r">'+pct(q.dd,1)+' / '+pct(q.db,1)+'</td></tr>';}).join('')+'</tbody>';
+    el('ptbl').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">지수 TR</th><th class="r">초과</th><th class="r">정보비율</th><th class="r">월 승률</th><th class="r">상승월 승률</th><th class="r">하락월 승률</th><th class="r">최대 낙폭 (전략 / TR)</th></tr></thead><tbody>'+
+      PER.filter(function(p){return p[1]>0;}).map(function(p){var rr=MA.slice(-p[1]),q=pstat(rr);return '<tr><td>'+p[0]+' <span class="mu">('+rr[0].m+'~)</span></td><td class="r '+cls(q.f)+'">'+pct(q.f)+'</td><td class="r">'+pct(q.b)+'</td><td class="r '+cls(q.f-q.b)+'"><b>'+pp(q.f-q.b)+'</b></td><td class="r">'+(q.n>=12&&q.ir!=null?q.ir.toFixed(2):'—')+'</td><td class="r">'+(q.win*100).toFixed(0)+'%</td><td class=\"r\">'+udw(rr).up+'</td><td class=\"r\">'+udw(rr).dn+'</td><td class="r">'+pct(q.dd,1)+' / '+pct(q.db,1)+'</td></tr>';}).join('')+'</tbody>';
     pdraw();
 
     // 월별 기록
