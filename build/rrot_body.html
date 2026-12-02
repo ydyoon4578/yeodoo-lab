@@ -31,6 +31,12 @@
     <div class="tblwrap"><table class="gt" id="bt"></table></div>
   </section>
 
+  <section aria-labelledby="q-h">
+    <h2 class="lbl" id="q-h">기간별 성과 <span class="sub" id="q-sub"></span></h2>
+    <p class="lblnote">마지막 기록 달 기준으로 거슬러 올라간 누적 수익입니다. 1년 넘는 기간은 연율도 함께 봅니다.</p>
+    <div class="tblwrap"><table class="gt" id="per"></table></div>
+  </section>
+
   <section aria-labelledby="p-h">
     <h2 class="lbl" id="p-h">누적 성과</h2>
     <p class="lblnote">실선 전략, 점선 <span class="ixn"></span>. 배경색은 그달 보유(파랑 가치, 보라 성장, 없음 지수).</p>
@@ -125,6 +131,12 @@
     var H1=st(R.filter(function(r){return r.m<='2022-04';})), H2=st(R.filter(function(r){return r.m>'2022-04';}));
     el('bt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률<br><span class="mu">지수 보유 달 제외</span></th><th class="r">샤프 (지수)</th><th class="r">변동성 (지수)</th><th class="r">최대 낙폭 (지수)</th><th class="r">연 회전율<br><span class="mu">편도</span></th></tr></thead><tbody>'+
       [['전체',S],['전반 ~2022-04',H1],['후반 2022-05~',H2]].map(function(a){var s=a[1];return '<tr><td>'+a[0]+'</td><td class="r">'+p1(s.cagr)+'</td><td class="r">'+p1(s.bcagr)+'</td><td class="r '+cls(s.ex)+'">'+pp(s.ex)+'</td><td class="r">'+s.ir.toFixed(2)+'</td><td class="r">'+s.t.toFixed(2)+'</td><td class="r">'+(s.win==null?'—':s.win.toFixed(0)+'%')+'</td><td class="r">'+s.sh.toFixed(2)+' ('+s.bsh.toFixed(2)+')</td><td class="r">'+s.vol.toFixed(1)+'% ('+s.bvol.toFixed(1)+'%)</td><td class="r">'+s.mdd.toFixed(1)+'% ('+s.bmdd.toFixed(1)+'%)</td><td class="r">'+(s.turn==null?'—':s.turn.toFixed(0)+'%')+'</td></tr>';}).join('')+'</tbody>';
+    var last=R[R.length-1].m, PER=[['1개월',1],['3개월',3],['6개월',6],['올해',+last.slice(5)],['1년',12],['3년',36],['5년',60],['전체',R.length]];
+    el('q-sub').textContent=last+' 말까지';
+    el('per').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th><th class="r">전략 연율</th><th class="r">'+esc(IX)+' 연율</th><th class="r">연율 초과</th></tr></thead><tbody>'+
+      PER.map(function(a){var k=Math.min(a[1],R.length), sub=R.slice(-k), f=sub.reduce(function(x,r){return x*(1+r.fund/100);},1)-1, b=sub.reduce(function(x,r){return x*(1+r.bench/100);},1)-1;
+        var an=k>12, fa=an?(Math.pow(1+f,12/k)-1)*100:null, ba=an?(Math.pow(1+b,12/k)-1)*100:null;
+        return '<tr><td>'+a[0]+(a[0]==='전체'||a[0]==='올해'?' <span class="mu">('+k+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r">'+(an?p1(fa):'—')+'</td><td class="r">'+(an?p1(ba):'—')+'</td><td class="r '+(an?cls(fa-ba):'')+'">'+(an?pp(fa-ba):'—')+'</td></tr>';}).join('')+'</tbody>';
     el('lag2').textContent=IX+' IR '+S.ir.toFixed(2)+' → '+X.lag2.toFixed(2);
     var W=900,Hh=300,pad=40,lf=1,lb=1,F=[1],B=[1];R.forEach(function(r){lf*=1+r.fund/100;lb*=1+r.bench/100;F.push(lf);B.push(lb);});
     var mx=Math.max.apply(null,F.concat(B)),lmx=Math.log(mx),xs=function(i){return pad+i*(W-pad-10)/R.length;},ys=function(v){return Hh-24-(Math.log(v)/lmx)*(Hh-40);};
