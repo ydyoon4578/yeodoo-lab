@@ -49,7 +49,7 @@
   .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:12px}
   .eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
   h1.title{font-family:var(--mono);font-weight:600;font-size:clamp(25px,4.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
-  .lede{margin:14px 0 0;max-width:74ch;font-size:15px;color:var(--ink-2)}
+  .lede{margin:14px 0 0;max-width:none;font-size:15px;color:var(--ink-2)}
   .lede b{color:var(--ink)}
 
   .tally{margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:11px}
@@ -550,6 +550,20 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   <div id="warns"></div>
   <div class="tally" id="kpi"></div>
 
+  <section aria-labelledby="b-h">
+    <h2 class="lbl" id="b-h">최근 10년 성과 <span class="sub" id="b-sub"></span></h2>
+    <p class="lblnote">전략 100% 기준, 월말 판단 다음 거래일 체결, 비용 편도 10bp. 비교 기준 S&amp;P 500 TR.</p>
+    <div class="tblwrap"><table class="gt" id="bt"></table></div>
+  </section>
+
+  <section aria-labelledby="p-h">
+    <h2 class="lbl" id="p-h">기간별 누적 성과 <span class="sub" id="p-sub"></span></h2>
+    <p class="lblnote">월별 기록을 이어 붙인 누적 수익입니다. 실선 전략, 점선 S&amp;P 500 TR, 아래 막대는 달마다 초과(%p).</p>
+    <div class="pbtn" id="pbtn"></div>
+    <div class="chartbox" id="pchart"></div>
+    <div class="tblwrap" style="margin-top:10px"><table class="gt" id="ptbl"></table></div>
+  </section>
+
   <!-- GUIDE:BEGIN -->
 <style>
   .gd{border:1px solid var(--line);background:var(--panel);margin:0 0 22px}
@@ -566,11 +580,11 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
   .gd .one{font-size:.92rem;margin:0 0 4px}
 </style>
-<details class="gd" open><summary>전략 설명서 — 규칙 · 근거 논문 · 약점</summary><div class="gb"><p class="one">평소에는 앞으로 투자가 늘 회사(기대성장 상위 40)에, 실질금리가 오르면 가치주 40으로 옮겨 탑니다.</p><h3>규칙</h3><table><tr><td class="k">유니버스</td><td>판단 월말 S&amp;P 500 구성 종목</td></tr><tr><td class="k">선정</td><td>기대성장 점수(토빈 q · 현금 영업수익성 · 최근 투자 변화로 다음 해 투자 증가를 예측) 상위 40종목 = E 묶음, B/P · E/P · S/P 평균 상위 40종목 = V 묶음</td></tr><tr><td class="k">비중</td><td>선별 종목 100%, 시가총액 가중, 한 종목 최대 20%. 펀드 2A81 은 이 전략을 NAV 10% 로 담고 90% 는 S&amp;P 500 복제</td></tr><tr><td class="k">스위치</td><td>10년 실질금리(DFII10) 한 달 +0.10%p 이상 상승 → E · V 반반, 여기에 S&amp;P 500 TR 이 12개월 평균 아래(하락 추세)까지 겹치면 → V 전부</td></tr><tr><td class="k">매매</td><td>월말 종가로 판단, 다음 거래일 종가 체결. 비용 편도 10bp</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Hou, Mo, Xue, Zhang (2021)<br><span style="color:var(--muted);font-size:.78rem">Review of Finance</span></td><td>다음 해 투자 증가가 높을 것으로 예측되는 회사의 기대수익이 높다(q5 기대성장 요인)</td><td>E 묶음의 점수 정의</td></tr><tr><td>Hou, Xue, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies</span></td><td>투자 계획과 주가 수익의 관계를 설명하는 q-이론 요인 모형</td><td>왜 투자 증가가 수익을 부르는지의 이론</td></tr><tr><td>Tobin (1969)<br><span style="color:var(--muted);font-size:.78rem">Journal of Money, Credit and Banking</span></td><td>시장 가치 ÷ 대체 비용(q)이 높을수록 투자가 늘어난다</td><td>점수 지표 1 (log q)</td></tr><tr><td>Ball, Gerakos, Linnainmaa, Nikolaev (2016)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics</span></td><td>현금 기준 영업수익성이 미래 수익을 예측한다</td><td>점수 지표 2 (현금 영업수익성)</td></tr></table><h3>약점, 언제 지나</h3><ul><li>가치주 강세 해(2016, 2022)에 E 묶음이 진다. 실질금리 스위치가 이 손실을 줄이려는 장치지만 금리가 한 달에 0.10%p 넘게 오르지 않고 서서히 오르면 늦게 켜진다.</li><li>금리 스위치는 논문이 아니라 하우스 규칙이다(성장주의 금리 민감도라는 상식에 기댄 방어 장치).</li><li>나스닥 100에 옮겨 심으면 통하지 않았다(IR −0.02). S&amp;P 500 전용 전략이다.</li></ul></div></details>
+<details class="gd" open><summary>전략 설명서 — 규칙 · 근거 논문 · 약점</summary><div class="gb"><p class="one">S&amp;P 500 종목 가운데 앞으로 투자가 늘 것 같은 회사 40종목(기대성장 묶음 E)을 담습니다. 실질금리가 뛰는 달에는 절반을, 금리가 뛰고 시장 추세까지 꺾인 달에는 전부를 싼 회사 40종목(가치 묶음 V)으로 옮깁니다.</p><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일(판단일)의 S&amp;P 500 구성 종목</td></tr><tr><td class="k">2. E 점수</td><td>다음 해 투자가 얼마나 늘지 예측한 기대성장 점수. 재료는 토빈 q(시장 가치 ÷ 장부상 자산), 현금 기준 영업수익성, 최근 투자 변화</td></tr><tr><td class="k">3. V 점수</td><td>B/P(장부 가치 ÷ 시가총액), E/P(이익 ÷ 시가총액), S/P(매출 ÷ 시가총액) 세 순위의 평균. 높을수록 쌈</td></tr><tr><td class="k">4. 선정</td><td>E 묶음 = E 점수 상위 40종목, V 묶음 = V 점수 상위 40종목</td></tr><tr><td class="k">5. 비중</td><td>묶음 안에서 시가총액 가중, 합이 100% 가 되게 다시 나눔. 한 종목 10% 상한</td></tr><tr><td class="k">6. 스위치</td><td>평소 E 100%. 10년 실질금리(FRED DFII10)가 한 달에 +0.10%p 이상 오르면 E 50% + V 50%(묶음마다 점수 상위 20종목씩). 여기에 S&amp;P 500 TR 이 최근 12개 월말 평균 아래면 V 100%</td></tr><tr><td class="k">7. 매매</td><td>판단일 종가로 계산, 다음 거래일 종가에 체결. 비용 편도 10bp</td></tr><tr><td class="k">운용</td><td>펀드 2A81 이 NAV 10% 로 운용(나머지 90% 는 S&amp;P 500 복제)</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Hou, Mo, Xue, Zhang (2021)<br><span style="color:var(--muted);font-size:.78rem">Review of Finance</span></td><td>다음 해 투자 증가가 높을 것으로 예측되는 회사의 기대수익이 높다(q5 기대성장 요인)</td><td>E 묶음의 점수 정의</td></tr><tr><td>Hou, Xue, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies</span></td><td>투자 계획과 주가 수익의 관계를 설명하는 q-이론 요인 모형</td><td>왜 투자 증가가 수익을 부르는지의 이론</td></tr><tr><td>Tobin (1969)<br><span style="color:var(--muted);font-size:.78rem">Journal of Money, Credit and Banking</span></td><td>시장 가치 ÷ 대체 비용(q)이 높을수록 투자가 늘어난다</td><td>점수 지표 1 (log q)</td></tr><tr><td>Ball, Gerakos, Linnainmaa, Nikolaev (2016)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics</span></td><td>현금 기준 영업수익성이 미래 수익을 예측한다</td><td>점수 지표 2 (현금 영업수익성)</td></tr></table><h3>약점, 언제 지나</h3><ul><li>가치주 강세 해(2016, 2022)에 E 묶음이 진다. 실질금리 스위치가 이 손실을 줄이려는 장치지만 금리가 한 달에 0.10%p 넘게 오르지 않고 서서히 오르면 늦게 켜진다.</li><li>금리 스위치는 논문이 아니라 하우스 규칙이다(성장주의 금리 민감도라는 상식에 기댄 방어 장치).</li><li>나스닥 100에 옮겨 심으면 통하지 않았다(IR −0.02). S&amp;P 500 전용 전략이다.</li></ul></div></details>
 <!-- GUIDE:END -->
 
   <section aria-labelledby="m-h">
-    <h2 class="lbl" id="m-h">이번 달 구성 <span class="sub" id="m-sub"></span></h2>
+    <h2 class="lbl" id="m-h">구성과 신호 <span class="sub" id="m-sub"></span></h2>
     <div id="mix"></div>
     <div class="tblwrap"><table class="gt" id="sig"></table></div>
   </section>
@@ -582,25 +596,12 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   </section>
 
   <section aria-labelledby="h-h">
-    <h2 class="lbl" id="h-h">선별 종목 <span class="sub" id="h-sub"></span></h2>
+    <h2 class="lbl" id="h-h">선별 종목 비중 <span class="sub" id="h-sub"></span></h2>
     <p class="lblnote">비중은 전략 100% 대비, 기여 = 비중 × 체결 이후 수익(%p).</p>
     <div class="tblwrap"><table class="gt" id="hold"></table></div>
     <button class="more" id="morebtn" hidden>전체 보기</button>
   </section>
 
-  <section aria-labelledby="b-h">
-    <h2 class="lbl" id="b-h">최근 10년 성과 <span class="sub" id="b-sub"></span></h2>
-    <p class="lblnote">아래 월별 기록으로 계산합니다(시점정확 · 월말 판단 · 다음 거래일 체결 · 비용 편도 10bp). 매달 한 달씩 밀립니다. 비교 기준 S&amp;P 500 TR. 반반 달은 묶음별 점수 순위 상위 20종목 규칙(기대성장 = 기대성장 점수, 가치주 = 가치 점수)으로 다시 계산한 값입니다(전략 저장소의 40 + 40 계열에 20종목판과의 차이를 더한 근사). 사이트 값은 <b>전략 100% 기준</b>으로, 펀드(지수 90 + 선별 10) 월 기록에서 선별 몫을 되풀어 낸 값입니다(전략 = 지수 + 펀드 초과 ÷ 0.1, 비용 포함). 정보비율과 승률은 펀드 기준과 같습니다.</p>
-    <div class="tblwrap"><table class="gt" id="bt"></table></div>
-  </section>
-
-  <section aria-labelledby="p-h">
-    <h2 class="lbl" id="p-h">기간별 누적 성과 <span class="sub" id="p-sub"></span></h2>
-    <p class="lblnote">월별 기록을 이어 붙인 누적 수익입니다. 실선 전략, 점선 S&amp;P 500 TR, 아래 막대는 달마다 초과(%p).</p>
-    <div class="pbtn" id="pbtn"></div>
-    <div class="chartbox" id="pchart"></div>
-    <div class="tblwrap" style="margin-top:10px"><table class="gt" id="ptbl"></table></div>
-  </section>
 
   <section aria-labelledby="r-h">
     <h2 class="lbl" id="r-h">월별 기록 <span class="sub" id="r-sub"></span></h2>
@@ -609,11 +610,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     <button class="more" id="monbtn">전체 보기</button>
   </section>
 
-  <div class="note" id="limits" style="margin-top:22px"></div>
   <footer>
     <a href="index.html">← 전략 랩 홈</a> · <a href="strat.html">완성 전략 일간 추적</a> ·
     <a href="https://github.com/ydyoon4578/SP500-Growth-Conversion-Strategy">전략 저장소</a>
-    <br>보유 · 판단 <code>data/sgc/inputs.json</code>(매달 첫 거래일 자동 갱신) · 일간 평가 <code>build/sgc_track.py</code> · 실질금리 FRED DFII10 · 비교 기준 ^SP500TR
   </footer>
 </main>
 
@@ -631,7 +630,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   fetch('data/sgc_track.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
     if(!j){el('hd').innerHTML='<b>불러오지 못했습니다</b>';return;}
     var N=j.book_nm, S=j.since, sh=j.shares;
-    el('hd').innerHTML='판단 <b>'+esc(j.decision_date)+'</b> → 체결 <b>'+esc(j.exec_date)+'</b> 종가'+(j.started?' · 평가 '+esc(j.as_of)+' 종가':' · <b>체결 대기</b>(체결일 종가가 들어오면 다음 거래일부터 쌓입니다)')+' · 다음 판단 '+esc(j.next_decision_month||'—')+' 월말';
+    el('hd').innerHTML='기준일 <b>'+esc(j.decision_date)+'</b> 종가로 판단, <b>'+esc(j.exec_date)+'</b> 종가에 체결'+(j.started?', 성과는 '+esc(j.as_of)+' 종가까지':'')+'.'+(j.next_decision_month?' 다음 판단 '+esc(j.next_decision_month)+' 월말.':'');
     el('warns').innerHTML=(j.warn||[]).map(function(x){return '<div class="note warn">⚠ '+esc(x)+'</div>';}).join('');
     var day=j.day||{};
     el('kpi').innerHTML=[
@@ -647,7 +646,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       (sh.E>0?'<div class="mixE" style="width:'+(ws*sh.E*100)+'%;min-width:34px" title="'+esc(N.E)+'">E</div>':'')+(sh.V>0?'<div class="mixV" style="width:'+(ws*sh.V*100)+'%;min-width:34px" title="'+esc(N.V)+'">V</div>':'')+'</div>'+
       '<p class="lblnote">E = '+esc(N.E)+' '+w(ws*sh.E,1)+' · V = '+esc(N.V)+' '+w(ws*sh.V,1)+' (전략 100% 대비). 지난달 '+w(j.shares_prev.E,0)+' / '+w(j.shares_prev.V,0)+'.</p>';
     var D=j.states.decision, P=j.preview;
-    el('m-sub').textContent=j.decision_date+' 판단';
+    el('m-sub').textContent='기준일 '+j.decision_date;
     el('sig').innerHTML='<thead><tr><th>신호</th><th>켜지는 조건</th><th>이번 판단 ('+esc(j.decision_date)+')</th><th>오늘 값으로 미리 보면</th></tr></thead><tbody>'+
       '<tr><td>금리</td><td>10년 실질금리 1개월 변화 ≥ +0.10%p</td><td>'+D.R.value.toFixed(2)+'% − '+D.R.base.toFixed(2)+'% = <b>'+sgn(D.R.change)+'%p</b> '+onoff(D.R.on)+'</td>'+
         '<td>'+P.rate.value.toFixed(2)+'% ('+esc(P.rate.date)+') − '+P.rate.base.toFixed(2)+'% = <b>'+sgn(P.rate.change)+'%p</b> '+onoff(P.rate.on)+'</td></tr>'+
@@ -676,16 +675,18 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
     // ── 선별 종목 ──
     var Hd=j.holdings, showAll=false;
+    function sumrow(){var a=0,c=0,nE=0,nV=0;Hd.forEach(function(r){a+=(r.w_now!=null?r.w_now:r.w0)||0;c+=r.contrib||0;if(r.books.indexOf('E')>=0)nE++;if(r.books.indexOf('V')>=0)nV++;});
+      return '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">('+Hd.length+'종)</span></td><td>E '+nE+' / V '+nV+'</td><td></td><td class="r">'+w(a)+'</td><td></td><td></td><td class="r '+cls(c)+'">'+pp(c,3)+'</td></tr>';}
     function drawHold(){
       var rows=showAll?Hd:Hd.slice(0,15);
-      el('hold').innerHTML='<thead><tr><th>종목</th><th>묶음</th><th>섹터</th><th class="r">비중</th><th class="r">오늘</th><th class="r">체결 이후</th><th class="r">기여</th></tr></thead><tbody>'+
+      el('hold').innerHTML='<thead><tr><th>종목</th><th>묶음</th><th>섹터</th><th class="r">비중</th><th class="r">오늘</th><th class="r">체결 이후</th><th class="r">기여</th></tr></thead><tbody>'+sumrow()+
         rows.map(function(r){return '<tr><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td>'+r.books.map(function(b){return '<span class="bk bk'+b+'">'+b+'</span>';}).join(' ')+'</td><td class="mu">'+esc(r.sector)+'</td>'+
           '<td class="r">'+w(r.w_now!=null?r.w_now:r.w0)+'</td><td class="r '+cls(r.ret_1d)+'">'+pct(r.ret_1d)+'</td><td class="r '+cls(r.ret)+'">'+pct(r.ret)+'</td><td class="r '+cls(r.contrib)+'">'+pp(r.contrib,3)+'</td></tr>';}).join('')+'</tbody>';
       el('morebtn').hidden=Hd.length<=15; el('morebtn').textContent=showAll?'상위 15만 보기':'전체 '+Hd.length+'종 보기';
     }
     el('morebtn').onclick=function(){showAll=!showAll;drawHold();}; drawHold();
     var nE=Hd.filter(function(r){return r.books.indexOf('E')>=0;}).length, nV=Hd.filter(function(r){return r.books.indexOf('V')>=0;}).length;
-    el('h-sub').textContent=Hd.length+'종 (E '+nE+' · V '+nV+') · 종목 상한 선별의 10%';
+    el('h-sub').textContent='기준일 '+j.decision_date+' · '+Hd.length+'종 (E '+nE+' · V '+nV+') · 종목 상한 선별의 10%';
 
     // ── 최근 10년 요약 ──
     var Y=j.bt_sum||{}, y10=Y.y10, y3=Y.y3;
@@ -743,9 +744,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     el('monbtn').onclick=function(){allM=!allM;drawMon();}; drawMon();
     el('r-sub').textContent='최신순';
 
-    el('limits').innerHTML='<b>읽는 법과 한계</b> — 평가는 수정 종가(배당 · 분할 조정), 거래비용 미차감. 월중에는 매매하지 않아 비중이 가격 따라 흘러갑니다. '+
-      (j.approx?'이번 달 보유는 '+esc(j.approx)+'입니다. ':'')+'신호 미리보기는 오늘 값이라 월말까지 바뀔 수 있습니다.'+
-      (j.missing&&j.missing.length?' ⚠ 가격을 못 찾아 지수로 센 종목: '+esc(j.missing.join(', ')):'')+' · 생성 '+esc(j.generated);
   }).catch(function(e){el('hd').innerHTML='<b>오류</b> — '+esc(e);});
 })();
 </script>
