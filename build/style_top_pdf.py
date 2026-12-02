@@ -292,6 +292,15 @@ class Panel:
         # 진짜 월말만. 마지막 거래일은 리밸런스가 아니라 '금일 기준' 자리라 따로 둔다.
         self.me = [i for i in range(len(self.dates) - 1)
                    if self.dates[i][:7] != self.dates[i + 1][:7]]
+        # 2026-12-02 — 자료가 정확히 월말(11-30)에서 끝나면 다음 거래일이 없어 그 월말이 빠졌고,
+        #   화면 «전월말 기준»이 한 달 전(10-30) 명단을 보였다. 마지막 날도 다음 영업일
+        #   (미국 연방 공휴일 제외)이 새 달이면 월말로 친다. 이 경우 전월말 = 금일 명단.
+        import pandas as _pd
+        from pandas.tseries.holiday import USFederalHolidayCalendar as _UHC
+        _last = _pd.Timestamp(self.dates[-1])
+        _nxt = _last + _pd.offsets.CustomBusinessDay(calendar=_UHC())
+        if _nxt.month != _last.month:
+            self.me.append(len(self.dates) - 1)
 
     def usd(self, t):
         """재무제표가 달러로 적혀 있나. 금액÷시가총액 규칙은 아니면 그 종목을 뺀다(load_ccy)."""
@@ -1035,7 +1044,7 @@ def backtest(P, fn, pool_of=None):
     # 첫 달이 부분 월이 되고 표에 13개월이 찍힌다. 그 달은 며칠치라 다른 달과 같은 자로
     # 읽을 수 없다 — 시작을 그 다음 월말로 밀어 온전한 12개월만 남긴다.
     start = next((i for i in P.me if i >= max(0, end - WINDOW)), max(0, end - WINDOW))
-    rebal = [i for i in P.me if start < i < end]
+    rebal = [i for i in P.me if start < i <= end]   # end 가 월말이면 그날 선정 = 전월말 명단
 
     cache = {}
 
