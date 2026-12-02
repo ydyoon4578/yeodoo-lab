@@ -4,7 +4,7 @@
 data/rrot.json 의 {SPX,NDX}.book[hold_month].w (보유 비중, 'IDX' = 지수 몫) 를 직전 달 마지막 거래일 종가에서 출발시켜
 매 거래일 평가한다(월별 기록과 같은 월말 → 월말 기준).
   NAV_t = w_IDX · B_t/B_0 + Σ w_i · P_i,t / P_i,0      B = SPY · QQQ 수정 종가, P = data/sd/<t>.json pxd
-가격이 없는 종목은 지수 수익으로 채운다(missing 에 남김). 바구니가 잠정(팩터 적재 중)이면 그 비중 그대로, 확정되면 다음 실행부터 새 비중.
+그달 첫 거래일 종가까지는 지난 달 보유, 첫 거래일 종가에 새 바구니로 리밸런싱(2026-12-03 사용자 운용 규칙). 가격 없는 종목은 제외 후 비례(missing). 바구니가 잠정(팩터 적재 중)이면 그 비중 그대로, 확정되면 다음 실행부터 새 비중.
   python build/rrot_track.py   → data/rrot_track.json
 refresh-rates 잡(sbc_track 뒤)에서 매일 돈다.
 """
@@ -23,41 +23,56 @@ def sdpx(t):
 
 
 def one(X, ETF, pdates, A):
-    hm = X.get("hold_month"); bk = (X.get("book") or {}).get(hm)
+    """판단 월말(d0) 종가 = 0%. 그달 첫 거래일(df) 종가까지는 지난 달 보유(가격 따라 움직인 비중), df 종가에 새 바구니로 바꿈(2026-12-03 사용자 규칙)."""
+    hm = X.get("hold_month"); book = X.get("book") or {}; bk = book.get(hm)
     if not bk: return None
     Q = dict(zip(A["dates"], A["px"][ETF]))
     prior = [d for d in pdates if d < hm and d in Q]
     if not prior: return None
     d0 = prior[-1]; days = [d0] + [d for d in pdates if d[:7] == hm and d in Q]
-    sw = sum(bk["w"].values()) or 1.0; w = {t: v / sw for t, v in bk["w"].items()}; px, miss = {}, []   # 반올림 합 ≠ 1 보정
-    for t in w:
-        if t == "IDX": continue
-        s = sdpx(t)
-        if not s: miss.append(t); continue
-        px[t] = [None] * (len(pdates) - len(s)) + s
-    i0 = pdates.index(d0); last = {}; ser = []
+    pm = str(int(hm[:4]) - (hm[5:] == "01")) + "-" + ("12" if hm[5:] == "01" else "%02d" % (int(hm[5:]) - 1))
+    pf = next((d for d in pdates if d[:7] == pm and d in Q), d0)
+    def norm(ww): sw = sum(ww.values()) or 1.0; return {t: v / sw for t, v in ww.items()}
+    w = norm(bk["w"]); pw = norm((book.get(pm) or {}).get("w") or {"IDX": 1.0})
+    cache, miss = {}, []
+    def P(t, d):
+        if t == "IDX": return Q.get(d)
+        if t not in cache:
+            s = sdpx(t); cache[t] = dict(zip(pdates[len(pdates) - len(s):], s)) if s else None
+            if not s: miss.append(t)
+        s = cache[t]
+        if not s: return None
+        ks = [k for k in s if k <= d and s[k] is not None]; return s[max(ks)] if ks else None
+    def grow(ww, a, b, frm=None):   # a → b 수익(비중은 frm → a 가격 변동 반영)
+        num = den = 0.0
+        for t, v in ww.items():
+            pa, pb = P(t, a), P(t, b)
+            if not pa or not pb: pa = pb = 1.0 if t != "IDX" else None
+            if pa is None: continue
+            if frm:
+                p0 = P(t, frm); v = v * pa / p0 if p0 else v
+            num += v * pb / pa; den += v
+        return num / den if den else 1.0
+    df = days[1] if len(days) > 1 else None; ser = []
     for d in days:
-        i = pdates.index(d); b = Q[d] / Q[d0]; nav = w.get("IDX", 0) * b
-        for t, v in w.items():
-            if t == "IDX": continue
-            s = px.get(t)
-            if not s or not s[i0]: nav += v * b; continue
-            p = s[i] if s[i] is not None else last.get(t, s[i0]); last[t] = p; nav += v * p / s[i0]
-        ser.append({"d": d, "fund": round((nav - 1) * 100, 3), "bench": round((b - 1) * 100, 3)})
-    # 종목별: 보유 비중, 날마다 수익률(%), 이번 달 누적, 기여(%p = 비중 × 누적)
+        if df is None or d <= df: nav = grow(pw, d0, d, pf)
+        else: nav = grow(pw, d0, df, pf) * grow(w, df, d)
+        ser.append({"d": d, "fund": round((nav - 1) * 100, 3), "bench": round((Q[d] / Q[d0] - 1) * 100, 3)})
+    nav_df = (1 + ser[1]["fund"] / 100) if df else 1.0
     hold = []
     for t, v in sorted(w.items(), key=lambda kv: -kv[1]):
         if t == "IDX": continue
-        s = px.get(t); dr = []
+        dr = []
         for k in range(1, len(days)):
-            a_, b_ = pdates.index(days[k - 1]), pdates.index(days[k])
-            pa = s[a_] if s else None; pb = s[b_] if s else None
-            dr.append(round((pb / pa - 1) * 100, 2) if pa and pb else None)
-        cum = (s[pdates.index(days[-1])] / s[i0] - 1) * 100 if s and s[i0] and s[pdates.index(days[-1])] else None
-        hold.append({"t": t, "w": round(v, 5), "d": dr, "cum": round(cum, 2) if cum is not None else None, "ctb": round(v * cum, 3) if cum is not None else None})
+            pa, pb = P(t, days[k - 1]), P(t, days[k]); dr.append(round((pb / pa - 1) * 100, 2) if pa and pb else None)
+        a_, b_ = (P(t, df), P(t, days[-1])) if df else (None, None)
+        cum = (b_ / a_ - 1) * 100 if a_ and b_ else None
+        hold.append({"t": t, "w": round(v, 5), "d": dr, "cum": round(cum, 2) if cum is not None else None,
+                     "ctb": round(v * cum * nav_df, 3) if cum is not None else None})
     bd = [round((Q[days[k]] / Q[days[k - 1]] - 1) * 100, 2) for k in range(1, len(days))]
-    return {"hold": hold, "bench_d": bd, "days": days[1:], "w_idx": w.get("IDX", 0), "month": hm, "pick": bk.get("pick"), "base": d0, "as_of": ser[-1]["d"], "series": ser, "missing": miss,
-            "prov": X.get("basket_prov")}
+    first = {"d": df, "fund": ser[1]["fund"] if df else None, "prev_pick": (book.get(pm) or {}).get("pick"), "prev_idx": list(pw) == ["IDX"]}
+    return {"hold": hold, "bench_d": bd, "days": days[1:], "first": first, "w_idx": w.get("IDX", 0), "month": hm, "pick": bk.get("pick"), "base": d0,
+            "as_of": ser[-1]["d"], "series": ser, "missing": sorted(set(miss)), "prov": X.get("basket_prov")}
 
 
 def main():
