@@ -110,7 +110,7 @@
     var sd=function(x){var m=mean(x);return Math.sqrt(x.reduce(function(a,v){return a+(v-m)*(v-m);},0)/(x.length-1));};
     var mdd=function(x){var l=1,p=1,m=0;x.forEach(function(v){l*=1+v;p=Math.max(p,l);m=Math.min(m,l/p-1);});return m*100;};
     return {n:n,cagr:cg(f),bcagr:cg(b),vol:sd(f)*Math.sqrt(12)*100,bvol:sd(b)*Math.sqrt(12)*100,sh:mean(f)/sd(f)*Math.sqrt(12),bsh:mean(b)/sd(b)*Math.sqrt(12),
-      mdd:mdd(f),bmdd:mdd(b),ex:mean(e)*1200,ir:mean(e)/sd(e)*Math.sqrt(12),t:mean(e)/sd(e)*Math.sqrt(n),win:e.filter(function(v){return v>0;}).length/n*100};}
+      mdd:mdd(f),bmdd:mdd(b),ex:mean(e)*1200,ir:mean(e)/sd(e)*Math.sqrt(12),t:mean(e)/sd(e)*Math.sqrt(n),win:(function(){var a=e.filter(function(v){return Math.abs(v)>1e-12;});return a.length?a.filter(function(v){return v>0;}).length/a.length*100:null;})()};}
   function go(u){U=u;try{history.replaceState(null,'','#u='+u);}catch(e){}
     [].forEach.call(document.querySelectorAll('#utab button'),function(b){b.className=b.getAttribute('data-u')===u?'on':'';});
     [].forEach.call(document.querySelectorAll('.ixn'),function(x){x.textContent=UI[u].nm;}); if(J)draw();}
@@ -123,8 +123,8 @@
       ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2))+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'%');
     el('b-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
     var H1=st(R.filter(function(r){return r.m<='2022-04';})), H2=st(R.filter(function(r){return r.m>'2022-04';}));
-    el('bt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률</th><th class="r">샤프 (지수)</th><th class="r">변동성 (지수)</th><th class="r">최대 낙폭 (지수)</th></tr></thead><tbody>'+
-      [['전체',S],['전반 ~2022-04',H1],['후반 2022-05~',H2]].map(function(a){var s=a[1];return '<tr><td>'+a[0]+'</td><td class="r">'+p1(s.cagr)+'</td><td class="r">'+p1(s.bcagr)+'</td><td class="r '+cls(s.ex)+'">'+pp(s.ex)+'</td><td class="r">'+s.ir.toFixed(2)+'</td><td class="r">'+s.t.toFixed(2)+'</td><td class="r">'+s.win.toFixed(0)+'%</td><td class="r">'+s.sh.toFixed(2)+' ('+s.bsh.toFixed(2)+')</td><td class="r">'+s.vol.toFixed(1)+'% ('+s.bvol.toFixed(1)+'%)</td><td class="r">'+s.mdd.toFixed(1)+'% ('+s.bmdd.toFixed(1)+'%)</td></tr>';}).join('')+'</tbody>';
+    el('bt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률<br><span class="mu">지수 보유 달 제외</span></th><th class="r">샤프 (지수)</th><th class="r">변동성 (지수)</th><th class="r">최대 낙폭 (지수)</th></tr></thead><tbody>'+
+      [['전체',S],['전반 ~2022-04',H1],['후반 2022-05~',H2]].map(function(a){var s=a[1];return '<tr><td>'+a[0]+'</td><td class="r">'+p1(s.cagr)+'</td><td class="r">'+p1(s.bcagr)+'</td><td class="r '+cls(s.ex)+'">'+pp(s.ex)+'</td><td class="r">'+s.ir.toFixed(2)+'</td><td class="r">'+s.t.toFixed(2)+'</td><td class="r">'+(s.win==null?'—':s.win.toFixed(0)+'%')+'</td><td class="r">'+s.sh.toFixed(2)+' ('+s.bsh.toFixed(2)+')</td><td class="r">'+s.vol.toFixed(1)+'% ('+s.bvol.toFixed(1)+'%)</td><td class="r">'+s.mdd.toFixed(1)+'% ('+s.bmdd.toFixed(1)+'%)</td></tr>';}).join('')+'</tbody>';
     el('lag2').textContent=IX+' IR '+S.ir.toFixed(2)+' → '+X.lag2.toFixed(2);
     var W=900,Hh=300,pad=40,lf=1,lb=1,F=[1],B=[1];R.forEach(function(r){lf*=1+r.fund/100;lb*=1+r.bench/100;F.push(lf);B.push(lb);});
     var mx=Math.max.apply(null,F.concat(B)),lmx=Math.log(mx),xs=function(i){return pad+i*(W-pad-10)/R.length;},ys=function(v){return Hh-24-(Math.log(v)/lmx)*(Hh-40);};
