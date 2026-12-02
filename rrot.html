@@ -576,7 +576,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
   <section aria-labelledby="b-h">
     <h2 class="lbl" id="b-h">최근 10년 성과 <span class="sub" id="b-sub"></span></h2>
-    <p class="lblnote">월말 판단, 다음 달 보유, 비용 편도 10bp. 비교 기준 <span class="ixn"></span> 구성 종목 시가총액 가중(배당 포함). 시점정합 백테스트입니다.</p>
+    <p class="lblnote">월말 판단, 다음 달 보유, 매매 비용 0(미반영). 비교 기준 <span class="ixn"></span> 구성 종목 시가총액 가중(배당 포함). 시점정합 백테스트입니다.</p>
     <div class="tblwrap"><table class="gt" id="bt"></table></div>
   </section>
 
@@ -599,7 +599,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       <tr><td class="k">3. 성장 점수</td><td>3년 평균 매출 성장률, 3년 주당이익 변화 ÷ 주가, 12개월 주가 모멘텀(최근 1개월 제외). 산식은 가치와 같음</td></tr>
       <tr><td class="k">4. 바구니</td><td>점수 상위 30종목씩, 시가총액 가중, 한 종목 20% 상한(넘는 몫은 나머지에 시가총액 비례로 나눔). 팩터 값과 구성 종목은 판단 월말 값. S&amp;P 팩터는 월초 며칠 뒤 적재되므로 그 전에는 국면만 먼저 싣고 바구니는 적재 뒤 채움</td></tr>
       <tr><td class="k">5. 국면</td><td>10년 물가연동 국채 금리(FRED DFII10) 판단 월말 값 − 3개월 전 월말 값. +0.20%p 이상 → 가치 100%, −0.20%p 이하 → 성장 100%, 그 사이 → 지수 그대로(2026-12-02 변경, 전에는 가치 50% + 성장 50%)</td></tr>
-      <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 첫 거래일 종가 체결, 비용 편도 10bp</td></tr>
+      <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 첫 거래일 종가 체결. 매매 비용은 0 으로 둠(2026-12-02 결정, 전에는 편도 10bp).</td></tr>
       <tr><td class="k">운용</td><td>후보. 펀드 편입 전, 2026-12 보유부터 표본 밖 추적(월별 기록의 «추적» 달). 2026-11 은 규칙을 바꾸기 전 달이라 «백테스트». 추적 달은 랩 수정 종가로 월말 → 월말, 지수는 SPY · QQQ 수정 종가</td></tr>
     </table>
     <h3>근거 논문</h3>
