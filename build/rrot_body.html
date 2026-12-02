@@ -128,7 +128,6 @@
       PER.map(function(a){var k=Math.min(a[1],R.length), sub=R.slice(-k), f=sub.reduce(function(x,r){return x*(1+r.fund/100);},1)-1, b=sub.reduce(function(x,r){return x*(1+r.bench/100);},1)-1;
         var an=k>12, fa=an?(Math.pow(1+f,12/k)-1)*100:null, ba=an?(Math.pow(1+b,12/k)-1)*100:null;
         return '<tr><td>'+a[0]+(a[0]==='전체'||a[0]==='올해'?' <span class="mu">('+k+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r">'+(an?p1(fa):'—')+'</td><td class="r">'+(an?p1(ba):'—')+'</td><td class="r '+(an?cls(fa-ba):'')+'">'+(an?pp(fa-ba):'—')+'</td></tr>';}).join('')+'</tbody>';
-    if(el('lag2'))el('lag2').textContent=IX+' IR '+S.ir.toFixed(2)+' → '+X.lag2.toFixed(2);
     var W=900,Hh=300,pad=40,lf=1,lb=1,F=[1],B=[1];R.forEach(function(r){lf*=1+r.fund/100;lb*=1+r.bench/100;F.push(lf);B.push(lb);});
     var mx=Math.max.apply(null,F.concat(B)),lmx=Math.log(mx),xs=function(i){return pad+i*(W-pad-10)/R.length;},ys=function(v){return Hh-24-(Math.log(v)/lmx)*(Hh-40);};
     var bg=R.map(function(r,i){return r.sig==='가치+성장'?'':'<rect x="'+xs(i)+'" y="8" width="'+((W-pad-10)/R.length+.5)+'" height="'+(Hh-32)+'" fill="var(--'+(r.sig==='가치'?'champ':'rp')+')" opacity=".12"/>';}).join('');
