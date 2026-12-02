@@ -66,15 +66,6 @@
       <tr><td>Dechow, Sloan, Soliman (2004)<br><span class="mu" style="font-size:.78rem">Review of Accounting Studies 9</span></td><td>재무제표로 잰 주식 듀레이션이 길수록(성장주) 주가 변동이 크고 할인율에 민감</td><td>성장 바구니 = 긴 듀레이션, 가치 바구니 = 짧은 듀레이션</td></tr>
       <tr><td>S&amp;P U.S. Style Indices 방법론</td><td>가치 3요소, 성장 3요소 표준화 점수</td><td>가치, 성장 점수 산식 그대로</td></tr>
     </table>
-    <h3>약점, 언제 지나</h3>
-    <ul>
-      <li>국면 문턱 ±0.20%p 는 랩 확인 검정에서 정한 값이고 논문 값이 아니다.</li>
-      <li>신호를 한 달 더 늦게 쓰면 IR 이 크게 떨어진다(<span id="lag2"></span>). 타이밍에 민감하다.</li>
-      <li>성장 바구니는 시가총액 상위 기술주, 특히 NVDA 쏠림이 크다. 상한 없이는 한 종목이 최대 67% 까지 갔다. 20% 상한 뒤에도 2024 ~ 2025 초과의 상당 부분이 NVDA 다.</li>
-      <li>이득은 금리가 크게 움직인 달(10년 중 약 60%)에서만 나온다. 나머지 달은 지수 그대로라 초과가 0 이다.</li><li>반반 대신 지수를 드는 규칙은 반반 국면 성과(S&amp;P 500 연 +2.0%p t 0.44, 나스닥 100 −4.6%p t −1.45)를 본 뒤 바꾼 것이고 논문 근거가 없다. 바꾸기 전 IR: S&amp;P 500 1.01, 나스닥 100 0.43.</li>
-      <li>나스닥 100 판은 S&amp;P 500 판보다 약하고 t 2 에 못 미친다. 2018 ~ 2019 처럼 금리가 조용한 해에 진다.</li>
-      <li>바구니 크기 30, 시가총액 가중, 지수 안 고르기는 변형 8개 가운데 고른 조합이라 표본 밖 추적으로 확인해야 한다.</li>
-    </ul>
   </div></details>
 
   <section aria-labelledby="m-h">
@@ -137,7 +128,7 @@
       PER.map(function(a){var k=Math.min(a[1],R.length), sub=R.slice(-k), f=sub.reduce(function(x,r){return x*(1+r.fund/100);},1)-1, b=sub.reduce(function(x,r){return x*(1+r.bench/100);},1)-1;
         var an=k>12, fa=an?(Math.pow(1+f,12/k)-1)*100:null, ba=an?(Math.pow(1+b,12/k)-1)*100:null;
         return '<tr><td>'+a[0]+(a[0]==='전체'||a[0]==='올해'?' <span class="mu">('+k+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r">'+(an?p1(fa):'—')+'</td><td class="r">'+(an?p1(ba):'—')+'</td><td class="r '+(an?cls(fa-ba):'')+'">'+(an?pp(fa-ba):'—')+'</td></tr>';}).join('')+'</tbody>';
-    el('lag2').textContent=IX+' IR '+S.ir.toFixed(2)+' → '+X.lag2.toFixed(2);
+    if(el('lag2'))el('lag2').textContent=IX+' IR '+S.ir.toFixed(2)+' → '+X.lag2.toFixed(2);
     var W=900,Hh=300,pad=40,lf=1,lb=1,F=[1],B=[1];R.forEach(function(r){lf*=1+r.fund/100;lb*=1+r.bench/100;F.push(lf);B.push(lb);});
     var mx=Math.max.apply(null,F.concat(B)),lmx=Math.log(mx),xs=function(i){return pad+i*(W-pad-10)/R.length;},ys=function(v){return Hh-24-(Math.log(v)/lmx)*(Hh-40);};
     var bg=R.map(function(r,i){return r.sig==='가치+성장'?'':'<rect x="'+xs(i)+'" y="8" width="'+((W-pad-10)/R.length+.5)+'" height="'+(Hh-32)+'" fill="var(--'+(r.sig==='가치'?'champ':'rp')+')" opacity=".12"/>';}).join('');
