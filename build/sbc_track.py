@@ -88,6 +88,22 @@ def main(u="ndx"):
         rows.append({"t": t, "name": nm.get("name") or meta.get(t, {}).get("name", t), "sector": nm.get("sector") or meta.get(t, {}).get("sector", ""),
                      "w0": w, "w_now": (w * (1 + r) / series[-1]["fund"]) if r is not None else None, "ret": r, "ret_1d": r1,
                      "contrib": w * r if r is not None else None, "trade": (inp.get("trade") or {}).get(t)})
+    # 매매 표(2026-12-02): 지수 비중(시총 비례 근사, 종류주 묶음) · 목표 · 지난 보유(표류) · 실행 · 필요 매매 — 전략 100% 대비
+    IX = "NDX" if u == "ndx" else "SPX"; PAIRS = [("GOOGL", "GOOG"), ("FOXA", "FOX"), ("NWSA", "NWS"), ("UAA", "UA"), ("LBTYA", "LBTYK")]
+    mcap = {x["t"]: float((x.get("fund") or {}).get("mc") or 0) for x in stk["stocks"] if IX in (x.get("idx") or [])}
+    for a_, b_ in PAIRS:
+        if a_ in mcap and b_ in mcap:
+            big, small = (a_, b_) if mcap[a_] >= mcap[b_] else (b_, a_); mcap[big] += mcap.pop(small)
+    tm = sum(mcap.values()) or 1.0
+    tg, pv, fl = inp.get("tgt") or {}, inp.get("prev") or {}, inp.get("trade") or {}
+    ws_ = sum(hold.values()) or 1.0; fin = {t: v / ws_ for t, v in hold.items()}
+    book = []
+    for t in sorted(set(tg) | set(pv) | set(fin)):
+        nm = inp.get("names", {}).get(t, {})
+        book.append({"t": t, "name": nm.get("name") or meta.get(t, {}).get("name", t), "sector": nm.get("sector") or meta.get(t, {}).get("sector", ""),
+                     "idx": round((inp.get("idxw") or {}).get(t, mcap.get(t, 0) / tm), 6), "tgt": tg.get(t, 0.0), "prev": pv.get(t, 0.0), "w": round(fin.get(t, 0.0), 6),
+                     "trade": round(fin.get(t, 0.0) - pv.get(t, 0.0), 6), "flag": fl.get(t)})
+    book.sort(key=lambda r: -max(r["w"], r["prev"]))
     # 신호 미리보기(오늘 값으로 «지금 월말이라면»)
     rt = load(os.path.join(DATA, "rates.json")); pairs = [(d, v) for d, v in zip(rt["dates"], rt["series"]["DFII10"]) if v is not None]
     rd, rv = pairs[-1]; bd, bv = [p for p in pairs if p[0][:7] < rd[:7]][-1]
@@ -111,7 +127,7 @@ def main(u="ndx"):
                        "k": 0 if (R_on and T_on) else (1 if R_on else 2)},
            "monthly": ml, "bt_sum": {"y10": summ(ml[-120:]), "y3": summ(ml[-36:])},
            "approx": inp.get("approx"), "warn": inp.get("warn", []), "univ": u,
-           "thr": inp.get("thr"), "n_trade": inp.get("n_trade"), "exits": sorted(t for t, f in (inp.get("trade") or {}).items() if f == "매도"),
+           "book": book, "thr": inp.get("thr"), "n_trade": inp.get("n_trade"), "exits": sorted(t for t, f in (inp.get("trade") or {}).items() if f == "매도"),
            "trade_counts": {f: sum(1 for x in (inp.get("trade") or {}).values() if x == f) for f in ("신규", "늘림", "줄임", "매도")}}
     from sleeve100 import to_strategy; to_strategy(out)   # 2026-12-01 100% 전략 기준
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
