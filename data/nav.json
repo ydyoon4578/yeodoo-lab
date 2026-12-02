@@ -1,6 +1,6 @@
 {
  "note": "메뉴 정본(build/nav_items.json)에서 생성. 직접 고치지 말 것.",
- "generated_from": "f1eb7cc539e099a1",
+ "generated_from": "0b9b10e537ad8e22",
  "categories": [
   {
    "name": "시장",
@@ -143,7 +143,7 @@
      "live": true
     },
     {
-     "name": "S&P 500 성장 전환 추적",
+     "name": "S&P 500 성장 전환 전략",
      "file": "sgc.html",
      "status": "existing",
      "desc": "지수 90 · 기대성장/가치주 10 전략의 실제 보유를 매 거래일 종가로 평가 — 누적 초과 · 신호 미리보기",
@@ -153,7 +153,7 @@
      "live": true
     },
     {
-     "name": "주식 보상 기울임 추적",
+     "name": "주식 보상 전략",
      "file": "sbc.html",
      "status": "existing",
      "desc": "나스닥 100 · S&P 500 — 주식 보상 발행 순위로 지수 비중 기울임 · 종목별 신호 구성값 · 표본 밖 추적 · 10년 성과",
@@ -163,7 +163,7 @@
      "live": true
     },
     {
-     "name": "잔고 일수 + 무형자산 헤지 추적",
+     "name": "잔고 일수 + 무형자산 헤지 전략",
      "file": "dtck.html",
      "status": "existing",
      "desc": "S&P 500 · 나스닥 100 섹터 중립 기울임 — 이번 달 기울임 · 표본 밖 추적 · 10년 성과 · 월별 기록",
@@ -173,7 +173,7 @@
      "live": true
     },
     {
-     "name": "S&P 500 R&D 자본 기울임 추적",
+     "name": "S&P 500 R&D 자본 기울임 전략",
      "file": "rd.html",
      "status": "existing",
      "desc": "S&P 500 섹터 중립 기울임 — 쌓인 R&D 자본이 큰 종목을 더 담는다 · 이번 달 기울임 · 표본 밖 추적 · 10년 성과",
