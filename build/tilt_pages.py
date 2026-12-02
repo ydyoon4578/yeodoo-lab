@@ -33,7 +33,7 @@ PAGES = [
 
 MAIN = r"""<main class="wrap wide" id="main">
   <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · <a href="strategies.html">전략 추적</a> · @@TITLE@@</nav>
-  <h1>@@TITLE@@ · 일간 추적</h1>
+  <h1>@@TITLE@@</h1>
   <p class="lede">@@LEDE@@</p>
   <div class="pbtn" id="utab"@@TABHIDE@@></div>
   <div class="note" id="hd">불러오는 중…</div>
@@ -213,7 +213,7 @@ MAIN = r"""<main class="wrap wide" id="main">
 def build(pg):
     src = io.open(os.path.join(ROOT, "sgc.html"), encoding="utf-8").read()
     s = src.replace("sgc.html", pg["file"])
-    t = "여두 · " + pg["title"] + " 추적"
+    t = "여두 · " + pg["title"] + " 전략"
     s = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % t, s, count=1)
     for k in ('property="og:title"', 'name="twitter:title"'):
         s = re.sub(r'(<meta %s content=")[^"]*' % k, lambda m: m.group(1) + t, s, count=1)

@@ -25,7 +25,7 @@ OUT = os.path.join(ROOT, "data", "strat", "inputs.json")
 
 # 키 → 화면 정보. hist = 지난 달 기록의 전략 이름(같은 규칙의 재생성 성과)
 STRATS = [
-    dict(id="ndx_sbc", key="2Z30_F3_v1.2", name="나스닥 100 주식 보상 기울임", univ="NDX", status="운용",
+    dict(id="ndx_sbc", key="2Z30_F3_v1.2", name="나스닥 100 주식 보상 전략", univ="NDX", status="운용",
          rule="주식 보상 발행 순위 상위 50종목, 지수 비중을 순위로 기울임(선별 몫 안 1% 미만은 지수로), 실질금리와 추세 신호로 세기 조절",
          repo="NDX100-SBC-Tilt-Strategy", hist="2Z30 나스닥100 주식 보상 기울임 F3", scale=0.10),
     dict(id="ndx_dtc", key="DTC_NDX_V60T", name="나스닥 100 잔고 일수 기울임", univ="NDX", status="표본 밖 추적",
