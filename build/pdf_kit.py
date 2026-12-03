@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """추적 전략 페이지에 'PDF 로 저장' 버튼 + 인쇄용 CSS 를 넣는다(<head> 의 <!-- PDF:BEGIN --> ~ <!-- PDF:END -->).
 
 <head> 에 두는 이유: tilt_pages.py 는 <main> ~ </body> 를, rrot_page.py 는 <main> 이하를 갈아 끼우므로
