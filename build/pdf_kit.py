@@ -83,3 +83,4 @@ def apply(fn):
 if __name__ == "__main__":
     ch = [f for f in FILES if apply(f)]
     print("PDF 버튼: %d곳 갱신%s" % (len(ch), (" (" + ", ".join(ch) + ")") if ch else ""))
+    import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "build", "layout_kit.py")], check=True)   # 공통 분류 틀(2026-12-03)
