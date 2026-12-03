@@ -23,6 +23,7 @@ BLOCK = r"""<style>
     @page{size:A4 portrait;margin:8mm 8mm}
     html,body{background:#fff!important;color:#111!important}
     body{zoom:.62}   /* A4 세로, 글자 전체를 줄여 쪽수를 줄인다 */
+    html.pz57 body{zoom:.57}   /* sbc: 4쪽에 맞춤 */
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .topnav,.skiplink,.pdfbtn,.themebtn,.navtoggle,#monbtn,button.more{display:none!important}
     .wrap,main{max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
@@ -37,6 +38,7 @@ BLOCK = r"""<style>
 </style>
 <script>
 (function(){
+  if(/sbc\.html$/.test(location.pathname)) document.documentElement.classList.add('pz57');
   function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
   ready(function(){
     var main=document.getElementById('main')||document.body, h=main.querySelector('h1');
