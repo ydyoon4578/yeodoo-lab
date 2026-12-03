@@ -858,12 +858,12 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var R=(j.monthly||[]).slice(-120);
     function p1(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%';}
     function q1(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%p';}
-    function st(rows){var f=rows.map(function(r){return r.fund/100;}),b=rows.map(function(r){return r.bench/100;}),n=f.length,e=f.map(function(v,i){return v-b[i];});
+    function stat10(rows){var f=rows.map(function(r){return r.fund/100;}),b=rows.map(function(r){return r.bench/100;}),n=f.length,e=f.map(function(v,i){return v-b[i];});
       var cg=function(x){return (Math.pow(x.reduce(function(a,v){return a*(1+v);},1),12/x.length)-1)*100;},mean=function(x){return x.reduce(function(a,v){return a+v;},0)/x.length;},
         sd=function(x){var m=mean(x);return Math.sqrt(x.reduce(function(a,v){return a+(v-m)*(v-m);},0)/(x.length-1));},mdd=function(x){var l=1,p=1,m=0;x.forEach(function(v){l*=1+v;p=Math.max(p,l);m=Math.min(m,l/p-1);});return m*100;};
       return {n:n,cagr:cg(f),bcagr:cg(b),vol:sd(f)*Math.sqrt(12)*100,bvol:sd(b)*Math.sqrt(12)*100,sh:mean(f)/sd(f)*Math.sqrt(12),bsh:mean(b)/sd(b)*Math.sqrt(12),mdd:mdd(f),bmdd:mdd(b),
         ex:mean(e)*1200,te:sd(e)*Math.sqrt(12)*100,ir:mean(e)/sd(e)*Math.sqrt(12),t:mean(e)/sd(e)*Math.sqrt(n),win:e.filter(function(v){return v>0;}).length/n*100};}
-    if(R.length>=12){var SS=st(R),S3=st(R.slice(-36));
+    if(R.length>=12){var SS=stat10(R),S3=stat10(R.slice(-36));
       var ty=function(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';};
       el('kpi').innerHTML=ty('accent','세기 '+j.k,'이번 달 기울임',KN[j.k]+(S?' · 체결 이후 '+pp(S.excess):''))+ty('deploy',SS.cagr.toFixed(1)+'%','연수익률','지수 '+SS.bcagr.toFixed(1)+'%')+
         ty('champ',q1(SS.ex),'지수 대비 연 초과','IR '+SS.ir.toFixed(2)+', t '+SS.t.toFixed(2))+ty('rp',SS.sh.toFixed(2),'샤프','지수 '+SS.bsh.toFixed(2))+ty('hot',SS.mdd.toFixed(1)+'%','최대 낙폭','지수 '+SS.bmdd.toFixed(1)+'%');
