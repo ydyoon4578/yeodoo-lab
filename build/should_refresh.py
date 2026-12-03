@@ -66,8 +66,8 @@ KST = timezone(timedelta(hours=9))
 #   서로의 앞뒤는 그대로다(전부 같은 폭으로 옮겼다). 대신 겨울(EST)엔 본 슬롯이 미국 장 마감
 #   **전**에 걸릴 수 있어 --after-close 가드가 그때를 막는다(아래 us_market_busy).
 BACKUP_CRONS = {
-    "42 21 * * 0-5": "refresh-stocks.yml",
-    "20 22 * * 0-5": "refresh-assets.yml",
+    "30 22 * * 0-5": "refresh-stocks.yml",
+    "10 23 * * 0-5": "refresh-assets.yml",
     # 🚨 2026-09-03 — refresh-members 에 백업 슬롯을 준다. **주 1회 잡이라 한 번 드롭되면
     #   일주일이 빈다** — 매일 잡은 다음 날 스스로 낫지만 이쪽은 안 낫는다.
     #   그리고 같은 날 이 잡에 data/index_history.json(시점정합 편입 이력) 갱신을 얹었다.
@@ -76,7 +76,7 @@ BACKUP_CRONS = {
     #   ⚠ 20개 잡 중 슬롯이 하나뿐인 것이 16개다. 나머지 15개를 한꺼번에 고치지 않은 것은
     #     의도다 — 매일 잡은 다음 날 낫고, 오늘 붙인 신선도 검사가 드롭을 붉게 띄운다.
     #     주기가 길어 스스로 못 낫는 잡부터 준다.
-    "45 21 * * 5": "refresh-members.yml",
+    "30 21 * * 5": "refresh-members.yml",
     # 🚨 2026-09-18 — refresh-stocks 재시도 슬롯(11:15 KST). 야후가 전날 봉을 늦게 주는 날,
     #   백업(06:42 — 2026-09-22 전엔 07:42)도 같이 헛받을 수 있다. --session 판정이 «뒤처졌을 때만» 돌린다.
     "15 2 * * 1-6": "refresh-stocks.yml",
