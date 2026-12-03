@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """build/sbc_track.py — 나스닥 100 주식 보상 기울임 전략(sbc.html)을 **매 거래일** 추적한다.
 
-구조(전략 저장소 NDX100-SBC-Tilt-Strategy README): NAV 90% 나스닥 100 + 10% 선별 몫(지수 비중을 주식 보상 발행 순위로
+구조(전략 저장소 SBC-Tilt-Strategy/ndx README): NAV 90% 나스닥 100 + 10% 선별 몫(지수 비중을 주식 보상 발행 순위로
 기울인 50종목). 기울임 세기 k = 금리(DFII10 1개월 변화 ≥ +0.10%p) · 추세(나스닥 100 TR < 최근 12개 월말 평균)로
 둘 다 → k 0(시총 상위 50) · 금리만 → k 1 · 그 밖 → k 2. 월말 판단 · 다음 거래일 종가 체결.
   펀드 NAV_t = (1 − Σw)·Q_t/Q_0 + Σ w_i · P_i,t / P_i,0     w = NAV 대비 종목 비중(data/sbc/inputs.json hold_nav)

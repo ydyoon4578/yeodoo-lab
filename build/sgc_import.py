@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """build/sgc_import.py — S&P 500 성장 전환 전략 저장소의 월말 산출물을 랩으로 옮긴다.
 
-전략 저장소(ydyoon4578/SP500-Growth-Conversion-Strategy)는 월말에 판단 문서와
+전략 저장소(ydyoon4578/Growth-Conversion-Strategy)는 월말에 판단 문서와
 실제 보유(체결 문턱을 거친 장부)를 snapshot/ 에 낸다. 이 스크립트는 그중 일간 추적에
 필요한 것만 골라 data/sgc/ 에 얇게 옮긴다. 매일 도는 것은 build/sgc_track.py 이고,
 이 스크립트는 **월 1회(새 판단이 나왔을 때)** 사람이 돌린다.
 
-  python build/sgc_import.py --src ../SP500-Growth-Conversion-Strategy
+  python build/sgc_import.py --src ../Growth-Conversion-Strategy/spx
 
   data/sgc/inputs.json         보유 · 묶음 · 판단 상태 · 백테스트 요약
   data/sgc/sp500tr_daily.json  S&P 500 TR 일간(신호 · 비교 기준의 뿌리)
@@ -68,7 +68,7 @@ def main() -> int:
     st = dec["states"]
     inputs = {
         "note": "build/sgc_import.py 가 전략 저장소 snapshot/ 에서 옮긴 월말 입력. 손으로 고치지 말 것.",
-        "src_repo": "https://github.com/ydyoon4578/SP500-Growth-Conversion-Strategy",
+        "src_repo": "https://github.com/ydyoon4578/Growth-Conversion-Strategy",
         "src_files": [os.path.relpath(hp, a.src).replace("\\", "/"),
                       os.path.relpath(dp, a.src).replace("\\", "/")],
         "decision_date": dec["dates"]["dec_date"],
