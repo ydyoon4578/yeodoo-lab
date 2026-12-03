@@ -711,7 +711,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     <h2 class="lbl" id="d-h">이번 달 일간 누적 성과 <span class="sub" id="d-sub"></span></h2>
     <div class="tally" id="dkpi"></div>
     <div class="chartbox" id="dchart"></div>
-    <h3 style="font-size:13px;margin:14px 0 6px">종목별 <span class="mu" style="font-weight:400">첫 거래일은 지난 달 보유, 그날 종가에 새 바구니로. 종목 누적 · 기여는 리밸런싱 뒤부터</span></h3>
+    <h3 style="font-size:13px;margin:14px 0 6px">종목별 <span class="mu" style="font-weight:400">첫 거래일은 지난 달 보유, 그날 종가에 새 바구니로. 종목 누적은 리밸런싱 뒤부터. 초과 기여 = 비중 × (종목 수익 − 지수 수익), 합치면 전략 초과</span></h3>
     <div class="tblwrap"><table class="gt" id="dhold"></table></div>
   </section>
 
@@ -863,11 +863,24 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var NM={}; ['가치','성장'].forEach(function(k){((J&&J[UI[U].k].hold||{})[k]||[]).forEach(function(h){NM[h.t]=h;});});
     var DS=o.days||[], H=o.hold||[]; var F=o.first||{}, PN={'가치':'가치 바구니','성장':'성장 바구니','가치+성장':'지수'};
     function c2(v){return v==null?'—':'<span class="'+cls(v)+'">'+(v>0?'+':'')+v.toFixed(2)+'</span>';}
-    el('dhold').innerHTML=H.length?'<thead><tr><th>종목</th><th>섹터</th><th class="r">비중</th><th class="r">지수 내 비중</th>'+DS.map(function(d){return '<th class="r">'+d.slice(5)+(F.d===d?'<br><span class="mu">지난 달 보유</span>':'')+'</th>';}).join('')+'<th class="r">누적 %</th><th class="r">기여 %p</th></tr></thead><tbody>'+
-      '<tr><td><b>'+esc(IX)+'</b> <span class="mu">지수</span></td><td></td><td class="r">—</td><td></td>'+(o.bench_d||[]).map(function(v){return '<td class="r">'+c2(v)+'</td>';}).join('')+'<td class="r">'+c2(L.bench)+'</td><td class="r">—</td></tr>'+
-      '<tr><td><b>전략</b></td><td></td><td class="r">100%</td><td></td>'+S.slice(1).map(function(r,i){var a=S[i];return '<td class="r">'+c2(((1+r.fund/100)/(1+a.fund/100)-1)*100)+'</td>';}).join('')+'<td class="r">'+c2(L.fund)+'</td><td class="r">'+c2(L.fund)+'</td></tr>'+
-      (F.d?'<tr><td><b>'+F.d.slice(5)+' 지난 달 보유</b> <span class="mu">'+(PN[F.prev_pick]||'')+', 그날 종가에 리밸런싱</span></td><td></td><td class="r">—</td><td></td>'+DS.map(function(d){return '<td class="r">'+(d===F.d?c2(F.fund):'')+'</td>';}).join('')+'<td class="r">'+c2(F.fund)+'</td><td class="r">'+c2(F.fund)+'</td></tr>':'')+
-      H.map(function(h){var n=h.t==='IDX'?{name:'지수 몫'}:(NM[h.t]||{});return '<tr'+(h.skip?' class="skip" title="바구니 안 비중 1% 미만 → 사지 않고 남은 종목에 다시 나눔"':'')+'><td><b>'+esc(h.t==='IDX'?IX:h.t)+'</b>'+(n.name?' <span class="mu">'+esc(n.name)+'</span>':'')+'</td><td class="mu">'+esc(n.sec||'')+'</td><td class="r">'+(h.skip?'<s>'+((h.raw||0)*100).toFixed(2)+'%</s> 안 삼':(h.w*100).toFixed(1)+'%')+'</td><td class="r mu">'+(n.iw!=null?(n.iw*100).toFixed(2)+'%':'')+'</td>'+h.d.map(function(v){return '<td class="r">'+c2(v)+'</td>';}).join('')+'<td class="r">'+c2(h.cum)+'</td><td class="r">'+c2(h.ctb)+'</td></tr>';}).join('')+'</tbody>':'';
+    // 열 고정: 전일 % · 전일 초과 기여 · 누적 % · 누적 초과 기여(리밸런싱 뒤부터). 초과 기여 = 비중 × (종목 수익 − 지수 수익)
+    var BD=o.bench_d||[], nD=DS.length, k0=F.d?DS.indexOf(F.d)+1:0, LD=DS[nD-1];
+    var bLast=BD[nD-1], fLast=nD?(((1+S[nD].fund/100)/(1+S[nD-1].fund/100)-1)*100):null;
+    function cp(a,b){var c=1;for(var q=a;q<b;q++){if(BD[q]==null)return null;c*=1+BD[q]/100;}return (c-1)*100;}
+    var bC=cp(k0,nD);   // 리밸런싱 뒤 지수 누적
+    function cs(h,a,b){var c=1;for(var q=a;q<b;q++){if(h.d[q]==null)return null;c*=1+h.d[q]/100;}return (c-1)*100;}
+    var onNew=nD>k0;   // 마지막 날이 새 바구니로 들고 있던 날인가
+    var wd={}, sw=0; H.forEach(function(h){if(h.skip)return;var g=cs(h,k0,nD-1);var v=h.w*(1+(g==null?0:g)/100);wd[h.t]=v;sw+=v;});
+    var exAll=L.fund-L.bench, exF=F.d?(F.fund-(o.series[k0]?o.series[k0].bench:0)):0;
+    var hd='<thead><tr><th>종목</th><th>섹터</th><th class="r">비중</th><th class="r">지수 내 비중</th><th class="r">전일 %<br><span class="mu">'+(LD?LD.slice(5):'')+'</span></th><th class="r">전일 초과 기여 %p</th><th class="r">누적 %<br><span class="mu">'+(F.d&&onNew?F.d.slice(5)+' 종가 뒤':'이번 달')+'</span></th><th class="r">누적 초과 기여 %p</th></tr></thead><tbody>';
+    var rows='<tr><td><b>'+esc(IX)+'</b> <span class="mu">지수</span></td><td></td><td class="r">—</td><td></td><td class="r">'+c2(bLast)+'</td><td class="r">—</td><td class="r">'+c2(L.bench)+'</td><td class="r">—</td></tr>'+
+      '<tr><td><b>전략</b> <span class="mu">초과 = 전략 − 지수</span></td><td></td><td class="r">100%</td><td></td><td class="r">'+c2(fLast)+'</td><td class="r">'+c2(fLast==null||bLast==null?null:fLast-bLast)+'</td><td class="r">'+c2(L.fund)+'</td><td class="r">'+c2(exAll)+'</td></tr>'+
+      (F.d?'<tr><td><b>'+F.d.slice(5)+' 지난 달 보유</b> <span class="mu">'+(PN[F.prev_pick]||'')+', 그날 종가에 리밸런싱</span></td><td></td><td class="r">—</td><td></td><td class="r">'+(onNew?'':c2(F.fund))+'</td><td class="r">'+(onNew?'':c2(exF))+'</td><td class="r">'+c2(F.fund)+'</td><td class="r">'+c2(exF)+'</td></tr>':'');
+    rows+=H.map(function(h){var n=h.t==='IDX'?{name:'지수 몫'}:(NM[h.t]||{});
+      var r1=onNew?h.d[nD-1]:null, c1=(!h.skip&&r1!=null&&bLast!=null&&sw)?wd[h.t]/sw*(r1-bLast):null;
+      var cu=onNew?cs(h,k0,nD):null, cc=(!h.skip&&cu!=null&&bC!=null)?h.w*(cu-bC):null;
+      return '<tr'+(h.skip?' class="skip" title="바구니 안 비중 1% 미만 → 사지 않고 남은 종목에 다시 나눔"':'')+'><td><b>'+esc(h.t==='IDX'?IX:h.t)+'</b>'+(n.name?' <span class="mu">'+esc(n.name)+'</span>':'')+'</td><td class="mu">'+esc(n.sec||'')+'</td><td class="r">'+(h.skip?'<s>'+((h.raw||0)*100).toFixed(2)+'%</s> 안 삼':(h.w*100).toFixed(1)+'%')+'</td><td class="r mu">'+(n.iw!=null?(n.iw*100).toFixed(2)+'%':'')+'</td><td class="r">'+c2(r1)+'</td><td class="r">'+(h.skip?'—':c2(c1))+'</td><td class="r">'+c2(cu)+'</td><td class="r">'+(h.skip?'—':c2(cc))+'</td></tr>';}).join('');
+    el('dhold').innerHTML=H.length?hd+rows+'</tbody>':'';
     el('dchart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="이번 달 일간 누적 성과">'+g+'</svg>';}
   fetch('data/rrot_track.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){T=j;drawDay();}).catch(function(){});
   window.addEventListener('hashchange',function(){var u=(location.hash.match(/u=(ndx|spx)/)||[])[1];if(u&&u!==U)go(u);});
