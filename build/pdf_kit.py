@@ -23,12 +23,17 @@ BLOCK = r"""<style>
     @page{size:A4 portrait;margin:8mm 8mm}
     html,body{background:#fff!important;color:#111!important}
     body{zoom:.62}   /* A4 세로, 글자 전체를 줄여 쪽수를 줄인다 */
-    html.pz57 body{zoom:.48}   /* rrot: 3쪽에 맞춤 */
+    html.pz57 body{zoom:.49}   /* rrot: 4쪽(묶음마다 새 쪽) */
     html.pz53 body{zoom:.53}   /* sgc: 3쪽에 맞춤 */
-    html.pz43 body{zoom:.50}   /* sbc: 3쪽에 맞춤 */
+    html.pz43 body{zoom:.50}   /* sbc */
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .topnav,.skiplink,.pdfbtn,.themebtn,.navtoggle,#monbtn,button.more{display:none!important}
-    .crumb,footer,.gu,.gd,#cat-info,.tabbar,#h-sub{display:none!important}   /* PDF 엔 설명서 · 논문 · 잠정 주석 · 위아래 안내 빼기 */
+    .crumb,footer,#h-sub{display:none!important}   /* 잠정 주석 · 위아래 안내 빼기 */
+    .gd > summary, .gd td:first-child > span{display:none!important}   /* 설명서 제목줄 · 논문 학술지 줄 빼기(설명 본문은 남김) */
+    html.pz57 #cat-ret, html.pz57 #cat-hold{break-before:page;page-break-before:always}   /* rrot: 묶음마다 새 쪽 */
+    html.pz57 #hold{display:block!important}
+    html.pz57 #hold > *{margin:0 0 12px!important}
+    html.pz57 #hold th, html.pz57 #hold td{font-size:12.5px!important;padding-top:3px!important;padding-bottom:3px!important}
     .wrap,main{max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
     tr,.card,.kpi,.tile,canvas,svg,figure,.tally{break-inside:avoid;page-break-inside:avoid}
     /* 쪽수를 줄이려 항목은 쪽 경계에서 이어지게 둔다(행 · 그림 · 카드만 안 자름) */
