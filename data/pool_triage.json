@@ -2,11 +2,11 @@
  "note": "탐색 풀 카드가 «왜 아직 안 쟀나» 를 말한다. 판정 넷 — measured(이미 쟀다) · ready(구현만 하면 된다) · no_input(랩에 그 자료가 없다) · underspec(원문이 수를 안 적었다). 🚨 underspec 에 기본값을 정하지 않는다 — 폐기한 자유도를 되살리는 것이다(PREREG-2026-08-29-ASWRITTEN).",
  "method": "heuristic",
  "method_note": "진입기준 산문의 낱말로 판정하는 **추정**이다. 근거 낱말을 hits 로 남긴다. 카드를 열어 보고 뒤집으면 build/pool_triage.py 의 OVERRIDE 에 사유와 함께 적을 것 — 코드에 적어야 다음 실행에도 남는다.",
- "n": 129,
+ "n": 130,
  "counts": {
   "measured": 52,
   "underspec": 46,
-  "no_input": 20,
+  "no_input": 21,
   "duplicate": 6,
   "not_a_rule": 1,
   "ready": 4
@@ -1036,6 +1036,15 @@
    ],
    "name": "확률할인계수 축소추정 (Shrinking the Cross-Section · Kozak·Nagel·Santosh, Journal of Financial Economics 135권 2호, 2020, 271~292 · doi 10.1016/j.jfineco.2019.06.008) — 규칙을 하나씩 세우는 대신 수백 개를 한 번에 넣고 주성분 고유값에 비례해 깎는다",
    "cat": "E"
+  },
+  "A26": {
+   "verdict": "no_input",
+   "why": "랩에 없는 자료를 쓴다: PIT 컨센서스",
+   "hits": [
+    "과거 컨센서스"
+   ],
+   "name": "머신러닝과 구현 가능한 효율적 투자선 (Machine Learning and the Implementable Efficient Frontier · Jensen·Kelly·Malamud·Pedersen, The Review of Financial Studies 게재 확정 · doi 10.1093/rfs/hhag022) — 수익을 먼저 예측하고 나중에 비용을 빼는 대신, 비용을 넣은 효용으로 비중 함수를 직접 학습한다",
+   "cat": "A"
   }
  }
 }
