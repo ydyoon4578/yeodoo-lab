@@ -145,7 +145,7 @@
     el('pchart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="누적 성과">'+bg+yt+xt+'<path d="'+path(B)+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="'+path(F)+'" fill="none" stroke="var(--accent)" stroke-width="2.2"/><text x="'+(W-12)+'" y="'+(ys(lf)-6)+'" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">전략 '+pp0(lf)+'%</text><text x="'+(W-12)+'" y="'+(ys(lb)+16)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IX)+' '+pp0(lb)+'%</text></svg>';
     var Y={};R.forEach(function(r){(Y[r.m.slice(0,4)]=Y[r.m.slice(0,4)]||[]).push(r);});
     el('yr').innerHTML='<thead><tr><th>해</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th></tr></thead><tbody>'+Object.keys(Y).sort().map(function(y){var a=Y[y],f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1,b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;
-      return '<tr><td>'+y+(a.length<12?' <span class="mu">('+a.length+'개월)</span>':'')+'</td><td class="r">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td></tr>';}).join('')+'</tbody>';
+      return '<tr><td>'+y+(a.length<12?' <span class="mu">('+a.length+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td></tr>';}).join('')+'</tbody>';
     function rgrow(lab,a,sub){if(!a.length)return '';var f=a.reduce(function(s,r){return s+r.fund;},0)/a.length,b=a.reduce(function(s,r){return s+r.bench;},0)/a.length,
       w=a.filter(function(r){return Math.abs(r.fund-r.bench)>1e-9;}),wn=w.length?(w.filter(function(r){return r.fund>r.bench;}).length/w.length*100).toFixed(0)+'%':'—';
       return '<tr'+(sub?' class="mu"':'')+'><td>'+(sub?'&nbsp;&nbsp;└ ':'<b>')+lab+(sub?'':'</b>')+'</td><td class="r">'+a.length+'</td><td class="r '+cls(f)+'">'+p1(f)+'</td><td class="r '+cls(b)+'">'+p1(b)+'</td><td class="r '+cls(f-b)+'">'+pp(f-b)+'</td><td class="r">'+wn+'</td></tr>';}
@@ -161,7 +161,7 @@
     drawMon();}
   function drawMon(){var ml=J[UI[U].k].rows.slice().reverse(), rows=allM?ml:ml.slice(0,12);
     el('mon').innerHTML='<thead><tr><th>보유 달</th><th>보유</th><th class="r">실질금리 3개월 변화</th><th class="r">전략</th><th class="r">'+esc(UI[U].nm)+'</th><th class="r">초과</th><th class="r">회전율</th></tr></thead><tbody>'+
-      rows.map(function(r){return '<tr><td>'+esc(r.m)+(r.src==='추적'?' <span class="pill">'+esc(r.src)+'</span>':'')+'</td><td>'+NM[r.sig]+'</td><td class="r">'+sg(r.d3)+'</td><td class="r '+cls(r.fund)+'">'+p1(r.fund)+'</td><td class="r">'+p1(r.bench)+'</td><td class="r '+cls(r.fund-r.bench)+'">'+pp(r.fund-r.bench)+'</td><td class="r">'+(r.turn==null?'—':r.turn.toFixed(0)+'%')+'</td></tr>';}).join('')+'</tbody>';
+      rows.map(function(r){return '<tr><td>'+esc(r.m)+(r.src==='추적'?' <span class="pill">'+esc(r.src)+'</span>':'')+'</td><td>'+NM[r.sig]+'</td><td class="r">'+sg(r.d3)+'</td><td class="r '+cls(r.fund)+'">'+p1(r.fund)+'</td><td class="r '+cls(r.bench)+'">'+p1(r.bench)+'</td><td class="r '+cls(r.fund-r.bench)+'">'+pp(r.fund-r.bench)+'</td><td class="r">'+(r.turn==null?'—':r.turn.toFixed(0)+'%')+'</td></tr>';}).join('')+'</tbody>';
     el('monbtn').textContent=allM?'최근 12개월만 보기':'전체 '+ml.length+'개월 보기';}
   el('monbtn').onclick=function(){allM=!allM;drawMon();};
   var T=null;
