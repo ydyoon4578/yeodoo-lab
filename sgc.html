@@ -443,7 +443,14 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .cat section > h2, .cat .sh2{font-size:1.02rem!important}
   .cat > p.lede{margin-top:0!important}
   .secbars{display:grid;grid-template-columns:minmax(110px,max-content) 1fr 52px;gap:6px 10px;align-items:center;font-size:.82rem}
-  .secbars i{display:block;height:10px;border-radius:5px;background:var(--accent);opacity:.85}
+  .secbars.bm{grid-template-columns:minmax(110px,max-content) 1fr 56px 56px 64px}
+  .secbars > b{font-size:.74rem;color:var(--muted);font-weight:600}
+  .secbars .bars{display:flex;flex-direction:column;gap:3px}
+  .secbars i{display:block;height:9px;border-radius:5px;background:var(--accent);opacity:.9}
+  .secbars i.b{background:var(--muted);opacity:.45}
+  .secw .lg{float:right;font-weight:400;font-size:.76rem;color:var(--muted)}
+  .secw .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px;background:var(--accent)}
+  .secw .sw.b{background:var(--muted);opacity:.45}
   .secbars .r{text-align:right}
   @media(min-width:1100px){
     .cat.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:22px}
@@ -498,11 +505,20 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         var sec=c[si].textContent.trim(), v=parseFloat(c[wi].textContent.replace(/[^\d.\-]/g,''));
         if(!sec||sec==='—'||isNaN(v)||/^합계/.test(c[0].textContent.trim())) return; acc[sec]=(acc[sec]||0)+v; tot+=v;});
     });
-    var k=Object.keys(acc); if(k.length<2||!tot) return null;
-    k.sort(function(a,b){return acc[b]-acc[a];}); var mx=acc[k[0]];
+    if(Object.keys(acc).length<2||!tot) return null;
+    var be=box.querySelector('[data-bm]'), bm={}, bn=be?be.getAttribute('data-bmnm')||'지수':'';
+    try{bm=be?JSON.parse(be.getAttribute('data-bm')||'{}'):{};}catch(e){bm={};}
+    var hasB=Object.keys(bm).length>0, ks={}; Object.keys(acc).concat(Object.keys(bm)).forEach(function(x){ks[x]=1;});
+    var k=Object.keys(ks), S=function(x){return (acc[x]||0)/tot*100;}, Bw=function(x){return (bm[x]||0)*100;};
+    k.sort(function(a,b){return hasB?(Bw(b)-Bw(a))||(S(b)-S(a)):S(b)-S(a);});
+    var mx=Math.max.apply(null,k.map(function(x){return Math.max(S(x),Bw(x));}));
     var d=document.createElement('section'); d.className='secw';
-    d.innerHTML='<h2 class="sh2" style="margin:0 0 10px">업종별 투자 비중 <span class="mu" style="font-weight:400;font-size:.8rem">아래 보유 표 기준</span></h2><div class="secbars">'+
-      k.map(function(s){return '<span>'+s.replace(/[&<>]/g,'')+'</span><i style="width:'+(acc[s]/mx*100).toFixed(1)+'%"></i><span class="r">'+(acc[s]/tot*100).toFixed(1)+'%</span>';}).join('')+'</div>';
+    var lg=hasB?'<span class="lg"><i class="sw s"></i>전략 <i class="sw b"></i>'+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>':'';
+    d.innerHTML='<h2 class="sh2" style="margin:0 0 10px">업종별 투자 비중'+(hasB?' — '+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' 대비':'')+' <span class="mu" style="font-weight:400;font-size:.8rem">아래 보유 표 기준</span>'+lg+'</h2>'+
+      '<div class="secbars'+(hasB?' bm':'')+'">'+(hasB?'<b></b><b></b><b class="r">전략</b><b class="r">'+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b><b class="r">차이</b>':'')+
+      k.map(function(x){var a=S(x),b=Bw(x),df=a-b;
+        return '<span>'+x.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span><span class="bars"><i style="width:'+(a/mx*100).toFixed(1)+'%"></i>'+(hasB?'<i class="b" style="width:'+(b/mx*100).toFixed(1)+'%"></i>':'')+'</span>'+
+          (hasB?'<span class="r">'+a.toFixed(1)+'%</span><span class="r mu">'+b.toFixed(1)+'%</span><span class="r '+(df>0.05?'up':df<-0.05?'dn':'mu')+'"><b>'+(df>0?'+':'')+df.toFixed(1)+'%p</b></span>':'<span class="r">'+a.toFixed(1)+'%</span>');}).join('')+'</div>';
     return d;
   }
   function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
