@@ -357,9 +357,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     body{zoom:.62}   /* A4 세로, 글자 전체를 줄여 쪽수를 줄인다 */
     html.pz57 body{zoom:.57}   /* rrot: 4쪽에 맞춤 */
     html.pz53 body{zoom:.53}   /* sgc: 3쪽에 맞춤 */
-    html.pz43 body{zoom:.40}   /* sbc: 3쪽에 맞춤 */
+    html.pz43 body{zoom:.50}   /* sbc: 3쪽에 맞춤 */
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .topnav,.skiplink,.pdfbtn,.themebtn,.navtoggle,#monbtn,button.more{display:none!important}
+    .crumb,footer,.gu,.gd,#cat-info,.tabbar,#h-sub{display:none!important}   /* PDF 엔 설명서 · 논문 · 잠정 주석 · 위아래 안내 빼기 */
     .wrap,main{max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
     tr,.card,.kpi,.tile,canvas,svg,figure,.tally{break-inside:avoid;page-break-inside:avoid}
     /* 쪽수를 줄이려 항목은 쪽 경계에서 이어지게 둔다(행 · 그림 · 카드만 안 자름) */
