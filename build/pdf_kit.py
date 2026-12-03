@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """추적 전략 페이지에 'PDF 로 저장' 버튼 + 인쇄용 CSS 를 넣는다(<head> 의 <!-- PDF:BEGIN --> ~ <!-- PDF:END -->).
 
 <head> 에 두는 이유: tilt_pages.py 는 <main> ~ </body> 를, rrot_page.py 는 <main> 이하를 갈아 끼우므로
@@ -23,8 +23,9 @@ BLOCK = r"""<style>
     @page{size:A4 portrait;margin:8mm 8mm}
     html,body{background:#fff!important;color:#111!important}
     body{zoom:.62}   /* A4 세로, 글자 전체를 줄여 쪽수를 줄인다 */
-    html.pz57 body{zoom:.57}   /* sbc, rrot: 4쪽에 맞춤 */
+    html.pz57 body{zoom:.57}   /* rrot: 4쪽에 맞춤 */
     html.pz53 body{zoom:.53}   /* sgc: 3쪽에 맞춤 */
+    html.pz43 body{zoom:.40}   /* sbc: 3쪽에 맞춤 */
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .topnav,.skiplink,.pdfbtn,.themebtn,.navtoggle,#monbtn,button.more{display:none!important}
     .wrap,main{max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
@@ -39,8 +40,9 @@ BLOCK = r"""<style>
 </style>
 <script>
 (function(){
-  if(/(sbc|rrot)\.html$/.test(location.pathname)) document.documentElement.classList.add('pz57');
+  if(/rrot\.html$/.test(location.pathname)) document.documentElement.classList.add('pz57');
   if(/sgc\.html$/.test(location.pathname)) document.documentElement.classList.add('pz53');
+  if(/sbc\.html$/.test(location.pathname)) document.documentElement.classList.add('pz43');
   function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
   ready(function(){
     var main=document.getElementById('main')||document.body, h=main.querySelector('h1');
