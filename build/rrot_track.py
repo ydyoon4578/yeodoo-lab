@@ -60,8 +60,7 @@ def one(X, ETF, pdates, A):
         ser.append({"d": d, "fund": round((nav - 1) * 100, 3), "bench": round((Q[d] / Q[d0] - 1) * 100, 3)})
     nav_df = (1 + ser[1]["fund"] / 100) if df else 1.0
     hold = []
-    for t, v in sorted(w.items(), key=lambda kv: -kv[1]):
-        if t == "IDX": continue
+    for t, v in sorted(w.items(), key=lambda kv: (kv[0] == "IDX", -kv[1])):   # 지수 몫(1% 미만 종목 몫 · 지수 국면)은 맨 아래
         dr = []
         for k in range(1, len(days)):
             pa, pb = P(t, days[k - 1]), P(t, days[k]); dr.append(round((pb / pa - 1) * 100, 2) if pa and pb else None)
