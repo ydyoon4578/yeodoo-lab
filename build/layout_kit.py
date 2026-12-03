@@ -83,7 +83,14 @@ BLOCK = r"""<style>
     var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별기록/];
     for(var i=0;i<o.length;i++) if(o[i].test(x)) return 10+i; return 5;}
   function sectors(box){   // 보유 표에서 업종별 비중(섹터 열과 비중 열이 있는 표)
-    var acc={}, tot=0, mb=document.getElementById('morebtn');
+    var acc={}, tot=0, mb=document.getElementById('morebtn'), be=box.querySelector('[data-bm],[data-bmix]'), neu=be&&be.getAttribute('data-neutral')==='1';
+    var bm=null; try{bm=be&&be.getAttribute('data-bm')?JSON.parse(be.getAttribute('data-bm')):null;}catch(e){bm=null;}
+    if(!bm&&be&&be.getAttribute('data-bmix')){var ix=be.getAttribute('data-bmix');   // 지수 업종 비중 = rrot.json idx_sec(월말 구성 파일)
+      if(IDXSEC===null){IDXSEC='wait';fetch('data/rrot.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){IDXSEC=j;REDO.forEach(function(f){f();});}).catch(function(){IDXSEC={};});}
+      bm=(IDXSEC&&IDXSEC!=='wait'&&IDXSEC[ix])?IDXSEC[ix].idx_sec:null; if(!bm) return null;}
+    if(neu&&bm){Object.keys(bm).forEach(function(x){acc[x]=bm[x];tot+=bm[x];});}
+    else if(be&&be.getAttribute('data-sw')){try{var sw=JSON.parse(be.getAttribute('data-sw'));Object.keys(sw).forEach(function(x){var y=KO[x]||x;acc[y]=(acc[y]||0)+sw[x];tot+=sw[x];});}catch(e){}}
+    else{
     if(mb&&!mb.hidden&&box.contains(mb)) return null;   // 표가 일부만 보이면(상위 N) 업종 합이 틀리므로 안 그림
     [].forEach.call(box.querySelectorAll('table'),function(tb){
       var hs=[].map.call(tb.querySelectorAll('thead th'),function(h){return h.textContent.replace(/\s+/g,'');});
@@ -96,22 +103,24 @@ BLOCK = r"""<style>
         var sec=c[si].textContent.trim(), v=parseFloat(c[wi].textContent.replace(/[^\d.\-]/g,''));
         if(!sec||sec==='—'||isNaN(v)||/^합계/.test(c[0].textContent.trim())) return; acc[sec]=(acc[sec]||0)+v; tot+=v;});
     });
+    }
     if(Object.keys(acc).length<2||!tot) return null;
-    var be=box.querySelector('[data-bm]'), bm={}, bn=be?be.getAttribute('data-bmnm')||'지수':'';
-    try{bm=be?JSON.parse(be.getAttribute('data-bm')||'{}'):{};}catch(e){bm={};}
+    var bn=be?be.getAttribute('data-bmnm')||'지수':''; bm=bm||{};
     var hasB=Object.keys(bm).length>0, ks={}; Object.keys(acc).concat(Object.keys(bm)).forEach(function(x){ks[x]=1;});
     var k=Object.keys(ks), S=function(x){return (acc[x]||0)/tot*100;}, Bw=function(x){return (bm[x]||0)*100;};
     k.sort(function(a,b){return hasB?(Bw(b)-Bw(a))||(S(b)-S(a)):S(b)-S(a);});
     var mx=Math.max.apply(null,k.map(function(x){return Math.max(S(x),Bw(x));}));
     var d=document.createElement('section'); d.className='secw';
     var lg=hasB?'<span class="lg"><i class="sw s"></i>전략 <i class="sw b"></i>'+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>':'';
-    d.innerHTML='<h2 class="sh2" style="margin:0 0 10px">업종별 투자 비중'+(hasB?' — '+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' 대비':'')+' <span class="mu" style="font-weight:400;font-size:.8rem">아래 보유 표 기준</span>'+lg+'</h2>'+
+    d.innerHTML='<h2 class="sh2" style="margin:0 0 10px">업종별 투자 비중'+(hasB?' — '+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' 대비':'')+' <span class="mu" style="font-weight:400;font-size:.8rem">'+(neu?'섹터 중립 규칙이라 업종 비중은 지수와 같음(차이는 업종 안 종목에서)':(be&&be.getAttribute('data-sw')?'보유 전 종목 기준':'아래 보유 표 기준'))+'</span>'+lg+'</h2>'+
       '<div class="secbars'+(hasB?' bm':'')+'">'+(hasB?'<b></b><b></b><b class="r">전략</b><b class="r">'+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b><b class="r">차이</b>':'')+
       k.map(function(x){var a=S(x),b=Bw(x),df=a-b;
         return '<span>'+x.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span><span class="bars"><i style="width:'+(a/mx*100).toFixed(1)+'%"></i>'+(hasB?'<i class="b" style="width:'+(b/mx*100).toFixed(1)+'%"></i>':'')+'</span>'+
           (hasB?'<span class="r">'+a.toFixed(1)+'%</span><span class="r mu">'+b.toFixed(1)+'%</span><span class="r '+(df>0.05?'up':df<-0.05?'dn':'mu')+'"><b>'+(df>0?'+':'')+df.toFixed(1)+'%p</b></span>':'<span class="r">'+a.toFixed(1)+'%</span>');}).join('')+'</div>';
     return d;
   }
+  var IDXSEC=null, REDO=[];
+  var KO={'IT':'Information Technology','금융':'Financials','헬스케어':'Health Care','경기소비재':'Consumer Discretionary','산업재':'Industrials','커뮤니케이션':'Communication Services','필수소비재':'Consumer Staples','에너지':'Energy','소재':'Materials','부동산':'Real Estate','유틸리티':'Utilities'};   // sbc_track_spx 는 한글 섹터
   function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
   ready(function(){
     var main=document.getElementById('main'); if(!main||main.querySelector('.cat')) return;
@@ -144,7 +153,7 @@ BLOCK = r"""<style>
     var hb=document.getElementById('cat-hold');
     if(hb){var tm=null; var redo=function(){var o=hb.querySelector('section.secw');var d=sectors(hb);if(o)o.remove();if(d)hb.insertBefore(d,hb.children[1]||null);};
       new MutationObserver(function(m){if(m.some(function(r){return !(r.target.closest&&r.target.closest('.secw'))&&![].some.call(r.addedNodes,function(n){return n.className==='secw';})&&![].some.call(r.removedNodes,function(n){return n.className==='secw';});})){clearTimeout(tm);tm=setTimeout(redo,30);}}).observe(hb,{childList:true,subtree:true});
-      redo();}
+      REDO.push(redo); redo();}
     // 지금 보는 묶음 강조
     var A=[].slice.call(bar.querySelectorAll('a'));
     function mark(){var y=bar.getBoundingClientRect().bottom+20, on=cats[0];cats.forEach(function(c){if(c.getBoundingClientRect().top<=y)on=c;});

@@ -114,6 +114,7 @@ MAIN = r"""<main class="wrap wide" id="main">
 
     // 이번 달 기울임
     var R=s.rows||{}, big=(R.big||[]), all=false;
+    el('hold').setAttribute('data-neutral','1');el('hold').setAttribute('data-bmix',s.univ);el('hold').setAttribute('data-bmnm',UNm);el('hold').removeAttribute('data-sw');   // 섹터 중립: 업종 비중 = 지수(layout_kit)
     el('m-sub').textContent='기준일 '+T.decision_date+' · 지수 대비 차이 큰 '+big.length+'종';
     function sumrow(){var up=0,dn=0,c=0,c1=0;big.forEach(function(r){if(r.a>0)up+=r.a;else dn+=r.a;c+=r.c||0;c1+=r.ret_1d==null?0:r.a*r.ret_1d;});
       return '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">(아래 '+big.length+'종)</span></td><td class="mu">능동 비중 '+w(s.active_share,1)+'</td><td class="r">더 담음 <span class="up">+'+(up*100).toFixed(2)+'%p</span> / 덜 담음 <span class="dn">'+(dn*100).toFixed(2)+'%p</span></td><td></td><td class="r '+cls(c1)+'">'+pp(c1/100,3)+'</td><td></td><td class="r '+cls(c)+'">'+pp(c/100,3)+'</td></tr>';}
