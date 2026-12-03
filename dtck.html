@@ -427,78 +427,122 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 <!-- PDF:END -->
 <!-- LAYOUT:BEGIN -->
 <style>
-  .catnav{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px}
-  .catnav a{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;
-    font-size:.82rem;color:inherit;text-decoration:none;background:var(--panel)}
-  .catnav a:hover{border-color:var(--accent)}
-  .catnav b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:.7rem}
-  .cat{margin:0 0 30px;scroll-margin-top:70px}
-  .cathd{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding:0 0 8px;border-bottom:2px solid var(--accent)}
-  .cathd .no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--accent);color:#fff;font-weight:800;font-size:.9rem;align-self:center}
-  .cathd h2{margin:0!important;font-size:1.15rem!important;border:0!important;padding:0!important}
-  .cathd .ds{color:var(--muted);font-size:.82rem}
-  .cat > section, .cat > details, .cat > div{margin-bottom:18px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .tagrow span{padding:3px 9px;border-radius:6px;background:var(--panel-2,rgba(128,128,128,.12));font-size:.76rem;color:var(--ink-2,inherit)}
+  .tagrow span.hot{background:var(--accent);color:#fff}
+  .tabbar{position:sticky;z-index:20;display:flex;align-items:center;gap:6px;margin:18px 0;padding:7px 10px;border:1px solid var(--line);
+    border-radius:14px;background:var(--panel);box-shadow:0 2px 10px rgba(0,0,0,.06);overflow-x:auto}
+  .tabbar .nm{font-weight:800;font-size:.9rem;margin-right:auto;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+  .tabbar a{padding:6px 14px;border-radius:999px;font-size:.84rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .tabbar a:hover{color:inherit}
+  .tabbar a.on{background:var(--panel-2,rgba(128,128,128,.14));color:inherit;font-weight:700}
+  .cat{margin:0 0 20px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);scroll-margin-top:120px}
+  .cat > h2.cath{margin:0 0 16px!important;padding:0!important;border:0!important;font-size:1.35rem!important;font-weight:800}
+  .cat > section, .cat > details, .cat > div, .cat > p{margin:0 0 22px}
   .cat > :last-child{margin-bottom:0}
+  .cat section > h2, .cat .sh2{font-size:1.02rem!important}
+  .cat > p.lede{margin-top:0!important}
+  .secbars{display:grid;grid-template-columns:minmax(110px,max-content) 1fr 52px;gap:6px 10px;align-items:center;font-size:.82rem}
+  .secbars i{display:block;height:10px;border-radius:5px;background:var(--accent);opacity:.85}
+  .secbars .r{text-align:right}
   @media(min-width:1100px){
     .cat.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:22px}
     .cat.grid > *{grid-column:1/-1}
     .cat.grid > .half{grid-column:auto}
     .cat.grid > .half.solo{grid-column:1/-1}
   }
+  @media(max-width:640px){ .cat{padding:16px 14px} .tabbar .nm{display:none} }
   @media print{
-    .catnav{display:none!important}
-    .cat{margin:0 0 14px}
-    .cathd{break-after:avoid;page-break-after:avoid;margin-bottom:8px}
+    .tabbar{display:none!important}
+    .cat{margin:0 0 12px;padding:12px 14px;border-radius:8px;box-shadow:none}
+    .cat > h2.cath{break-after:avoid;page-break-after:avoid;margin-bottom:8px!important}
     .cat.grid{display:block}
   }
 </style>
 <script>
 (function(){
-  var CATS=[
-    {k:'now', t:'이번 달', d:'지금 국면 · 신호와 이번 달 성과'},
-    {k:'hold',t:'보유 종목', d:'지금 들고 있는 종목과 비중'},
-    {k:'perf',t:'10년 성과', d:'백테스트 · 기간별 · 해마다'},
-    {k:'rec', t:'월별 기록', d:'달마다 판단 · 성과'},
-    {k:'rule',t:'규칙', d:'전략 설명서 · 근거 논문'}];
+  var CATS=[{k:'point',t:'투자포인트'},{k:'ret',t:'수익률'},{k:'hold',t:'자산구성현황'},{k:'info',t:'전략정보'}];
+  var TAGS={   // 바뀌지 않는 성격만(수치는 타일에)
+    'rrot.html':['국면 전환','실질금리 신호','가치/성장 30종목','시가총액 가중','월간 리밸런싱'],
+    'sgc.html':['성장 전환','실질금리/추세 신호','40종목','월간 리밸런싱'],
+    'sbc.html':['지수 기울임','주식 보상','월간 리밸런싱'],
+    'dtck.html':['지수 기울임','잔고 일수','무형자산 헤지','섹터 중립','월간 리밸런싱'],
+    'rd.html':['지수 기울임','R&D 자본','섹터 중립','월간 리밸런싱']};
+  function h2t(el){var h=el.querySelector('h2,h3,summary');return h?h.textContent.replace(/\s+/g,''):'';}
   function cat(el){
-    if(el.matches('.gd,.gu')) return 'rule';
+    if(el.matches('.gd,.gu')) return 'info';
     if(el.matches('details.fold')) return 'hold';
-    var h=el.querySelector('h2,h3,summary'), x=h?h.textContent.replace(/\s+/g,''):'';
-    if(/전략설명서/.test(x)) return 'rule';
-    if(/월별기록/.test(x)) return 'rec';
-    if(/일간|체결일이후|신호/.test(x)) return 'now';
-    if(/바구니|선별종목|비중과매매|지수대비비중|비중/.test(x)) return 'hold';
-    if(/10년|기간별|누적|해마다/.test(x)) return 'perf';
+    if(el.matches('p.lede')||el.id==='hd') return 'point';
+    var x=h2t(el);
+    if(/전략설명서/.test(x)) return 'info';
+    if(/신호/.test(x)) return 'point';
+    if(/월별기록|일간|체결일이후|10년|기간별|누적|해마다/.test(x)) return 'ret';
+    if(/바구니|선별종목|비중/.test(x)) return 'hold';
     return null;
+  }
+  function rank(el){var x=h2t(el);
+    if(el.matches('p.lede')) return 0; if(el.id==='hd') return 1;
+    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별기록/];
+    for(var i=0;i<o.length;i++) if(o[i].test(x)) return 10+i; return 5;}
+  function sectors(box){   // 보유 표에서 업종별 비중(섹터 열과 비중 열이 있는 표)
+    var acc={}, tot=0, mb=document.getElementById('morebtn');
+    if(mb&&!mb.hidden&&box.contains(mb)) return null;   // 표가 일부만 보이면(상위 N) 업종 합이 틀리므로 안 그림
+    [].forEach.call(box.querySelectorAll('table'),function(tb){
+      var hs=[].map.call(tb.querySelectorAll('thead th'),function(h){return h.textContent.replace(/\s+/g,'');});
+      var si=hs.indexOf('섹터'), wi=-1; ['실행비중','바구니비중','비중'].some(function(k){wi=hs.indexOf(k);return wi>=0;});
+      if(si<0||wi<0) return;
+      var wr=tb.closest('.tblwrap'), par=wr&&wr.parentNode;
+      if(par&&par.querySelector('.tblwrap.act')&&!wr.classList.contains('act')) return;   // rrot: 보유 중인 바구니만
+      [].forEach.call(tb.querySelectorAll('tbody tr'),function(tr){
+        if(tr.classList.contains('skip')) return; var c=tr.cells; if(!c[si]||!c[wi]) return;
+        var sec=c[si].textContent.trim(), v=parseFloat(c[wi].textContent.replace(/[^\d.\-]/g,''));
+        if(!sec||sec==='—'||isNaN(v)||/^합계/.test(c[0].textContent.trim())) return; acc[sec]=(acc[sec]||0)+v; tot+=v;});
+    });
+    var k=Object.keys(acc); if(k.length<2||!tot) return null;
+    k.sort(function(a,b){return acc[b]-acc[a];}); var mx=acc[k[0]];
+    var d=document.createElement('section'); d.className='secw';
+    d.innerHTML='<h2 class="sh2" style="margin:0 0 10px">업종별 투자 비중 <span class="mu" style="font-weight:400;font-size:.8rem">아래 보유 표 기준</span></h2><div class="secbars">'+
+      k.map(function(s){return '<span>'+s.replace(/[&<>]/g,'')+'</span><i style="width:'+(acc[s]/mx*100).toFixed(1)+'%"></i><span class="r">'+(acc[s]/tot*100).toFixed(1)+'%</span>';}).join('')+'</div>';
+    return d;
   }
   function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
   ready(function(){
     var main=document.getElementById('main'); if(!main||main.querySelector('.cat')) return;
-    var kids=[].slice.call(main.children), box={}, foot=main.querySelector(':scope > footer'), anchor=null;
-    kids.forEach(function(el){
-      if(!/^(SECTION|DETAILS|DIV)$/.test(el.tagName)) return;
-      var c=cat(el); if(!c) return;
-      if(!anchor) anchor=el;
-      (box[c]=box[c]||[]).push(el);
-    });
-    if(!anchor) return;
-    // 이번 달: 신호 먼저
-    if(box.now) box.now.sort(function(a,b){ var f=function(e){return /신호/.test((e.querySelector('h2')||{}).textContent||'')?0:1;}; return f(a)-f(b); });
-    var nav=document.createElement('nav'); nav.className='catnav'; nav.setAttribute('aria-label','묶음 바로가기');
-    var n=0, frag=document.createDocumentFragment();
+    var fn=(location.pathname.split('/').pop()||'').toLowerCase(), h1=main.querySelector('h1');
+    if(TAGS[fn]&&h1){var tg=document.createElement('div');tg.className='tagrow';
+      tg.innerHTML='<span class="hot">추적 중</span>'+TAGS[fn].map(function(x){return '<span>'+x.replace('&','&amp;')+'</span>';}).join('');
+      h1.parentNode.insertBefore(tg,h1.nextSibling);}
+    var box={}, foot=main.querySelector(':scope > footer');
+    [].slice.call(main.children).forEach(function(el){
+      if(!/^(SECTION|DETAILS|DIV|P)$/.test(el.tagName)) return;
+      var c=cat(el); if(!c) return; (box[c]=box[c]||[]).push(el);});
+    if(!Object.keys(box).length) return;
+    Object.keys(box).forEach(function(k){box[k].sort(function(a,b){return rank(a)-rank(b);});});
+    var bar=document.createElement('nav'); bar.className='tabbar'; bar.setAttribute('aria-label','항목 바로가기');
+    bar.innerHTML='<span class="nm"></span>'; bar.firstChild.textContent=h1?h1.textContent.trim():'';
+    var frag=document.createDocumentFragment(), cats=[];
     CATS.forEach(function(C){
-      var L=box[C.k]; if(!L||!L.length) return; n++;
+      var L=box[C.k]; if(!L||!L.length) return;
       var w=document.createElement('div'); w.className='cat'+(L.some(function(e){return e.classList.contains('half');})?' grid':''); w.id='cat-'+C.k;
-      w.innerHTML='<div class="cathd"><span class="no">'+n+'</span><h2>'+C.t+'</h2><span class="ds">'+C.d+'</span></div>';
+      w.innerHTML='<h2 class="cath">'+C.t+'</h2>';
       L.forEach(function(e){ w.appendChild(e); });
-      var hs=L.filter(function(e){return e.classList.contains('half');}); if(hs.length%2) hs[hs.length-1].classList.add('solo');   // 짝 없는 반쪽은 넓게
-      frag.appendChild(w);
-      var a=document.createElement('a'); a.href='#cat-'+C.k; a.innerHTML='<b>'+n+'</b>'+C.t; nav.appendChild(a);
+      var hs=L.filter(function(e){return e.classList.contains('half');}); if(hs.length%2) hs[hs.length-1].classList.add('solo');
+      frag.appendChild(w); cats.push(w);
+      var a=document.createElement('a'); a.href='#cat-'+C.k; a.textContent=C.t; a.setAttribute('data-c',C.k); bar.appendChild(a);
     });
-    // 묶음은 바닥글 앞에 넣는다(인라인 스타일 블록은 제자리)
     main.insertBefore(frag, foot||null);
-    var kpi=document.getElementById('kpi'); var at=kpi&&kpi.parentNode===main?kpi.nextSibling:main.querySelector('.cat');
-    main.insertBefore(nav, at);
+    var kpi=document.getElementById('kpi'); main.insertBefore(bar, kpi&&kpi.parentNode===main?kpi.nextSibling:cats[0]);
+    var tn=document.querySelector('.topnav'), tp=tn?getComputedStyle(tn).position:''; bar.style.top=((tp==='sticky'||tp==='fixed')?tn.offsetHeight+6:6)+'px';
+    // 업종별 비중: 보유 표는 데이터를 받은 뒤 그려지므로 표가 바뀔 때마다 다시 계산
+    var hb=document.getElementById('cat-hold');
+    if(hb){var tm=null; var redo=function(){var o=hb.querySelector('section.secw');var d=sectors(hb);if(o)o.remove();if(d)hb.insertBefore(d,hb.children[1]||null);};
+      new MutationObserver(function(m){if(m.some(function(r){return !(r.target.closest&&r.target.closest('.secw'))&&![].some.call(r.addedNodes,function(n){return n.className==='secw';})&&![].some.call(r.removedNodes,function(n){return n.className==='secw';});})){clearTimeout(tm);tm=setTimeout(redo,30);}}).observe(hb,{childList:true,subtree:true});
+      redo();}
+    // 지금 보는 묶음 강조
+    var A=[].slice.call(bar.querySelectorAll('a'));
+    function mark(){var y=bar.getBoundingClientRect().bottom+20, on=cats[0];cats.forEach(function(c){if(c.getBoundingClientRect().top<=y)on=c;});
+      A.forEach(function(a){a.classList.toggle('on','cat-'+a.getAttribute('data-c')===on.id);});}
+    window.addEventListener('scroll',mark,{passive:true}); mark();
     window.dispatchEvent(new Event('resize'));
   });
 })();
