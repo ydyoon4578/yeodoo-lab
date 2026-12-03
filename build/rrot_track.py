@@ -60,14 +60,17 @@ def one(X, ETF, pdates, A):
         ser.append({"d": d, "fund": round((nav - 1) * 100, 3), "bench": round((Q[d] / Q[d0] - 1) * 100, 3)})
     nav_df = (1 + ser[1]["fund"] / 100) if df else 1.0
     hold = []
-    for t, v in sorted(w.items(), key=lambda kv: (kv[0] == "IDX", -kv[1])):   # 지수 몫(1% 미만 종목 몫 · 지수 국면)은 맨 아래
+    SK = {h["t"]: h.get("raw", 0.0) for h in ((X.get("hold") or {}).get(bk.get("pick")) or []) if h.get("skip")}   # 1% 미만이라 안 산 종목: 수익만 보여줌(비중 0)
+    RW = dict(w); RW.update({t: 0.0 for t in SK})
+    for t, v in sorted(RW.items(), key=lambda kv: (kv[0] == "IDX", -(SK.get(kv[0]) or kv[1]))):   # 지수 몫(1% 미만 종목 몫 · 지수 국면)은 맨 아래
         dr = []
         for k in range(1, len(days)):
             pa, pb = P(t, days[k - 1]), P(t, days[k]); dr.append(round((pb / pa - 1) * 100, 2) if pa and pb else None)
         a_, b_ = (P(t, df), P(t, days[-1])) if df else (None, None)
         cum = (b_ / a_ - 1) * 100 if a_ and b_ else None
         hold.append({"t": t, "w": round(v, 5), "d": dr, "cum": round(cum, 2) if cum is not None else None,
-                     "ctb": round(v * cum * nav_df, 3) if cum is not None else None})
+                     "ctb": round(v * cum * nav_df, 3) if cum is not None else None,
+                     **({"skip": True, "raw": round(SK[t], 5), "ctb": None} if t in SK else {})})
     bd = [round((Q[days[k]] / Q[days[k - 1]] - 1) * 100, 2) for k in range(1, len(days))]
     first = {"d": df, "fund": ser[1]["fund"] if df else None, "prev_pick": (book.get(pm) or {}).get("pick"), "prev_idx": list(pw) == ["IDX"]}
     return {"hold": hold, "bench_d": bd, "days": days[1:], "first": first, "w_idx": w.get("IDX", 0), "month": hm, "pick": bk.get("pick"), "base": d0,
