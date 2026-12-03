@@ -830,20 +830,24 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
     // ── 이번 달 매매 표 ──
     var Hd=j.holdings||[], RT={}; Hd.forEach(function(r){RT[r.t]=r;});
-    var BK=(j.book||[]).map(function(r){var h=RT[r.t]||{};r.ret=h.ret;return r;}), showAll=false, SC=1, SK='abs', SD=-1;
+    // 초과 기여 = 비중 × (종목 수익 − 지수 수익). 전일은 어제 종가 비중, 누적은 체결 비중. 합치면 전략 초과(2026-12-03)
+    var SS=j.series||[], nS=SS.length, B1=nS>1?SS[nS-1].bench/SS[nS-2].bench-1:null, BC=nS?SS[nS-1].bench/SS[0].bench-1:null, WY=0;
+    Hd.forEach(function(h){var v=(h.w_now!=null?h.w_now:h.w0)||0;h._wy=h.ret_1d!=null?v/(1+h.ret_1d):v;WY+=h._wy;});
+    var BK=(j.book||[]).map(function(r){var h=RT[r.t]||{};r.ret=h.ret;r.r1=h.ret_1d;r.c1=(h.ret_1d!=null&&B1!=null&&WY)?h._wy/WY*(h.ret_1d-B1):null;r.cx=(h.ret!=null&&BC!=null)?(h.w0||0)*(h.ret-BC):null;return r;}), showAll=false, SC=1, SK='abs', SD=-1;
     function pw(v){return v==null||Math.abs(v)<5e-7?'<span class="mu">—</span>':(v*SC*100).toFixed(SC<1?3:2)+'%';}
     function pd(v){return v==null||Math.abs(v)<5e-7?'<span class="mu">—</span>':'<b class="'+cls(v)+'">'+(v>0?'+':'')+(v*SC*100).toFixed(SC<1?3:2)+'%p</b>';}
-    var COLS=[['t','종목'],['sector','섹터'],['idx','지수 비중'],['tgt','목표 비중'],['prev','지난 보유'],['w','실행 비중'],['abs','필요 매매'],['flag','구분'],['ret','체결 이후']];
-    function sumrow(R){var t={idx:0,tgt:0,prev:0,w:0,trade:0},nt=0;R.forEach(function(r){['idx','tgt','prev','w','trade'].forEach(function(k){t[k]+=r[k]||0;});if(r.flag)nt++;});
-      return '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">('+R.length+'종)</span></td><td></td><td class="r">'+pw(t.idx)+'</td><td class="r">'+pw(t.tgt)+'</td><td class="r">'+pw(t.prev)+'</td><td class="r">'+pw(t.w)+'</td><td class="r">'+pd(Math.abs(t.trade)<5e-5?0:t.trade)+'</td><td>'+nt+'종 매매</td><td></td></tr>';}
+    var COLS=[['t','종목'],['sector','섹터'],['idx','지수 비중'],['tgt','목표 비중'],['prev','지난 보유'],['w','실행 비중'],['abs','필요 매매'],['flag','구분'],['r1','전일 %'],['c1','전일 초과 기여'],['ret','누적 % (체결 이후)'],['cx','누적 초과 기여']];
+    function sumrow(R){var t={idx:0,tgt:0,prev:0,w:0,trade:0,c1:0,cx:0},nt=0;R.forEach(function(r){['idx','tgt','prev','w','trade','c1','cx'].forEach(function(k){t[k]+=r[k]||0;});if(r.flag)nt++;});
+      return '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">('+R.length+'종)</span></td><td></td><td class="r">'+pw(t.idx)+'</td><td class="r">'+pw(t.tgt)+'</td><td class="r">'+pw(t.prev)+'</td><td class="r">'+pw(t.w)+'</td><td class="r">'+pd(Math.abs(t.trade)<5e-5?0:t.trade)+'</td><td>'+nt+'종 매매</td><td></td><td class="r '+cls(t.c1)+'">'+pp(t.c1,2)+'</td><td></td><td class="r '+cls(t.cx)+'">'+pp(t.cx,2)+'</td></tr>';}
+    function idxrow(){return '<tr><td><b>'+esc(UI[u]?UI[u].nm:'지수')+'</b> <span class="mu">지수 · 초과 = 전략 − 지수</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="r '+cls(B1)+'">'+pct(B1)+'</td><td class="r">—</td><td class="r '+cls(BC)+'">'+pct(BC)+'</td><td class="r">—</td></tr>';}
     function drawHold(){
       var R=BK.filter(function(r){return !el('onlytrd').checked||r.flag;});
       R.sort(function(a,b){var x=SK==='abs'?Math.abs(a.trade):a[SK],y=SK==='abs'?Math.abs(b.trade):b[SK];if(x==null)return 1;if(y==null)return -1;return (x<y?-1:x>y?1:0)*SD;});
       var rows=showAll?R:R.slice(0,30);
-      el('hold').innerHTML='<thead><tr>'+COLS.map(function(c){return '<th class="'+(c[0]==='t'||c[0]==='sector'||c[0]==='flag'?'':'r')+'" data-k="'+c[0]+'" style="cursor:pointer">'+c[1]+(c[0]===SK?(SD<0?' ▼':' ▲'):'')+'</th>';}).join('')+'</tr></thead><tbody>'+sumrow(R)+
+      el('hold').innerHTML='<thead><tr>'+COLS.map(function(c){return '<th class="'+(c[0]==='t'||c[0]==='sector'||c[0]==='flag'?'':'r')+'" data-k="'+c[0]+'" style="cursor:pointer">'+c[1]+(c[0]===SK?(SD<0?' ▼':' ▲'):'')+'</th>';}).join('')+'</tr></thead><tbody>'+idxrow()+sumrow(R)+
         rows.map(function(r){return '<tr'+(r.flag?' class="trd"':'')+'><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sector)+'</td>'+
           '<td class="r">'+pw(r.idx)+'</td><td class="r">'+pw(r.tgt)+'</td><td class="r">'+pw(r.prev)+'</td><td class="r">'+pw(r.w)+'</td><td class="r">'+pd(r.trade)+'</td>'+
-          '<td>'+(r.flag?'<span class="tdb t'+({'신규':'n','늘림':'u','줄임':'d','매도':'d'}[r.flag]||'n')+'">'+esc(r.flag)+'</span>':'<span class="mu">유지</span>')+'</td><td class="r '+cls(r.ret)+'">'+pct(r.ret)+'</td></tr>';}).join('')+'</tbody>';
+          '<td>'+(r.flag?'<span class="tdb t'+({'신규':'n','늘림':'u','줄임':'d','매도':'d'}[r.flag]||'n')+'">'+esc(r.flag)+'</span>':'<span class="mu">유지</span>')+'</td><td class="r '+cls(r.r1)+'">'+pct(r.r1)+'</td><td class="r '+cls(r.c1)+'">'+pp(r.c1,3)+'</td><td class="r '+cls(r.ret)+'">'+pct(r.ret)+'</td><td class="r '+cls(r.cx)+'">'+pp(r.cx,3)+'</td></tr>';}).join('')+'</tbody>';
       [].forEach.call(el('hold').querySelectorAll('th'),function(th){th.onclick=function(){var k=th.getAttribute('data-k');if(k===SK)SD=-SD;else{SK=k;SD=(k==='t'||k==='sector'||k==='flag')?1:-1;}drawHold();};});
       el('morebtn').hidden=R.length<=30; el('morebtn').textContent=showAll?'상위 30만 보기':'전체 '+R.length+'종 보기';
     }

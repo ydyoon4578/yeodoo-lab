@@ -115,12 +115,12 @@ MAIN = r"""<main class="wrap wide" id="main">
     // 이번 달 기울임
     var R=s.rows||{}, big=(R.big||[]), all=false;
     el('m-sub').textContent='기준일 '+T.decision_date+' · 지수 대비 차이 큰 '+big.length+'종';
-    function sumrow(){var up=0,dn=0,c=0;big.forEach(function(r){if(r.a>0)up+=r.a;else dn+=r.a;c+=r.c||0;});
-      return '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">(아래 '+big.length+'종)</span></td><td class="mu">능동 비중 '+w(s.active_share,1)+'</td><td class="r">더 담음 <span class="up">+'+(up*100).toFixed(2)+'%p</span> / 덜 담음 <span class="dn">'+(dn*100).toFixed(2)+'%p</span></td><td></td><td></td><td class="r '+cls(c)+'">'+pp(c/100,3)+'</td></tr>';}
+    function sumrow(){var up=0,dn=0,c=0,c1=0;big.forEach(function(r){if(r.a>0)up+=r.a;else dn+=r.a;c+=r.c||0;c1+=r.ret_1d==null?0:r.a*r.ret_1d;});
+      return '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">(아래 '+big.length+'종)</span></td><td class="mu">능동 비중 '+w(s.active_share,1)+'</td><td class="r">더 담음 <span class="up">+'+(up*100).toFixed(2)+'%p</span> / 덜 담음 <span class="dn">'+(dn*100).toFixed(2)+'%p</span></td><td></td><td class="r '+cls(c1)+'">'+pp(c1/100,3)+'</td><td></td><td class="r '+cls(c)+'">'+pp(c/100,3)+'</td></tr>';}
     function drawHold(){var rows=all?big:big.slice(0,10);
-      el('hold').innerHTML='<thead><tr><th>종목</th><th>섹터</th><th class="r">지수 대비 비중</th><th class="r">오늘</th><th class="r">체결 이후</th><th class="r">기여</th></tr></thead><tbody>'+sumrow()+
+      el('hold').innerHTML='<thead><tr><th>종목</th><th>섹터</th><th class="r">지수 대비 비중</th><th class="r">전일 %</th><th class="r">전일 초과 기여 %p</th><th class="r">누적 %<br><span class="mu">체결 이후</span></th><th class="r">누적 초과 기여 %p</th></tr></thead><tbody>'+sumrow()+
         rows.map(function(r){return '<tr><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sector)+'</td>'+
-          '<td class="r '+cls(r.a)+'"><b>'+(r.a>0?'+':'')+(r.a*100).toFixed(2)+'%p</b></td><td class="r '+cls(r.ret_1d)+'">'+(r.ret_1d==null?'—':pct(r.ret_1d/100))+'</td>'+
+          '<td class="r '+cls(r.a)+'"><b>'+(r.a>0?'+':'')+(r.a*100).toFixed(2)+'%p</b></td><td class="r '+cls(r.ret_1d)+'">'+(r.ret_1d==null?'—':pct(r.ret_1d/100))+'</td><td class="r '+cls(r.ret_1d==null?null:r.a*r.ret_1d)+'">'+(r.ret_1d==null?'—':pp(r.a*r.ret_1d/100,3))+'</td>'+
           '<td class="r '+cls(r.ret)+'">'+(r.ret==null?'—':pct(r.ret/100))+'</td><td class="r '+cls(r.c)+'">'+(r.c==null?'—':pp(r.c/100,3))+'</td></tr>';}).join('')+'</tbody>';
       el('morebtn').hidden=big.length<=10; el('morebtn').textContent=all?'상위 10만 보기':'전체 '+big.length+'종 보기';}
     el('morebtn').onclick=function(){all=!all;drawHold();}; drawHold();
