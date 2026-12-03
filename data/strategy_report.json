@@ -3,7 +3,7 @@
  "cost_note": "비용은 **왕복 bp** 로 통일했다. 원 자료의 단위가 다르다 — 종목 랩은 편도 5·10·20bp(왕복 10·20·40), 자산 랩은 왕복 5bp 한 점이다. ⚠ 왕복으로 맞춰도 두 랩의 크기를 나란히 비교하면 안 된다: 자산 랩은 ETF 를, 종목 랩은 개별주 10종을 매매한다.",
  "as_of": {
   "tech": "2026-11-30",
-  "asset": "2026-12-02",
+  "asset": "2026-12-03",
   "pit": "2026-09-21"
  },
  "t_crit": {
@@ -8962,7 +8962,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9129,7 +9129,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9301,7 +9301,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9475,7 +9475,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9816,7 +9816,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9984,7 +9984,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10159,7 +10159,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10329,7 +10329,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10492,7 +10492,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10667,7 +10667,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10830,7 +10830,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11000,7 +11000,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11170,7 +11170,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11358,7 +11358,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11565,7 +11565,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11719,7 +11719,7 @@
      "beta": 0.619
     },
     "five": {
-     "alpha": 2.43,
+     "alpha": 2.44,
      "t": 1.1,
      "n": 440,
      "vs": [
@@ -11740,7 +11740,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11910,7 +11910,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12093,7 +12093,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12293,7 +12293,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12463,7 +12463,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12626,21 +12626,21 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
-      "XLB",
+      "XLE",
       33.4
      ],
      [
-      "XLE",
+      "XLK",
       33.3
      ],
      [
-      "XLK",
+      "XLV",
       33.3
      ]
     ],
@@ -12802,14 +12802,14 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "XLU",
-      14.4
+      14.5
      ],
      [
       "XLF",
@@ -12817,7 +12817,7 @@
      ],
      [
       "XLP",
-      12.2
+      12.3
      ],
      [
       "XLB",
@@ -12825,7 +12825,7 @@
      ],
      [
       "XLI",
-      11.4
+      11.3
      ],
      [
       "XLV",
@@ -12837,7 +12837,7 @@
      ],
      [
       "XLE",
-      9.2
+      9.1
      ],
      [
       "XLK",
@@ -13004,7 +13004,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13211,7 +13211,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13360,7 +13360,7 @@
      "beta": 0.95
     },
     "five": {
-     "alpha": -0.79,
+     "alpha": -0.78,
      "t": -0.42,
      "n": 504,
      "vs": [
@@ -13381,7 +13381,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13548,17 +13548,17 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
-      "XLP",
+      "XLB",
       33.4
      ],
      [
-      "XLV",
+      "XLP",
       33.3
      ],
      [
@@ -13719,7 +13719,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13890,7 +13890,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14042,7 +14042,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14218,7 +14218,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14393,7 +14393,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14572,7 +14572,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14719,7 +14719,7 @@
    "incr": {
     "one": {
      "vs": "절대 모멘텀 (SPY 12-1)",
-     "corr": 0.631,
+     "corr": 0.63,
      "alpha": -1.6,
      "t": -0.96,
      "beta": 0.632
@@ -14746,7 +14746,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14916,7 +14916,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15083,7 +15083,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15275,7 +15275,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15445,7 +15445,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15608,7 +15608,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15761,7 +15761,7 @@
      "beta": 0.627
     },
     "five": {
-     "alpha": -0.38,
+     "alpha": -0.39,
      "t": -0.3,
      "n": 504,
      "vs": [
@@ -15782,7 +15782,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15950,13 +15950,13 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
-      "SHY",
+      "DBC",
       100.0
      ]
     ],
@@ -16105,7 +16105,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16276,7 +16276,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16444,7 +16444,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16455,7 +16455,7 @@
      ],
      [
       "SPY",
-      24.8
+      24.9
      ],
      [
       "DBC",
@@ -16463,7 +16463,7 @@
      ],
      [
       "GLD",
-      16.3
+      16.2
      ]
     ],
     "exposure_now": null,
@@ -16579,7 +16579,7 @@
      {
       "k": "최대낙폭 개선(%p)",
       "v": 15.75,
-      "p": 0.0395
+      "p": 0.0398
      },
      {
       "k": "꼬리위험 CVaR 개선",
@@ -16605,7 +16605,7 @@
      "beta": 1.141
     },
     "five": {
-     "alpha": 0.02,
+     "alpha": 0.01,
      "t": 0.01,
      "n": 504,
      "vs": [
@@ -16626,7 +16626,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16789,7 +16789,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16952,7 +16952,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17122,7 +17122,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17265,13 +17265,13 @@
    "incr": {
     "one": {
      "vs": "200일 이동평균 (Faber)",
-     "corr": 0.773,
+     "corr": 0.774,
      "alpha": -1.56,
      "t": -0.56,
      "beta": 0.947
     },
     "five": {
-     "alpha": -0.9,
+     "alpha": -0.89,
      "t": -0.27,
      "n": 376,
      "vs": [
@@ -17292,7 +17292,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17494,14 +17494,14 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "TLT",
-      42.9
+      43.0
      ],
      [
       "DBC",
@@ -17517,7 +17517,7 @@
      ],
      [
       "EFA",
-      4.4
+      4.3
      ]
     ],
     "exposure_now": null,
@@ -17673,7 +17673,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17841,7 +17841,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18019,26 +18019,22 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "SHY",
-      60.4
+      71.4
      ],
      [
       "VNQ",
-      14.9
+      15.0
      ],
      [
       "SPY",
       13.6
-     ],
-     [
-      "DBC",
-      11.1
      ]
     ],
     "exposure_now": null,
@@ -18194,7 +18190,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18369,7 +18365,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18526,7 +18522,7 @@
      "beta": 0.632
     },
     "five": {
-     "alpha": -3.29,
+     "alpha": -3.28,
      "t": -1.52,
      "n": 504,
      "vs": [
@@ -18547,7 +18543,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18691,7 +18687,7 @@
    "incr": {
     "one": {
      "vs": "초과채권프리미엄(EBP) 리스크선호 게이트",
-     "corr": 0.467,
+     "corr": 0.466,
      "alpha": -2.52,
      "t": -1.52,
      "beta": 0.729
@@ -18718,7 +18714,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18893,7 +18889,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -19092,7 +19088,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -19107,7 +19103,7 @@
      ],
      [
       "SPY",
-      11.9
+      12.0
      ],
      [
       "DBC",
@@ -19115,7 +19111,7 @@
      ],
      [
       "GLD",
-      7.9
+      7.8
      ]
     ],
     "exposure_now": null,
@@ -19250,19 +19246,19 @@
    },
    "incr": {
     "one": {
-     "vs": "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
+     "vs": "크로스에셋 RP 12자산 — 변동성 추정창 90일",
      "corr": 0.923,
-     "alpha": -1.31,
-     "t": -0.59,
-     "beta": 1.269
+     "alpha": -1.35,
+     "t": -0.61,
+     "beta": 1.27
     },
     "five": {
      "alpha": -0.94,
      "t": -0.34,
      "n": 376,
      "vs": [
-      "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
       "크로스에셋 RP 12자산 — 변동성 추정창 90일",
+      "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
       "크로스에셋 RP — 목표변동성 8%",
       "매니지드 퓨처스 위성 배분 (DBMF 20%)",
       "크로스에셋 RP — 자산군 확장 (TIP·EMB·SLV)"
@@ -19278,7 +19274,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -19441,62 +19437,58 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "SHY",
-      17.7
-     ],
-     [
-      "HYG",
-      17.2
+      29.7
      ],
      [
       "UUP",
-      14.6
+      15.8
      ],
      [
       "LQD",
-      10.6
+      11.4
      ],
      [
       "IEF",
-      10.5
+      11.3
      ],
      [
       "TLT",
-      6.0
+      6.5
      ],
      [
       "VNQ",
-      4.5
+      4.9
      ],
      [
       "EFA",
-      4.1
+      4.5
      ],
      [
       "DBC",
-      3.9
+      4.2
      ],
      [
       "SPY",
-      3.6
+      3.9
      ],
      [
       "GLD",
-      2.8
-     ],
-     [
-      "QQQ",
-      2.3
+      3.0
      ],
      [
       "EEM",
-      2.2
+      2.4
+     ],
+     [
+      "QQQ",
+      2.4
      ]
     ],
     "exposure_now": null,
@@ -19652,62 +19644,58 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "SHY",
-      18.4
-     ],
-     [
-      "HYG",
-      17.9
+      31.0
      ],
      [
       "UUP",
-      12.7
+      13.7
      ],
      [
       "IEF",
-      11.0
+      11.9
      ],
      [
       "LQD",
-      10.6
+      11.5
      ],
      [
       "TLT",
-      5.9
+      6.4
      ],
      [
       "VNQ",
-      4.7
+      5.1
      ],
      [
       "EFA",
-      4.3
+      4.6
      ],
      [
       "SPY",
-      3.8
+      4.1
      ],
      [
       "DBC",
-      3.4
+      3.8
      ],
      [
       "GLD",
-      2.6
+      2.8
      ],
      [
       "QQQ",
-      2.4
+      2.6
      ],
      [
       "EEM",
-      2.3
+      2.5
      ]
     ],
     "exposure_now": null,
@@ -19868,7 +19856,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -20047,7 +20035,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -20771,7 +20759,7 @@
    "holdings": {
     "kind": "xsec",
     "as_of": "2026-11-30",
-    "n": 517,
+    "n": 516,
     "tickers": [
      "A",
      "AAPL",
@@ -20787,7 +20775,6 @@
      "ADSK",
      "AEE",
      "AEP",
-     "AES",
      "AFL",
      "AIG",
      "AIZ",
@@ -21306,7 +21293,6 @@
      "ADSK": "AUTODESK INC",
      "AEE": "AMEREN CORPORATION",
      "AEP": "AMERICAN ELECTRIC POWER",
-     "AES": "AES CORP",
      "AFL": "AFLAC INC",
      "AIG": "AMERICAN INTERNATIONAL GROUP",
      "AIZ": "ASSURANT INC",
@@ -21812,7 +21798,7 @@
     },
     "weights": null,
     "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 517종목을 보유 중이다."
+    "note": "월말 리밸런스(2026-11-30)에서 고른 516종목을 보유 중이다."
    },
    "verdict": "측정만",
    "refs": {
@@ -22518,7 +22504,7 @@
    "holdings": {
     "kind": "xsec",
     "as_of": "2026-11-30",
-    "n": 517,
+    "n": 516,
     "tickers": [
      "A",
      "AAPL",
@@ -22534,7 +22520,6 @@
      "ADSK",
      "AEE",
      "AEP",
-     "AES",
      "AFL",
      "AIG",
      "AIZ",
@@ -23053,7 +23038,6 @@
      "ADSK": "AUTODESK INC",
      "AEE": "AMEREN CORPORATION",
      "AEP": "AMERICAN ELECTRIC POWER",
-     "AES": "AES CORP",
      "AFL": "AFLAC INC",
      "AIG": "AMERICAN INTERNATIONAL GROUP",
      "AIZ": "ASSURANT INC",
@@ -23559,7 +23543,7 @@
     },
     "weights": null,
     "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 517종목을 보유 중이다."
+    "note": "월말 리밸런스(2026-11-30)에서 고른 516종목을 보유 중이다."
    },
    "verdict": "측정만",
    "refs": {
@@ -24270,7 +24254,7 @@
    "holdings": {
     "kind": "xsec",
     "as_of": "2026-11-30",
-    "n": 517,
+    "n": 516,
     "tickers": [
      "A",
      "AAPL",
@@ -24286,7 +24270,6 @@
      "ADSK",
      "AEE",
      "AEP",
-     "AES",
      "AFL",
      "AIG",
      "AIZ",
@@ -24805,7 +24788,6 @@
      "ADSK": "AUTODESK INC",
      "AEE": "AMEREN CORPORATION",
      "AEP": "AMERICAN ELECTRIC POWER",
-     "AES": "AES CORP",
      "AFL": "AFLAC INC",
      "AIG": "AMERICAN INTERNATIONAL GROUP",
      "AIZ": "ASSURANT INC",
@@ -25311,7 +25293,7 @@
     },
     "weights": null,
     "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 517종목을 보유 중이다."
+    "note": "월말 리밸런스(2026-11-30)에서 고른 516종목을 보유 중이다."
    },
    "verdict": "측정만",
    "refs": {
@@ -26017,7 +25999,7 @@
    "holdings": {
     "kind": "xsec",
     "as_of": "2026-11-30",
-    "n": 517,
+    "n": 516,
     "tickers": [
      "A",
      "AAPL",
@@ -26033,7 +26015,6 @@
      "ADSK",
      "AEE",
      "AEP",
-     "AES",
      "AFL",
      "AIG",
      "AIZ",
@@ -26552,7 +26533,6 @@
      "ADSK": "AUTODESK INC",
      "AEE": "AMEREN CORPORATION",
      "AEP": "AMERICAN ELECTRIC POWER",
-     "AES": "AES CORP",
      "AFL": "AFLAC INC",
      "AIG": "AMERICAN INTERNATIONAL GROUP",
      "AIZ": "ASSURANT INC",
@@ -27058,7 +27038,7 @@
     },
     "weights": null,
     "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 517종목을 보유 중이다."
+    "note": "월말 리밸런스(2026-11-30)에서 고른 516종목을 보유 중이다."
    },
    "verdict": "측정만",
    "refs": {
@@ -27764,7 +27744,7 @@
    "holdings": {
     "kind": "xsec",
     "as_of": "2026-11-30",
-    "n": 517,
+    "n": 516,
     "tickers": [
      "A",
      "AAPL",
@@ -27780,7 +27760,6 @@
      "ADSK",
      "AEE",
      "AEP",
-     "AES",
      "AFL",
      "AIG",
      "AIZ",
@@ -28299,7 +28278,6 @@
      "ADSK": "AUTODESK INC",
      "AEE": "AMEREN CORPORATION",
      "AEP": "AMERICAN ELECTRIC POWER",
-     "AES": "AES CORP",
      "AFL": "AFLAC INC",
      "AIG": "AMERICAN INTERNATIONAL GROUP",
      "AIZ": "ASSURANT INC",
@@ -28805,7 +28783,7 @@
     },
     "weights": null,
     "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 517종목을 보유 중이다."
+    "note": "월말 리밸런스(2026-11-30)에서 고른 516종목을 보유 중이다."
    },
    "verdict": "측정만",
    "refs": {
@@ -29511,7 +29489,7 @@
    "holdings": {
     "kind": "xsec",
     "as_of": "2026-11-30",
-    "n": 517,
+    "n": 516,
     "tickers": [
      "A",
      "AAPL",
@@ -29527,7 +29505,6 @@
      "ADSK",
      "AEE",
      "AEP",
-     "AES",
      "AFL",
      "AIG",
      "AIZ",
@@ -30046,7 +30023,6 @@
      "ADSK": "AUTODESK INC",
      "AEE": "AMEREN CORPORATION",
      "AEP": "AMERICAN ELECTRIC POWER",
-     "AES": "AES CORP",
      "AFL": "AFLAC INC",
      "AIG": "AMERICAN INTERNATIONAL GROUP",
      "AIZ": "ASSURANT INC",
@@ -30552,7 +30528,7 @@
     },
     "weights": null,
     "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 517종목을 보유 중이다."
+    "note": "월말 리밸런스(2026-11-30)에서 고른 516종목을 보유 중이다."
    },
    "verdict": "측정만",
    "refs": {
@@ -31662,7 +31638,7 @@
    "holdings": {
     "kind": "xsec",
     "as_of": "2026-11-30",
-    "n": 414,
+    "n": 413,
     "tickers": [
      "A",
      "AAPL",
@@ -31806,7 +31782,6 @@
      "ES",
      "ETN",
      "ETR",
-     "EVRG",
      "EW",
      "EXC",
      "EXE",
@@ -32222,7 +32197,6 @@
      "ES": "EVERSOURCE ENERGY",
      "ETN": "EATON CORP PLC",
      "ETR": "ENTERGY CORP",
-     "EVRG": "EVERGY INC",
      "EW": "EDWARDS LIFESCIENCES CORP",
      "EXC": "EXELON CORP",
      "EXE": "EXPAND ENERGY CORP",
@@ -32497,7 +32471,7 @@
     },
     "weights": null,
     "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 414종목을 보유 중이다."
+    "note": "월말 리밸런스(2026-11-30)에서 고른 413종목을 보유 중이다."
    },
    "verdict": "측정만",
    "refs": {
@@ -37053,7 +37027,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -38134,7 +38108,7 @@
    "holdings": {
     "kind": "xsec",
     "as_of": "2026-11-30",
-    "n": 414,
+    "n": 413,
     "tickers": [
      "A",
      "AAPL",
@@ -38278,7 +38252,6 @@
      "ES",
      "ETN",
      "ETR",
-     "EVRG",
      "EW",
      "EXC",
      "EXE",
@@ -38694,7 +38667,6 @@
      "ES": "EVERSOURCE ENERGY",
      "ETN": "EATON CORP PLC",
      "ETR": "ENTERGY CORP",
-     "EVRG": "EVERGY INC",
      "EW": "EDWARDS LIFESCIENCES CORP",
      "EXC": "EXELON CORP",
      "EXE": "EXPAND ENERGY CORP",
@@ -38969,7 +38941,7 @@
     },
     "weights": null,
     "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 414종목을 보유 중이다."
+    "note": "월말 리밸런스(2026-11-30)에서 고른 413종목을 보유 중이다."
    },
    "verdict": "측정만",
    "refs": {
@@ -43640,7 +43612,7 @@
    "holdings": {
     "kind": "xsec",
     "as_of": "2026-11-30",
-    "n": 414,
+    "n": 413,
     "tickers": [
      "A",
      "AAPL",
@@ -43784,7 +43756,6 @@
      "ES",
      "ETN",
      "ETR",
-     "EVRG",
      "EW",
      "EXC",
      "EXE",
@@ -44200,7 +44171,6 @@
      "ES": "EVERSOURCE ENERGY",
      "ETN": "EATON CORP PLC",
      "ETR": "ENTERGY CORP",
-     "EVRG": "EVERGY INC",
      "EW": "EDWARDS LIFESCIENCES CORP",
      "EXC": "EXELON CORP",
      "EXE": "EXPAND ENERGY CORP",
@@ -44475,7 +44445,7 @@
     },
     "weights": null,
     "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 414종목을 보유 중이다."
+    "note": "월말 리밸런스(2026-11-30)에서 고른 413종목을 보유 중이다."
    },
    "verdict": "측정만",
    "refs": {
@@ -52564,9 +52534,9 @@
     "tickers": [
      "CI",
      "CNP",
+     "COP",
      "DRI",
      "ED",
-     "EVRG",
      "GILD",
      "LITE",
      "OKE",
@@ -52576,9 +52546,9 @@
     "names": {
      "CI": "THE CIGNA GROUP",
      "CNP": "CENTERPOINT ENERGY INC",
+     "COP": "CONOCOPHILLIPS",
      "DRI": "DARDEN RESTAURANTS INC",
      "ED": "CONSOLIDATED EDISON INC",
-     "EVRG": "EVERGY INC",
      "GILD": "GILEAD SCIENCES INC",
      "LITE": "LUMENTUM HOLDINGS INC",
      "OKE": "ONEOK INC",
@@ -54809,7 +54779,6 @@
      "EOG",
      "ES",
      "ETR",
-     "EVRG",
      "EW",
      "EXC",
      "EXPD",
@@ -54896,6 +54865,7 @@
      "VLTO",
      "VMRK",
      "VRSN",
+     "VRTX",
      "VTRS",
      "VZ",
      "WAB",
@@ -54966,7 +54936,6 @@
      "EOG": "EOG RESOURCES INC",
      "ES": "EVERSOURCE ENERGY",
      "ETR": "ENTERGY CORP",
-     "EVRG": "EVERGY INC",
      "EW": "EDWARDS LIFESCIENCES CORP",
      "EXC": "EXELON CORP",
      "EXPD": "EXPEDITORS INTL WASH INC",
@@ -55053,6 +55022,7 @@
      "VLTO": "VERALTO CORP",
      "VMRK": "Vivmark Residential",
      "VRSN": "VERISIGN INC",
+     "VRTX": "VERTEX PHARMACEUTICALS INC",
      "VTRS": "VIATRIS INC",
      "VZ": "VERIZON COMMUNICATIONS INC",
      "WAB": "WABTEC CORP",
@@ -57431,7 +57401,6 @@
      "AMZN",
      "APH",
      "APP",
-     "ATO",
      "BAC",
      "BDX",
      "BG",
@@ -57441,12 +57410,14 @@
      "CARR",
      "CB",
      "CCEP",
+     "CCL",
      "CFG",
      "CI",
      "CMCSA",
      "CME",
      "CNC",
      "COF",
+     "COHR",
      "COP",
      "CPRT",
      "CRM",
@@ -57457,8 +57428,7 @@
      "D",
      "DAL",
      "DASH",
-     "DE",
-     "DGX",
+     "DG",
      "DHI",
      "DHR",
      "DLR",
@@ -57467,41 +57437,40 @@
      "DVN",
      "ECHO",
      "ED",
+     "EIX",
      "ELV",
      "EMR",
-     "EOG",
      "EQIX",
      "EQT",
      "ES",
      "ETN",
      "EXC",
      "EXE",
-     "EXPE",
      "EXR",
      "F",
      "FANG",
      "FCX",
      "FDX",
-     "FITB",
+     "FISV",
      "FLEX",
      "FSLR",
      "GD",
      "GEHC",
-     "GM",
+     "GLW",
+     "GRMN",
      "HBAN",
      "HON",
      "HPE",
+     "HUBB",
      "HUM",
      "IBM",
      "INTC",
      "IR",
-     "JBHT",
      "JCI",
      "JNJ",
      "JPM",
      "KDP",
      "KEY",
-     "KEYS",
      "KHC",
      "KKR",
      "KMI",
@@ -57518,17 +57487,17 @@
      "MNST",
      "MO",
      "MRVL",
-     "MSFT",
+     "MS",
      "MSTR",
      "MTB",
      "MU",
-     "NOW",
      "NSC",
      "NUE",
      "NXPI",
      "O",
      "OMC",
      "ON",
+     "OXY",
      "PCAR",
      "PCG",
      "PG",
@@ -57536,17 +57505,19 @@
      "PHM",
      "PLD",
      "PPL",
+     "PRU",
      "RCL",
      "REGN",
      "RF",
      "RL",
      "ROP",
      "ROST",
+     "RTX",
      "SHOP",
      "SMCI",
+     "SNDK",
      "SNPS",
      "STE",
-     "STZ",
      "SW",
      "SYF",
      "T",
@@ -57569,7 +57540,6 @@
      "VZ",
      "WDAY",
      "WELL",
-     "WFC",
      "WMT",
      "XOM",
      "XYL"
@@ -57588,7 +57558,6 @@
      "AMZN": "AMAZON.COM INC",
      "APH": "AMPHENOL CORP-CL A",
      "APP": "APPLOVIN CORP-CLASS A",
-     "ATO": "ATMOS ENERGY CORP",
      "BAC": "BANK OF AMERICA CORP",
      "BDX": "BECTON DICKINSON AND CO",
      "BG": "BUNGE GLOBAL SA",
@@ -57598,12 +57567,14 @@
      "CARR": "CARRIER GLOBAL CORP",
      "CB": "CHUBB LTD",
      "CCEP": "COCA-COLA EUROPACIFIC PARTNE",
+     "CCL": "CARNIVAL CORP",
      "CFG": "CITIZENS FINANCIAL GROUP",
      "CI": "THE CIGNA GROUP",
      "CMCSA": "COMCAST CORP-CLASS A",
      "CME": "CME GROUP INC",
      "CNC": "CENTENE CORP",
      "COF": "CAPITAL ONE FINANCIAL CORP",
+     "COHR": "COHERENT CORP",
      "COP": "CONOCOPHILLIPS",
      "CPRT": "COPART INC",
      "CRM": "SALESFORCE INC",
@@ -57614,8 +57585,7 @@
      "D": "DOMINION ENERGY INC",
      "DAL": "DELTA AIR LINES INC",
      "DASH": "DOORDASH INC - A",
-     "DE": "DEERE & CO",
-     "DGX": "QUEST DIAGNOSTICS INC",
+     "DG": "DOLLAR GENERAL CORP",
      "DHI": "DR HORTON INC",
      "DHR": "DANAHER CORP",
      "DLR": "DIGITAL REALTY TRUST INC",
@@ -57624,41 +57594,40 @@
      "DVN": "DEVON ENERGY CORP",
      "ECHO": "ECHOSTAR CORP-A",
      "ED": "CONSOLIDATED EDISON INC",
+     "EIX": "EDISON INTERNATIONAL",
      "ELV": "ELEVANCE HEALTH INC",
      "EMR": "EMERSON ELECTRIC CO",
-     "EOG": "EOG RESOURCES INC",
      "EQIX": "EQUINIX INC",
      "EQT": "EQT CORP",
      "ES": "EVERSOURCE ENERGY",
      "ETN": "EATON CORP PLC",
      "EXC": "EXELON CORP",
      "EXE": "EXPAND ENERGY CORP",
-     "EXPE": "EXPEDIA GROUP INC",
      "EXR": "EXTRA SPACE STORAGE INC",
      "F": "FORD MOTOR CO",
      "FANG": "DIAMONDBACK ENERGY INC",
      "FCX": "FREEPORT-MCMORAN INC",
      "FDX": "FEDEX CORP",
-     "FITB": "FIFTH THIRD BANCORP",
+     "FISV": "FISERV INC",
      "FLEX": "FLEX LTD",
      "FSLR": "FIRST SOLAR INC",
      "GD": "GENERAL DYNAMICS CORP",
      "GEHC": "GE HEALTHCARE TECHNOLOGY",
-     "GM": "GENERAL MOTORS CO",
+     "GLW": "CORNING INC",
+     "GRMN": "GARMIN LTD",
      "HBAN": "HUNTINGTON BANCSHARES INC",
      "HON": "HONEYWELL INTERNATIONAL INC",
      "HPE": "HEWLETT PACKARD ENTERPRISE",
+     "HUBB": "HUBBELL INC",
      "HUM": "HUMANA INC",
      "IBM": "INTL BUSINESS MACHINES CORP",
      "INTC": "INTEL CORP",
      "IR": "INGERSOLL-RAND INC",
-     "JBHT": "HUNT (JB) TRANSPRT SVCS INC",
      "JCI": "JOHNSON CONTROLS INTERNATION",
      "JNJ": "JOHNSON & JOHNSON",
      "JPM": "JPMORGAN CHASE & CO",
      "KDP": "KEURIG DR PEPPER INC",
      "KEY": "KEYCORP",
-     "KEYS": "KEYSIGHT TECHNOLOGIES IN",
      "KHC": "KRAFT HEINZ CO/THE",
      "KKR": "KKR & CO INC",
      "KMI": "KINDER MORGAN INC",
@@ -57675,17 +57644,17 @@
      "MNST": "MONSTER BEVERAGE CORP",
      "MO": "ALTRIA GROUP INC",
      "MRVL": "MARVELL TECHNOLOGY INC",
-     "MSFT": "MICROSOFT CORP",
+     "MS": "MORGAN STANLEY",
      "MSTR": "MICROSTRATEGY INC-CL A",
      "MTB": "M & T BANK CORP",
      "MU": "MICRON TECHNOLOGY INC",
-     "NOW": "SERVICENOW INC",
      "NSC": "NORFOLK SOUTHERN CORP",
      "NUE": "NUCOR CORP",
      "NXPI": "NXP SEMICONDUCTORS NV",
      "O": "REALTY INCOME CORP",
      "OMC": "OMNICOM GROUP",
      "ON": "ON SEMICONDUCTOR",
+     "OXY": "OCCIDENTAL PETROLEUM CORP",
      "PCAR": "PACCAR INC",
      "PCG": "P G & E CORP",
      "PG": "PROCTER & GAMBLE CO/THE",
@@ -57693,17 +57662,19 @@
      "PHM": "PULTEGROUP INC",
      "PLD": "PROLOGIS INC",
      "PPL": "PPL CORP",
+     "PRU": "PRUDENTIAL FINANCIAL INC",
      "RCL": "ROYAL CARIBBEAN CRUISES LTD",
      "REGN": "REGENERON PHARMACEUTICALS",
      "RF": "REGIONS FINANCIAL CORP",
      "RL": "RALPH LAUREN CORP",
      "ROP": "ROPER TECHNOLOGIES INC",
      "ROST": "ROSS STORES INC",
+     "RTX": "RTX CORP",
      "SHOP": "SHOPIFY INC - CLASS A",
      "SMCI": "SUPER MICRO COMPUTER INC",
+     "SNDK": "SANDISK CORP",
      "SNPS": "SYNOPSYS INC",
      "STE": "STERIS PLC",
-     "STZ": "CONSTELLATION BRANDS INC-A",
      "SW": "SMURFIT WESTROCK PLC",
      "SYF": "SYNCHRONY FINANCIAL",
      "T": "AT&T INC",
@@ -57726,7 +57697,6 @@
      "VZ": "VERIZON COMMUNICATIONS INC",
      "WDAY": "WORKDAY INC-CLASS A",
      "WELL": "WELLTOWER INC",
-     "WFC": "WELLS FARGO & CO",
      "WMT": "WALMART INC",
      "XOM": "EXXON MOBIL CORP",
      "XYL": "XYLEM INC"
@@ -59724,13 +59694,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 92.2,
-    "note": "노출 92%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 93.6,
+    "note": "노출 94%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -60294,13 +60264,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 47.9,
-    "note": "노출 48%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 49.4,
+    "note": "노출 49%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -60480,7 +60450,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -60879,7 +60849,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -61786,7 +61756,6 @@
      "EIX",
      "ES",
      "ETR",
-     "EVRG",
      "EXC",
      "EXPD",
      "EXR",
@@ -61833,6 +61802,7 @@
      "SO",
      "SPG",
      "SRE",
+     "STT",
      "SYF",
      "TFC",
      "TRV",
@@ -61888,7 +61858,6 @@
      "EIX": "EDISON INTERNATIONAL",
      "ES": "EVERSOURCE ENERGY",
      "ETR": "ENTERGY CORP",
-     "EVRG": "EVERGY INC",
      "EXC": "EXELON CORP",
      "EXPD": "EXPEDITORS INTL WASH INC",
      "EXR": "EXTRA SPACE STORAGE INC",
@@ -61935,6 +61904,7 @@
      "SO": "SOUTHERN CO/THE",
      "SPG": "SIMON PROPERTY GROUP INC",
      "SRE": "SEMPRA",
+     "STT": "STATE STREET CORP",
      "SYF": "SYNCHRONY FINANCIAL",
      "TFC": "TRUIST FINANCIAL CORP",
      "TRV": "TRAVELERS COS INC/THE",
@@ -62135,7 +62105,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -63433,8 +63403,8 @@
      "BRK.B",
      "DTE",
      "ETR",
-     "EVRG",
      "FE",
+     "KEY",
      "L",
      "MTB",
      "O",
@@ -63445,8 +63415,8 @@
      "BRK.B": "BERKSHIRE HATHAWAY INC-CL B",
      "DTE": "DTE ENERGY COMPANY",
      "ETR": "ENTERGY CORP",
-     "EVRG": "EVERGY INC",
      "FE": "FIRSTENERGY CORP",
+     "KEY": "KEYCORP",
      "L": "LOEWS CORP",
      "MTB": "M & T BANK CORP",
      "O": "REALTY INCOME CORP",
@@ -64586,7 +64556,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -64793,9 +64763,9 @@
      "ATO",
      "BRK.B",
      "CMS",
-     "EVRG",
      "FE",
      "L",
+     "LIN",
      "PPL"
     ],
     "names": {
@@ -64805,9 +64775,9 @@
      "ATO": "ATMOS ENERGY CORP",
      "BRK.B": "BERKSHIRE HATHAWAY INC-CL B",
      "CMS": "CMS ENERGY CORP",
-     "EVRG": "EVERGY INC",
      "FE": "FIRSTENERGY CORP",
      "L": "LOEWS CORP",
+     "LIN": "LINDE PLC",
      "PPL": "PPL CORP"
     },
     "weights": null,
@@ -65200,7 +65170,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
@@ -65386,13 +65356,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 100.0,
-    "note": "노출 100%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 0.0,
+    "note": "노출 0%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -65565,12 +65535,12 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 54.0,
+    "exposure_now": 53.6,
     "note": "노출 54%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
@@ -65751,13 +65721,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 61.1,
-    "note": "노출 61%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 62.1,
+    "note": "노출 62%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -65930,7 +65900,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "n": null,
     "tickers": null,
     "names": null,
