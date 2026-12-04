@@ -615,6 +615,27 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html:root:not([data-theme]) main i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
     html:root:not([data-theme]) main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
   }
+  /* 2026-12-04 사용자: 다크도 KB(따뜻한 먹색 바탕 · KB 노랑 강조). 직접 고른 다크, 또는 고른 게 없고 기기 다크일 때 */
+  html:root[data-theme="dark"]{--ground:#171512;--panel:#1F1C18;--panel-2:#2A2620;--line:#3A352D;--line-soft:#2C2823;--ink:#EEE9E0;--ink-2:#CFC8BC;--muted:#A39D92;--accent:#FFBC00;--champ:#E0B000;--rp:#A39D92;--deploy:#86BD7E;--hot:#E8887A}
+  html:root[data-theme="dark"] .gd>summary, html:root[data-theme="dark"] .gd th{background:#2A2620}
+  html:root[data-theme="dark"] main svg [stroke="var(--accent)"]{stroke:#FFBC00;stroke-width:2.8px}
+  html:root[data-theme="dark"] main svg [fill="var(--accent)"]{fill:#FFBC00}
+  html:root[data-theme="dark"] main svg [stroke="var(--muted)"]{stroke:#9A9488}
+  html:root[data-theme="dark"] main svg path.ln{stroke:#FFBC00;stroke-width:2.6px}
+  html:root[data-theme="dark"] main svg path.l2{stroke:#9A9488}
+  html:root[data-theme="dark"] main svg rect[fill="var(--champ)"]{fill:#E0B000}
+  html:root[data-theme="dark"] main svg rect[fill="var(--rp)"]{fill:#8F897E}
+  @media (prefers-color-scheme: dark){
+    html:root:not([data-theme]){--ground:#171512;--panel:#1F1C18;--panel-2:#2A2620;--line:#3A352D;--line-soft:#2C2823;--ink:#EEE9E0;--ink-2:#CFC8BC;--muted:#A39D92;--accent:#FFBC00;--champ:#E0B000;--rp:#A39D92;--deploy:#86BD7E;--hot:#E8887A}
+    html:root:not([data-theme]) .gd>summary, html:root:not([data-theme]) .gd th{background:#2A2620}
+    html:root:not([data-theme]) main svg [stroke="var(--accent)"]{stroke:#FFBC00;stroke-width:2.8px}
+    html:root:not([data-theme]) main svg [fill="var(--accent)"]{fill:#FFBC00}
+    html:root:not([data-theme]) main svg [stroke="var(--muted)"]{stroke:#9A9488}
+    html:root:not([data-theme]) main svg path.ln{stroke:#FFBC00;stroke-width:2.6px}
+    html:root:not([data-theme]) main svg path.l2{stroke:#9A9488}
+    html:root:not([data-theme]) main svg rect[fill="var(--champ)"]{fill:#E0B000}
+    html:root:not([data-theme]) main svg rect[fill="var(--rp)"]{fill:#8F897E}
+  }
   @media print{html:root{--ground:#FFFFFF;--panel:#FFFFFF}}
 </style>
 <!-- KB:END -->
