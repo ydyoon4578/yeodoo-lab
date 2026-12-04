@@ -2891,6 +2891,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     inds.forEach(function(s,i){
       var ko=ISEC[s.nm];
       var c=(ko&&CSEC[ko])||SECPAL[i%SECPAL.length];
+      // 🚨 2026-12-04 사용자 요청: 24개 선이 색 11개를 나눠 써서 안 갈렸다 → 끝값 위 4·아래 4 만
+      //   섹터 색을 살리고 가운데는 연회색으로 낮춘다(inds 는 끝값 내림차순).
+      if(inds.length>8 && i>=4 && i<inds.length-4) c='var(--line)';
       CIND[s.nm]=c;
       var k=ko||('_'+i);
       IDASH[s.nm]=DASH[(_seen[k]=(_seen[k]||0)+1, _seen[k]-1)%DASH.length];
