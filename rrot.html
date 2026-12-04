@@ -818,17 +818,11 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .tdb.tn{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)} .tdb.tu{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 45%,transparent)} .tdb.td{color:var(--deploy);border-color:color-mix(in srgb,var(--deploy) 45%,transparent)}
 </style>
 <style>
-/* 2026-12-04 사용자 요청: 이번 달 차트 — 가치 = 연한 파랑, 성장 = 보라. 고른 쪽은 실선, 안 고른 쪽은 희미하게 */
-#dchart{--vcol:#5B8ED0;--gcol:#8A5CC2}
-html:root[data-theme="dark"] #dchart{--vcol:#8FB4E8;--gcol:#B99BE6}
-@media (prefers-color-scheme: dark){html:root:not([data-theme]) #dchart{--vcol:#8FB4E8;--gcol:#B99BE6}}
+/* 2026-12-04 사용자 요청: 가치 = 파랑, 성장 = 보라로 페이지 전체 통일(배경 띠, 범례, 표 표시, 이번 달 차트) */
+html:root{--vcol:#4F86D0;--gcol:#8A5CC2}
+html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
+@media (prefers-color-scheme: dark){html:root:not([data-theme]){--vcol:#8FB4E8;--gcol:#B99BE6}}
   /* KB 서식(연노랑 · 회색)은 build/pdf_kit.py 의 KB 블록이 전략 페이지 공통으로 넣는다(2026-12-04) */
-  html:root[data-theme="light"] #pchart rect[fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1}
-  html:root[data-theme="light"] #pchart rect[fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1}
-  @media (prefers-color-scheme: light){
-    html:root:not([data-theme]) #pchart rect[fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1}
-    html:root:not([data-theme]) #pchart rect[fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1}
-  }
   #p-h i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
   .pbtn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px} .pbtn button{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5px 11px;color:var(--ink-2);cursor:pointer}
   .pbtn button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
@@ -839,7 +833,7 @@ html:root[data-theme="dark"] #dchart{--vcol:#8FB4E8;--gcol:#B99BE6}
   .two h3{font-size:13px;margin:0 0 6px} .two .act h3{color:var(--accent)}
   @media print{ #hold{gap:10px} #hold table{font-size:8.5px;line-height:1.2} #hold td,#hold th{padding:1.5px 4px!important} #hold .mu{font-size:8px} }
   .pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:2px;border:1px solid var(--line);color:var(--ink-2)}
-  .pill.v{color:var(--champ);border-color:var(--champ)} .pill.g{color:var(--rp);border-color:var(--rp)}
+  .pill.v{color:var(--vcol);border-color:var(--vcol)} .pill.g{color:var(--gcol);border-color:var(--gcol)}
   .gd{border:1px solid var(--line);background:var(--panel);margin:22px 0}
   .gd>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}
   .gd>summary::-webkit-details-marker{display:none}
@@ -878,7 +872,7 @@ html:root[data-theme="dark"] #dchart{--vcol:#8FB4E8;--gcol:#B99BE6}
   </section>
 
   <section class="half" aria-labelledby="p-h">
-    <h2 class="lbl" id="p-h">누적 성과 <span class="sub">배경: <i class="sw" style="background:var(--champ);opacity:.35"></i>가치 <i class="sw" style="background:var(--rp);opacity:.35"></i>성장 <i class="sw" style="background:repeating-linear-gradient(45deg,var(--hot) 0 1.5px,transparent 1.5px 4px);opacity:.8"></i>가치 신호였지만 신용 스프레드가 벌어져 지수 보유, 흰 배경 = 지수 보유</span></h2>
+    <h2 class="lbl" id="p-h">누적 성과 <span class="sub">배경: <i class="sw" style="background:var(--vcol);opacity:.4"></i>가치 <i class="sw" style="background:var(--gcol);opacity:.4"></i>성장 <i class="sw" style="background:repeating-linear-gradient(45deg,var(--hot) 0 1.5px,transparent 1.5px 4px);opacity:.8"></i>가치 신호였지만 신용 스프레드가 벌어져 지수 보유, 흰 배경 = 지수 보유</span></h2>
     <div class="chartbox" id="pchart"></div>
   </section>
 
@@ -955,7 +949,7 @@ html:root[data-theme="dark"] #dchart{--vcol:#8FB4E8;--gcol:#B99BE6}
   function draw(){var X=J[UI[U].k], R=X.rows, IX=UI[U].nm, d=X.decision, S=st(R);
     el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 10년 실질금리 '+d.dfii10.toFixed(2)+'% (3개월 전 '+d.base.toFixed(2)+'%), 3개월 변화 <b>'+sg(d.d3)+'</b> → <b>'+esc(d.hold_month)+'</b> 보유 '+NM[d.pick]+'. 다음 판단 '+esc(d.hold_month)+' 월말.';
     function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
-    el('kpi').innerHTML=ty('accent',TX[d.pick],esc(d.hold_month)+' 보유','3개월 변화 '+sg(d.d3))+
+    el('kpi').innerHTML=ty(({'가치':'vcol','성장':'gcol'})[d.pick]||'accent',TX[d.pick],esc(d.hold_month)+' 보유','3개월 변화 '+sg(d.d3))+
       ty('deploy',S.cagr.toFixed(1)+'%','연수익률','지수 '+S.bcagr.toFixed(1)+'%')+ty('champ',pp(S.ex),'지수 대비 연 초과','IR '+S.ir.toFixed(2)+', t '+S.t.toFixed(2))+
       ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2))+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'%');
     el('b-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
@@ -975,7 +969,7 @@ html:root[data-theme="dark"] #dchart{--vcol:#8FB4E8;--gcol:#B99BE6}
     var W=900,Hh=300,pad=40,lf=1,lb=1,F=[1],B=[1];RR.forEach(function(r){lf*=1+r.fund/100;lb*=1+r.bench/100;F.push(lf);B.push(lb);});
     var all=F.concat(B),mx=Math.max.apply(null,all),mn=Math.min.apply(null,all),lhi=Math.log(mx)+.02,llo=Math.log(mn)-.02,N=RR.length;
     var xs=function(i){return pad+i*(W-pad-10)/N;},ys=function(v){return Hh-24-((Math.log(v)-llo)/(lhi-llo))*(Hh-40);};
-    var bg=RR.map(function(r,i){var c=r.cs?'url(#cshatch)':r.sig==='가치'?'var(--champ)':r.sig==='성장'?'var(--rp)':null, op=r.cs?'.9':'.12';
+    var bg=RR.map(function(r,i){var c=r.cs?'url(#cshatch)':r.sig==='가치'?'var(--vcol)':r.sig==='성장'?'var(--gcol)':null, op=r.cs?'.9':'.16';
       return c?'<rect x="'+xs(i)+'" y="8" width="'+((W-pad-10)/N+.5)+'" height="'+(Hh-32)+'" fill="'+c+'" opacity="'+op+'"/>':'';}).join('');
     var path=function(A){return A.map(function(v,i){return (i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1);}).join('');};
     function pp0(x){var v=(x-1)*100;return (v>=0?'+':'')+v.toFixed(Math.abs(v)<10?1:0);}
