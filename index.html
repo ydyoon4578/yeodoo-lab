@@ -2819,6 +2819,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     }).sort(function(a,b){return b.last-a.last;});
     var CSEC={};
     secs.forEach(function(s,i){CSEC[s.nm]=SECPAL[i%SECPAL.length];});
+    // 🚨 2026-12-04 사용자 요청: 섹터 판도 산업그룹처럼 끝값 위 4·아래 4 만 색, 가운데는 연회색.
+    //   ⚠ CSEC 자체는 건드리지 않는다 — 산업그룹 색이 부모 섹터 색(CSEC)을 따라가기 때문이다.
+    var CSECD={};
+    secs.forEach(function(s,i){CSECD[s.nm]=(secs.length>8&&i>=4&&i<secs.length-4)?'var(--line)':CSEC[s.nm];});
 
     // 스타일 ETF — 섹터와 같은 방식(끝값 순 정렬 · 11색 돌려쓰기). 자료가 없으면 판을 안 낸다
     //   (fail-soft: home_perf.json 이 옛 판이면 sty 가 없다).
@@ -2918,7 +2922,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         //     동일가중 백테스트라, 한 판에 그리면 크기를 그대로 견주게 된다(표에서 두
         //     묶음을 가른 이유와 같다).
         (labs.length?chart(LABD, labs, '지수 방법론(랩 백테스트)', CLAB):'')+
-        chart(blk.sec_dates, secs, '섹터', CSEC)+
+        chart(blk.sec_dates, secs, '섹터', CSECD)+
         (inds.length?chart(iblk.dates, inds, '산업그룹', CIND, IDASH):'')+
       '</div>'+
       // 1일 탭이 없는 이유를 적는다 — 안 적으면 «1일이 원래 없는 화면» 으로 읽힌다(위 결함과 같은 실수).
