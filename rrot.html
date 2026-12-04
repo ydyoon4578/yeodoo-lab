@@ -590,18 +590,32 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 <!-- LAYOUT:END -->
 <!-- KB:BEGIN -->
 <style>
-  html:root:not([data-theme="dark"]){--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A}
+  /* 밝은 화면 = 직접 고른 라이트, 또는 고른 게 없고 기기 설정이 밝을 때. 기기 다크(고른 것 없음)는 사이트 다크 그대로(2026-12-04 다크 확인 때 바로잡음) */
+  html:root[data-theme="light"]{--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A}
+  html:root[data-theme="light"] .gd>summary, html:root[data-theme="light"] .gd th{background:#FFF7DC}
+  html:root[data-theme="light"] main svg [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
+  html:root[data-theme="light"] main svg [fill="var(--accent)"]{fill:#9A6A00}
+  html:root[data-theme="light"] main svg [stroke="var(--muted)"]{stroke:#8F897E}
+  html:root[data-theme="light"] main svg path.ln{stroke:#C98A00;stroke-width:2.6px}
+  html:root[data-theme="light"] main svg path.l2{stroke:#8F897E}
+  html:root[data-theme="light"] main svg rect[fill="var(--champ)"]{fill:#E0B000}
+  html:root[data-theme="light"] main svg rect[fill="var(--rp)"]{fill:#8F897E}
+  html:root[data-theme="light"] main i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
+  html:root[data-theme="light"] main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
+  @media (prefers-color-scheme: light){
+    html:root:not([data-theme]){--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A}
+    html:root:not([data-theme]) .gd>summary, html:root:not([data-theme]) .gd th{background:#FFF7DC}
+    html:root:not([data-theme]) main svg [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
+    html:root:not([data-theme]) main svg [fill="var(--accent)"]{fill:#9A6A00}
+    html:root:not([data-theme]) main svg [stroke="var(--muted)"]{stroke:#8F897E}
+    html:root:not([data-theme]) main svg path.ln{stroke:#C98A00;stroke-width:2.6px}
+    html:root:not([data-theme]) main svg path.l2{stroke:#8F897E}
+    html:root:not([data-theme]) main svg rect[fill="var(--champ)"]{fill:#E0B000}
+    html:root:not([data-theme]) main svg rect[fill="var(--rp)"]{fill:#8F897E}
+    html:root:not([data-theme]) main i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
+    html:root:not([data-theme]) main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
+  }
   @media print{html:root{--ground:#FFFFFF;--panel:#FFFFFF}}
-  html:root:not([data-theme="dark"]) .gd>summary, html:root:not([data-theme="dark"]) .gd th{background:#FFF7DC}
-  html:root:not([data-theme="dark"]) main svg [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
-  html:root:not([data-theme="dark"]) main svg [fill="var(--accent)"]{fill:#9A6A00}
-  html:root:not([data-theme="dark"]) main svg [stroke="var(--muted)"]{stroke:#8F897E}
-  html:root:not([data-theme="dark"]) main svg path.ln{stroke:#C98A00;stroke-width:2.6px}
-  html:root:not([data-theme="dark"]) main svg path.l2{stroke:#8F897E}
-  html:root:not([data-theme="dark"]) main svg rect[fill="var(--champ)"]{fill:#E0B000}
-  html:root:not([data-theme="dark"]) main svg rect[fill="var(--rp)"]{fill:#8F897E}
-  html:root:not([data-theme="dark"]) main i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
-  html:root:not([data-theme="dark"]) main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
 </style>
 <!-- KB:END -->
 </head>
@@ -779,8 +793,12 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 </style>
 <style>
   /* KB 서식(연노랑 · 회색)은 build/pdf_kit.py 의 KB 블록이 전략 페이지 공통으로 넣는다(2026-12-04) */
-  html:root:not([data-theme="dark"]) #pchart rect[fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1}
-  html:root:not([data-theme="dark"]) #pchart rect[fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1}
+  html:root[data-theme="light"] #pchart rect[fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1}
+  html:root[data-theme="light"] #pchart rect[fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1}
+  @media (prefers-color-scheme: light){
+    html:root:not([data-theme]) #pchart rect[fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1}
+    html:root:not([data-theme]) #pchart rect[fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1}
+  }
   #p-h i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
   .pbtn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px} .pbtn button{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5px 11px;color:var(--ink-2);cursor:pointer}
   .pbtn button.on{border-color:var(--accent);color:var(--accent);font-weight:700}

@@ -1,7 +1,11 @@
 <style>
   /* KB 서식(연노랑 · 회색)은 build/pdf_kit.py 의 KB 블록이 전략 페이지 공통으로 넣는다(2026-12-04) */
-  html:root:not([data-theme="dark"]) #pchart rect[fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1}
-  html:root:not([data-theme="dark"]) #pchart rect[fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1}
+  html:root[data-theme="light"] #pchart rect[fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1}
+  html:root[data-theme="light"] #pchart rect[fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1}
+  @media (prefers-color-scheme: light){
+    html:root:not([data-theme]) #pchart rect[fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1}
+    html:root:not([data-theme]) #pchart rect[fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1}
+  }
   #p-h i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
   .pbtn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px} .pbtn button{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5px 11px;color:var(--ink-2);cursor:pointer}
   .pbtn button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
