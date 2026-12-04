@@ -1039,6 +1039,22 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   @media(prefers-reduced-motion:reduce){.navcat .cv{transition:none}}
 </style>
 <!-- NAVCSS:END -->
+<!-- KB:BEGIN -->
+<style>
+  html:root:not([data-theme="dark"]){--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A}
+  @media print{html:root{--ground:#FFFFFF;--panel:#FFFFFF}}
+  html:root:not([data-theme="dark"]) .gd>summary, html:root:not([data-theme="dark"]) .gd th{background:#FFF7DC}
+  html:root:not([data-theme="dark"]) main svg [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
+  html:root:not([data-theme="dark"]) main svg [fill="var(--accent)"]{fill:#9A6A00}
+  html:root:not([data-theme="dark"]) main svg [stroke="var(--muted)"]{stroke:#8F897E}
+  html:root:not([data-theme="dark"]) main svg path.ln{stroke:#C98A00;stroke-width:2.6px}
+  html:root:not([data-theme="dark"]) main svg path.l2{stroke:#8F897E}
+  html:root:not([data-theme="dark"]) main svg rect[fill="var(--champ)"]{fill:#E0B000}
+  html:root:not([data-theme="dark"]) main svg rect[fill="var(--rp)"]{fill:#8F897E}
+  html:root:not([data-theme="dark"]) main i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
+  html:root:not([data-theme="dark"]) main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
+</style>
+<!-- KB:END -->
 </head>
 <body data-tool="index.html">
 
@@ -2761,7 +2777,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     //   이름과 색을 주고 나머지 7개는 회색으로 뭉개 놨는데, 그러면 "내 섹터가 어디"를 못 본다.
     //   11색을 돌려 쓰고 끝값 순으로 정렬해 라벨을 세로로 쌓는다(겹치면 아래 shift 가 민다).
     var SECPAL=['var(--accent)','var(--hot)','var(--deploy)','var(--marg)','var(--champ)',
-                '#7aa2f7','#e0af68','#9ece6a','#bb9af7','#2ac3de','#f7768e'];
+                '#E0B000','#B8732E','#6B7A2E','#9C6B8A','#8F897E','#C2546A'];   // 2026-12-04 KB 서식: 파란 계열 뺌
     var secs=Object.keys(blk.sec||{}).map(function(k){
       var a=blk.sec[k], lastv=null;
       for(var i=a.length-1;i>=0;i--){if(a[i]!=null){lastv=a[i];break;}}

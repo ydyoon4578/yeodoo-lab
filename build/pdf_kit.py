@@ -116,7 +116,7 @@ def apply(fn):
     return n != s
 
 
-KB_ONLY = ["strat.html"]   # 2026-12-04 사용자: 후보 전략 페이지도 KB 서식(PDF 버튼은 없음)
+KB_ONLY = ["strat.html", "index.html"]   # 2026-12-04 사용자: 후보 전략 페이지도 KB 서식(PDF 버튼은 없음)
 
 
 def kb_apply(fn):
