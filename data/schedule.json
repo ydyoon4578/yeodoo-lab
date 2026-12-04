@@ -142,10 +142,10 @@
   },
   "refresh-rates.yml": {
    "cron": [
-    "10 22 * * 0-5"
+    "0 23 * * 0-5"
    ],
    "label": [
-    "매일(월~토) 07:10 KST"
+    "매일(월~토) 08:00 KST"
    ]
   },
   "refresh-regime.yml": {

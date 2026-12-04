@@ -12,7 +12,7 @@ name: Refresh rates (daily)
 
 on:
   schedule:
-    - cron: '10 22 * * 0-5'    # 매일(월~토) 07:10 KST — 시장 국면(06:56) 뒤
+    - cron: '0 23 * * 0-5'    # 매일(월~토) 08:00 KST — 시장 국면(06:56) · 자산 패널(07:40) 뒤. 일간 추적(home_perf · *_track)이 그날 가격을 쓴다(2026-12-04 옮김)
   workflow_dispatch:
 
 permissions:
