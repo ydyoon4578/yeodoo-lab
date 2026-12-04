@@ -1,6 +1,6 @@
 {
  "note": "메뉴 정본(build/nav_items.json)에서 생성. 직접 고치지 말 것.",
- "generated_from": "ccc27e1110aeabb5",
+ "generated_from": "b131224bceb65b03",
  "categories": [
   {
    "name": "시장",
@@ -183,7 +183,7 @@
      "live": true
     },
     {
-     "name": "실질금리 스타일 전환 전략",
+     "name": "실질금리 성장/가치 전환 전략",
      "file": "rrot.html",
      "status": "existing",
      "desc": "10년 실질금리 3개월 변화로 가치 30, 성장 30 바구니를 갈아탐 · 이번 달 판단 · 바구니 · 10년 성과",
