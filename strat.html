@@ -376,7 +376,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 <!-- KB:BEGIN -->
 <style>
   /* 밝은 화면 = 직접 고른 라이트, 또는 고른 게 없고 기기 설정이 밝을 때. 기기 다크(고른 것 없음)는 사이트 다크 그대로(2026-12-04 다크 확인 때 바로잡음) */
-  html:root[data-theme="light"]{--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A}
+  html:root[data-theme="light"]{--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A;--s1:#C98A00;--s2:#A3352A;--s3:#3F6B3A;--s4:#6F695F;--s5:#9C6B8A;--s6:#B8732E;--s7:#6B7A2E;--s8:#A0447A;--s9:#26221C;--s10:#8A5A2B;--s11:#A39D92;}
   html:root[data-theme="light"] .gd>summary, html:root[data-theme="light"] .gd th{background:#FFF7DC}
   html:root[data-theme="light"] main svg [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
   html:root[data-theme="light"] main svg [fill="var(--accent)"]{fill:#9A6A00}
@@ -388,7 +388,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   html:root[data-theme="light"] main i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
   html:root[data-theme="light"] main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
   @media (prefers-color-scheme: light){
-    html:root:not([data-theme]){--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A}
+    html:root:not([data-theme]){--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A;--s1:#C98A00;--s2:#A3352A;--s3:#3F6B3A;--s4:#6F695F;--s5:#9C6B8A;--s6:#B8732E;--s7:#6B7A2E;--s8:#A0447A;--s9:#26221C;--s10:#8A5A2B;--s11:#A39D92;}
     html:root:not([data-theme]) .gd>summary, html:root:not([data-theme]) .gd th{background:#FFF7DC}
     html:root:not([data-theme]) main svg [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
     html:root:not([data-theme]) main svg [fill="var(--accent)"]{fill:#9A6A00}
@@ -401,7 +401,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html:root:not([data-theme]) main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
   }
   /* 2026-12-04 사용자: 다크도 KB(따뜻한 먹색 바탕 · KB 노랑 강조). 직접 고른 다크, 또는 고른 게 없고 기기 다크일 때 */
-  html:root[data-theme="dark"]{--ground:#171512;--panel:#1F1C18;--panel-2:#2A2620;--line:#3A352D;--line-soft:#2C2823;--ink:#EEE9E0;--ink-2:#CFC8BC;--muted:#A39D92;--accent:#FFBC00;--champ:#E0B000;--rp:#A39D92;--deploy:#86BD7E;--hot:#E8887A}
+  html:root[data-theme="dark"]{--ground:#171512;--panel:#1F1C18;--panel-2:#2A2620;--line:#3A352D;--line-soft:#2C2823;--ink:#EEE9E0;--ink-2:#CFC8BC;--muted:#A39D92;--accent:#FFBC00;--champ:#E0B000;--rp:#A39D92;--deploy:#86BD7E;--hot:#E8887A;--s1:#FFBC00;--s2:#E8887A;--s3:#86BD7E;--s4:#CFC8BC;--s5:#C79BB8;--s6:#E09A55;--s7:#B5C26A;--s8:#D06AA8;--s9:#EEE9E0;--s10:#C49A6C;--s11:#8F897E;}
   html:root[data-theme="dark"] .gd>summary, html:root[data-theme="dark"] .gd th{background:#2A2620}
   html:root[data-theme="dark"] main svg [stroke="var(--accent)"]{stroke:#FFBC00;stroke-width:2.8px}
   html:root[data-theme="dark"] main svg [fill="var(--accent)"]{fill:#FFBC00}
@@ -411,7 +411,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   html:root[data-theme="dark"] main svg rect[fill="var(--champ)"]{fill:#E0B000}
   html:root[data-theme="dark"] main svg rect[fill="var(--rp)"]{fill:#8F897E}
   @media (prefers-color-scheme: dark){
-    html:root:not([data-theme]){--ground:#171512;--panel:#1F1C18;--panel-2:#2A2620;--line:#3A352D;--line-soft:#2C2823;--ink:#EEE9E0;--ink-2:#CFC8BC;--muted:#A39D92;--accent:#FFBC00;--champ:#E0B000;--rp:#A39D92;--deploy:#86BD7E;--hot:#E8887A}
+    html:root:not([data-theme]){--ground:#171512;--panel:#1F1C18;--panel-2:#2A2620;--line:#3A352D;--line-soft:#2C2823;--ink:#EEE9E0;--ink-2:#CFC8BC;--muted:#A39D92;--accent:#FFBC00;--champ:#E0B000;--rp:#A39D92;--deploy:#86BD7E;--hot:#E8887A;--s1:#FFBC00;--s2:#E8887A;--s3:#86BD7E;--s4:#CFC8BC;--s5:#C79BB8;--s6:#E09A55;--s7:#B5C26A;--s8:#D06AA8;--s9:#EEE9E0;--s10:#C49A6C;--s11:#8F897E;}
     html:root:not([data-theme]) .gd>summary, html:root:not([data-theme]) .gd th{background:#2A2620}
     html:root:not([data-theme]) main svg [stroke="var(--accent)"]{stroke:#FFBC00;stroke-width:2.8px}
     html:root:not([data-theme]) main svg [fill="var(--accent)"]{fill:#FFBC00}
@@ -634,7 +634,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function pc(v,d){return v==null?'—':(v>0?'+':'')+v.toFixed(d==null?2:d)+'%';}
   function wp(v,d){return v==null?'—':(v>0?'+':'')+(v*100).toFixed(d==null?2:d)+'%p';}
   function cls(v){return v==null?'':(v>0?'up':(v<0?'dn':''));}
-  var COL=['#C98A00','#4A453D','#A3352A','#6B7A2E','#8A5A2B','#E0B000','#9C6B8A','#3F6B3A','#8F897E'];   // 2026-12-04 KB 서식: 파란 계열 뺌
+  var COL=['var(--s1)','var(--s2)','var(--s3)','var(--s5)','var(--s6)','var(--s4)','var(--s7)','var(--s8)','var(--s10)'];   // 2026-12-04 KB 서식: 파란 계열 뺌
   var UN={SPX:'S&amp;P 500',NDX:'나스닥 100',VG:'가치·성장 50/50'};
   function tag(s){return '<span class="tag '+(s==='운용'||s.indexOf('합격')>=0?'live':(s.indexOf('쓰지')>=0?'no':''))+'">'+esc(s)+'</span>';}
 
