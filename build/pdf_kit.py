@@ -26,19 +26,23 @@ BLOCK = r"""<style>
     html.pz57 body{page:rrland;zoom:.78}
     html.pz57 #cat-point, html.pz57 #cat-ret, html.pz57 #cat-hold, html.pz57 section:has(#b-h){break-before:page;page-break-before:always}
     html.pz57 #cat-info{zoom:.70}
-    html.pz57 #cat-point{display:grid!important;grid-template-columns:1.2fr 1fr;gap:0 18px;align-items:start}
-    html.pz57 #cat-point > h2, html.pz57 #cat-point > p, html.pz57 #cat-point > .note{grid-column:1 / -1}
+    /* 2026-12-04 사용자: 2~4쪽 빈 곳 줄이기 — 2쪽은 누적 차트(가로로 넓음)를 위, 신호 표를 아래로 */
+    html.pz57 section:has(#b-h), html.pz57 section:has(#q-h), html.pz57 section:has(#y-h){zoom:1.2}
+    html.pz57 #cat-point{display:flex!important;flex-direction:column}
+    html.pz57 #cat-point > section:has(#p-h){order:1}
+    html.pz57 #cat-point > section:has(#m-h){order:2}
+    html.pz57 #pchart svg{max-height:228px}
     html.pz57 #pchart .pctl{display:none!important}
     html.pz57 #m-sub{display:none!important}
     html.pz57 #sig td, html.pz57 #sig th{white-space:nowrap}   /* 날짜 한 줄 */
     html.pz57 #sig tbody tr:nth-child(n+14){display:none!important}   /* 인쇄 신호 표 = 최근 12개월 + 이번 달 */
     html.pz57 #cat-ret{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:0 16px;align-items:start}
     html.pz57 #cat-ret > h2, html.pz57 #cat-ret > section:has(#b-h){grid-column:1 / -1}
-    html.pz57 #dsec{grid-column:1 / -1;display:grid!important;grid-template-columns:1.1fr 1fr;gap:0 16px;align-items:start}
-    html.pz57 #dsec > h2, html.pz57 #dsec > .tally{grid-column:1 / -1}
-    html.pz57 #dsec > .chartbox{grid-column:1;grid-row:3 / span 3}
-    html.pz57 #dsec > h3, html.pz57 #dsec > .tblwrap{grid-column:2}
-    html.pz57 #dsec > .tblwrap{zoom:.8}
+    html.pz57 #dsec{grid-column:1 / -1;display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}   /* 3쪽: 위 = 카드 | 일간 차트, 아래 = 종목 표 전체 폭 */
+    html.pz57 #dsec > h2, html.pz57 #dsec > h3, html.pz57 #dsec > .tblwrap{grid-column:1 / -1}
+    html.pz57 #dsec > .tally{grid-column:1;grid-row:2;align-self:start}
+    html.pz57 #dsec > .chartbox{grid-column:2;grid-row:2}
+    html.pz57 #dsec > .tblwrap{zoom:.74}
     html.pz57 section:has(#r-h){display:none!important}   /* 월별 기록은 화면 전용(신호 표에 최근 달 있음) */
     html.pz57 .gt td, html.pz57 .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
     html.pz57 #hold{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px}
