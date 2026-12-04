@@ -355,7 +355,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     @page{size:A4 portrait;margin:8mm 8mm}
     html,body{background:#fff!important;color:#111!important}
     body{zoom:.62}   /* A4 세로, 글자 전체를 줄여 쪽수를 줄인다 */
-    html.pz57 body{zoom:.53}   /* rrot: 4쪽(묶음마다 새 쪽) */
+    html.pz57 body{zoom:.62}   /* rrot: 4쪽(묶음마다 새 쪽) */
     html.pz53 body{zoom:.53}   /* sgc: 3쪽에 맞춤 */
     html.pz43 body{zoom:.50}   /* sbc */
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -364,9 +364,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     .gd > summary, .gd td:first-child > span{display:none!important}   /* 설명서 제목줄 · 논문 학술지 줄 빼기(설명 본문은 남김) */
     html.pz57 #cat-ret, html.pz57 #cat-hold{break-before:page;page-break-before:always}   /* rrot: 묶음마다 새 쪽 */
     html.pz57 #cat-info, html.pz57 #cat-point, html.pz57 section:has(#pchart){zoom:.78}
-    html.pz57 #pchart svg{width:66%!important;display:block;margin:0 auto}   /* rrot 1쪽에 차트까지 */
+    html.pz57 #pchart svg{width:56%!important;display:block;margin:0 auto}   /* rrot 1쪽에 차트까지 */
     html.pz57 section:has(#b-h){break-before:page;page-break-before:always;break-inside:avoid}   /* rrot: 10년 성과 표가 쪽 사이에서 갈리지 않게 */   /* rrot 1쪽: 전략 + 투자포인트 한 쪽에 */
     html.pz57 #pchart .pctl{display:none!important}   /* 기간 버튼은 화면 전용 */
+    html.pz57 #sig tbody tr:nth-child(n+8){display:none!important}   /* 2026-12-04 사용자: 인쇄는 신호 표 최근 6개월(+이번 달) */
+    html.pz57 #m-sub{display:none!important}
+    html.pz57 .gt td, html.pz57 .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}   /* 표 칸 여백 줄여 글자 키울 자리 */
+    html.pz57 #cat-hold{zoom:var(--hz,.83)}   /* 종목 구성 쪽은 지금 크기(0.53)로 고정 */
     html.pz57 #hold{display:block!important}
     html.pz57 #hold > *{margin:0 0 12px!important}
     html.pz57 #hold th, html.pz57 #hold td{font-size:12.5px!important;padding-top:3px!important;padding-bottom:3px!important}
