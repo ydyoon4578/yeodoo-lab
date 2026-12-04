@@ -373,6 +373,22 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   @media(prefers-reduced-motion:reduce){.navcat .cv{transition:none}}
 </style>
 <!-- NAVCSS:END -->
+<!-- KB:BEGIN -->
+<style>
+  html:root:not([data-theme="dark"]){--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A}
+  @media print{html:root{--ground:#FFFFFF;--panel:#FFFFFF}}
+  html:root:not([data-theme="dark"]) .gd>summary, html:root:not([data-theme="dark"]) .gd th{background:#FFF7DC}
+  html:root:not([data-theme="dark"]) main svg [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
+  html:root:not([data-theme="dark"]) main svg [fill="var(--accent)"]{fill:#9A6A00}
+  html:root:not([data-theme="dark"]) main svg [stroke="var(--muted)"]{stroke:#8F897E}
+  html:root:not([data-theme="dark"]) main svg path.ln{stroke:#C98A00;stroke-width:2.6px}
+  html:root:not([data-theme="dark"]) main svg path.l2{stroke:#8F897E}
+  html:root:not([data-theme="dark"]) main svg rect[fill="var(--champ)"]{fill:#E0B000}
+  html:root:not([data-theme="dark"]) main svg rect[fill="var(--rp)"]{fill:#8F897E}
+  html:root:not([data-theme="dark"]) main i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
+  html:root:not([data-theme="dark"]) main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
+</style>
+<!-- KB:END -->
 </head>
 <body data-tool="strat.html">
 <!-- NAV:BEGIN -->
@@ -583,7 +599,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function pc(v,d){return v==null?'—':(v>0?'+':'')+v.toFixed(d==null?2:d)+'%';}
   function wp(v,d){return v==null?'—':(v>0?'+':'')+(v*100).toFixed(d==null?2:d)+'%p';}
   function cls(v){return v==null?'':(v>0?'up':(v<0?'dn':''));}
-  var COL=['#C98A00','#B5487A','#2C6E8F','#0C7A4A','#7A5AA6','#A35510','#3D8FA8','#A64B3B','#646B74'];
+  var COL=['#C98A00','#4A453D','#A3352A','#6B7A2E','#8A5A2B','#E0B000','#9C6B8A','#3F6B3A','#8F897E'];   // 2026-12-04 KB 서식: 파란 계열 뺌
   var UN={SPX:'S&amp;P 500',NDX:'나스닥 100',VG:'가치·성장 50/50'};
   function tag(s){return '<span class="tag '+(s==='운용'||s.indexOf('합격')>=0?'live':(s.indexOf('쓰지')>=0?'no':''))+'">'+esc(s)+'</span>';}
 

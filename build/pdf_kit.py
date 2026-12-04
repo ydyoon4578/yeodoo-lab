@@ -116,7 +116,21 @@ def apply(fn):
     return n != s
 
 
+KB_ONLY = ["strat.html"]   # 2026-12-04 사용자: 후보 전략 페이지도 KB 서식(PDF 버튼은 없음)
+
+
+def kb_apply(fn):
+    p = os.path.join(ROOT, fn)
+    if not os.path.exists(p): return False
+    s = io.open(p, encoding="utf-8").read(); kb = KB_B + "\n" + KB_BLOCK + "\n" + KB_E
+    if KB_B in s: n = re.sub(re.escape(KB_B) + ".*?" + re.escape(KB_E), lambda m: kb, s, flags=re.S)
+    else: i = s.index("</head>"); n = s[:i] + kb + "\n" + s[i:]
+    if n != s: io.open(p, "w", encoding="utf-8", newline="\n").write(n)
+    return n != s
+
+
 if __name__ == "__main__":
     ch = [f for f in FILES if apply(f)]
     print("PDF 버튼: %d곳 갱신%s" % (len(ch), (" (" + ", ".join(ch) + ")") if ch else ""))
+    print("KB 서식만: %d곳 갱신" % len([f for f in KB_ONLY if kb_apply(f)]))
     import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "build", "layout_kit.py")], check=True)   # 공통 분류 틀(2026-12-03)
