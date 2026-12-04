@@ -588,6 +588,22 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 })();
 </script>
 <!-- LAYOUT:END -->
+<!-- KB:BEGIN -->
+<style>
+  html:root:not([data-theme="dark"]){--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A}
+  @media print{html:root{--ground:#FFFFFF;--panel:#FFFFFF}}
+  html:root:not([data-theme="dark"]) .gd>summary, html:root:not([data-theme="dark"]) .gd th{background:#FFF7DC}
+  html:root:not([data-theme="dark"]) main svg [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
+  html:root:not([data-theme="dark"]) main svg [fill="var(--accent)"]{fill:#9A6A00}
+  html:root:not([data-theme="dark"]) main svg [stroke="var(--muted)"]{stroke:#8F897E}
+  html:root:not([data-theme="dark"]) main svg path.ln{stroke:#C98A00;stroke-width:2.6px}
+  html:root:not([data-theme="dark"]) main svg path.l2{stroke:#8F897E}
+  html:root:not([data-theme="dark"]) main svg rect[fill="var(--champ)"]{fill:#E0B000}
+  html:root:not([data-theme="dark"]) main svg rect[fill="var(--rp)"]{fill:#8F897E}
+  html:root:not([data-theme="dark"]) main i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
+  html:root:not([data-theme="dark"]) main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
+</style>
+<!-- KB:END -->
 </head>
 <body data-tool="rrot.html">
 <!-- NAV:BEGIN -->
@@ -762,21 +778,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .tdb.tn{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)} .tdb.tu{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 45%,transparent)} .tdb.td{color:var(--deploy);border-color:color-mix(in srgb,var(--deploy) 45%,transparent)}
 </style>
 <style>
-  /* 2026-12-04 사용자: 파란끼 빼고 KB 서식(연노랑 · 회색 중심). rrot 페이지 밝은 화면과 인쇄만, 다크는 그대로 */
-  html:root:not([data-theme="dark"]){--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A}
-  @media print{html:root{--ground:#FFFFFF;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A}}
-  /* 차트: 전략 선 = KB 진노랑(굵게), 지수 = 회색, 국면 띠는 옅게 */
-  html:root:not([data-theme="dark"]) :is(#pchart,#dchart) [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
-  html:root:not([data-theme="dark"]) :is(#pchart,#dchart) [fill="var(--accent)"]{fill:#9A6A00}
-  html:root:not([data-theme="dark"]) :is(#pchart,#dchart) [stroke="var(--muted)"]{stroke:#8F897E}
-  html:root:not([data-theme="dark"]) #pchart [fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1}
-  html:root:not([data-theme="dark"]) #pchart [fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1}
-  @media print{ :is(#pchart,#dchart) [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px} :is(#pchart,#dchart) [fill="var(--accent)"]{fill:#9A6A00}
-    :is(#pchart,#dchart) [stroke="var(--muted)"]{stroke:#8F897E} #pchart [fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1} #pchart [fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1} }
-  html:root:not([data-theme="dark"]) #p-h i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
-  html:root:not([data-theme="dark"]) #p-h i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
-  @media print{ #p-h i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important} #p-h i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important} }
-  html:root:not([data-theme="dark"]) .gd>summary, html:root:not([data-theme="dark"]) .gd th{background:#FFF7DC}
+  /* KB 서식(연노랑 · 회색)은 build/pdf_kit.py 의 KB 블록이 전략 페이지 공통으로 넣는다(2026-12-04) */
+  html:root:not([data-theme="dark"]) #pchart rect[fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1}
+  html:root:not([data-theme="dark"]) #pchart rect[fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1}
   #p-h i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
   .pbtn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px} .pbtn button{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5px 11px;color:var(--ink-2);cursor:pointer}
   .pbtn button.on{border-color:var(--accent);color:var(--accent);font-weight:700}

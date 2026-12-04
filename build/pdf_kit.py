@@ -81,6 +81,24 @@ BLOCK = r"""<style>
 })();
 </script>"""
 
+# 2026-12-04 사용자: 전략 페이지 KB 서식(연노랑 · 회색 중심, 파란 강조색 뺌). 밝은 화면과 인쇄만(인쇄 때 버튼이 라이트로 바꾼다), 다크는 그대로.
+#   차트: 전략 선(var(--accent)) = KB 진노랑 굵게, 지수(var(--muted)) = 회색, 띠(champ · rp) 는 색만 노랑 · 회색으로(진하기는 각 페이지 그대로).
+KB_B, KB_E = "<!-- KB:BEGIN -->", "<!-- KB:END -->"
+KB_BLOCK = """<style>
+  html:root:not([data-theme="dark"]){--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A}
+  @media print{html:root{--ground:#FFFFFF;--panel:#FFFFFF}}
+  html:root:not([data-theme="dark"]) .gd>summary, html:root:not([data-theme="dark"]) .gd th{background:#FFF7DC}
+  html:root:not([data-theme="dark"]) main svg [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
+  html:root:not([data-theme="dark"]) main svg [fill="var(--accent)"]{fill:#9A6A00}
+  html:root:not([data-theme="dark"]) main svg [stroke="var(--muted)"]{stroke:#8F897E}
+  html:root:not([data-theme="dark"]) main svg path.ln{stroke:#C98A00;stroke-width:2.6px}
+  html:root:not([data-theme="dark"]) main svg path.l2{stroke:#8F897E}
+  html:root:not([data-theme="dark"]) main svg rect[fill="var(--champ)"]{fill:#E0B000}
+  html:root:not([data-theme="dark"]) main svg rect[fill="var(--rp)"]{fill:#8F897E}
+  html:root:not([data-theme="dark"]) main i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
+  html:root:not([data-theme="dark"]) main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
+</style>"""
+
 
 def apply(fn):
     p = os.path.join(ROOT, fn)
@@ -91,6 +109,9 @@ def apply(fn):
         n = re.sub(re.escape(B) + ".*?" + re.escape(E), lambda m: blk, s, flags=re.S)
     else:
         i = s.index("</head>"); n = s[:i] + blk + "\n" + s[i:]
+    kb = KB_B + "\n" + KB_BLOCK + "\n" + KB_E
+    if KB_B in n: n = re.sub(re.escape(KB_B) + ".*?" + re.escape(KB_E), lambda m: kb, n, flags=re.S)
+    else: i = n.index("</head>"); n = n[:i] + kb + "\n" + n[i:]
     if n != s: io.open(p, "w", encoding="utf-8", newline="\n").write(n)
     return n != s
 
