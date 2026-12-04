@@ -54,10 +54,16 @@ def one(X, ETF, pdates, A):
             num += v * pb / pa; den += v
         return num / den if den else 1.0
     df = days[1] if len(days) > 1 else None; ser = []
+    # 2026-12-04 사용자 요청: 가치 달엔 성장 바구니, 성장 달엔 가치 바구니를 샀다면 어땠을지(비교용, 첫 거래일까지는 같은 지난 달 보유)
+    alt = {"가치": "성장", "성장": "가치"}.get(bk.get("pick")); aw = None
+    if alt:
+        aw = {h["t"]: h["w"] for h in ((X.get("hold") or {}).get(alt) or []) if h.get("w")}
+        aw = norm(aw) if aw else None
     for d in days:
-        if df is None or d <= df: nav = grow(pw, d0, d, pf)
-        else: nav = grow(pw, d0, df, pf) * grow(w, df, d)
-        ser.append({"d": d, "fund": round((nav - 1) * 100, 3), "bench": round((Q[d] / Q[d0] - 1) * 100, 3)})
+        if df is None or d <= df: nav = grow(pw, d0, d, pf); anv = nav
+        else:
+            nav = grow(pw, d0, df, pf) * grow(w, df, d); anv = grow(pw, d0, df, pf) * grow(aw, df, d) if aw else None
+        ser.append({"d": d, "fund": round((nav - 1) * 100, 3), "bench": round((Q[d] / Q[d0] - 1) * 100, 3), **({"alt": round((anv - 1) * 100, 3)} if aw else {})})
     nav_df = (1 + ser[1]["fund"] / 100) if df else 1.0
     hold = []
     SK = {h["t"]: h.get("raw", 0.0) for h in ((X.get("hold") or {}).get(bk.get("pick")) or []) if h.get("skip")}   # 1% 미만이라 안 산 종목: 수익만 보여줌(비중 0)
@@ -74,7 +80,7 @@ def one(X, ETF, pdates, A):
     bd = [round((Q[days[k]] / Q[days[k - 1]] - 1) * 100, 2) for k in range(1, len(days))]
     first = {"d": df, "fund": ser[1]["fund"] if df else None, "prev_pick": (book.get(pm) or {}).get("pick"), "prev_idx": list(pw) == ["IDX"]}
     return {"hold": hold, "bench_d": bd, "days": days[1:], "first": first, "w_idx": w.get("IDX", 0), "month": hm, "pick": bk.get("pick"), "base": d0,
-            "as_of": ser[-1]["d"], "series": ser, "missing": sorted(set(miss)), "prov": X.get("basket_prov")}
+            "as_of": ser[-1]["d"], **({"alt_pick": alt} if aw else {}), "series": ser, "missing": sorted(set(miss)), "prov": X.get("basket_prov")}
 
 
 def main():

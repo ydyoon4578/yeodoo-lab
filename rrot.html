@@ -813,6 +813,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .tdb.tn{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)} .tdb.tu{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 45%,transparent)} .tdb.td{color:var(--deploy);border-color:color-mix(in srgb,var(--deploy) 45%,transparent)}
 </style>
 <style>
+/* 2026-12-04 사용자 요청: 이번 달 차트 — 가치 = 연한 파랑, 성장 = 보라. 고른 쪽은 실선, 안 고른 쪽은 희미하게 */
+#dchart{--vcol:#5B8ED0;--gcol:#8A5CC2}
+html:root[data-theme="dark"] #dchart{--vcol:#8FB4E8;--gcol:#B99BE6}
+@media (prefers-color-scheme: dark){html:root:not([data-theme]) #dchart{--vcol:#8FB4E8;--gcol:#B99BE6}}
   /* KB 서식(연노랑 · 회색)은 build/pdf_kit.py 의 KB 블록이 전략 페이지 공통으로 넣는다(2026-12-04) */
   html:root[data-theme="light"] #pchart rect[fill="var(--champ)"]{fill:#F2C94C;fill-opacity:.2;opacity:1}
   html:root[data-theme="light"] #pchart rect[fill="var(--rp)"]{fill:#A39D92;fill-opacity:.17;opacity:1}
@@ -1001,15 +1005,20 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     function tl(c,v,l,s2){return '<div class="ty" style="--edge:var(--'+c+')"><b>'+v+'</b><span>'+l+'</span><em>'+(s2||'')+'</em></div>';}
     var P=S[S.length-2], d1=((1+L.fund/100)/(1+P.fund/100)-1)*100, b1=((1+L.bench/100)/(1+P.bench/100)-1)*100;
     el('dkpi').innerHTML=tl('deploy',p2(L.fund),'전략 이번 달',IX+' '+p2(L.bench))+tl('champ',pp2(ex),'지수 대비 초과','')+tl('rp',p2(d1),'전략 마지막 하루',IX+' '+p2(b1));
-    var W=900,Hh=260,pl=48,pr=12,pt=14,pb=26,n=S.length, all=[].concat(S.map(function(r){return r.fund;}),S.map(function(r){return r.bench;}),[0]);
+    var W=900,Hh=260,pl=48,pr=12,pt=14,pb=26,n=S.length, all=[].concat(S.map(function(r){return r.fund;}),S.map(function(r){return r.bench;}),S.map(function(r){return r.alt==null?0:r.alt;}),[0]);
     var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all); if(hi-lo<1){var c=(hi+lo)/2;lo=c-.5;hi=c+.5;} var m=(hi-lo)*.08; lo-=m; hi+=m;
     function X(i){return pl+(W-pl-pr)*i/Math.max(1,n-1);} function Y(v){return pt+(Hh-pt-pb)*(hi-v)/(hi-lo);}
     var g='', st=(hi-lo)/4; for(var k=0;k<=4;k++){var v=lo+st*k; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line-soft)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+(v>0?'+':'')+v.toFixed(1)+'%</text>';}
     g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--muted)" stroke-width="1"/>';
     var sp=Math.max(1,Math.ceil(n/10)); S.forEach(function(r,i){if(i%sp===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(Hh-8)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+r.d.slice(5)+'</text>';});
     function path(f){return S.map(function(r,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(f(r)).toFixed(1);}).join('');}
-    g+='<path d="'+path(function(r){return r.bench;})+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="'+path(function(r){return r.fund;})+'" fill="none" stroke="var(--accent)" stroke-width="2.2"/>';
-    g+='<text x="'+(X(n-1)-4)+'" y="'+(Y(L.fund)+(L.fund>=L.bench?-8:16))+'" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">전략 '+p2(L.fund)+'</text><text x="'+(X(n-1)-4)+'" y="'+(Y(L.bench)+(L.fund>=L.bench?16:-8))+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IX)+' '+p2(L.bench)+'</text>';
+    g+='<path d="'+path(function(r){return r.bench;})+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    var CK={'가치':'var(--vcol)','성장':'var(--gcol)'}, fc=CK[o.pick]||'var(--accent)', ac=CK[o.alt_pick], hasA=o.alt_pick&&L.alt!=null;
+    if(hasA) g+='<path d="'+path(function(r){return r.alt;})+'" fill="none" stroke="'+ac+'" stroke-width="1.8" stroke-opacity=".45"/>';
+    g+='<path d="'+path(function(r){return r.fund;})+'" fill="none" stroke="'+fc+'" stroke-width="2.4"/>';
+    g+='<text x="'+(X(n-1)-4)+'" y="'+(Y(L.fund)+(L.fund>=L.bench?-8:16))+'" text-anchor="end" font-size="10" font-weight="700" fill="'+fc+'">전략('+(NMP[o.pick]||o.pick)+') '+p2(L.fund)+'</text><text x="'+(X(n-1)-4)+'" y="'+(Y(L.bench)+(L.fund>=L.bench?16:-8))+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IX)+' '+p2(L.bench)+'</text>';
+    if(hasA){var ya=Y(L.alt), yf=Y(L.fund), yb=Y(L.bench); if(Math.abs(ya-yf)<12) ya=yf+(ya>=yf?13:-13); if(Math.abs(ya-yb)<12) ya=yb+(ya>=yb?13:-13);
+      g+='<text x="'+(X(n-1)-4)+'" y="'+(ya+4)+'" text-anchor="end" font-size="10" fill="'+ac+'" fill-opacity=".8">샀다면('+NMP[o.alt_pick]+') '+p2(L.alt)+'</text>';}
     var NM={}; ['가치','성장'].forEach(function(k){((J&&J[UI[U].k].hold||{})[k]||[]).forEach(function(h){NM[h.t]=h;});});
     var DS=o.days||[], H=o.hold||[]; var F=o.first||{}, PN={'가치':'가치 바구니','성장':'성장 바구니','가치+성장':'지수'};
     function c2(v){return v==null?'—':'<span class="'+cls(v)+'">'+(v>0?'+':'')+v.toFixed(2)+'</span>';}
