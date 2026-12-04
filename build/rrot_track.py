@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""build/rrot_track.py — 실질금리 가치/성장 전환(rrot.html) 보유 달의 **일간 누적 성과**.
+"""build/rrot_track.py — 실질금리 스타일 전환(rrot.html) 보유 달의 **일간 누적 성과**.
 
 data/rrot.json 의 {SPX,NDX}.book[hold_month].w (보유 비중, 'IDX' = 지수 몫) 를 직전 달 마지막 거래일 종가에서 출발시켜
 매 거래일 평가한다(월별 기록과 같은 월말 → 월말 기준).
