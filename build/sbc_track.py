@@ -124,7 +124,7 @@ def main(u="ndx"):
            "series": series, "holdings": rows,
            "preview": {"rate": {"date": rd, "value": rv, "base_date": bd, "base": bv, "change": rv - bv, "on": R_on},
                        "trend": {"date": qd[-1], "gap_pct": (Q[qd[-1]] / ma - 1) * 100, "on": T_on},
-                       "k": 0 if (R_on and T_on) else (1 if R_on else 2)},
+                       "k": 1},   # 2026-12-04 세기 1 고정
            "monthly": ml, "bt_sum": {"y10": summ(ml[-120:]), "y3": summ(ml[-36:])},
            "approx": inp.get("approx"), "warn": inp.get("warn", []), "univ": u,
            "book": book, "thr": inp.get("thr"), "n_trade": inp.get("n_trade"), "exits": sorted(t for t, f in (inp.get("trade") or {}).items() if f == "매도"),

@@ -1,1 +1,3231 @@
-{"rule":"250+1%","idxw":{"MRNA":0.00143,"OKTA":0.000567,"PANW":0.005201,"CRL":0.000261,"BBY":0.000322,"DIS":0.003508,"EL":0.000449,"IDXX":0.000883,"MSI":0.001429,"A":0.000809,"BDX":0.000933,"CBOE":0.000592,"CLX":0.000213,"CDW":0.000336,"VLTO":0.000459,"LH":0.000475,"RVTY":0.000271,"SWK":0.000263,"GEHC":0.000594,"PG":0.006351,"REGN":0.001502,"COST":0.007565,"OMC":0.000392,"PTC":0.000337,"ADP":0.001978,"CME":0.001802,"DGX":0.000459,"EW":0.000956,"IR":0.000467,"MAS":0.000269,"MCK":0.001983,"MTD":0.000539,"NDAQ":0.000763,"VTRS":0.000367,"WAT":0.000731,"ALLE":0.000257,"BIIB":0.000609,"FERG":0.000782,"LOW":0.002096,"MMM":0.001548,"MRSH":0.001619,"ROP":0.000753,"TMO":0.004018,"CPAY":0.00047,"DD":0.00033,"STE":0.000397,"DRI":0.000438,"GILD":0.003429,"ICE":0.00158,"LUV":0.000359,"RCL":0.001261,"TGT":0.001227,"ULTA":0.000441,"DLTR":0.000447,"MA":0.008479,"MAR":0.001422,"TYL":0.00025,"UPS":0.001344,"VRSN":0.000415,"JKHY":0.0002,"LLY":0.017626,"NCLH":0.000127,"RL":0.000239,"V":0.011543,"AIZ":0.000252,"AMGN":0.003985,"CAH":0.001032,"EG":0.000243,"EXPD":0.000409,"MSCI":0.000733,"TSN":0.00028,"BRK.B":0.016892,"P":0.000557,"TRV":0.00133,"TSCO":0.000321,"AJG":0.001175,"CHD":0.000418,"HLT":0.001311,"TTWO":0.00066,"AWK":0.000479,"BRO":0.000349,"CRWD":0.003784,"FTV":0.000318,"HD":0.005597,"WRB":0.000278,"APP":0.00175,"GNRC":0.000205,"GWW":0.000981,"HAS":0.00025,"HONA":0.000825,"HUM":0.000784,"WTW":0.000523,"CINF":0.00046,"EXR":0.000533,"TSLA":0.018421,"ACN":0.002304,"CTAS":0.001228,"EMR":0.001434,"PLTR":0.00612,"SPG":0.001192,"ZBH":0.000328,"ANET":0.003012,"CB":0.002092,"HON":0.001143,"RSG":0.000779,"YUM":0.00071,"BEN":0.000161,"HST":0.00027,"WM":0.001439,"ECL":0.001234,"ED":0.000696,"EIX":0.000382,"ERIE":0.000113,"FISV":0.000492,"HCA":0.001141,"WEC":0.000607,"WMT":0.009155,"ABBV":0.008127,"CCL":0.000576,"DHR":0.002263,"FAST":0.000958,"LYV":0.00046,"OTIS":0.000473,"PYPL":0.0008,"CL":0.001243,"DUK":0.001612,"MO":0.002016,"PWR":0.001416,"SHW":0.001296,"STZ":0.000331,"WAB":0.000782,"AAPL":0.081619,"ABNB":0.00118,"COR":0.001052,"EVRG":0.000317,"KR":0.000604,"META":0.022068,"VRSK":0.000418,"AEE":0.000499,"BAX":0.000218,"GRMN":0.000752,"LMT":0.001959,"MPWR":0.001022,"PSA":0.000885,"TKO":0.000187,"TRGP":0.000982,"XEL":0.000797,"AOS":0.000114,"CMG":0.000744,"CSX":0.0015,"HPQ":0.000443,"PCG":0.000498,"PPG":0.000436,"SBUX":0.001968,"DPZ":0.000183,"GEN":0.000255,"KO":0.005869,"PNR":0.000181,"SO":0.001716,"TDY":0.000475,"APA":0.000259,"MCD":0.003113,"NOC":0.001178,"NXPI":0.001027,"SPGI":0.002204,"WELL":0.002794,"D":0.000947,"MET":0.000851,"NDSN":0.000272,"TPR":0.00041,"FDS":0.000181,"MDLZ":0.00135,"PRU":0.000662,"URI":0.001062,"ACGL":0.000586,"ALL":0.001062,"BLK":0.002648,"NEE":0.002801,"ORLY":0.001209,"RMD":0.000545,"TECH":0.00018,"AFL":0.00089,"AIG":0.000677,"APD":0.001119,"AVY":0.000227,"ES":0.00043,"GE":0.005437,"KIM":0.000271,"KMI":0.00099,"LNT":0.000297,"NI":0.000341,"SJM":0.00022,"AMZN":0.040122,"BALL":0.000276,"BF.B":7.9e-05,"CHTR":0.000265,"DOV":0.000436,"IEX":0.00027,"ISRG":0.002393,"IQV":0.000662,"KDP":0.000765,"FOXA":0.000474,"ITW":0.001167,"LIN":0.003862,"ROL":0.000177,"UNP":0.002807,"AEP":0.001092,"APH":0.003089,"ARES":0.000488,"DOC":0.000224,"GPN":0.000333,"PEG":0.000588,"PH":0.001854,"RTX":0.004238,"VMC":0.000596,"AON":0.001147,"BE":0.000895,"BR":0.000333,"CCI":0.000572,"DG":0.000481,"KMB":0.001045,"PGR":0.002128,"PNW":0.000198,"UHS":0.000152,"AZO":0.000842,"CMS":0.000351,"DAL":0.000788,"HII":0.000189,"IBM":0.00365,"KHC":0.000347,"SYK":0.001802,"CTSH":0.000451,"DTE":0.000452,"EXC":0.000749,"J":0.000267,"MDT":0.001832,"VMRK":0.00074,"AES":0.000169,"AME":0.000855,"COP":0.002628,"CSGP":0.000213,"TXN":0.004104,"XYZ":0.000658,"AMT":0.001359,"CMCSA":0.001431,"GD":0.001457,"HSY":0.000412,"WST":0.000412,"EOG":0.001256,"ETR":0.000795,"FDX":0.001099,"FTNT":0.001406,"HIG":0.000587,"NSC":0.00116,"VZ":0.003101,"ATO":0.000457,"CVNA":0.000807,"FE":0.000386,"HRL":0.000103,"ILMN":0.000508,"JNJ":0.010316,"PPL":0.000418,"SYY":0.000615,"UDR":0.000167,"CHRW":0.000265,"CNP":0.000419,"CVX":0.006617,"IVZ":0.000204,"PKG":0.000353,"PSX":0.00155,"TDG":0.001034,"TEL":0.000982,"VTR":0.00071,"DHI":0.00061,"HUBB":0.000366,"O":0.000891,"PAYX":0.000583,"PEP":0.003066,"PHM":0.000386,"VRTX":0.002073,"ALGN":0.000169,"DXCM":0.000492,"ECHO":0.000201,"ESS":0.000282,"INVH":0.000234,"VLO":0.001545,"BMY":0.002006,"GDDY":0.000207,"JCI":0.001338,"MLM":0.000516,"MPC":0.001649,"PFE":0.002574,"ABT":0.002904,"COHR":0.000751,"EQIX":0.001533,"FDXF":0.000238,"SWKS":0.000307,"TMUS":0.00129,"VEEV":0.000625,"ADSK":0.000805,"L":0.000288,"MCO":0.001136,"TT":0.001435,"WMB":0.001307,"AMCR":0.000332,"MRK":0.005541,"TJX":0.002422,"BNY":0.001589,"BX":0.001443,"BXP":0.000159,"ODFL":0.000519,"PFG":0.000339,"ZTS":0.000531,"APO":0.000922,"CBRE":0.000621,"OKE":0.000875,"REG":0.000194,"T":0.002501,"TXT":0.000226,"AMP":0.000704,"AXP":0.002628,"CASY":0.000402,"NTRS":0.000489,"Q":0.000379,"UAL":0.000548,"ZBRA":0.000246,"CNC":0.000519,"CRH":0.001014,"FRT":0.000142,"GPC":0.000267,"PCAR":0.000894,"QCOM":0.002881,"SCHW":0.002409,"XOM":0.010491,"EBAY":0.000692,"HWM":0.001394,"IFF":0.000341,"MOS":0.000106,"MSFT":0.057153,"RJF":0.000447,"SOLV":0.000197,"TROW":0.000355,"USB":0.001444,"EFX":0.000331,"INCY":0.000325,"JBHT":0.000272,"LDOS":0.000259,"LHX":0.000787,"NRG":0.000319,"PM":0.004505,"AMD":0.011032,"AVGO":0.024375,"HSIC":0.00013,"IT":0.000184,"AKAM":0.000214,"DE":0.002613,"SNPS":0.001293,"VICI":0.000428,"CF":0.000284,"NUE":0.000928,"WYNN":0.000101,"CEG":0.001248,"KKR":0.001053,"XYL":0.000353,"JPM":0.013535,"MKC":0.000193,"MNST":0.000957,"PLD":0.001902,"SNA":0.000293,"CARR":0.00071,"EME":0.000454,"EQT":0.000514,"GM":0.00117,"GOOGL":0.049273,"LII":0.000173,"TFC":0.000923,"VST":0.000632,"WFC":0.003888,"CDNS":0.001335,"CI":0.001133,"DLR":0.000911,"FITB":0.000736,"KEYS":0.000776,"MGM":9.7e-05,"NEM":0.001757,"ON":0.00042,"SBAC":0.000299,"STT":0.000711,"BSX":0.001026,"CPT":0.000156,"CSCO":0.00611,"ELV":0.001337,"IBKR":0.000566,"SRE":0.000815,"WDAY":0.000564,"DECK":0.000179,"GIS":0.00029,"MAA":0.000213,"EXE":0.000317,"IRM":0.000494,"PNC":0.001387,"RF":0.000373,"SW":0.000358,"FFIV":0.000294,"MTB":0.000489,"ADI":0.0027,"CPRT":0.000425,"FIX":0.00064,"GL":0.000188,"KEY":0.000291,"UBER":0.002125,"CFG":0.000413,"DASH":0.000999,"DVN":0.000763,"FANG":0.000591,"LEN":0.000252,"OXY":0.000636,"ROK":0.000694,"TRMB":0.000202,"C":0.003104,"COO":0.000187,"EXPE":0.00045,"NTAP":0.000525,"RDDT":0.000221,"CIEN":0.000618,"ETN":0.002028,"NKE":0.000689,"WY":0.000237,"CVS":0.001668,"DOW":0.000341,"UNH":0.005036,"BA":0.002135,"BAC":0.004997,"BKNG":0.001779,"NVR":0.000234,"PODD":0.000151,"COF":0.001782,"GEV":0.003266,"HBAN":0.000476,"LULU":0.000167,"SLB":0.001159,"ROST":0.001097,"SYF":0.000351,"BG":0.000223,"IP":0.000279,"HPE":0.000934,"NWS":0.000201,"TWLO":0.000455,"DVA":8.8e-05,"GS":0.00382,"HAL":0.000427,"INTC":0.004647,"JBL":0.000407,"KLAC":0.003013,"MS":0.003246,"STLD":0.000467,"WSM":0.000384,"CRM":0.002504,"DDOG":0.000904,"LVS":0.000159,"ADBE":0.001422,"ARE":0.000107,"NFLX":0.004051,"STX":0.002018,"BKR":0.000751,"F":0.000762,"GLW":0.00136,"INTU":0.001169,"LYB":0.000234,"ADM":0.00051,"CAT":0.004156,"DELL":0.001568,"HOOD":0.000866,"CMI":0.000946,"MCHP":0.000531,"VRT":0.001142,"WDC":0.001832,"FLEX":0.000439,"AMAT":0.00416,"APTV":0.000124,"FICO":0.000241,"TER":0.000584,"FCX":0.00115,"MRVL":0.002005,"MU":0.012319,"TPL":0.000248,"ALB":0.000154,"AXON":0.00047,"NOW":0.001481,"ORCL":0.003427,"FSLR":0.000251,"LITE":0.000771,"LRCX":0.003916,"NVDA":0.058322,"COIN":0.000366,"FIS":0.000225,"SMCI":0.000211,"SKYD":5.6e-05,"SNDK":0.001658,"VYLR":0.000712},"tgt":{"MRNA":0.003271,"OKTA":0.001406,"PANW":0.011728,"CRL":0.000491,"BBY":0.000648,"DIS":0.006875,"EL":0.000878,"MSI":0.002255,"A":0.000998,"BDX":0.001278,"CDW":0.000424,"LH":0.000897,"SWK":0.000512,"GEHC":0.000801,"REGN":0.003296,"OMC":0.000698,"PTC":0.000732,"DGX":0.000741,"EW":0.001195,"MCK":0.002241,"NDAQ":0.001042,"VTRS":0.00082,"BIIB":0.00126,"MMM":0.001944,"MRSH":0.002342,"CPAY":0.00078,"DRI":0.000579,"GILD":0.00674,"LUV":0.000559,"RCL":0.00168,"TGT":0.001829,"MAR":0.001809,"TYL":0.000481,"VRSN":0.000505,"NCLH":0.00027,"RL":0.000481,"AIZ":0.000518,"CAH":0.002208,"EXPD":0.000576,"P":0.001376,"TRV":0.002113,"HLT":0.001539,"TTWO":0.001408,"BRO":0.000495,"CRWD":0.008595,"FTV":0.000491,"GNRC":0.00038,"HAS":0.000518,"HUM":0.001313,"WTW":0.000887,"ACN":0.005095,"EMR":0.002161,"PLTR":0.008788,"ZBH":0.000458,"ANET":0.004292,"BEN":0.000384,"FISV":0.000793,"HCA":0.001832,"WMT":0.015694,"CCL":0.000853,"LYV":0.000814,"PYPL":0.001838,"PWR":0.002118,"AAPL":0.117638,"ABNB":0.002862,"COR":0.001344,"KR":0.00089,"META":0.052651,"BAX":0.000412,"GRMN":0.001269,"MPWR":0.002013,"TKO":0.000408,"HPQ":0.001067,"PCG":0.00062,"GEN":0.000606,"APA":0.000527,"NXPI":0.002074,"WELL":0.006802,"TPR":0.000755,"FDS":0.000312,"PRU":0.001257,"URI":0.001258,"ACGL":0.000908,"BLK":0.005523,"RMD":0.000631,"TECH":0.000245,"AIG":0.001042,"NI":0.000391,"AMZN":0.083457,"CHTR":0.000611,"ISRG":0.003959,"IQV":0.001237,"ARES":0.001153,"GPN":0.000584,"AON":0.002048,"BR":0.000487,"KMB":0.001283,"UHS":0.000305,"DAL":0.001653,"HII":0.000319,"IBM":0.007513,"CTSH":0.000719,"J":0.000324,"MDT":0.002621,"CSGP":0.000386,"XYZ":0.001621,"CMCSA":0.002954,"EOG":0.001433,"FTNT":0.002295,"HIG":0.000917,"CVNA":0.001225,"ILMN":0.00111,"JNJ":0.011884,"SYY":0.000699,"CHRW":0.000471,"IVZ":0.000415,"PSX":0.002327,"TEL":0.001142,"VRTX":0.003973,"ALGN":0.000369,"DXCM":0.000714,"BMY":0.003055,"GDDY":0.000487,"MPC":0.002142,"PFE":0.003753,"ABT":0.003425,"COHR":0.001484,"EQIX":0.002854,"SWKS":0.000717,"TMUS":0.001781,"VEEV":0.001427,"ADSK":0.001833,"AMCR":0.000447,"BX":0.003333,"BXP":0.00022,"PFG":0.000588,"APO":0.002029,"CBRE":0.000759,"T":0.003236,"TXT":0.000388,"AMP":0.001126,"CASY":0.000533,"NTRS":0.000888,"UAL":0.001002,"ZBRA":0.000531,"CNC":0.000961,"QCOM":0.006779,"EBAY":0.001693,"IFF":0.000479,"MSFT":0.079568,"RJF":0.000952,"SOLV":0.00044,"TROW":0.000724,"INCY":0.00076,"JBHT":0.000369,"LDOS":0.000433,"NRG":0.000636,"AMD":0.021382,"AVGO":0.051367,"HSIC":0.000184,"IT":0.000306,"AKAM":0.000528,"SNPS":0.002922,"CF":0.000319,"NUE":0.001277,"WYNN":0.000204,"CEG":0.002289,"KKR":0.002087,"JPM":0.023868,"GM":0.002192,"GOOGL":0.106796,"TFC":0.001578,"VST":0.000829,"WFC":0.007472,"CDNS":0.002464,"CI":0.001459,"FITB":0.001322,"KEYS":0.001364,"MGM":0.000193,"ON":0.00069,"CSCO":0.013844,"IBKR":0.000744,"WDAY":0.001382,"IRM":0.000885,"RF":0.000436,"SW":0.000649,"FFIV":0.000703,"MTB":0.000768,"ADI":0.003258,"GL":0.000279,"KEY":0.000557,"UBER":0.004941,"CFG":0.000744,"DASH":0.002395,"DVN":0.000946,"LEN":0.000381,"OXY":0.000972,"TRMB":0.000423,"COO":0.000275,"EXPE":0.001066,"NTAP":0.00128,"RDDT":0.000487,"CIEN":0.001434,"NKE":0.001256,"CVS":0.002878,"DOW":0.000559,"BAC":0.011131,"BKNG":0.00273,"NVR":0.000281,"PODD":0.00018,"COF":0.00396,"HBAN":0.000771,"SLB":0.001911,"ROST":0.001408,"BG":0.000389,"HPE":0.002295,"NWS":0.000314,"TWLO":0.00113,"DVA":0.000206,"GS":0.00924,"INTC":0.01091,"JBL":0.000787,"MS":0.006876,"STLD":0.00061,"WSM":0.00067,"CRM":0.005743,"DDOG":0.002172,"ADBE":0.003004,"STX":0.002556,"BKR":0.001279,"F":0.001638,"GLW":0.002591,"INTU":0.00263,"LYB":0.000313,"DELL":0.003476,"HOOD":0.00172,"MCHP":0.001001,"WDC":0.00219,"FLEX":0.000942,"AMAT":0.006768,"APTV":0.00024,"FICO":0.000408,"MRVL":0.004105,"AXON":0.001143,"NOW":0.003323,"ORCL":0.007409,"LITE":0.00162,"COIN":0.000883,"FIS":0.000356,"SMCI":0.000489},"prev":{},"trade":{"MRNA":"신규","OKTA":"신규","PANW":"신규","CRL":"신규","BBY":"신규","DIS":"신규","EL":"신규","MSI":"신규","A":"신규","BDX":"신규","CDW":"신규","LH":"신규","SWK":"신규","GEHC":"신규","REGN":"신규","OMC":"신규","PTC":"신규","DGX":"신규","EW":"신규","MCK":"신규","NDAQ":"신규","VTRS":"신규","BIIB":"신규","MMM":"신규","MRSH":"신규","CPAY":"신규","DRI":"신규","GILD":"신규","LUV":"신규","RCL":"신규","TGT":"신규","MAR":"신규","TYL":"신규","VRSN":"신규","NCLH":"신규","RL":"신규","AIZ":"신규","CAH":"신규","EXPD":"신규","P":"신규","TRV":"신규","HLT":"신규","TTWO":"신규","BRO":"신규","CRWD":"신규","FTV":"신규","GNRC":"신규","HAS":"신규","HUM":"신규","WTW":"신규","ACN":"신규","EMR":"신규","PLTR":"신규","ZBH":"신규","ANET":"신규","BEN":"신규","FISV":"신규","HCA":"신규","WMT":"신규","CCL":"신규","LYV":"신규","PYPL":"신규","PWR":"신규","AAPL":"신규","ABNB":"신규","COR":"신규","KR":"신규","META":"신규","BAX":"신규","GRMN":"신규","MPWR":"신규","TKO":"신규","HPQ":"신규","PCG":"신규","GEN":"신규","APA":"신규","NXPI":"신규","WELL":"신규","TPR":"신규","FDS":"신규","PRU":"신규","URI":"신규","ACGL":"신규","BLK":"신규","RMD":"신규","TECH":"신규","AIG":"신규","NI":"신규","AMZN":"신규","CHTR":"신규","ISRG":"신규","IQV":"신규","ARES":"신규","GPN":"신규","AON":"신규","BR":"신규","KMB":"신규","UHS":"신규","DAL":"신규","HII":"신규","IBM":"신규","CTSH":"신규","J":"신규","MDT":"신규","CSGP":"신규","XYZ":"신규","CMCSA":"신규","EOG":"신규","FTNT":"신규","HIG":"신규","CVNA":"신규","ILMN":"신규","JNJ":"신규","SYY":"신규","CHRW":"신규","IVZ":"신규","PSX":"신규","TEL":"신규","VRTX":"신규","ALGN":"신규","DXCM":"신규","BMY":"신규","GDDY":"신규","MPC":"신규","PFE":"신규","ABT":"신규","COHR":"신규","EQIX":"신규","SWKS":"신규","TMUS":"신규","VEEV":"신규","ADSK":"신규","AMCR":"신규","BX":"신규","BXP":"신규","PFG":"신규","APO":"신규","CBRE":"신규","T":"신규","TXT":"신규","AMP":"신규","CASY":"신규","NTRS":"신규","UAL":"신규","ZBRA":"신규","CNC":"신규","QCOM":"신규","EBAY":"신규","IFF":"신규","MSFT":"신규","RJF":"신규","SOLV":"신규","TROW":"신규","INCY":"신규","JBHT":"신규","LDOS":"신규","NRG":"신규","AMD":"신규","AVGO":"신규","HSIC":"신규","IT":"신규","AKAM":"신규","SNPS":"신규","CF":"신규","NUE":"신규","WYNN":"신규","CEG":"신규","KKR":"신규","JPM":"신규","GM":"신규","GOOGL":"신규","TFC":"신규","VST":"신규","WFC":"신규","CDNS":"신규","CI":"신규","FITB":"신규","KEYS":"신규","MGM":"신규","ON":"신규","CSCO":"신규","IBKR":"신규","WDAY":"신규","IRM":"신규","RF":"신규","SW":"신규","FFIV":"신규","MTB":"신규","ADI":"신규","GL":"신규","KEY":"신규","UBER":"신규","CFG":"신규","DASH":"신규","DVN":"신규","LEN":"신규","OXY":"신규","TRMB":"신규","COO":"신규","EXPE":"신규","NTAP":"신규","RDDT":"신규","CIEN":"신규","NKE":"신규","CVS":"신규","DOW":"신규","BAC":"신규","BKNG":"신규","NVR":"신규","PODD":"신규","COF":"신규","HBAN":"신규","SLB":"신규","ROST":"신규","BG":"신규","HPE":"신규","NWS":"신규","TWLO":"신규","DVA":"신규","GS":"신규","INTC":"신규","JBL":"신규","MS":"신규","STLD":"신규","WSM":"신규","CRM":"신규","DDOG":"신규","ADBE":"신규","STX":"신규","BKR":"신규","F":"신규","GLW":"신규","INTU":"신규","LYB":"신규","DELL":"신규","HOOD":"신규","MCHP":"신규","WDC":"신규","FLEX":"신규","AMAT":"신규","APTV":"신규","FICO":"신규","MRVL":"신규","AXON":"신규","NOW":"신규","ORCL":"신규","LITE":"신규","COIN":"신규","FIS":"신규","SMCI":"신규"},"n_trade":250,"thr":0.01,"note":"S&P 500 주식 보상 기울임(고정 250종목 + 1% 매매 문턱) 보유 — ops/strat_month/sbc_sig.py 생성. 손으로 고치지 말 것.","src_repo":"_research/sbc_spx12 grid 250/1% 규칙","decision_date":"2026-11-30","exec_date":"2026-12-01","next_decision_month":null,"k":1,"k_prev":1,"states":{},"hold_nav":{"AAPL":0.0117638,"GOOGL":0.0106796,"AMZN":0.0083457,"MSFT":0.0079568,"META":0.0052651,"AVGO":0.0051367,"JPM":0.0023868,"AMD":0.0021382,"WMT":0.0015694,"CSCO":0.0013844,"JNJ":0.0011884,"PANW":0.0011728,"BAC":0.0011131,"INTC":0.001091,"GS":0.000924,"PLTR":0.0008788,"CRWD":0.0008595,"IBM":0.0007513,"WFC":0.0007472,"ORCL":0.0007409,"MS":0.0006876,"DIS":0.0006875,"WELL":0.0006802,"QCOM":0.0006779,"AMAT":0.0006768,"GILD":0.000674,"CRM":0.0005743,"BLK":0.0005523,"ACN":0.0005095,"UBER":0.0004941,"ANET":0.0004292,"MRVL":0.0004105,"VRTX":0.0003973,"COF":0.000396,"ISRG":0.0003959,"PFE":0.0003753,"DELL":0.0003476,"ABT":0.0003425,"BX":0.0003333,"NOW":0.0003323,"REGN":0.0003296,"MRNA":0.0003271,"ADI":0.0003258,"T":0.0003236,"BMY":0.0003055,"ADBE":0.0003004,"CMCSA":0.0002954,"SNPS":0.0002922,"CVS":0.0002878,"ABNB":0.0002862,"EQIX":0.0002854,"BKNG":0.000273,"INTU":0.000263,"MDT":0.0002621,"GLW":0.0002591,"STX":0.0002556,"CDNS":0.0002464,"DASH":0.0002395,"MRSH":0.0002342,"PSX":0.0002327,"FTNT":0.0002295,"HPE":0.0002295,"CEG":0.0002289,"MSI":0.0002255,"MCK":0.0002241,"CAH":0.0002208,"GM":0.0002192,"WDC":0.000219,"DDOG":0.0002172,"EMR":0.0002161,"MPC":0.0002142,"PWR":0.0002118,"TRV":0.0002113,"KKR":0.0002087,"NXPI":0.0002074,"AON":0.0002048,"APO":0.0002029,"MPWR":0.0002013,"MMM":0.0001944,"SLB":0.0001911,"PYPL":0.0001838,"ADSK":0.0001833,"HCA":0.0001832,"TGT":0.0001829,"MAR":0.0001809,"TMUS":0.0001781,"HOOD":0.000172,"EBAY":0.0001693,"RCL":0.000168,"DAL":0.0001653,"F":0.0001638,"XYZ":0.0001621,"LITE":0.000162,"TFC":0.0001578,"HLT":0.0001539,"COHR":0.0001484,"CI":0.0001459,"CIEN":0.0001434,"EOG":0.0001433,"VEEV":0.0001427,"TTWO":0.0001408,"ROST":0.0001408,"OKTA":0.0001406,"WDAY":0.0001382,"P":0.0001376,"KEYS":0.0001364,"COR":0.0001344,"FITB":0.0001322,"HUM":0.0001313,"KMB":0.0001283,"NTAP":0.000128,"BKR":0.0001279,"BDX":0.0001278,"NUE":0.0001277,"GRMN":0.0001269,"BIIB":0.000126,"URI":0.0001258,"PRU":0.0001257,"NKE":0.0001256,"IQV":0.0001237,"CVNA":0.0001225,"EW":0.0001195,"ARES":0.0001153,"AXON":0.0001143,"TEL":0.0001142,"TWLO":0.000113,"AMP":0.0001126,"ILMN":0.000111,"HPQ":0.0001067,"EXPE":0.0001066,"NDAQ":0.0001042,"AIG":0.0001042,"UAL":0.0001002,"MCHP":0.0001001,"A":9.98e-05,"OXY":9.72e-05,"CNC":9.61e-05,"RJF":9.52e-05,"DVN":9.46e-05,"FLEX":9.42e-05,"HIG":9.17e-05,"ACGL":9.08e-05,"LH":8.97e-05,"KR":8.9e-05,"NTRS":8.88e-05,"WTW":8.87e-05,"IRM":8.85e-05,"COIN":8.83e-05,"EL":8.78e-05,"CCL":8.53e-05,"VST":8.29e-05,"VTRS":8.2e-05,"LYV":8.14e-05,"GEHC":8.01e-05,"FISV":7.93e-05,"JBL":7.87e-05,"CPAY":7.8e-05,"HBAN":7.71e-05,"MTB":7.68e-05,"INCY":7.6e-05,"CBRE":7.59e-05,"TPR":7.55e-05,"IBKR":7.44e-05,"CFG":7.44e-05,"DGX":7.41e-05,"PTC":7.32e-05,"TROW":7.24e-05,"CTSH":7.19e-05,"SWKS":7.17e-05,"DXCM":7.14e-05,"FFIV":7.03e-05,"SYY":6.99e-05,"OMC":6.98e-05,"ON":6.9e-05,"WSM":6.7e-05,"SW":6.49e-05,"BBY":6.48e-05,"NRG":6.36e-05,"RMD":6.31e-05,"PCG":6.2e-05,"CHTR":6.11e-05,"STLD":6.1e-05,"GEN":6.06e-05,"PFG":5.88e-05,"GPN":5.84e-05,"DRI":5.79e-05,"EXPD":5.76e-05,"LUV":5.59e-05,"DOW":5.59e-05,"KEY":5.57e-05,"CASY":5.33e-05,"ZBRA":5.31e-05,"AKAM":5.28e-05,"APA":5.27e-05,"AIZ":5.18e-05,"HAS":5.18e-05,"SWK":5.12e-05,"VRSN":5.05e-05,"BRO":4.95e-05,"CRL":4.91e-05,"FTV":4.91e-05,"SMCI":4.89e-05,"BR":4.87e-05,"GDDY":4.87e-05,"RDDT":4.87e-05,"TYL":4.81e-05,"RL":4.81e-05,"IFF":4.79e-05,"CHRW":4.71e-05,"ZBH":4.58e-05,"AMCR":4.47e-05,"SOLV":4.4e-05,"RF":4.36e-05,"LDOS":4.33e-05,"CDW":4.24e-05,"TRMB":4.23e-05,"IVZ":4.15e-05,"BAX":4.12e-05,"TKO":4.08e-05,"FICO":4.08e-05,"NI":3.91e-05,"BG":3.89e-05,"TXT":3.88e-05,"CSGP":3.86e-05,"BEN":3.84e-05,"LEN":3.81e-05,"GNRC":3.8e-05,"ALGN":3.69e-05,"JBHT":3.69e-05,"FIS":3.56e-05,"J":3.24e-05,"HII":3.19e-05,"CF":3.19e-05,"NWS":3.14e-05,"LYB":3.13e-05,"FDS":3.12e-05,"IT":3.06e-05,"UHS":3.05e-05,"NVR":2.81e-05,"GL":2.79e-05,"COO":2.75e-05,"NCLH":2.7e-05,"TECH":2.45e-05,"APTV":2.4e-05,"BXP":2.2e-05,"DVA":2.06e-05,"WYNN":2.04e-05,"MGM":1.93e-05,"HSIC":1.84e-05,"PODD":1.8e-05},"names":{"MRNA":{"name":"MODERNA INC","sector":"헬스케어"},"OKTA":{"name":"Okta, Inc.","sector":"IT"},"PANW":{"name":"PALO ALTO NETWORKS INC","sector":"IT"},"CRL":{"name":"CHARLES RIVER LABORATORIES","sector":"헬스케어"},"BBY":{"name":"BEST BUY CO INC","sector":"경기소비재"},"DIS":{"name":"WALT DISNEY CO/THE","sector":"커뮤니케이션"},"EL":{"name":"ESTEE LAUDER COMPANIES-CL A","sector":"필수소비재"},"MSI":{"name":"MOTOROLA SOLUTIONS INC","sector":"IT"},"A":{"name":"AGILENT TECHNOLOGIES INC","sector":"헬스케어"},"BDX":{"name":"BECTON DICKINSON AND CO","sector":"헬스케어"},"CDW":{"name":"CDW CORP/DE","sector":"IT"},"LH":{"name":"LABCORP HOLDINGS INC","sector":"헬스케어"},"SWK":{"name":"STANLEY BLACK & DECKER INC","sector":"산업재"},"GEHC":{"name":"GE HEALTHCARE TECHNOLOGY","sector":"헬스케어"},"REGN":{"name":"REGENERON PHARMACEUTICALS","sector":"헬스케어"},"OMC":{"name":"OMNICOM GROUP","sector":"커뮤니케이션"},"PTC":{"name":"PTC INC","sector":"IT"},"DGX":{"name":"QUEST DIAGNOSTICS INC","sector":"헬스케어"},"EW":{"name":"EDWARDS LIFESCIENCES CORP","sector":"헬스케어"},"MCK":{"name":"MCKESSON CORP","sector":"헬스케어"},"NDAQ":{"name":"NASDAQ INC","sector":"금융"},"VTRS":{"name":"VIATRIS INC","sector":"헬스케어"},"BIIB":{"name":"BIOGEN INC","sector":"헬스케어"},"MMM":{"name":"3M CO","sector":"산업재"},"MRSH":{"name":"MARSH & MCLENNAN COS","sector":"금융"},"CPAY":{"name":"CORPAY INC","sector":"금융"},"DRI":{"name":"DARDEN RESTAURANTS INC","sector":"경기소비재"},"GILD":{"name":"GILEAD SCIENCES INC","sector":"헬스케어"},"LUV":{"name":"SOUTHWEST AIRLINES CO","sector":"산업재"},"RCL":{"name":"ROYAL CARIBBEAN CRUISES LTD","sector":"경기소비재"},"TGT":{"name":"TARGET CORP","sector":"필수소비재"},"MAR":{"name":"MARRIOTT INTERNATIONAL -CL A","sector":"경기소비재"},"TYL":{"name":"TYLER TECHNOLOGIES INC","sector":"IT"},"VRSN":{"name":"VERISIGN INC","sector":"IT"},"NCLH":{"name":"NORWEGIAN CRUISE LINE HOLDIN","sector":"경기소비재"},"RL":{"name":"RALPH LAUREN CORP","sector":"경기소비재"},"AIZ":{"name":"ASSURANT INC","sector":"금융"},"CAH":{"name":"CARDINAL HEALTH INC","sector":"헬스케어"},"EXPD":{"name":"EXPEDITORS INTL WASH INC","sector":"산업재"},"P":{"name":"Everpure","sector":"IT"},"TRV":{"name":"TRAVELERS COS INC/THE","sector":"금융"},"HLT":{"name":"HILTON WORLDWIDE HOLDINGS IN","sector":"경기소비재"},"TTWO":{"name":"TAKE-TWO INTERACTIVE SOFTWRE","sector":"커뮤니케이션"},"BRO":{"name":"BROWN & BROWN INC","sector":"금융"},"CRWD":{"name":"CROWDSTRIKE HOLDINGS INC - A","sector":"IT"},"FTV":{"name":"FORTIVE CORP","sector":"산업재"},"GNRC":{"name":"GENERAC HOLDINGS INC","sector":"산업재"},"HAS":{"name":"HASBRO INC","sector":"경기소비재"},"HUM":{"name":"HUMANA INC","sector":"헬스케어"},"WTW":{"name":"WILLIS TOWERS WATSON PLC","sector":"금융"},"ACN":{"name":"ACCENTURE PLC-CL A","sector":"IT"},"EMR":{"name":"EMERSON ELECTRIC CO","sector":"산업재"},"PLTR":{"name":"PALANTIR TECHNOLOGIES INC-A","sector":"IT"},"ZBH":{"name":"ZIMMER BIOMET HOLDINGS INC","sector":"헬스케어"},"ANET":{"name":"ARISTA NETWORKS INC","sector":"IT"},"BEN":{"name":"FRANKLIN RESOURCES INC","sector":"금융"},"FISV":{"name":"FISERV INC","sector":"금융"},"HCA":{"name":"HCA HEALTHCARE INC","sector":"헬스케어"},"WMT":{"name":"WALMART INC","sector":"필수소비재"},"CCL":{"name":"CARNIVAL CORP","sector":"경기소비재"},"LYV":{"name":"LIVE NATION ENTERTAINMENT IN","sector":"커뮤니케이션"},"PYPL":{"name":"PAYPAL HOLDINGS INC","sector":"금융"},"PWR":{"name":"QUANTA SERVICES INC","sector":"산업재"},"AAPL":{"name":"APPLE INC","sector":"IT"},"ABNB":{"name":"AIRBNB INC-CLASS A","sector":"경기소비재"},"COR":{"name":"CENCORA INC","sector":"헬스케어"},"KR":{"name":"KROGER CO","sector":"필수소비재"},"META":{"name":"META PLATFORMS INC-CLASS A","sector":"커뮤니케이션"},"BAX":{"name":"BAXTER INTERNATIONAL INC","sector":"헬스케어"},"GRMN":{"name":"GARMIN LTD","sector":"경기소비재"},"MPWR":{"name":"MONOLITHIC POWER SYSTEMS INC","sector":"IT"},"TKO":{"name":"TKO GROUP HOLDINGS INC","sector":"커뮤니케이션"},"HPQ":{"name":"HP INC","sector":"IT"},"PCG":{"name":"P G & E CORP","sector":"유틸리티"},"GEN":{"name":"GEN DIGITAL INC","sector":"IT"},"APA":{"name":"APA CORP","sector":"에너지"},"NXPI":{"name":"NXP SEMICONDUCTORS NV","sector":"IT"},"WELL":{"name":"WELLTOWER INC","sector":"부동산"},"TPR":{"name":"TAPESTRY INC","sector":"경기소비재"},"FDS":{"name":"FACTSET RESEARCH SYSTEMS INC","sector":"금융"},"PRU":{"name":"PRUDENTIAL FINANCIAL INC","sector":"금융"},"URI":{"name":"UNITED RENTALS INC","sector":"산업재"},"ACGL":{"name":"ARCH CAPITAL GROUP LTD","sector":"금융"},"BLK":{"name":"BLACKROCK INC","sector":"금융"},"RMD":{"name":"RESMED INC","sector":"헬스케어"},"TECH":{"name":"BIO-TECHNE CORP","sector":"헬스케어"},"AIG":{"name":"AMERICAN INTERNATIONAL GROUP","sector":"금융"},"NI":{"name":"NISOURCE INC","sector":"유틸리티"},"AMZN":{"name":"AMAZON.COM INC","sector":"경기소비재"},"CHTR":{"name":"CHARTER COMMUNICATIONS INC-A","sector":"커뮤니케이션"},"ISRG":{"name":"INTUITIVE SURGICAL INC","sector":"헬스케어"},"IQV":{"name":"IQVIA HOLDINGS INC","sector":"헬스케어"},"ARES":{"name":"ARES MANAGEMENT CORP - A","sector":"금융"},"GPN":{"name":"GLOBAL PAYMENTS INC","sector":"금융"},"AON":{"name":"AON PLC-CLASS A","sector":"금융"},"BR":{"name":"BROADRIDGE FINANCIAL SOLUTIO","sector":"산업재"},"KMB":{"name":"KIMBERLY-CLARK CORP","sector":"필수소비재"},"UHS":{"name":"UNIVERSAL HEALTH SERVICES-B","sector":"헬스케어"},"DAL":{"name":"DELTA AIR LINES INC","sector":"산업재"},"HII":{"name":"HUNTINGTON INGALLS INDUSTRIE","sector":"산업재"},"IBM":{"name":"INTL BUSINESS MACHINES CORP","sector":"IT"},"CTSH":{"name":"COGNIZANT TECH SOLUTIONS-A","sector":"IT"},"J":{"name":"JACOBS SOLUTIONS INC","sector":"산업재"},"MDT":{"name":"MEDTRONIC PLC","sector":"헬스케어"},"CSGP":{"name":"COSTAR GROUP INC","sector":"부동산"},"XYZ":{"name":"BLOCK INC","sector":"금융"},"CMCSA":{"name":"COMCAST CORP-CLASS A","sector":"커뮤니케이션"},"EOG":{"name":"EOG RESOURCES INC","sector":"에너지"},"FTNT":{"name":"FORTINET INC","sector":"IT"},"HIG":{"name":"HARTFORD INSURANCE GROUP INC","sector":"금융"},"CVNA":{"name":"CARVANA CO","sector":"경기소비재"},"ILMN":{"name":"Illumina, Inc.","sector":"헬스케어"},"JNJ":{"name":"JOHNSON & JOHNSON","sector":"헬스케어"},"SYY":{"name":"SYSCO CORP","sector":"필수소비재"},"CHRW":{"name":"C.H. ROBINSON WORLDWIDE INC","sector":"산업재"},"IVZ":{"name":"INVESCO LTD","sector":"금융"},"PSX":{"name":"PHILLIPS 66","sector":"에너지"},"TEL":{"name":"TE CONNECTIVITY PLC","sector":"IT"},"VRTX":{"name":"VERTEX PHARMACEUTICALS INC","sector":"헬스케어"},"ALGN":{"name":"ALIGN TECHNOLOGY INC","sector":"헬스케어"},"DXCM":{"name":"DEXCOM INC","sector":"헬스케어"},"BMY":{"name":"BRISTOL-MYERS SQUIBB CO","sector":"헬스케어"},"GDDY":{"name":"GODADDY INC - CLASS A","sector":"IT"},"MPC":{"name":"MARATHON PETROLEUM CORP","sector":"에너지"},"PFE":{"name":"PFIZER INC","sector":"헬스케어"},"ABT":{"name":"ABBOTT LABORATORIES","sector":"헬스케어"},"COHR":{"name":"COHERENT CORP","sector":"IT"},"EQIX":{"name":"EQUINIX INC","sector":"부동산"},"SWKS":{"name":"SKYWORKS SOLUTIONS INC","sector":"IT"},"TMUS":{"name":"T-MOBILE US INC","sector":"커뮤니케이션"},"VEEV":{"name":"Veeva Systems Inc A","sector":"헬스케어"},"ADSK":{"name":"AUTODESK INC","sector":"IT"},"AMCR":{"name":"AMCOR PLC","sector":"소재"},"BX":{"name":"BLACKSTONE INC","sector":"금융"},"BXP":{"name":"BXP INC","sector":"부동산"},"PFG":{"name":"PRINCIPAL FINANCIAL GROUP","sector":"금융"},"APO":{"name":"APOLLO GLOBAL MANAGEMENT INC","sector":"금융"},"CBRE":{"name":"CBRE GROUP INC - A","sector":"부동산"},"T":{"name":"AT&T INC","sector":"커뮤니케이션"},"TXT":{"name":"TEXTRON INC","sector":"산업재"},"AMP":{"name":"AMERIPRISE FINANCIAL INC","sector":"금융"},"CASY":{"name":"Casey's General Stores Inc","sector":"필수소비재"},"NTRS":{"name":"NORTHERN TRUST CORP","sector":"금융"},"UAL":{"name":"UNITED AIRLINES HOLDINGS INC","sector":"산업재"},"ZBRA":{"name":"ZEBRA TECHNOLOGIES CORP-CL A","sector":"IT"},"CNC":{"name":"CENTENE CORP","sector":"헬스케어"},"QCOM":{"name":"QUALCOMM INC","sector":"IT"},"EBAY":{"name":"EBAY INC","sector":"경기소비재"},"IFF":{"name":"INTL FLAVORS & FRAGRANCES","sector":"소재"},"MSFT":{"name":"MICROSOFT CORP","sector":"IT"},"RJF":{"name":"RAYMOND JAMES FINANCIAL INC","sector":"금융"},"SOLV":{"name":"SOLVENTUM CORP","sector":"헬스케어"},"TROW":{"name":"T ROWE PRICE GROUP INC","sector":"금융"},"INCY":{"name":"INCYTE CORP","sector":"헬스케어"},"JBHT":{"name":"HUNT (JB) TRANSPRT SVCS INC","sector":"산업재"},"LDOS":{"name":"LEIDOS HOLDINGS INC","sector":"산업재"},"NRG":{"name":"NRG ENERGY INC","sector":"유틸리티"},"AMD":{"name":"ADVANCED MICRO DEVICES","sector":"IT"},"AVGO":{"name":"BROADCOM INC","sector":"IT"},"HSIC":{"name":"HENRY SCHEIN INC","sector":"헬스케어"},"IT":{"name":"GARTNER INC","sector":"IT"},"AKAM":{"name":"AKAMAI TECHNOLOGIES INC","sector":"IT"},"SNPS":{"name":"SYNOPSYS INC","sector":"IT"},"CF":{"name":"CF INDUSTRIES HOLDINGS INC","sector":"소재"},"NUE":{"name":"NUCOR CORP","sector":"소재"},"WYNN":{"name":"WYNN RESORTS LTD","sector":"경기소비재"},"CEG":{"name":"CONSTELLATION ENERGY","sector":"유틸리티"},"KKR":{"name":"KKR & CO INC","sector":"금융"},"JPM":{"name":"JPMORGAN CHASE & CO","sector":"금융"},"GM":{"name":"GENERAL MOTORS CO","sector":"경기소비재"},"GOOGL":{"name":"ALPHABET INC-CL A","sector":"커뮤니케이션"},"TFC":{"name":"TRUIST FINANCIAL CORP","sector":"금융"},"VST":{"name":"VISTRA CORP","sector":"유틸리티"},"WFC":{"name":"WELLS FARGO & CO","sector":"금융"},"CDNS":{"name":"CADENCE DESIGN SYS INC","sector":"IT"},"CI":{"name":"THE CIGNA GROUP","sector":"헬스케어"},"FITB":{"name":"FIFTH THIRD BANCORP","sector":"금융"},"KEYS":{"name":"KEYSIGHT TECHNOLOGIES IN","sector":"IT"},"MGM":{"name":"MGM RESORTS INTERNATIONAL","sector":"경기소비재"},"ON":{"name":"ON SEMICONDUCTOR","sector":"IT"},"CSCO":{"name":"CISCO SYSTEMS INC","sector":"IT"},"IBKR":{"name":"INTERACTIVE BROKERS GRO-CL A","sector":"금융"},"WDAY":{"name":"WORKDAY INC-CLASS A","sector":"IT"},"IRM":{"name":"IRON MOUNTAIN INC","sector":"부동산"},"RF":{"name":"REGIONS FINANCIAL CORP","sector":"금융"},"SW":{"name":"SMURFIT WESTROCK PLC","sector":"소재"},"FFIV":{"name":"F5 INC","sector":"IT"},"MTB":{"name":"M & T BANK CORP","sector":"금융"},"ADI":{"name":"ANALOG DEVICES INC","sector":"IT"},"GL":{"name":"GLOBE LIFE INC","sector":"금융"},"KEY":{"name":"KEYCORP","sector":"금융"},"UBER":{"name":"UBER TECHNOLOGIES INC","sector":"산업재"},"CFG":{"name":"CITIZENS FINANCIAL GROUP","sector":"금융"},"DASH":{"name":"DOORDASH INC - A","sector":"경기소비재"},"DVN":{"name":"DEVON ENERGY CORP","sector":"에너지"},"LEN":{"name":"LENNAR CORP-A","sector":"경기소비재"},"OXY":{"name":"OCCIDENTAL PETROLEUM CORP","sector":"에너지"},"TRMB":{"name":"TRIMBLE INC","sector":"IT"},"COO":{"name":"COOPER COS INC/THE","sector":"헬스케어"},"EXPE":{"name":"EXPEDIA GROUP INC","sector":"경기소비재"},"NTAP":{"name":"NETAPP INC","sector":"IT"},"RDDT":{"name":"Reddit","sector":"커뮤니케이션"},"CIEN":{"name":"CIENA CORP","sector":"IT"},"NKE":{"name":"NIKE INC -CL B","sector":"경기소비재"},"CVS":{"name":"CVS HEALTH CORP","sector":"헬스케어"},"DOW":{"name":"DOW INC","sector":"소재"},"BAC":{"name":"BANK OF AMERICA CORP","sector":"금융"},"BKNG":{"name":"BOOKING HOLDINGS INC","sector":"경기소비재"},"NVR":{"name":"NVR INC","sector":"경기소비재"},"PODD":{"name":"INSULET CORP","sector":"헬스케어"},"COF":{"name":"CAPITAL ONE FINANCIAL CORP","sector":"금융"},"HBAN":{"name":"HUNTINGTON BANCSHARES INC","sector":"금융"},"SLB":{"name":"SCHLUMBERGER LTD","sector":"에너지"},"ROST":{"name":"ROSS STORES INC","sector":"경기소비재"},"BG":{"name":"BUNGE GLOBAL SA","sector":"필수소비재"},"HPE":{"name":"HEWLETT PACKARD ENTERPRISE","sector":"IT"},"NWS":{"name":"NEWS CORP - CLASS B","sector":"커뮤니케이션"},"TWLO":{"name":"Twilio","sector":"IT"},"DVA":{"name":"DAVITA INC","sector":"헬스케어"},"GS":{"name":"GOLDMAN SACHS GROUP INC","sector":"금융"},"INTC":{"name":"INTEL CORP","sector":"IT"},"JBL":{"name":"JABIL INC","sector":"IT"},"MS":{"name":"MORGAN STANLEY","sector":"금융"},"STLD":{"name":"STEEL DYNAMICS INC","sector":"소재"},"WSM":{"name":"WILLIAMS-SONOMA INC","sector":"경기소비재"},"CRM":{"name":"SALESFORCE INC","sector":"IT"},"DDOG":{"name":"DATADOG INC - CLASS A","sector":"IT"},"ADBE":{"name":"ADOBE INC","sector":"IT"},"STX":{"name":"SEAGATE TECHNOLOGY HOLDINGS","sector":"IT"},"BKR":{"name":"BAKER HUGHES CO","sector":"에너지"},"F":{"name":"FORD MOTOR CO","sector":"경기소비재"},"GLW":{"name":"CORNING INC","sector":"IT"},"INTU":{"name":"INTUIT INC","sector":"IT"},"LYB":{"name":"LYONDELLBASELL INDU-CL A","sector":"소재"},"DELL":{"name":"DELL TECHNOLOGIES -C","sector":"IT"},"HOOD":{"name":"ROBINHOOD MARKETS INC - A","sector":"금융"},"MCHP":{"name":"MICROCHIP TECHNOLOGY INC","sector":"IT"},"WDC":{"name":"WESTERN DIGITAL CORP","sector":"IT"},"FLEX":{"name":"FLEX LTD","sector":"IT"},"AMAT":{"name":"APPLIED MATERIALS INC","sector":"IT"},"APTV":{"name":"APTIV PLC","sector":"경기소비재"},"FICO":{"name":"FAIR ISAAC CORP","sector":"IT"},"MRVL":{"name":"MARVELL TECHNOLOGY INC","sector":"IT"},"AXON":{"name":"AXON ENTERPRISE INC","sector":"산업재"},"NOW":{"name":"SERVICENOW INC","sector":"IT"},"ORCL":{"name":"ORACLE CORP","sector":"IT"},"LITE":{"name":"LUMENTUM HOLDINGS INC","sector":"IT"},"COIN":{"name":"COINBASE GLOBAL INC -CLASS A","sector":"금융"},"FIS":{"name":"FIDELITY NATIONAL INFO SERV","sector":"금융"},"SMCI":{"name":"SUPER MICRO COMPUTER INC","sector":"IT"}},"hist":[],"bt_monthly":[{"m":"2016-12","fund":2.0762,"bench":1.9765,"ex":0.0997,"k":1.0,"src":"bt"},{"m":"2017-01","fund":1.9773,"bench":1.8966,"ex":0.0807,"k":2.0,"src":"bt"},{"m":"2017-02","fund":4.1263,"bench":3.9708,"ex":0.1555,"k":2.0,"src":"bt"},{"m":"2017-03","fund":0.0183,"bench":0.1165,"ex":-0.0982,"k":2.0,"src":"bt"},{"m":"2017-04","fund":1.1248,"bench":1.0271,"ex":0.0977,"k":2.0,"src":"bt"},{"m":"2017-05","fund":1.5486,"bench":1.4073,"ex":0.1413,"k":2.0,"src":"bt"},{"m":"2017-06","fund":0.5302,"bench":0.6242,"ex":-0.094,"k":2.0,"src":"bt"},{"m":"2017-07","fund":2.169,"bench":2.0563,"ex":0.1127,"k":1.0,"src":"bt"},{"m":"2017-08","fund":0.3927,"bench":0.3062,"ex":0.0865,"k":2.0,"src":"bt"},{"m":"2017-09","fund":2.0525,"bench":2.0628,"ex":-0.0103,"k":2.0,"src":"bt"},{"m":"2017-10","fund":2.5744,"bench":2.3335,"ex":0.2409,"k":1.0,"src":"bt"},{"m":"2017-11","fund":3.0447,"bench":3.067,"ex":-0.0223,"k":2.0,"src":"bt"},{"m":"2017-12","fund":1.1878,"bench":1.1118,"ex":0.076,"k":2.0,"src":"bt"},{"m":"2018-01","fund":5.7879,"bench":5.7254,"ex":0.0625,"k":2.0,"src":"bt"},{"m":"2018-02","fund":-3.5178,"bench":-3.6856,"ex":0.1678,"k":1.0,"src":"bt"},{"m":"2018-03","fund":-2.7066,"bench":-2.5414,"ex":-0.1652,"k":1.0,"src":"bt"},{"m":"2018-04","fund":0.7505,"bench":0.3837,"ex":0.3668,"k":2.0,"src":"bt"},{"m":"2018-05","fund":2.5997,"bench":2.4082,"ex":0.1915,"k":2.0,"src":"bt"},{"m":"2018-06","fund":0.4623,"bench":0.6154,"ex":-0.1531,"k":2.0,"src":"bt"},{"m":"2018-07","fund":3.7204,"bench":3.7215,"ex":-0.0011,"k":2.0,"src":"bt"},{"m":"2018-08","fund":3.4843,"bench":3.2584,"ex":0.2259,"k":2.0,"src":"bt"},{"m":"2018-09","fund":0.5357,"bench":0.5692,"ex":-0.0335,"k":2.0,"src":"bt"},{"m":"2018-10","fund":-6.9126,"bench":-6.835,"ex":-0.0776,"k":1.0,"src":"bt"},{"m":"2018-11","fund":2.0311,"bench":2.0378,"ex":-0.0067,"k":0.0,"src":"bt"},{"m":"2018-12","fund":-9.2448,"bench":-9.029,"ex":-0.2158,"k":2.0,"src":"bt"},{"m":"2019-01","fund":8.0061,"bench":8.0135,"ex":-0.0074,"k":2.0,"src":"bt"},{"m":"2019-02","fund":3.3655,"bench":3.2109,"ex":0.1546,"k":2.0,"src":"bt"},{"m":"2019-03","fund":2.0946,"bench":1.9431,"ex":0.1515,"k":2.0,"src":"bt"},{"m":"2019-04","fund":3.9944,"bench":4.0489,"ex":-0.0545,"k":2.0,"src":"bt"},{"m":"2019-05","fund":-6.5679,"bench":-6.3548,"ex":-0.2131,"k":2.0,"src":"bt"},{"m":"2019-06","fund":7.4227,"bench":7.0477,"ex":0.375,"k":2.0,"src":"bt"},{"m":"2019-07","fund":1.2536,"bench":1.4373,"ex":-0.1837,"k":2.0,"src":"bt"},{"m":"2019-08","fund":-1.7162,"bench":-1.5841,"ex":-0.1321,"k":2.0,"src":"bt"},{"m":"2019-09","fund":1.8547,"bench":1.8711,"ex":-0.0164,"k":2.0,"src":"bt"},{"m":"2019-10","fund":2.5461,"bench":2.1659,"ex":0.3802,"k":1.0,"src":"bt"},{"m":"2019-11","fund":3.5117,"bench":3.6299,"ex":-0.1182,"k":2.0,"src":"bt"},{"m":"2019-12","fund":3.3411,"bench":3.0183,"ex":0.3228,"k":2.0,"src":"bt"},{"m":"2020-01","fund":0.0196,"bench":-0.0392,"ex":0.0588,"k":2.0,"src":"bt"},{"m":"2020-02","fund":-7.8063,"bench":-8.2319,"ex":0.4256,"k":2.0,"src":"bt"},{"m":"2020-03","fund":-12.8844,"bench":-12.3513,"ex":-0.5331,"k":2.0,"src":"bt"},{"m":"2020-04","fund":13.0243,"bench":12.8194,"ex":0.2049,"k":0.0,"src":"bt"},{"m":"2020-05","fund":5.1865,"bench":4.7627,"ex":0.4238,"k":2.0,"src":"bt"},{"m":"2020-06","fund":2.3604,"bench":1.9888,"ex":0.3716,"k":2.0,"src":"bt"},{"m":"2020-07","fund":5.8495,"bench":5.6385,"ex":0.211,"k":2.0,"src":"bt"},{"m":"2020-08","fund":7.3501,"bench":7.188,"ex":0.1621,"k":2.0,"src":"bt"},{"m":"2020-09","fund":-3.9455,"bench":-3.7997,"ex":-0.1458,"k":2.0,"src":"bt"},{"m":"2020-10","fund":-2.7716,"bench":-2.6593,"ex":-0.1123,"k":1.0,"src":"bt"},{"m":"2020-11","fund":11.051,"bench":10.9464,"ex":0.1046,"k":1.0,"src":"bt"},{"m":"2020-12","fund":3.6543,"bench":3.8449,"ex":-0.1906,"k":2.0,"src":"bt"},{"m":"2021-01","fund":-0.5358,"bench":-1.0096,"ex":0.4738,"k":2.0,"src":"bt"},{"m":"2021-02","fund":2.6595,"bench":2.7575,"ex":-0.098,"k":2.0,"src":"bt"},{"m":"2021-03","fund":4.0778,"bench":4.3796,"ex":-0.3018,"k":1.0,"src":"bt"},{"m":"2021-04","fund":5.222,"bench":5.3369,"ex":-0.1149,"k":2.0,"src":"bt"},{"m":"2021-05","fund":0.5997,"bench":0.6984,"ex":-0.0987,"k":2.0,"src":"bt"},{"m":"2021-06","fund":2.6085,"bench":2.3345,"ex":0.274,"k":2.0,"src":"bt"},{"m":"2021-07","fund":2.3147,"bench":2.3754,"ex":-0.0607,"k":2.0,"src":"bt"},{"m":"2021-08","fund":3.1622,"bench":3.0406,"ex":0.1216,"k":2.0,"src":"bt"},{"m":"2021-09","fund":-4.5803,"bench":-4.6509,"ex":0.0706,"k":1.0,"src":"bt"},{"m":"2021-10","fund":7.0969,"bench":7.0061,"ex":0.0908,"k":1.0,"src":"bt"},{"m":"2021-11","fund":-0.6744,"bench":-0.6929,"ex":0.0185,"k":2.0,"src":"bt"},{"m":"2021-12","fund":4.5445,"bench":4.4816,"ex":0.0629,"k":2.0,"src":"bt"},{"m":"2022-01","fund":-5.4451,"bench":-5.1747,"ex":-0.2704,"k":2.0,"src":"bt"},{"m":"2022-02","fund":-3.2527,"bench":-2.9942,"ex":-0.2585,"k":1.0,"src":"bt"},{"m":"2022-03","fund":3.8961,"bench":3.713,"ex":0.1831,"k":2.0,"src":"bt"},{"m":"2022-04","fund":-8.9707,"bench":-8.7202,"ex":-0.2505,"k":1.0,"src":"bt"},{"m":"2022-05","fund":0.0394,"bench":0.1834,"ex":-0.144,"k":0.0,"src":"bt"},{"m":"2022-06","fund":-8.0616,"bench":-8.2544,"ex":0.1928,"k":0.0,"src":"bt"},{"m":"2022-07","fund":9.1192,"bench":9.2204,"ex":-0.1012,"k":0.0,"src":"bt"},{"m":"2022-08","fund":-4.1148,"bench":-4.0781,"ex":-0.0367,"k":2.0,"src":"bt"},{"m":"2022-09","fund":-9.029,"bench":-9.2099,"ex":0.1809,"k":0.0,"src":"bt"},{"m":"2022-10","fund":7.7593,"bench":8.0961,"ex":-0.3368,"k":0.0,"src":"bt"},{"m":"2022-11","fund":5.6122,"bench":5.5885,"ex":0.0237,"k":2.0,"src":"bt"},{"m":"2022-12","fund":-6.0113,"bench":-5.7615,"ex":-0.2498,"k":2.0,"src":"bt"},{"m":"2023-01","fund":6.4568,"bench":6.2834,"ex":0.1734,"k":0.0,"src":"bt"},{"m":"2023-02","fund":-2.5387,"bench":-2.44,"ex":-0.0987,"k":2.0,"src":"bt"},{"m":"2023-03","fund":3.7975,"bench":3.6714,"ex":0.1261,"k":0.0,"src":"bt"},{"m":"2023-04","fund":1.5351,"bench":1.5609,"ex":-0.0258,"k":2.0,"src":"bt"},{"m":"2023-05","fund":0.9642,"bench":0.4347,"ex":0.5295,"k":1.0,"src":"bt"},{"m":"2023-06","fund":6.5076,"bench":6.6076,"ex":-0.1,"k":1.0,"src":"bt"},{"m":"2023-07","fund":3.2622,"bench":3.2124,"ex":0.0498,"k":1.0,"src":"bt"},{"m":"2023-08","fund":-1.5482,"bench":-1.5921,"ex":0.0439,"k":2.0,"src":"bt"},{"m":"2023-09","fund":-4.7999,"bench":-4.7678,"ex":-0.0321,"k":1.0,"src":"bt"},{"m":"2023-10","fund":-1.9339,"bench":-2.1027,"ex":0.1688,"k":1.0,"src":"bt"},{"m":"2023-11","fund":9.2073,"bench":9.1326,"ex":0.0747,"k":1.0,"src":"bt"},{"m":"2023-12","fund":4.3792,"bench":4.5431,"ex":-0.1639,"k":2.0,"src":"bt"},{"m":"2024-01","fund":2.1209,"bench":1.6804,"ex":0.4405,"k":2.0,"src":"bt"},{"m":"2024-02","fund":5.5694,"bench":5.3396,"ex":0.2298,"k":2.0,"src":"bt"},{"m":"2024-03","fund":3.0688,"bench":3.2175,"ex":-0.1487,"k":1.0,"src":"bt"},{"m":"2024-04","fund":-4.286,"bench":-4.0845,"ex":-0.2015,"k":2.0,"src":"bt"},{"m":"2024-05","fund":5.2148,"bench":4.9585,"ex":0.2563,"k":1.0,"src":"bt"},{"m":"2024-06","fund":3.8458,"bench":3.5882,"ex":0.2576,"k":2.0,"src":"bt"},{"m":"2024-07","fund":0.8125,"bench":1.2172,"ex":-0.4047,"k":2.0,"src":"bt"},{"m":"2024-08","fund":2.2657,"bench":2.4256,"ex":-0.1599,"k":2.0,"src":"bt"},{"m":"2024-09","fund":2.3332,"bench":2.1357,"ex":0.1975,"k":2.0,"src":"bt"},{"m":"2024-10","fund":-0.5666,"bench":-0.9068,"ex":0.3402,"k":2.0,"src":"bt"},{"m":"2024-11","fund":5.907,"bench":5.8701,"ex":0.0369,"k":1.0,"src":"bt"},{"m":"2024-12","fund":-2.4054,"bench":-2.3838,"ex":-0.0216,"k":2.0,"src":"bt"},{"m":"2025-01","fund":2.7256,"bench":2.7847,"ex":-0.0591,"k":1.0,"src":"bt"},{"m":"2025-02","fund":-1.5302,"bench":-1.3048,"ex":-0.2254,"k":2.0,"src":"bt"},{"m":"2025-03","fund":-5.5797,"bench":-5.6344,"ex":0.0547,"k":2.0,"src":"bt"},{"m":"2025-04","fund":-0.5692,"bench":-0.6781,"ex":0.1089,"k":2.0,"src":"bt"},{"m":"2025-05","fund":6.3752,"bench":6.2945,"ex":0.0807,"k":2.0,"src":"bt"},{"m":"2025-06","fund":5.2509,"bench":5.0852,"ex":0.1657,"k":1.0,"src":"bt"},{"m":"2025-07","fund":2.0886,"bench":2.2443,"ex":-0.1557,"k":2.0,"src":"bt"},{"m":"2025-08","fund":2.0377,"bench":2.0272,"ex":0.0105,"k":2.0,"src":"bt"},{"m":"2025-09","fund":3.7202,"bench":3.65,"ex":0.0702,"k":2.0,"src":"bt"},{"m":"2025-10","fund":2.363,"bench":2.3414,"ex":0.0216,"k":2.0,"src":"bt"},{"m":"2025-11","fund":-0.0775,"bench":0.2451,"ex":-0.3226,"k":2.0,"src":"bt"},{"m":"2025-12","fund":0.1601,"bench":0.0612,"ex":0.0989,"k":2.0,"src":"bt"},{"m":"2026-01","fund":1.3547,"bench":1.45,"ex":-0.0953,"k":1.0,"src":"bt"},{"m":"2026-02","fund":-1.0737,"bench":-0.76,"ex":-0.3137,"k":2.0,"src":"bt"},{"m":"2026-03","fund":-4.8929,"bench":-4.9795,"ex":0.0866,"k":2.0,"src":"bt"},{"m":"2026-04","fund":10.6514,"bench":10.4927,"ex":0.1587,"k":1.0,"src":"bt"},{"m":"2026-05","fund":5.6605,"bench":5.2633,"ex":0.3972,"k":2.0,"src":"bt"},{"m":"2026-06","fund":-1.0053,"bench":-0.9523,"ex":-0.053,"k":1.0,"src":"bt"},{"m":"2026-07","fund":0.145,"bench":-0.0635,"ex":0.2085,"k":1.0,"src":"bt"},{"m":"2026-08","fund":2.5877,"bench":2.7233,"ex":-0.1356,"k":1.0,"src":"bt"},{"m":"2026-09","fund":0.0217,"bench":-0.3457,"ex":0.3674,"k":2.0,"src":"bt"},{"m":"2026-10","fund":-1.8478,"bench":-1.582,"ex":-0.2658,"k":1.0,"src":"bt"}],"approx":"지수 비중 = 실제 S&P 500 지수 비중(판단일 기준)","warn":[]}
+{
+ "rule": "250+1%",
+ "idxw": {
+  "MRNA": 0.00143,
+  "OKTA": 0.000567,
+  "PANW": 0.005201,
+  "CRL": 0.000261,
+  "BBY": 0.000322,
+  "DIS": 0.003508,
+  "EL": 0.000449,
+  "IDXX": 0.000883,
+  "MSI": 0.001429,
+  "A": 0.000809,
+  "BDX": 0.000933,
+  "CBOE": 0.000592,
+  "CLX": 0.000213,
+  "CDW": 0.000336,
+  "VLTO": 0.000459,
+  "LH": 0.000475,
+  "RVTY": 0.000271,
+  "SWK": 0.000263,
+  "GEHC": 0.000594,
+  "PG": 0.006351,
+  "REGN": 0.001502,
+  "COST": 0.007565,
+  "OMC": 0.000392,
+  "PTC": 0.000337,
+  "ADP": 0.001978,
+  "CME": 0.001802,
+  "DGX": 0.000459,
+  "EW": 0.000956,
+  "IR": 0.000467,
+  "MAS": 0.000269,
+  "MCK": 0.001983,
+  "MTD": 0.000539,
+  "NDAQ": 0.000763,
+  "VTRS": 0.000367,
+  "WAT": 0.000731,
+  "ALLE": 0.000257,
+  "BIIB": 0.000609,
+  "FERG": 0.000782,
+  "LOW": 0.002096,
+  "MMM": 0.001548,
+  "MRSH": 0.001619,
+  "ROP": 0.000753,
+  "TMO": 0.004018,
+  "CPAY": 0.00047,
+  "DD": 0.00033,
+  "STE": 0.000397,
+  "DRI": 0.000438,
+  "GILD": 0.003429,
+  "ICE": 0.00158,
+  "LUV": 0.000359,
+  "RCL": 0.001261,
+  "TGT": 0.001227,
+  "ULTA": 0.000441,
+  "DLTR": 0.000447,
+  "MA": 0.008479,
+  "MAR": 0.001422,
+  "TYL": 0.00025,
+  "UPS": 0.001344,
+  "VRSN": 0.000415,
+  "JKHY": 0.0002,
+  "LLY": 0.017626,
+  "NCLH": 0.000127,
+  "RL": 0.000239,
+  "V": 0.011543,
+  "AIZ": 0.000252,
+  "AMGN": 0.003985,
+  "CAH": 0.001032,
+  "EG": 0.000243,
+  "EXPD": 0.000409,
+  "MSCI": 0.000733,
+  "TSN": 0.00028,
+  "BRK.B": 0.016892,
+  "P": 0.000557,
+  "TRV": 0.00133,
+  "TSCO": 0.000321,
+  "AJG": 0.001175,
+  "CHD": 0.000418,
+  "HLT": 0.001311,
+  "TTWO": 0.00066,
+  "AWK": 0.000479,
+  "BRO": 0.000349,
+  "CRWD": 0.003784,
+  "FTV": 0.000318,
+  "HD": 0.005597,
+  "WRB": 0.000278,
+  "APP": 0.00175,
+  "GNRC": 0.000205,
+  "GWW": 0.000981,
+  "HAS": 0.00025,
+  "HONA": 0.000825,
+  "HUM": 0.000784,
+  "WTW": 0.000523,
+  "CINF": 0.00046,
+  "EXR": 0.000533,
+  "TSLA": 0.018421,
+  "ACN": 0.002304,
+  "CTAS": 0.001228,
+  "EMR": 0.001434,
+  "PLTR": 0.00612,
+  "SPG": 0.001192,
+  "ZBH": 0.000328,
+  "ANET": 0.003012,
+  "CB": 0.002092,
+  "HON": 0.001143,
+  "RSG": 0.000779,
+  "YUM": 0.00071,
+  "BEN": 0.000161,
+  "HST": 0.00027,
+  "WM": 0.001439,
+  "ECL": 0.001234,
+  "ED": 0.000696,
+  "EIX": 0.000382,
+  "ERIE": 0.000113,
+  "FISV": 0.000492,
+  "HCA": 0.001141,
+  "WEC": 0.000607,
+  "WMT": 0.009155,
+  "ABBV": 0.008127,
+  "CCL": 0.000576,
+  "DHR": 0.002263,
+  "FAST": 0.000958,
+  "LYV": 0.00046,
+  "OTIS": 0.000473,
+  "PYPL": 0.0008,
+  "CL": 0.001243,
+  "DUK": 0.001612,
+  "MO": 0.002016,
+  "PWR": 0.001416,
+  "SHW": 0.001296,
+  "STZ": 0.000331,
+  "WAB": 0.000782,
+  "AAPL": 0.081619,
+  "ABNB": 0.00118,
+  "COR": 0.001052,
+  "EVRG": 0.000317,
+  "KR": 0.000604,
+  "META": 0.022068,
+  "VRSK": 0.000418,
+  "AEE": 0.000499,
+  "BAX": 0.000218,
+  "GRMN": 0.000752,
+  "LMT": 0.001959,
+  "MPWR": 0.001022,
+  "PSA": 0.000885,
+  "TKO": 0.000187,
+  "TRGP": 0.000982,
+  "XEL": 0.000797,
+  "AOS": 0.000114,
+  "CMG": 0.000744,
+  "CSX": 0.0015,
+  "HPQ": 0.000443,
+  "PCG": 0.000498,
+  "PPG": 0.000436,
+  "SBUX": 0.001968,
+  "DPZ": 0.000183,
+  "GEN": 0.000255,
+  "KO": 0.005869,
+  "PNR": 0.000181,
+  "SO": 0.001716,
+  "TDY": 0.000475,
+  "APA": 0.000259,
+  "MCD": 0.003113,
+  "NOC": 0.001178,
+  "NXPI": 0.001027,
+  "SPGI": 0.002204,
+  "WELL": 0.002794,
+  "D": 0.000947,
+  "MET": 0.000851,
+  "NDSN": 0.000272,
+  "TPR": 0.00041,
+  "FDS": 0.000181,
+  "MDLZ": 0.00135,
+  "PRU": 0.000662,
+  "URI": 0.001062,
+  "ACGL": 0.000586,
+  "ALL": 0.001062,
+  "BLK": 0.002648,
+  "NEE": 0.002801,
+  "ORLY": 0.001209,
+  "RMD": 0.000545,
+  "TECH": 0.00018,
+  "AFL": 0.00089,
+  "AIG": 0.000677,
+  "APD": 0.001119,
+  "AVY": 0.000227,
+  "ES": 0.00043,
+  "GE": 0.005437,
+  "KIM": 0.000271,
+  "KMI": 0.00099,
+  "LNT": 0.000297,
+  "NI": 0.000341,
+  "SJM": 0.00022,
+  "AMZN": 0.040122,
+  "BALL": 0.000276,
+  "BF.B": 7.9e-05,
+  "CHTR": 0.000265,
+  "DOV": 0.000436,
+  "IEX": 0.00027,
+  "ISRG": 0.002393,
+  "IQV": 0.000662,
+  "KDP": 0.000765,
+  "FOXA": 0.000474,
+  "ITW": 0.001167,
+  "LIN": 0.003862,
+  "ROL": 0.000177,
+  "UNP": 0.002807,
+  "AEP": 0.001092,
+  "APH": 0.003089,
+  "ARES": 0.000488,
+  "DOC": 0.000224,
+  "GPN": 0.000333,
+  "PEG": 0.000588,
+  "PH": 0.001854,
+  "RTX": 0.004238,
+  "VMC": 0.000596,
+  "AON": 0.001147,
+  "BE": 0.000895,
+  "BR": 0.000333,
+  "CCI": 0.000572,
+  "DG": 0.000481,
+  "KMB": 0.001045,
+  "PGR": 0.002128,
+  "PNW": 0.000198,
+  "UHS": 0.000152,
+  "AZO": 0.000842,
+  "CMS": 0.000351,
+  "DAL": 0.000788,
+  "HII": 0.000189,
+  "IBM": 0.00365,
+  "KHC": 0.000347,
+  "SYK": 0.001802,
+  "CTSH": 0.000451,
+  "DTE": 0.000452,
+  "EXC": 0.000749,
+  "J": 0.000267,
+  "MDT": 0.001832,
+  "VMRK": 0.00074,
+  "AES": 0.000169,
+  "AME": 0.000855,
+  "COP": 0.002628,
+  "CSGP": 0.000213,
+  "TXN": 0.004104,
+  "XYZ": 0.000658,
+  "AMT": 0.001359,
+  "CMCSA": 0.001431,
+  "GD": 0.001457,
+  "HSY": 0.000412,
+  "WST": 0.000412,
+  "EOG": 0.001256,
+  "ETR": 0.000795,
+  "FDX": 0.001099,
+  "FTNT": 0.001406,
+  "HIG": 0.000587,
+  "NSC": 0.00116,
+  "VZ": 0.003101,
+  "ATO": 0.000457,
+  "CVNA": 0.000807,
+  "FE": 0.000386,
+  "HRL": 0.000103,
+  "ILMN": 0.000508,
+  "JNJ": 0.010316,
+  "PPL": 0.000418,
+  "SYY": 0.000615,
+  "UDR": 0.000167,
+  "CHRW": 0.000265,
+  "CNP": 0.000419,
+  "CVX": 0.006617,
+  "IVZ": 0.000204,
+  "PKG": 0.000353,
+  "PSX": 0.00155,
+  "TDG": 0.001034,
+  "TEL": 0.000982,
+  "VTR": 0.00071,
+  "DHI": 0.00061,
+  "HUBB": 0.000366,
+  "O": 0.000891,
+  "PAYX": 0.000583,
+  "PEP": 0.003066,
+  "PHM": 0.000386,
+  "VRTX": 0.002073,
+  "ALGN": 0.000169,
+  "DXCM": 0.000492,
+  "ECHO": 0.000201,
+  "ESS": 0.000282,
+  "INVH": 0.000234,
+  "VLO": 0.001545,
+  "BMY": 0.002006,
+  "GDDY": 0.000207,
+  "JCI": 0.001338,
+  "MLM": 0.000516,
+  "MPC": 0.001649,
+  "PFE": 0.002574,
+  "ABT": 0.002904,
+  "COHR": 0.000751,
+  "EQIX": 0.001533,
+  "FDXF": 0.000238,
+  "SWKS": 0.000307,
+  "TMUS": 0.00129,
+  "VEEV": 0.000625,
+  "ADSK": 0.000805,
+  "L": 0.000288,
+  "MCO": 0.001136,
+  "TT": 0.001435,
+  "WMB": 0.001307,
+  "AMCR": 0.000332,
+  "MRK": 0.005541,
+  "TJX": 0.002422,
+  "BNY": 0.001589,
+  "BX": 0.001443,
+  "BXP": 0.000159,
+  "ODFL": 0.000519,
+  "PFG": 0.000339,
+  "ZTS": 0.000531,
+  "APO": 0.000922,
+  "CBRE": 0.000621,
+  "OKE": 0.000875,
+  "REG": 0.000194,
+  "T": 0.002501,
+  "TXT": 0.000226,
+  "AMP": 0.000704,
+  "AXP": 0.002628,
+  "CASY": 0.000402,
+  "NTRS": 0.000489,
+  "Q": 0.000379,
+  "UAL": 0.000548,
+  "ZBRA": 0.000246,
+  "CNC": 0.000519,
+  "CRH": 0.001014,
+  "FRT": 0.000142,
+  "GPC": 0.000267,
+  "PCAR": 0.000894,
+  "QCOM": 0.002881,
+  "SCHW": 0.002409,
+  "XOM": 0.010491,
+  "EBAY": 0.000692,
+  "HWM": 0.001394,
+  "IFF": 0.000341,
+  "MOS": 0.000106,
+  "MSFT": 0.057153,
+  "RJF": 0.000447,
+  "SOLV": 0.000197,
+  "TROW": 0.000355,
+  "USB": 0.001444,
+  "EFX": 0.000331,
+  "INCY": 0.000325,
+  "JBHT": 0.000272,
+  "LDOS": 0.000259,
+  "LHX": 0.000787,
+  "NRG": 0.000319,
+  "PM": 0.004505,
+  "AMD": 0.011032,
+  "AVGO": 0.024375,
+  "HSIC": 0.00013,
+  "IT": 0.000184,
+  "AKAM": 0.000214,
+  "DE": 0.002613,
+  "SNPS": 0.001293,
+  "VICI": 0.000428,
+  "CF": 0.000284,
+  "NUE": 0.000928,
+  "WYNN": 0.000101,
+  "CEG": 0.001248,
+  "KKR": 0.001053,
+  "XYL": 0.000353,
+  "JPM": 0.013535,
+  "MKC": 0.000193,
+  "MNST": 0.000957,
+  "PLD": 0.001902,
+  "SNA": 0.000293,
+  "CARR": 0.00071,
+  "EME": 0.000454,
+  "EQT": 0.000514,
+  "GM": 0.00117,
+  "GOOGL": 0.049273,
+  "LII": 0.000173,
+  "TFC": 0.000923,
+  "VST": 0.000632,
+  "WFC": 0.003888,
+  "CDNS": 0.001335,
+  "CI": 0.001133,
+  "DLR": 0.000911,
+  "FITB": 0.000736,
+  "KEYS": 0.000776,
+  "MGM": 9.7e-05,
+  "NEM": 0.001757,
+  "ON": 0.00042,
+  "SBAC": 0.000299,
+  "STT": 0.000711,
+  "BSX": 0.001026,
+  "CPT": 0.000156,
+  "CSCO": 0.00611,
+  "ELV": 0.001337,
+  "IBKR": 0.000566,
+  "SRE": 0.000815,
+  "WDAY": 0.000564,
+  "DECK": 0.000179,
+  "GIS": 0.00029,
+  "MAA": 0.000213,
+  "EXE": 0.000317,
+  "IRM": 0.000494,
+  "PNC": 0.001387,
+  "RF": 0.000373,
+  "SW": 0.000358,
+  "FFIV": 0.000294,
+  "MTB": 0.000489,
+  "ADI": 0.0027,
+  "CPRT": 0.000425,
+  "FIX": 0.00064,
+  "GL": 0.000188,
+  "KEY": 0.000291,
+  "UBER": 0.002125,
+  "CFG": 0.000413,
+  "DASH": 0.000999,
+  "DVN": 0.000763,
+  "FANG": 0.000591,
+  "LEN": 0.000252,
+  "OXY": 0.000636,
+  "ROK": 0.000694,
+  "TRMB": 0.000202,
+  "C": 0.003104,
+  "COO": 0.000187,
+  "EXPE": 0.00045,
+  "NTAP": 0.000525,
+  "RDDT": 0.000221,
+  "CIEN": 0.000618,
+  "ETN": 0.002028,
+  "NKE": 0.000689,
+  "WY": 0.000237,
+  "CVS": 0.001668,
+  "DOW": 0.000341,
+  "UNH": 0.005036,
+  "BA": 0.002135,
+  "BAC": 0.004997,
+  "BKNG": 0.001779,
+  "NVR": 0.000234,
+  "PODD": 0.000151,
+  "COF": 0.001782,
+  "GEV": 0.003266,
+  "HBAN": 0.000476,
+  "LULU": 0.000167,
+  "SLB": 0.001159,
+  "ROST": 0.001097,
+  "SYF": 0.000351,
+  "BG": 0.000223,
+  "IP": 0.000279,
+  "HPE": 0.000934,
+  "NWS": 0.000201,
+  "TWLO": 0.000455,
+  "DVA": 8.8e-05,
+  "GS": 0.00382,
+  "HAL": 0.000427,
+  "INTC": 0.004647,
+  "JBL": 0.000407,
+  "KLAC": 0.003013,
+  "MS": 0.003246,
+  "STLD": 0.000467,
+  "WSM": 0.000384,
+  "CRM": 0.002504,
+  "DDOG": 0.000904,
+  "LVS": 0.000159,
+  "ADBE": 0.001422,
+  "ARE": 0.000107,
+  "NFLX": 0.004051,
+  "STX": 0.002018,
+  "BKR": 0.000751,
+  "F": 0.000762,
+  "GLW": 0.00136,
+  "INTU": 0.001169,
+  "LYB": 0.000234,
+  "ADM": 0.00051,
+  "CAT": 0.004156,
+  "DELL": 0.001568,
+  "HOOD": 0.000866,
+  "CMI": 0.000946,
+  "MCHP": 0.000531,
+  "VRT": 0.001142,
+  "WDC": 0.001832,
+  "FLEX": 0.000439,
+  "AMAT": 0.00416,
+  "APTV": 0.000124,
+  "FICO": 0.000241,
+  "TER": 0.000584,
+  "FCX": 0.00115,
+  "MRVL": 0.002005,
+  "MU": 0.012319,
+  "TPL": 0.000248,
+  "ALB": 0.000154,
+  "AXON": 0.00047,
+  "NOW": 0.001481,
+  "ORCL": 0.003427,
+  "FSLR": 0.000251,
+  "LITE": 0.000771,
+  "LRCX": 0.003916,
+  "NVDA": 0.058322,
+  "COIN": 0.000366,
+  "FIS": 0.000225,
+  "SMCI": 0.000211,
+  "SKYD": 5.6e-05,
+  "SNDK": 0.001658,
+  "VYLR": 0.000712
+ },
+ "tgt": {
+  "MRNA": 0.003271,
+  "OKTA": 0.001406,
+  "PANW": 0.011728,
+  "CRL": 0.000491,
+  "BBY": 0.000648,
+  "DIS": 0.006875,
+  "EL": 0.000878,
+  "MSI": 0.002255,
+  "A": 0.000998,
+  "BDX": 0.001278,
+  "CDW": 0.000424,
+  "LH": 0.000897,
+  "SWK": 0.000512,
+  "GEHC": 0.000801,
+  "REGN": 0.003296,
+  "OMC": 0.000698,
+  "PTC": 0.000732,
+  "DGX": 0.000741,
+  "EW": 0.001195,
+  "MCK": 0.002241,
+  "NDAQ": 0.001042,
+  "VTRS": 0.00082,
+  "BIIB": 0.00126,
+  "MMM": 0.001944,
+  "MRSH": 0.002342,
+  "CPAY": 0.00078,
+  "DRI": 0.000579,
+  "GILD": 0.00674,
+  "LUV": 0.000559,
+  "RCL": 0.00168,
+  "TGT": 0.001829,
+  "MAR": 0.001809,
+  "TYL": 0.000481,
+  "VRSN": 0.000505,
+  "NCLH": 0.00027,
+  "RL": 0.000481,
+  "AIZ": 0.000518,
+  "CAH": 0.002208,
+  "EXPD": 0.000576,
+  "P": 0.001376,
+  "TRV": 0.002113,
+  "HLT": 0.001539,
+  "TTWO": 0.001408,
+  "BRO": 0.000495,
+  "CRWD": 0.008595,
+  "FTV": 0.000491,
+  "GNRC": 0.00038,
+  "HAS": 0.000518,
+  "HUM": 0.001313,
+  "WTW": 0.000887,
+  "ACN": 0.005095,
+  "EMR": 0.002161,
+  "PLTR": 0.008788,
+  "ZBH": 0.000458,
+  "ANET": 0.004292,
+  "BEN": 0.000384,
+  "FISV": 0.000793,
+  "HCA": 0.001832,
+  "WMT": 0.015694,
+  "CCL": 0.000853,
+  "LYV": 0.000814,
+  "PYPL": 0.001838,
+  "PWR": 0.002118,
+  "AAPL": 0.117638,
+  "ABNB": 0.002862,
+  "COR": 0.001344,
+  "KR": 0.00089,
+  "META": 0.052651,
+  "BAX": 0.000412,
+  "GRMN": 0.001269,
+  "MPWR": 0.002013,
+  "TKO": 0.000408,
+  "HPQ": 0.001067,
+  "PCG": 0.00062,
+  "GEN": 0.000606,
+  "APA": 0.000527,
+  "NXPI": 0.002074,
+  "WELL": 0.006802,
+  "TPR": 0.000755,
+  "FDS": 0.000312,
+  "PRU": 0.001257,
+  "URI": 0.001258,
+  "ACGL": 0.000908,
+  "BLK": 0.005523,
+  "RMD": 0.000631,
+  "TECH": 0.000245,
+  "AIG": 0.001042,
+  "NI": 0.000391,
+  "AMZN": 0.083457,
+  "CHTR": 0.000611,
+  "ISRG": 0.003959,
+  "IQV": 0.001237,
+  "ARES": 0.001153,
+  "GPN": 0.000584,
+  "AON": 0.002048,
+  "BR": 0.000487,
+  "KMB": 0.001283,
+  "UHS": 0.000305,
+  "DAL": 0.001653,
+  "HII": 0.000319,
+  "IBM": 0.007513,
+  "CTSH": 0.000719,
+  "J": 0.000324,
+  "MDT": 0.002621,
+  "CSGP": 0.000386,
+  "XYZ": 0.001621,
+  "CMCSA": 0.002954,
+  "EOG": 0.001433,
+  "FTNT": 0.002295,
+  "HIG": 0.000917,
+  "CVNA": 0.001225,
+  "ILMN": 0.00111,
+  "JNJ": 0.011884,
+  "SYY": 0.000699,
+  "CHRW": 0.000471,
+  "IVZ": 0.000415,
+  "PSX": 0.002327,
+  "TEL": 0.001142,
+  "VRTX": 0.003973,
+  "ALGN": 0.000369,
+  "DXCM": 0.000714,
+  "BMY": 0.003055,
+  "GDDY": 0.000487,
+  "MPC": 0.002142,
+  "PFE": 0.003753,
+  "ABT": 0.003425,
+  "COHR": 0.001484,
+  "EQIX": 0.002854,
+  "SWKS": 0.000717,
+  "TMUS": 0.001781,
+  "VEEV": 0.001427,
+  "ADSK": 0.001833,
+  "AMCR": 0.000447,
+  "BX": 0.003333,
+  "BXP": 0.00022,
+  "PFG": 0.000588,
+  "APO": 0.002029,
+  "CBRE": 0.000759,
+  "T": 0.003236,
+  "TXT": 0.000388,
+  "AMP": 0.001126,
+  "CASY": 0.000533,
+  "NTRS": 0.000888,
+  "UAL": 0.001002,
+  "ZBRA": 0.000531,
+  "CNC": 0.000961,
+  "QCOM": 0.006779,
+  "EBAY": 0.001693,
+  "IFF": 0.000479,
+  "MSFT": 0.079568,
+  "RJF": 0.000952,
+  "SOLV": 0.00044,
+  "TROW": 0.000724,
+  "INCY": 0.00076,
+  "JBHT": 0.000369,
+  "LDOS": 0.000433,
+  "NRG": 0.000636,
+  "AMD": 0.021382,
+  "AVGO": 0.051367,
+  "HSIC": 0.000184,
+  "IT": 0.000306,
+  "AKAM": 0.000528,
+  "SNPS": 0.002922,
+  "CF": 0.000319,
+  "NUE": 0.001277,
+  "WYNN": 0.000204,
+  "CEG": 0.002289,
+  "KKR": 0.002087,
+  "JPM": 0.023868,
+  "GM": 0.002192,
+  "GOOGL": 0.106796,
+  "TFC": 0.001578,
+  "VST": 0.000829,
+  "WFC": 0.007472,
+  "CDNS": 0.002464,
+  "CI": 0.001459,
+  "FITB": 0.001322,
+  "KEYS": 0.001364,
+  "MGM": 0.000193,
+  "ON": 0.00069,
+  "CSCO": 0.013844,
+  "IBKR": 0.000744,
+  "WDAY": 0.001382,
+  "IRM": 0.000885,
+  "RF": 0.000436,
+  "SW": 0.000649,
+  "FFIV": 0.000703,
+  "MTB": 0.000768,
+  "ADI": 0.003258,
+  "GL": 0.000279,
+  "KEY": 0.000557,
+  "UBER": 0.004941,
+  "CFG": 0.000744,
+  "DASH": 0.002395,
+  "DVN": 0.000946,
+  "LEN": 0.000381,
+  "OXY": 0.000972,
+  "TRMB": 0.000423,
+  "COO": 0.000275,
+  "EXPE": 0.001066,
+  "NTAP": 0.00128,
+  "RDDT": 0.000487,
+  "CIEN": 0.001434,
+  "NKE": 0.001256,
+  "CVS": 0.002878,
+  "DOW": 0.000559,
+  "BAC": 0.011131,
+  "BKNG": 0.00273,
+  "NVR": 0.000281,
+  "PODD": 0.00018,
+  "COF": 0.00396,
+  "HBAN": 0.000771,
+  "SLB": 0.001911,
+  "ROST": 0.001408,
+  "BG": 0.000389,
+  "HPE": 0.002295,
+  "NWS": 0.000314,
+  "TWLO": 0.00113,
+  "DVA": 0.000206,
+  "GS": 0.00924,
+  "INTC": 0.01091,
+  "JBL": 0.000787,
+  "MS": 0.006876,
+  "STLD": 0.00061,
+  "WSM": 0.00067,
+  "CRM": 0.005743,
+  "DDOG": 0.002172,
+  "ADBE": 0.003004,
+  "STX": 0.002556,
+  "BKR": 0.001279,
+  "F": 0.001638,
+  "GLW": 0.002591,
+  "INTU": 0.00263,
+  "LYB": 0.000313,
+  "DELL": 0.003476,
+  "HOOD": 0.00172,
+  "MCHP": 0.001001,
+  "WDC": 0.00219,
+  "FLEX": 0.000942,
+  "AMAT": 0.006768,
+  "APTV": 0.00024,
+  "FICO": 0.000408,
+  "MRVL": 0.004105,
+  "AXON": 0.001143,
+  "NOW": 0.003323,
+  "ORCL": 0.007409,
+  "LITE": 0.00162,
+  "COIN": 0.000883,
+  "FIS": 0.000356,
+  "SMCI": 0.000489
+ },
+ "prev": {},
+ "trade": {
+  "MRNA": "신규",
+  "OKTA": "신규",
+  "PANW": "신규",
+  "CRL": "신규",
+  "BBY": "신규",
+  "DIS": "신규",
+  "EL": "신규",
+  "MSI": "신규",
+  "A": "신규",
+  "BDX": "신규",
+  "CDW": "신규",
+  "LH": "신규",
+  "SWK": "신규",
+  "GEHC": "신규",
+  "REGN": "신규",
+  "OMC": "신규",
+  "PTC": "신규",
+  "DGX": "신규",
+  "EW": "신규",
+  "MCK": "신규",
+  "NDAQ": "신규",
+  "VTRS": "신규",
+  "BIIB": "신규",
+  "MMM": "신규",
+  "MRSH": "신규",
+  "CPAY": "신규",
+  "DRI": "신규",
+  "GILD": "신규",
+  "LUV": "신규",
+  "RCL": "신규",
+  "TGT": "신규",
+  "MAR": "신규",
+  "TYL": "신규",
+  "VRSN": "신규",
+  "NCLH": "신규",
+  "RL": "신규",
+  "AIZ": "신규",
+  "CAH": "신규",
+  "EXPD": "신규",
+  "P": "신규",
+  "TRV": "신규",
+  "HLT": "신규",
+  "TTWO": "신규",
+  "BRO": "신규",
+  "CRWD": "신규",
+  "FTV": "신규",
+  "GNRC": "신규",
+  "HAS": "신규",
+  "HUM": "신규",
+  "WTW": "신규",
+  "ACN": "신규",
+  "EMR": "신규",
+  "PLTR": "신규",
+  "ZBH": "신규",
+  "ANET": "신규",
+  "BEN": "신규",
+  "FISV": "신규",
+  "HCA": "신규",
+  "WMT": "신규",
+  "CCL": "신규",
+  "LYV": "신규",
+  "PYPL": "신규",
+  "PWR": "신규",
+  "AAPL": "신규",
+  "ABNB": "신규",
+  "COR": "신규",
+  "KR": "신규",
+  "META": "신규",
+  "BAX": "신규",
+  "GRMN": "신규",
+  "MPWR": "신규",
+  "TKO": "신규",
+  "HPQ": "신규",
+  "PCG": "신규",
+  "GEN": "신규",
+  "APA": "신규",
+  "NXPI": "신규",
+  "WELL": "신규",
+  "TPR": "신규",
+  "FDS": "신규",
+  "PRU": "신규",
+  "URI": "신규",
+  "ACGL": "신규",
+  "BLK": "신규",
+  "RMD": "신규",
+  "TECH": "신규",
+  "AIG": "신규",
+  "NI": "신규",
+  "AMZN": "신규",
+  "CHTR": "신규",
+  "ISRG": "신규",
+  "IQV": "신규",
+  "ARES": "신규",
+  "GPN": "신규",
+  "AON": "신규",
+  "BR": "신규",
+  "KMB": "신규",
+  "UHS": "신규",
+  "DAL": "신규",
+  "HII": "신규",
+  "IBM": "신규",
+  "CTSH": "신규",
+  "J": "신규",
+  "MDT": "신규",
+  "CSGP": "신규",
+  "XYZ": "신규",
+  "CMCSA": "신규",
+  "EOG": "신규",
+  "FTNT": "신규",
+  "HIG": "신규",
+  "CVNA": "신규",
+  "ILMN": "신규",
+  "JNJ": "신규",
+  "SYY": "신규",
+  "CHRW": "신규",
+  "IVZ": "신규",
+  "PSX": "신규",
+  "TEL": "신규",
+  "VRTX": "신규",
+  "ALGN": "신규",
+  "DXCM": "신규",
+  "BMY": "신규",
+  "GDDY": "신규",
+  "MPC": "신규",
+  "PFE": "신규",
+  "ABT": "신규",
+  "COHR": "신규",
+  "EQIX": "신규",
+  "SWKS": "신규",
+  "TMUS": "신규",
+  "VEEV": "신규",
+  "ADSK": "신규",
+  "AMCR": "신규",
+  "BX": "신규",
+  "BXP": "신규",
+  "PFG": "신규",
+  "APO": "신규",
+  "CBRE": "신규",
+  "T": "신규",
+  "TXT": "신규",
+  "AMP": "신규",
+  "CASY": "신규",
+  "NTRS": "신규",
+  "UAL": "신규",
+  "ZBRA": "신규",
+  "CNC": "신규",
+  "QCOM": "신규",
+  "EBAY": "신규",
+  "IFF": "신규",
+  "MSFT": "신규",
+  "RJF": "신규",
+  "SOLV": "신규",
+  "TROW": "신규",
+  "INCY": "신규",
+  "JBHT": "신규",
+  "LDOS": "신규",
+  "NRG": "신규",
+  "AMD": "신규",
+  "AVGO": "신규",
+  "HSIC": "신규",
+  "IT": "신규",
+  "AKAM": "신규",
+  "SNPS": "신규",
+  "CF": "신규",
+  "NUE": "신규",
+  "WYNN": "신규",
+  "CEG": "신규",
+  "KKR": "신규",
+  "JPM": "신규",
+  "GM": "신규",
+  "GOOGL": "신규",
+  "TFC": "신규",
+  "VST": "신규",
+  "WFC": "신규",
+  "CDNS": "신규",
+  "CI": "신규",
+  "FITB": "신규",
+  "KEYS": "신규",
+  "MGM": "신규",
+  "ON": "신규",
+  "CSCO": "신규",
+  "IBKR": "신규",
+  "WDAY": "신규",
+  "IRM": "신규",
+  "RF": "신규",
+  "SW": "신규",
+  "FFIV": "신규",
+  "MTB": "신규",
+  "ADI": "신규",
+  "GL": "신규",
+  "KEY": "신규",
+  "UBER": "신규",
+  "CFG": "신규",
+  "DASH": "신규",
+  "DVN": "신규",
+  "LEN": "신규",
+  "OXY": "신규",
+  "TRMB": "신규",
+  "COO": "신규",
+  "EXPE": "신규",
+  "NTAP": "신규",
+  "RDDT": "신규",
+  "CIEN": "신규",
+  "NKE": "신규",
+  "CVS": "신규",
+  "DOW": "신규",
+  "BAC": "신규",
+  "BKNG": "신규",
+  "NVR": "신규",
+  "PODD": "신규",
+  "COF": "신규",
+  "HBAN": "신규",
+  "SLB": "신규",
+  "ROST": "신규",
+  "BG": "신규",
+  "HPE": "신규",
+  "NWS": "신규",
+  "TWLO": "신규",
+  "DVA": "신규",
+  "GS": "신규",
+  "INTC": "신규",
+  "JBL": "신규",
+  "MS": "신규",
+  "STLD": "신규",
+  "WSM": "신규",
+  "CRM": "신규",
+  "DDOG": "신규",
+  "ADBE": "신규",
+  "STX": "신규",
+  "BKR": "신규",
+  "F": "신규",
+  "GLW": "신규",
+  "INTU": "신규",
+  "LYB": "신규",
+  "DELL": "신규",
+  "HOOD": "신규",
+  "MCHP": "신규",
+  "WDC": "신규",
+  "FLEX": "신규",
+  "AMAT": "신규",
+  "APTV": "신규",
+  "FICO": "신규",
+  "MRVL": "신규",
+  "AXON": "신규",
+  "NOW": "신규",
+  "ORCL": "신규",
+  "LITE": "신규",
+  "COIN": "신규",
+  "FIS": "신규",
+  "SMCI": "신규"
+ },
+ "n_trade": 250,
+ "thr": 0.01,
+ "note": "S&P 500 주식 보상 기울임(고정 250종목 + 1% 매매 문턱) 보유 — ops/strat_month/sbc_sig.py 생성. 손으로 고치지 말 것.",
+ "src_repo": "_research/sbc_spx12 grid 250/1% 규칙",
+ "decision_date": "2026-11-30",
+ "exec_date": "2026-12-01",
+ "next_decision_month": null,
+ "k": 1,
+ "k_prev": 1,
+ "states": {},
+ "hold_nav": {
+  "AAPL": 0.0117638,
+  "GOOGL": 0.0106796,
+  "AMZN": 0.0083457,
+  "MSFT": 0.0079568,
+  "META": 0.0052651,
+  "AVGO": 0.0051367,
+  "JPM": 0.0023868,
+  "AMD": 0.0021382,
+  "WMT": 0.0015694,
+  "CSCO": 0.0013844,
+  "JNJ": 0.0011884,
+  "PANW": 0.0011728,
+  "BAC": 0.0011131,
+  "INTC": 0.001091,
+  "GS": 0.000924,
+  "PLTR": 0.0008788,
+  "CRWD": 0.0008595,
+  "IBM": 0.0007513,
+  "WFC": 0.0007472,
+  "ORCL": 0.0007409,
+  "MS": 0.0006876,
+  "DIS": 0.0006875,
+  "WELL": 0.0006802,
+  "QCOM": 0.0006779,
+  "AMAT": 0.0006768,
+  "GILD": 0.000674,
+  "CRM": 0.0005743,
+  "BLK": 0.0005523,
+  "ACN": 0.0005095,
+  "UBER": 0.0004941,
+  "ANET": 0.0004292,
+  "MRVL": 0.0004105,
+  "VRTX": 0.0003973,
+  "COF": 0.000396,
+  "ISRG": 0.0003959,
+  "PFE": 0.0003753,
+  "DELL": 0.0003476,
+  "ABT": 0.0003425,
+  "BX": 0.0003333,
+  "NOW": 0.0003323,
+  "REGN": 0.0003296,
+  "MRNA": 0.0003271,
+  "ADI": 0.0003258,
+  "T": 0.0003236,
+  "BMY": 0.0003055,
+  "ADBE": 0.0003004,
+  "CMCSA": 0.0002954,
+  "SNPS": 0.0002922,
+  "CVS": 0.0002878,
+  "ABNB": 0.0002862,
+  "EQIX": 0.0002854,
+  "BKNG": 0.000273,
+  "INTU": 0.000263,
+  "MDT": 0.0002621,
+  "GLW": 0.0002591,
+  "STX": 0.0002556,
+  "CDNS": 0.0002464,
+  "DASH": 0.0002395,
+  "MRSH": 0.0002342,
+  "PSX": 0.0002327,
+  "FTNT": 0.0002295,
+  "HPE": 0.0002295,
+  "CEG": 0.0002289,
+  "MSI": 0.0002255,
+  "MCK": 0.0002241,
+  "CAH": 0.0002208,
+  "GM": 0.0002192,
+  "WDC": 0.000219,
+  "DDOG": 0.0002172,
+  "EMR": 0.0002161,
+  "MPC": 0.0002142,
+  "PWR": 0.0002118,
+  "TRV": 0.0002113,
+  "KKR": 0.0002087,
+  "NXPI": 0.0002074,
+  "AON": 0.0002048,
+  "APO": 0.0002029,
+  "MPWR": 0.0002013,
+  "MMM": 0.0001944,
+  "SLB": 0.0001911,
+  "PYPL": 0.0001838,
+  "ADSK": 0.0001833,
+  "HCA": 0.0001832,
+  "TGT": 0.0001829,
+  "MAR": 0.0001809,
+  "TMUS": 0.0001781,
+  "HOOD": 0.000172,
+  "EBAY": 0.0001693,
+  "RCL": 0.000168,
+  "DAL": 0.0001653,
+  "F": 0.0001638,
+  "XYZ": 0.0001621,
+  "LITE": 0.000162,
+  "TFC": 0.0001578,
+  "HLT": 0.0001539,
+  "COHR": 0.0001484,
+  "CI": 0.0001459,
+  "CIEN": 0.0001434,
+  "EOG": 0.0001433,
+  "VEEV": 0.0001427,
+  "TTWO": 0.0001408,
+  "ROST": 0.0001408,
+  "OKTA": 0.0001406,
+  "WDAY": 0.0001382,
+  "P": 0.0001376,
+  "KEYS": 0.0001364,
+  "COR": 0.0001344,
+  "FITB": 0.0001322,
+  "HUM": 0.0001313,
+  "KMB": 0.0001283,
+  "NTAP": 0.000128,
+  "BKR": 0.0001279,
+  "BDX": 0.0001278,
+  "NUE": 0.0001277,
+  "GRMN": 0.0001269,
+  "BIIB": 0.000126,
+  "URI": 0.0001258,
+  "PRU": 0.0001257,
+  "NKE": 0.0001256,
+  "IQV": 0.0001237,
+  "CVNA": 0.0001225,
+  "EW": 0.0001195,
+  "ARES": 0.0001153,
+  "AXON": 0.0001143,
+  "TEL": 0.0001142,
+  "TWLO": 0.000113,
+  "AMP": 0.0001126,
+  "ILMN": 0.000111,
+  "HPQ": 0.0001067,
+  "EXPE": 0.0001066,
+  "NDAQ": 0.0001042,
+  "AIG": 0.0001042,
+  "UAL": 0.0001002,
+  "MCHP": 0.0001001,
+  "A": 9.98e-05,
+  "OXY": 9.72e-05,
+  "CNC": 9.61e-05,
+  "RJF": 9.52e-05,
+  "DVN": 9.46e-05,
+  "FLEX": 9.42e-05,
+  "HIG": 9.17e-05,
+  "ACGL": 9.08e-05,
+  "LH": 8.97e-05,
+  "KR": 8.9e-05,
+  "NTRS": 8.88e-05,
+  "WTW": 8.87e-05,
+  "IRM": 8.85e-05,
+  "COIN": 8.83e-05,
+  "EL": 8.78e-05,
+  "CCL": 8.53e-05,
+  "VST": 8.29e-05,
+  "VTRS": 8.2e-05,
+  "LYV": 8.14e-05,
+  "GEHC": 8.01e-05,
+  "FISV": 7.93e-05,
+  "JBL": 7.87e-05,
+  "CPAY": 7.8e-05,
+  "HBAN": 7.71e-05,
+  "MTB": 7.68e-05,
+  "INCY": 7.6e-05,
+  "CBRE": 7.59e-05,
+  "TPR": 7.55e-05,
+  "IBKR": 7.44e-05,
+  "CFG": 7.44e-05,
+  "DGX": 7.41e-05,
+  "PTC": 7.32e-05,
+  "TROW": 7.24e-05,
+  "CTSH": 7.19e-05,
+  "SWKS": 7.17e-05,
+  "DXCM": 7.14e-05,
+  "FFIV": 7.03e-05,
+  "SYY": 6.99e-05,
+  "OMC": 6.98e-05,
+  "ON": 6.9e-05,
+  "WSM": 6.7e-05,
+  "SW": 6.49e-05,
+  "BBY": 6.48e-05,
+  "NRG": 6.36e-05,
+  "RMD": 6.31e-05,
+  "PCG": 6.2e-05,
+  "CHTR": 6.11e-05,
+  "STLD": 6.1e-05,
+  "GEN": 6.06e-05,
+  "PFG": 5.88e-05,
+  "GPN": 5.84e-05,
+  "DRI": 5.79e-05,
+  "EXPD": 5.76e-05,
+  "LUV": 5.59e-05,
+  "DOW": 5.59e-05,
+  "KEY": 5.57e-05,
+  "CASY": 5.33e-05,
+  "ZBRA": 5.31e-05,
+  "AKAM": 5.28e-05,
+  "APA": 5.27e-05,
+  "AIZ": 5.18e-05,
+  "HAS": 5.18e-05,
+  "SWK": 5.12e-05,
+  "VRSN": 5.05e-05,
+  "BRO": 4.95e-05,
+  "CRL": 4.91e-05,
+  "FTV": 4.91e-05,
+  "SMCI": 4.89e-05,
+  "BR": 4.87e-05,
+  "GDDY": 4.87e-05,
+  "RDDT": 4.87e-05,
+  "TYL": 4.81e-05,
+  "RL": 4.81e-05,
+  "IFF": 4.79e-05,
+  "CHRW": 4.71e-05,
+  "ZBH": 4.58e-05,
+  "AMCR": 4.47e-05,
+  "SOLV": 4.4e-05,
+  "RF": 4.36e-05,
+  "LDOS": 4.33e-05,
+  "CDW": 4.24e-05,
+  "TRMB": 4.23e-05,
+  "IVZ": 4.15e-05,
+  "BAX": 4.12e-05,
+  "TKO": 4.08e-05,
+  "FICO": 4.08e-05,
+  "NI": 3.91e-05,
+  "BG": 3.89e-05,
+  "TXT": 3.88e-05,
+  "CSGP": 3.86e-05,
+  "BEN": 3.84e-05,
+  "LEN": 3.81e-05,
+  "GNRC": 3.8e-05,
+  "ALGN": 3.69e-05,
+  "JBHT": 3.69e-05,
+  "FIS": 3.56e-05,
+  "J": 3.24e-05,
+  "HII": 3.19e-05,
+  "CF": 3.19e-05,
+  "NWS": 3.14e-05,
+  "LYB": 3.13e-05,
+  "FDS": 3.12e-05,
+  "IT": 3.06e-05,
+  "UHS": 3.05e-05,
+  "NVR": 2.81e-05,
+  "GL": 2.79e-05,
+  "COO": 2.75e-05,
+  "NCLH": 2.7e-05,
+  "TECH": 2.45e-05,
+  "APTV": 2.4e-05,
+  "BXP": 2.2e-05,
+  "DVA": 2.06e-05,
+  "WYNN": 2.04e-05,
+  "MGM": 1.93e-05,
+  "HSIC": 1.84e-05,
+  "PODD": 1.8e-05
+ },
+ "names": {
+  "MRNA": {
+   "name": "MODERNA INC",
+   "sector": "헬스케어"
+  },
+  "OKTA": {
+   "name": "Okta, Inc.",
+   "sector": "IT"
+  },
+  "PANW": {
+   "name": "PALO ALTO NETWORKS INC",
+   "sector": "IT"
+  },
+  "CRL": {
+   "name": "CHARLES RIVER LABORATORIES",
+   "sector": "헬스케어"
+  },
+  "BBY": {
+   "name": "BEST BUY CO INC",
+   "sector": "경기소비재"
+  },
+  "DIS": {
+   "name": "WALT DISNEY CO/THE",
+   "sector": "커뮤니케이션"
+  },
+  "EL": {
+   "name": "ESTEE LAUDER COMPANIES-CL A",
+   "sector": "필수소비재"
+  },
+  "MSI": {
+   "name": "MOTOROLA SOLUTIONS INC",
+   "sector": "IT"
+  },
+  "A": {
+   "name": "AGILENT TECHNOLOGIES INC",
+   "sector": "헬스케어"
+  },
+  "BDX": {
+   "name": "BECTON DICKINSON AND CO",
+   "sector": "헬스케어"
+  },
+  "CDW": {
+   "name": "CDW CORP/DE",
+   "sector": "IT"
+  },
+  "LH": {
+   "name": "LABCORP HOLDINGS INC",
+   "sector": "헬스케어"
+  },
+  "SWK": {
+   "name": "STANLEY BLACK & DECKER INC",
+   "sector": "산업재"
+  },
+  "GEHC": {
+   "name": "GE HEALTHCARE TECHNOLOGY",
+   "sector": "헬스케어"
+  },
+  "REGN": {
+   "name": "REGENERON PHARMACEUTICALS",
+   "sector": "헬스케어"
+  },
+  "OMC": {
+   "name": "OMNICOM GROUP",
+   "sector": "커뮤니케이션"
+  },
+  "PTC": {
+   "name": "PTC INC",
+   "sector": "IT"
+  },
+  "DGX": {
+   "name": "QUEST DIAGNOSTICS INC",
+   "sector": "헬스케어"
+  },
+  "EW": {
+   "name": "EDWARDS LIFESCIENCES CORP",
+   "sector": "헬스케어"
+  },
+  "MCK": {
+   "name": "MCKESSON CORP",
+   "sector": "헬스케어"
+  },
+  "NDAQ": {
+   "name": "NASDAQ INC",
+   "sector": "금융"
+  },
+  "VTRS": {
+   "name": "VIATRIS INC",
+   "sector": "헬스케어"
+  },
+  "BIIB": {
+   "name": "BIOGEN INC",
+   "sector": "헬스케어"
+  },
+  "MMM": {
+   "name": "3M CO",
+   "sector": "산업재"
+  },
+  "MRSH": {
+   "name": "MARSH & MCLENNAN COS",
+   "sector": "금융"
+  },
+  "CPAY": {
+   "name": "CORPAY INC",
+   "sector": "금융"
+  },
+  "DRI": {
+   "name": "DARDEN RESTAURANTS INC",
+   "sector": "경기소비재"
+  },
+  "GILD": {
+   "name": "GILEAD SCIENCES INC",
+   "sector": "헬스케어"
+  },
+  "LUV": {
+   "name": "SOUTHWEST AIRLINES CO",
+   "sector": "산업재"
+  },
+  "RCL": {
+   "name": "ROYAL CARIBBEAN CRUISES LTD",
+   "sector": "경기소비재"
+  },
+  "TGT": {
+   "name": "TARGET CORP",
+   "sector": "필수소비재"
+  },
+  "MAR": {
+   "name": "MARRIOTT INTERNATIONAL -CL A",
+   "sector": "경기소비재"
+  },
+  "TYL": {
+   "name": "TYLER TECHNOLOGIES INC",
+   "sector": "IT"
+  },
+  "VRSN": {
+   "name": "VERISIGN INC",
+   "sector": "IT"
+  },
+  "NCLH": {
+   "name": "NORWEGIAN CRUISE LINE HOLDIN",
+   "sector": "경기소비재"
+  },
+  "RL": {
+   "name": "RALPH LAUREN CORP",
+   "sector": "경기소비재"
+  },
+  "AIZ": {
+   "name": "ASSURANT INC",
+   "sector": "금융"
+  },
+  "CAH": {
+   "name": "CARDINAL HEALTH INC",
+   "sector": "헬스케어"
+  },
+  "EXPD": {
+   "name": "EXPEDITORS INTL WASH INC",
+   "sector": "산업재"
+  },
+  "P": {
+   "name": "Everpure",
+   "sector": "IT"
+  },
+  "TRV": {
+   "name": "TRAVELERS COS INC/THE",
+   "sector": "금융"
+  },
+  "HLT": {
+   "name": "HILTON WORLDWIDE HOLDINGS IN",
+   "sector": "경기소비재"
+  },
+  "TTWO": {
+   "name": "TAKE-TWO INTERACTIVE SOFTWRE",
+   "sector": "커뮤니케이션"
+  },
+  "BRO": {
+   "name": "BROWN & BROWN INC",
+   "sector": "금융"
+  },
+  "CRWD": {
+   "name": "CROWDSTRIKE HOLDINGS INC - A",
+   "sector": "IT"
+  },
+  "FTV": {
+   "name": "FORTIVE CORP",
+   "sector": "산업재"
+  },
+  "GNRC": {
+   "name": "GENERAC HOLDINGS INC",
+   "sector": "산업재"
+  },
+  "HAS": {
+   "name": "HASBRO INC",
+   "sector": "경기소비재"
+  },
+  "HUM": {
+   "name": "HUMANA INC",
+   "sector": "헬스케어"
+  },
+  "WTW": {
+   "name": "WILLIS TOWERS WATSON PLC",
+   "sector": "금융"
+  },
+  "ACN": {
+   "name": "ACCENTURE PLC-CL A",
+   "sector": "IT"
+  },
+  "EMR": {
+   "name": "EMERSON ELECTRIC CO",
+   "sector": "산업재"
+  },
+  "PLTR": {
+   "name": "PALANTIR TECHNOLOGIES INC-A",
+   "sector": "IT"
+  },
+  "ZBH": {
+   "name": "ZIMMER BIOMET HOLDINGS INC",
+   "sector": "헬스케어"
+  },
+  "ANET": {
+   "name": "ARISTA NETWORKS INC",
+   "sector": "IT"
+  },
+  "BEN": {
+   "name": "FRANKLIN RESOURCES INC",
+   "sector": "금융"
+  },
+  "FISV": {
+   "name": "FISERV INC",
+   "sector": "금융"
+  },
+  "HCA": {
+   "name": "HCA HEALTHCARE INC",
+   "sector": "헬스케어"
+  },
+  "WMT": {
+   "name": "WALMART INC",
+   "sector": "필수소비재"
+  },
+  "CCL": {
+   "name": "CARNIVAL CORP",
+   "sector": "경기소비재"
+  },
+  "LYV": {
+   "name": "LIVE NATION ENTERTAINMENT IN",
+   "sector": "커뮤니케이션"
+  },
+  "PYPL": {
+   "name": "PAYPAL HOLDINGS INC",
+   "sector": "금융"
+  },
+  "PWR": {
+   "name": "QUANTA SERVICES INC",
+   "sector": "산업재"
+  },
+  "AAPL": {
+   "name": "APPLE INC",
+   "sector": "IT"
+  },
+  "ABNB": {
+   "name": "AIRBNB INC-CLASS A",
+   "sector": "경기소비재"
+  },
+  "COR": {
+   "name": "CENCORA INC",
+   "sector": "헬스케어"
+  },
+  "KR": {
+   "name": "KROGER CO",
+   "sector": "필수소비재"
+  },
+  "META": {
+   "name": "META PLATFORMS INC-CLASS A",
+   "sector": "커뮤니케이션"
+  },
+  "BAX": {
+   "name": "BAXTER INTERNATIONAL INC",
+   "sector": "헬스케어"
+  },
+  "GRMN": {
+   "name": "GARMIN LTD",
+   "sector": "경기소비재"
+  },
+  "MPWR": {
+   "name": "MONOLITHIC POWER SYSTEMS INC",
+   "sector": "IT"
+  },
+  "TKO": {
+   "name": "TKO GROUP HOLDINGS INC",
+   "sector": "커뮤니케이션"
+  },
+  "HPQ": {
+   "name": "HP INC",
+   "sector": "IT"
+  },
+  "PCG": {
+   "name": "P G & E CORP",
+   "sector": "유틸리티"
+  },
+  "GEN": {
+   "name": "GEN DIGITAL INC",
+   "sector": "IT"
+  },
+  "APA": {
+   "name": "APA CORP",
+   "sector": "에너지"
+  },
+  "NXPI": {
+   "name": "NXP SEMICONDUCTORS NV",
+   "sector": "IT"
+  },
+  "WELL": {
+   "name": "WELLTOWER INC",
+   "sector": "부동산"
+  },
+  "TPR": {
+   "name": "TAPESTRY INC",
+   "sector": "경기소비재"
+  },
+  "FDS": {
+   "name": "FACTSET RESEARCH SYSTEMS INC",
+   "sector": "금융"
+  },
+  "PRU": {
+   "name": "PRUDENTIAL FINANCIAL INC",
+   "sector": "금융"
+  },
+  "URI": {
+   "name": "UNITED RENTALS INC",
+   "sector": "산업재"
+  },
+  "ACGL": {
+   "name": "ARCH CAPITAL GROUP LTD",
+   "sector": "금융"
+  },
+  "BLK": {
+   "name": "BLACKROCK INC",
+   "sector": "금융"
+  },
+  "RMD": {
+   "name": "RESMED INC",
+   "sector": "헬스케어"
+  },
+  "TECH": {
+   "name": "BIO-TECHNE CORP",
+   "sector": "헬스케어"
+  },
+  "AIG": {
+   "name": "AMERICAN INTERNATIONAL GROUP",
+   "sector": "금융"
+  },
+  "NI": {
+   "name": "NISOURCE INC",
+   "sector": "유틸리티"
+  },
+  "AMZN": {
+   "name": "AMAZON.COM INC",
+   "sector": "경기소비재"
+  },
+  "CHTR": {
+   "name": "CHARTER COMMUNICATIONS INC-A",
+   "sector": "커뮤니케이션"
+  },
+  "ISRG": {
+   "name": "INTUITIVE SURGICAL INC",
+   "sector": "헬스케어"
+  },
+  "IQV": {
+   "name": "IQVIA HOLDINGS INC",
+   "sector": "헬스케어"
+  },
+  "ARES": {
+   "name": "ARES MANAGEMENT CORP - A",
+   "sector": "금융"
+  },
+  "GPN": {
+   "name": "GLOBAL PAYMENTS INC",
+   "sector": "금융"
+  },
+  "AON": {
+   "name": "AON PLC-CLASS A",
+   "sector": "금융"
+  },
+  "BR": {
+   "name": "BROADRIDGE FINANCIAL SOLUTIO",
+   "sector": "산업재"
+  },
+  "KMB": {
+   "name": "KIMBERLY-CLARK CORP",
+   "sector": "필수소비재"
+  },
+  "UHS": {
+   "name": "UNIVERSAL HEALTH SERVICES-B",
+   "sector": "헬스케어"
+  },
+  "DAL": {
+   "name": "DELTA AIR LINES INC",
+   "sector": "산업재"
+  },
+  "HII": {
+   "name": "HUNTINGTON INGALLS INDUSTRIE",
+   "sector": "산업재"
+  },
+  "IBM": {
+   "name": "INTL BUSINESS MACHINES CORP",
+   "sector": "IT"
+  },
+  "CTSH": {
+   "name": "COGNIZANT TECH SOLUTIONS-A",
+   "sector": "IT"
+  },
+  "J": {
+   "name": "JACOBS SOLUTIONS INC",
+   "sector": "산업재"
+  },
+  "MDT": {
+   "name": "MEDTRONIC PLC",
+   "sector": "헬스케어"
+  },
+  "CSGP": {
+   "name": "COSTAR GROUP INC",
+   "sector": "부동산"
+  },
+  "XYZ": {
+   "name": "BLOCK INC",
+   "sector": "금융"
+  },
+  "CMCSA": {
+   "name": "COMCAST CORP-CLASS A",
+   "sector": "커뮤니케이션"
+  },
+  "EOG": {
+   "name": "EOG RESOURCES INC",
+   "sector": "에너지"
+  },
+  "FTNT": {
+   "name": "FORTINET INC",
+   "sector": "IT"
+  },
+  "HIG": {
+   "name": "HARTFORD INSURANCE GROUP INC",
+   "sector": "금융"
+  },
+  "CVNA": {
+   "name": "CARVANA CO",
+   "sector": "경기소비재"
+  },
+  "ILMN": {
+   "name": "Illumina, Inc.",
+   "sector": "헬스케어"
+  },
+  "JNJ": {
+   "name": "JOHNSON & JOHNSON",
+   "sector": "헬스케어"
+  },
+  "SYY": {
+   "name": "SYSCO CORP",
+   "sector": "필수소비재"
+  },
+  "CHRW": {
+   "name": "C.H. ROBINSON WORLDWIDE INC",
+   "sector": "산업재"
+  },
+  "IVZ": {
+   "name": "INVESCO LTD",
+   "sector": "금융"
+  },
+  "PSX": {
+   "name": "PHILLIPS 66",
+   "sector": "에너지"
+  },
+  "TEL": {
+   "name": "TE CONNECTIVITY PLC",
+   "sector": "IT"
+  },
+  "VRTX": {
+   "name": "VERTEX PHARMACEUTICALS INC",
+   "sector": "헬스케어"
+  },
+  "ALGN": {
+   "name": "ALIGN TECHNOLOGY INC",
+   "sector": "헬스케어"
+  },
+  "DXCM": {
+   "name": "DEXCOM INC",
+   "sector": "헬스케어"
+  },
+  "BMY": {
+   "name": "BRISTOL-MYERS SQUIBB CO",
+   "sector": "헬스케어"
+  },
+  "GDDY": {
+   "name": "GODADDY INC - CLASS A",
+   "sector": "IT"
+  },
+  "MPC": {
+   "name": "MARATHON PETROLEUM CORP",
+   "sector": "에너지"
+  },
+  "PFE": {
+   "name": "PFIZER INC",
+   "sector": "헬스케어"
+  },
+  "ABT": {
+   "name": "ABBOTT LABORATORIES",
+   "sector": "헬스케어"
+  },
+  "COHR": {
+   "name": "COHERENT CORP",
+   "sector": "IT"
+  },
+  "EQIX": {
+   "name": "EQUINIX INC",
+   "sector": "부동산"
+  },
+  "SWKS": {
+   "name": "SKYWORKS SOLUTIONS INC",
+   "sector": "IT"
+  },
+  "TMUS": {
+   "name": "T-MOBILE US INC",
+   "sector": "커뮤니케이션"
+  },
+  "VEEV": {
+   "name": "Veeva Systems Inc A",
+   "sector": "헬스케어"
+  },
+  "ADSK": {
+   "name": "AUTODESK INC",
+   "sector": "IT"
+  },
+  "AMCR": {
+   "name": "AMCOR PLC",
+   "sector": "소재"
+  },
+  "BX": {
+   "name": "BLACKSTONE INC",
+   "sector": "금융"
+  },
+  "BXP": {
+   "name": "BXP INC",
+   "sector": "부동산"
+  },
+  "PFG": {
+   "name": "PRINCIPAL FINANCIAL GROUP",
+   "sector": "금융"
+  },
+  "APO": {
+   "name": "APOLLO GLOBAL MANAGEMENT INC",
+   "sector": "금융"
+  },
+  "CBRE": {
+   "name": "CBRE GROUP INC - A",
+   "sector": "부동산"
+  },
+  "T": {
+   "name": "AT&T INC",
+   "sector": "커뮤니케이션"
+  },
+  "TXT": {
+   "name": "TEXTRON INC",
+   "sector": "산업재"
+  },
+  "AMP": {
+   "name": "AMERIPRISE FINANCIAL INC",
+   "sector": "금융"
+  },
+  "CASY": {
+   "name": "Casey's General Stores Inc",
+   "sector": "필수소비재"
+  },
+  "NTRS": {
+   "name": "NORTHERN TRUST CORP",
+   "sector": "금융"
+  },
+  "UAL": {
+   "name": "UNITED AIRLINES HOLDINGS INC",
+   "sector": "산업재"
+  },
+  "ZBRA": {
+   "name": "ZEBRA TECHNOLOGIES CORP-CL A",
+   "sector": "IT"
+  },
+  "CNC": {
+   "name": "CENTENE CORP",
+   "sector": "헬스케어"
+  },
+  "QCOM": {
+   "name": "QUALCOMM INC",
+   "sector": "IT"
+  },
+  "EBAY": {
+   "name": "EBAY INC",
+   "sector": "경기소비재"
+  },
+  "IFF": {
+   "name": "INTL FLAVORS & FRAGRANCES",
+   "sector": "소재"
+  },
+  "MSFT": {
+   "name": "MICROSOFT CORP",
+   "sector": "IT"
+  },
+  "RJF": {
+   "name": "RAYMOND JAMES FINANCIAL INC",
+   "sector": "금융"
+  },
+  "SOLV": {
+   "name": "SOLVENTUM CORP",
+   "sector": "헬스케어"
+  },
+  "TROW": {
+   "name": "T ROWE PRICE GROUP INC",
+   "sector": "금융"
+  },
+  "INCY": {
+   "name": "INCYTE CORP",
+   "sector": "헬스케어"
+  },
+  "JBHT": {
+   "name": "HUNT (JB) TRANSPRT SVCS INC",
+   "sector": "산업재"
+  },
+  "LDOS": {
+   "name": "LEIDOS HOLDINGS INC",
+   "sector": "산업재"
+  },
+  "NRG": {
+   "name": "NRG ENERGY INC",
+   "sector": "유틸리티"
+  },
+  "AMD": {
+   "name": "ADVANCED MICRO DEVICES",
+   "sector": "IT"
+  },
+  "AVGO": {
+   "name": "BROADCOM INC",
+   "sector": "IT"
+  },
+  "HSIC": {
+   "name": "HENRY SCHEIN INC",
+   "sector": "헬스케어"
+  },
+  "IT": {
+   "name": "GARTNER INC",
+   "sector": "IT"
+  },
+  "AKAM": {
+   "name": "AKAMAI TECHNOLOGIES INC",
+   "sector": "IT"
+  },
+  "SNPS": {
+   "name": "SYNOPSYS INC",
+   "sector": "IT"
+  },
+  "CF": {
+   "name": "CF INDUSTRIES HOLDINGS INC",
+   "sector": "소재"
+  },
+  "NUE": {
+   "name": "NUCOR CORP",
+   "sector": "소재"
+  },
+  "WYNN": {
+   "name": "WYNN RESORTS LTD",
+   "sector": "경기소비재"
+  },
+  "CEG": {
+   "name": "CONSTELLATION ENERGY",
+   "sector": "유틸리티"
+  },
+  "KKR": {
+   "name": "KKR & CO INC",
+   "sector": "금융"
+  },
+  "JPM": {
+   "name": "JPMORGAN CHASE & CO",
+   "sector": "금융"
+  },
+  "GM": {
+   "name": "GENERAL MOTORS CO",
+   "sector": "경기소비재"
+  },
+  "GOOGL": {
+   "name": "ALPHABET INC-CL A",
+   "sector": "커뮤니케이션"
+  },
+  "TFC": {
+   "name": "TRUIST FINANCIAL CORP",
+   "sector": "금융"
+  },
+  "VST": {
+   "name": "VISTRA CORP",
+   "sector": "유틸리티"
+  },
+  "WFC": {
+   "name": "WELLS FARGO & CO",
+   "sector": "금융"
+  },
+  "CDNS": {
+   "name": "CADENCE DESIGN SYS INC",
+   "sector": "IT"
+  },
+  "CI": {
+   "name": "THE CIGNA GROUP",
+   "sector": "헬스케어"
+  },
+  "FITB": {
+   "name": "FIFTH THIRD BANCORP",
+   "sector": "금융"
+  },
+  "KEYS": {
+   "name": "KEYSIGHT TECHNOLOGIES IN",
+   "sector": "IT"
+  },
+  "MGM": {
+   "name": "MGM RESORTS INTERNATIONAL",
+   "sector": "경기소비재"
+  },
+  "ON": {
+   "name": "ON SEMICONDUCTOR",
+   "sector": "IT"
+  },
+  "CSCO": {
+   "name": "CISCO SYSTEMS INC",
+   "sector": "IT"
+  },
+  "IBKR": {
+   "name": "INTERACTIVE BROKERS GRO-CL A",
+   "sector": "금융"
+  },
+  "WDAY": {
+   "name": "WORKDAY INC-CLASS A",
+   "sector": "IT"
+  },
+  "IRM": {
+   "name": "IRON MOUNTAIN INC",
+   "sector": "부동산"
+  },
+  "RF": {
+   "name": "REGIONS FINANCIAL CORP",
+   "sector": "금융"
+  },
+  "SW": {
+   "name": "SMURFIT WESTROCK PLC",
+   "sector": "소재"
+  },
+  "FFIV": {
+   "name": "F5 INC",
+   "sector": "IT"
+  },
+  "MTB": {
+   "name": "M & T BANK CORP",
+   "sector": "금융"
+  },
+  "ADI": {
+   "name": "ANALOG DEVICES INC",
+   "sector": "IT"
+  },
+  "GL": {
+   "name": "GLOBE LIFE INC",
+   "sector": "금융"
+  },
+  "KEY": {
+   "name": "KEYCORP",
+   "sector": "금융"
+  },
+  "UBER": {
+   "name": "UBER TECHNOLOGIES INC",
+   "sector": "산업재"
+  },
+  "CFG": {
+   "name": "CITIZENS FINANCIAL GROUP",
+   "sector": "금융"
+  },
+  "DASH": {
+   "name": "DOORDASH INC - A",
+   "sector": "경기소비재"
+  },
+  "DVN": {
+   "name": "DEVON ENERGY CORP",
+   "sector": "에너지"
+  },
+  "LEN": {
+   "name": "LENNAR CORP-A",
+   "sector": "경기소비재"
+  },
+  "OXY": {
+   "name": "OCCIDENTAL PETROLEUM CORP",
+   "sector": "에너지"
+  },
+  "TRMB": {
+   "name": "TRIMBLE INC",
+   "sector": "IT"
+  },
+  "COO": {
+   "name": "COOPER COS INC/THE",
+   "sector": "헬스케어"
+  },
+  "EXPE": {
+   "name": "EXPEDIA GROUP INC",
+   "sector": "경기소비재"
+  },
+  "NTAP": {
+   "name": "NETAPP INC",
+   "sector": "IT"
+  },
+  "RDDT": {
+   "name": "Reddit",
+   "sector": "커뮤니케이션"
+  },
+  "CIEN": {
+   "name": "CIENA CORP",
+   "sector": "IT"
+  },
+  "NKE": {
+   "name": "NIKE INC -CL B",
+   "sector": "경기소비재"
+  },
+  "CVS": {
+   "name": "CVS HEALTH CORP",
+   "sector": "헬스케어"
+  },
+  "DOW": {
+   "name": "DOW INC",
+   "sector": "소재"
+  },
+  "BAC": {
+   "name": "BANK OF AMERICA CORP",
+   "sector": "금융"
+  },
+  "BKNG": {
+   "name": "BOOKING HOLDINGS INC",
+   "sector": "경기소비재"
+  },
+  "NVR": {
+   "name": "NVR INC",
+   "sector": "경기소비재"
+  },
+  "PODD": {
+   "name": "INSULET CORP",
+   "sector": "헬스케어"
+  },
+  "COF": {
+   "name": "CAPITAL ONE FINANCIAL CORP",
+   "sector": "금융"
+  },
+  "HBAN": {
+   "name": "HUNTINGTON BANCSHARES INC",
+   "sector": "금융"
+  },
+  "SLB": {
+   "name": "SCHLUMBERGER LTD",
+   "sector": "에너지"
+  },
+  "ROST": {
+   "name": "ROSS STORES INC",
+   "sector": "경기소비재"
+  },
+  "BG": {
+   "name": "BUNGE GLOBAL SA",
+   "sector": "필수소비재"
+  },
+  "HPE": {
+   "name": "HEWLETT PACKARD ENTERPRISE",
+   "sector": "IT"
+  },
+  "NWS": {
+   "name": "NEWS CORP - CLASS B",
+   "sector": "커뮤니케이션"
+  },
+  "TWLO": {
+   "name": "Twilio",
+   "sector": "IT"
+  },
+  "DVA": {
+   "name": "DAVITA INC",
+   "sector": "헬스케어"
+  },
+  "GS": {
+   "name": "GOLDMAN SACHS GROUP INC",
+   "sector": "금융"
+  },
+  "INTC": {
+   "name": "INTEL CORP",
+   "sector": "IT"
+  },
+  "JBL": {
+   "name": "JABIL INC",
+   "sector": "IT"
+  },
+  "MS": {
+   "name": "MORGAN STANLEY",
+   "sector": "금융"
+  },
+  "STLD": {
+   "name": "STEEL DYNAMICS INC",
+   "sector": "소재"
+  },
+  "WSM": {
+   "name": "WILLIAMS-SONOMA INC",
+   "sector": "경기소비재"
+  },
+  "CRM": {
+   "name": "SALESFORCE INC",
+   "sector": "IT"
+  },
+  "DDOG": {
+   "name": "DATADOG INC - CLASS A",
+   "sector": "IT"
+  },
+  "ADBE": {
+   "name": "ADOBE INC",
+   "sector": "IT"
+  },
+  "STX": {
+   "name": "SEAGATE TECHNOLOGY HOLDINGS",
+   "sector": "IT"
+  },
+  "BKR": {
+   "name": "BAKER HUGHES CO",
+   "sector": "에너지"
+  },
+  "F": {
+   "name": "FORD MOTOR CO",
+   "sector": "경기소비재"
+  },
+  "GLW": {
+   "name": "CORNING INC",
+   "sector": "IT"
+  },
+  "INTU": {
+   "name": "INTUIT INC",
+   "sector": "IT"
+  },
+  "LYB": {
+   "name": "LYONDELLBASELL INDU-CL A",
+   "sector": "소재"
+  },
+  "DELL": {
+   "name": "DELL TECHNOLOGIES -C",
+   "sector": "IT"
+  },
+  "HOOD": {
+   "name": "ROBINHOOD MARKETS INC - A",
+   "sector": "금융"
+  },
+  "MCHP": {
+   "name": "MICROCHIP TECHNOLOGY INC",
+   "sector": "IT"
+  },
+  "WDC": {
+   "name": "WESTERN DIGITAL CORP",
+   "sector": "IT"
+  },
+  "FLEX": {
+   "name": "FLEX LTD",
+   "sector": "IT"
+  },
+  "AMAT": {
+   "name": "APPLIED MATERIALS INC",
+   "sector": "IT"
+  },
+  "APTV": {
+   "name": "APTIV PLC",
+   "sector": "경기소비재"
+  },
+  "FICO": {
+   "name": "FAIR ISAAC CORP",
+   "sector": "IT"
+  },
+  "MRVL": {
+   "name": "MARVELL TECHNOLOGY INC",
+   "sector": "IT"
+  },
+  "AXON": {
+   "name": "AXON ENTERPRISE INC",
+   "sector": "산업재"
+  },
+  "NOW": {
+   "name": "SERVICENOW INC",
+   "sector": "IT"
+  },
+  "ORCL": {
+   "name": "ORACLE CORP",
+   "sector": "IT"
+  },
+  "LITE": {
+   "name": "LUMENTUM HOLDINGS INC",
+   "sector": "IT"
+  },
+  "COIN": {
+   "name": "COINBASE GLOBAL INC -CLASS A",
+   "sector": "금융"
+  },
+  "FIS": {
+   "name": "FIDELITY NATIONAL INFO SERV",
+   "sector": "금융"
+  },
+  "SMCI": {
+   "name": "SUPER MICRO COMPUTER INC",
+   "sector": "IT"
+  }
+ },
+ "hist": [],
+ "bt_monthly": [
+  {
+   "m": "2016-12",
+   "fund": 2.0765,
+   "bench": 1.9765,
+   "ex": 0.1,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-01",
+   "fund": 1.9646,
+   "bench": 1.8966,
+   "ex": 0.068,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-02",
+   "fund": 4.1219,
+   "bench": 3.9708,
+   "ex": 0.1511,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-03",
+   "fund": 0.0129,
+   "bench": 0.1165,
+   "ex": -0.1036,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-04",
+   "fund": 1.1218,
+   "bench": 1.0271,
+   "ex": 0.0947,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-05",
+   "fund": 1.5461,
+   "bench": 1.4073,
+   "ex": 0.1388,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-06",
+   "fund": 0.5493,
+   "bench": 0.6242,
+   "ex": -0.0749,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-07",
+   "fund": 2.1516,
+   "bench": 2.0563,
+   "ex": 0.0953,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-08",
+   "fund": 0.3866,
+   "bench": 0.3062,
+   "ex": 0.0804,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-09",
+   "fund": 2.0617,
+   "bench": 2.0628,
+   "ex": -0.0011,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-10",
+   "fund": 2.5697,
+   "bench": 2.3335,
+   "ex": 0.2362,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-11",
+   "fund": 3.0399,
+   "bench": 3.067,
+   "ex": -0.0271,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2017-12",
+   "fund": 1.1903,
+   "bench": 1.1118,
+   "ex": 0.0785,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-01",
+   "fund": 5.7728,
+   "bench": 5.7254,
+   "ex": 0.0474,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-02",
+   "fund": -3.546,
+   "bench": -3.6856,
+   "ex": 0.1396,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-03",
+   "fund": -2.7102,
+   "bench": -2.5414,
+   "ex": -0.1688,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-04",
+   "fund": 0.7301,
+   "bench": 0.3837,
+   "ex": 0.3464,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-05",
+   "fund": 2.5873,
+   "bench": 2.4082,
+   "ex": 0.1791,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-06",
+   "fund": 0.4551,
+   "bench": 0.6154,
+   "ex": -0.1603,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-07",
+   "fund": 3.7216,
+   "bench": 3.7215,
+   "ex": 0.0001,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-08",
+   "fund": 3.4579,
+   "bench": 3.2584,
+   "ex": 0.1995,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-09",
+   "fund": 0.5322,
+   "bench": 0.5692,
+   "ex": -0.037,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-10",
+   "fund": -6.8962,
+   "bench": -6.835,
+   "ex": -0.0612,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-11",
+   "fund": 1.9535,
+   "bench": 2.0378,
+   "ex": -0.0843,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2018-12",
+   "fund": -9.2376,
+   "bench": -9.029,
+   "ex": -0.2086,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-01",
+   "fund": 8.0089,
+   "bench": 8.0135,
+   "ex": -0.0046,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-02",
+   "fund": 3.3549,
+   "bench": 3.2109,
+   "ex": 0.144,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-03",
+   "fund": 2.0804,
+   "bench": 1.9431,
+   "ex": 0.1373,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-04",
+   "fund": 3.9778,
+   "bench": 4.0489,
+   "ex": -0.0711,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-05",
+   "fund": -6.5533,
+   "bench": -6.3548,
+   "ex": -0.1985,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-06",
+   "fund": 7.398,
+   "bench": 7.0477,
+   "ex": 0.3503,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-07",
+   "fund": 1.2482,
+   "bench": 1.4373,
+   "ex": -0.1891,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-08",
+   "fund": -1.7057,
+   "bench": -1.5841,
+   "ex": -0.1216,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-09",
+   "fund": 1.8599,
+   "bench": 1.8711,
+   "ex": -0.0112,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-10",
+   "fund": 2.5421,
+   "bench": 2.1659,
+   "ex": 0.3762,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-11",
+   "fund": 3.5176,
+   "bench": 3.6299,
+   "ex": -0.1123,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2019-12",
+   "fund": 3.3434,
+   "bench": 3.0183,
+   "ex": 0.3251,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-01",
+   "fund": 0.0097,
+   "bench": -0.0392,
+   "ex": 0.0489,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-02",
+   "fund": -7.8119,
+   "bench": -8.2319,
+   "ex": 0.42,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-03",
+   "fund": -12.9004,
+   "bench": -12.3513,
+   "ex": -0.5491,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-04",
+   "fund": 13.1178,
+   "bench": 12.8194,
+   "ex": 0.2984,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-05",
+   "fund": 5.178,
+   "bench": 4.7627,
+   "ex": 0.4153,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-06",
+   "fund": 2.2963,
+   "bench": 1.9888,
+   "ex": 0.3075,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-07",
+   "fund": 5.8147,
+   "bench": 5.6385,
+   "ex": 0.1762,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-08",
+   "fund": 7.3091,
+   "bench": 7.188,
+   "ex": 0.1211,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-09",
+   "fund": -3.9301,
+   "bench": -3.7997,
+   "ex": -0.1304,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-10",
+   "fund": -2.7743,
+   "bench": -2.6593,
+   "ex": -0.115,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-11",
+   "fund": 11.0631,
+   "bench": 10.9464,
+   "ex": 0.1167,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2020-12",
+   "fund": 3.65,
+   "bench": 3.8449,
+   "ex": -0.1949,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-01",
+   "fund": -0.5417,
+   "bench": -1.0096,
+   "ex": 0.4679,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-02",
+   "fund": 2.662,
+   "bench": 2.7575,
+   "ex": -0.0955,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-03",
+   "fund": 4.0944,
+   "bench": 4.3796,
+   "ex": -0.2852,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-04",
+   "fund": 5.2278,
+   "bench": 5.3369,
+   "ex": -0.1091,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-05",
+   "fund": 0.6448,
+   "bench": 0.6984,
+   "ex": -0.0536,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-06",
+   "fund": 2.647,
+   "bench": 2.3345,
+   "ex": 0.3125,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-07",
+   "fund": 2.2887,
+   "bench": 2.3754,
+   "ex": -0.0867,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-08",
+   "fund": 3.2008,
+   "bench": 3.0406,
+   "ex": 0.1602,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-09",
+   "fund": -4.5882,
+   "bench": -4.6509,
+   "ex": 0.0627,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-10",
+   "fund": 7.1722,
+   "bench": 7.0061,
+   "ex": 0.1661,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-11",
+   "fund": -0.5518,
+   "bench": -0.6929,
+   "ex": 0.1411,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2021-12",
+   "fund": 4.4845,
+   "bench": 4.4816,
+   "ex": 0.0029,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-01",
+   "fund": -5.5064,
+   "bench": -5.1747,
+   "ex": -0.3317,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-02",
+   "fund": -3.2293,
+   "bench": -2.9942,
+   "ex": -0.2351,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-03",
+   "fund": 3.9525,
+   "bench": 3.713,
+   "ex": 0.2395,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-04",
+   "fund": -8.9692,
+   "bench": -8.7202,
+   "ex": -0.249,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-05",
+   "fund": -0.0694,
+   "bench": 0.1834,
+   "ex": -0.2528,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-06",
+   "fund": -8.2165,
+   "bench": -8.2544,
+   "ex": 0.0379,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-07",
+   "fund": 9.3897,
+   "bench": 9.2204,
+   "ex": 0.1693,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-08",
+   "fund": -4.0961,
+   "bench": -4.0781,
+   "ex": -0.018,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-09",
+   "fund": -9.1277,
+   "bench": -9.2099,
+   "ex": 0.0822,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-10",
+   "fund": 7.6163,
+   "bench": 8.0961,
+   "ex": -0.4798,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-11",
+   "fund": 5.6153,
+   "bench": 5.5885,
+   "ex": 0.0268,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2022-12",
+   "fund": -6.0071,
+   "bench": -5.7615,
+   "ex": -0.2456,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-01",
+   "fund": 6.8597,
+   "bench": 6.2834,
+   "ex": 0.5763,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-02",
+   "fund": -2.513,
+   "bench": -2.44,
+   "ex": -0.073,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-03",
+   "fund": 3.9089,
+   "bench": 3.6714,
+   "ex": 0.2375,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-04",
+   "fund": 1.5417,
+   "bench": 1.5609,
+   "ex": -0.0192,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-05",
+   "fund": 0.9161,
+   "bench": 0.4347,
+   "ex": 0.4814,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-06",
+   "fund": 6.5163,
+   "bench": 6.6076,
+   "ex": -0.0913,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-07",
+   "fund": 3.2642,
+   "bench": 3.2124,
+   "ex": 0.0518,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-08",
+   "fund": -1.5666,
+   "bench": -1.5921,
+   "ex": 0.0255,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-09",
+   "fund": -4.8107,
+   "bench": -4.7678,
+   "ex": -0.0429,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-10",
+   "fund": -1.9468,
+   "bench": -2.1027,
+   "ex": 0.1559,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-11",
+   "fund": 9.1835,
+   "bench": 9.1326,
+   "ex": 0.0509,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2023-12",
+   "fund": 4.3747,
+   "bench": 4.5431,
+   "ex": -0.1684,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-01",
+   "fund": 2.0836,
+   "bench": 1.6804,
+   "ex": 0.4032,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-02",
+   "fund": 5.5273,
+   "bench": 5.3396,
+   "ex": 0.1877,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-03",
+   "fund": 3.0809,
+   "bench": 3.2175,
+   "ex": -0.1366,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-04",
+   "fund": -4.2689,
+   "bench": -4.0845,
+   "ex": -0.1844,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-05",
+   "fund": 5.2337,
+   "bench": 4.9585,
+   "ex": 0.2752,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-06",
+   "fund": 3.8282,
+   "bench": 3.5882,
+   "ex": 0.24,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-07",
+   "fund": 0.8133,
+   "bench": 1.2172,
+   "ex": -0.4039,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-08",
+   "fund": 2.2757,
+   "bench": 2.4256,
+   "ex": -0.1499,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-09",
+   "fund": 2.323,
+   "bench": 2.1357,
+   "ex": 0.1873,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-10",
+   "fund": -0.5708,
+   "bench": -0.9068,
+   "ex": 0.336,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-11",
+   "fund": 5.9076,
+   "bench": 5.8701,
+   "ex": 0.0375,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2024-12",
+   "fund": -2.417,
+   "bench": -2.3838,
+   "ex": -0.0332,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-01",
+   "fund": 2.7392,
+   "bench": 2.7847,
+   "ex": -0.0455,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-02",
+   "fund": -1.5126,
+   "bench": -1.3048,
+   "ex": -0.2078,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-03",
+   "fund": -5.5837,
+   "bench": -5.6344,
+   "ex": 0.0507,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-04",
+   "fund": -0.5782,
+   "bench": -0.6781,
+   "ex": 0.0999,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-05",
+   "fund": 6.3973,
+   "bench": 6.2945,
+   "ex": 0.1028,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-06",
+   "fund": 5.2679,
+   "bench": 5.0852,
+   "ex": 0.1827,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-07",
+   "fund": 2.1134,
+   "bench": 2.2443,
+   "ex": -0.1309,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-08",
+   "fund": 2.0358,
+   "bench": 2.0272,
+   "ex": 0.0086,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-09",
+   "fund": 3.7689,
+   "bench": 3.65,
+   "ex": 0.1189,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-10",
+   "fund": 2.3533,
+   "bench": 2.3414,
+   "ex": 0.0119,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-11",
+   "fund": -0.0935,
+   "bench": 0.2451,
+   "ex": -0.3386,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2025-12",
+   "fund": 0.1553,
+   "bench": 0.0612,
+   "ex": 0.0941,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2026-01",
+   "fund": 1.3582,
+   "bench": 1.45,
+   "ex": -0.0918,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2026-02",
+   "fund": -1.0513,
+   "bench": -0.76,
+   "ex": -0.2913,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2026-03",
+   "fund": -4.8848,
+   "bench": -4.9795,
+   "ex": 0.0947,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2026-04",
+   "fund": 10.6391,
+   "bench": 10.4927,
+   "ex": 0.1464,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2026-05",
+   "fund": 5.6753,
+   "bench": 5.2633,
+   "ex": 0.412,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2026-06",
+   "fund": -1.0441,
+   "bench": -0.9523,
+   "ex": -0.0918,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2026-07",
+   "fund": 0.1264,
+   "bench": -0.0635,
+   "ex": 0.1899,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2026-08",
+   "fund": 2.5512,
+   "bench": 2.7233,
+   "ex": -0.1721,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2026-09",
+   "fund": 0.0151,
+   "bench": -0.3457,
+   "ex": 0.3608,
+   "k": 1.0,
+   "src": "bt"
+  },
+  {
+   "m": "2026-10",
+   "fund": -1.8256,
+   "bench": -1.582,
+   "ex": -0.2436,
+   "k": 1.0,
+   "src": "bt"
+  }
+ ],
+ "approx": "지수 비중 = 실제 S&P 500 지수 비중(판단일 기준)",
+ "warn": []
+}
