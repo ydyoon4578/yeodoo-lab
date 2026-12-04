@@ -200,11 +200,11 @@ html:root[data-theme="dark"] #dchart{--vcol:#8FB4E8;--gcol:#B99BE6}
     function path(f){return S.map(function(r,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(f(r)).toFixed(1);}).join('');}
     g+='<path d="'+path(function(r){return r.bench;})+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/>';
     var CK={'가치':'var(--vcol)','성장':'var(--gcol)'}, fc=CK[o.pick]||'var(--accent)', ac=CK[o.alt_pick], hasA=o.alt_pick&&L.alt!=null;
-    if(hasA) g+='<path d="'+path(function(r){return r.alt;})+'" fill="none" stroke="'+ac+'" stroke-width="1.8" stroke-opacity=".45"/>';
+    if(hasA) g+='<path d="'+path(function(r){return r.alt;})+'" fill="none" stroke="'+ac+'" stroke-width="1.6" stroke-opacity=".28"/>';
     g+='<path d="'+path(function(r){return r.fund;})+'" fill="none" stroke="'+fc+'" stroke-width="2.4"/>';
     g+='<text x="'+(X(n-1)-4)+'" y="'+(Y(L.fund)+(L.fund>=L.bench?-8:16))+'" text-anchor="end" font-size="10" font-weight="700" fill="'+fc+'">전략('+(NMP[o.pick]||o.pick)+') '+p2(L.fund)+'</text><text x="'+(X(n-1)-4)+'" y="'+(Y(L.bench)+(L.fund>=L.bench?16:-8))+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IX)+' '+p2(L.bench)+'</text>';
     if(hasA){var ya=Y(L.alt), yf=Y(L.fund), yb=Y(L.bench); if(Math.abs(ya-yf)<12) ya=yf+(ya>=yf?13:-13); if(Math.abs(ya-yb)<12) ya=yb+(ya>=yb?13:-13);
-      g+='<text x="'+(X(n-1)-4)+'" y="'+(ya+4)+'" text-anchor="end" font-size="10" fill="'+ac+'" fill-opacity=".8">샀다면('+NMP[o.alt_pick]+') '+p2(L.alt)+'</text>';}
+      g+='<text x="'+(X(n-1)-4)+'" y="'+(ya+4)+'" text-anchor="end" font-size="10" fill="'+ac+'" fill-opacity=".55">'+NMP[o.alt_pick]+' '+p2(L.alt)+'</text>';}
     var NM={}; ['가치','성장'].forEach(function(k){((J&&J[UI[U].k].hold||{})[k]||[]).forEach(function(h){NM[h.t]=h;});});
     var DS=o.days||[], H=o.hold||[]; var F=o.first||{}, PN={'가치':'가치 바구니','성장':'성장 바구니','가치+성장':'지수'};
     function c2(v){return v==null?'—':'<span class="'+cls(v)+'">'+(v>0?'+':'')+v.toFixed(2)+'</span>';}
