@@ -78,8 +78,8 @@
  "persistence": {
   "top5_carry_pct": 12.561983471074381,
   "random_pct": 5.810630596304058,
-  "rank_rho_median": -0.018328445747800588,
-  "rank_rho_mean": -0.005015771388012506
+  "rank_rho_median": -0.017595307917888565,
+  "rank_rho_mean": -0.004937004513724438
  },
  "kinds": [
   {
@@ -9221,14 +9221,14 @@
    ],
    "bot": [
     {
-     "sid": "a-crypto-sat",
-     "name": "디지털자산 변동성 타깃 위성",
-     "ex": -0.55
-    },
-    {
      "sid": "a-overnight",
      "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
      "ex": -0.61
+    },
+    {
+     "sid": "a-crypto-sat",
+     "name": "디지털자산 변동성 타깃 위성",
+     "ex": -1.25
     },
     {
      "sid": "a-overnight-ndx",

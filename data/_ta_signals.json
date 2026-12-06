@@ -840,8 +840,8 @@
      "last": "2026-12-03",
      "days_ago": 1,
      "fired_today": false,
-     "state_now": true,
-     "state_days": 1,
+     "state_now": false,
+     "state_days": 0,
      "state_reon": 0,
      "fires": [
       "2025-12-19",
