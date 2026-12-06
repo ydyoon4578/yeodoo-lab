@@ -68,6 +68,7 @@ BLOCK = r"""<style>
     'rd.html':['지수 기울임','R&D 자본','섹터 중립','월간 리밸런싱']};
   function h2t(el){var h=el.querySelector('h2,h3,summary');return h?h.textContent.replace(/\s+/g,''):'';}
   function cat(el){
+    if(el.dataset&&el.dataset.cat) return el.dataset.cat;   // 2026-12-07 std_layout 구역이 직접 묶음 지정
     if(el.matches('.gd,.gu')) return 'info';
     if(el.matches('details.fold')) return 'hold';
     if(el.matches('p.lede')||el.id==='hd') return 'point';

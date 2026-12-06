@@ -23,6 +23,24 @@ BLOCK = r"""<style>
     @page{size:A4 portrait;margin:8mm 8mm}
     @page rrland{size:A4 landscape;margin:8mm 8mm}   /* 2026-12-04 사용자: rrot 는 가로로 뽑음 */
     /* 2026-12-04 사용자: rrot 는 A4 가로 5쪽 = 1 전략 설명 / 2 투자포인트(신호 | 누적 차트) / 3 이번 달 일간(차트 | 종목) / 4 10년 성과(표 + 기간, 해마다, 국면) / 5 자산구성(업종 + 두 바구니 나란히) */
+    /* 2026-12-07 사용자: sgc sbc dtck rd 도 rrot 처럼 A4 가로 */
+    html.pzstd body{page:rrland;zoom:.78}
+    html.pzstd #cat-point, html.pzstd #cat-ret, html.pzstd #cat-hold{break-before:page;page-break-before:always}
+    html.pzstd #cat-info{zoom:.70}
+    html.pzstd #cat-ret{zoom:.86}
+    html.pzstd #spc svg{max-height:260px}
+    html.pzstd #spc .pctl{display:none!important}
+    html.pzstd #cat-ret{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+    html.pzstd #cat-ret > *{grid-column:1 / -1}
+    html.pzstd #cat-ret > #std-per{grid-column:1}
+    html.pzstd #cat-ret > #std-yr{grid-column:2}
+    html.pzstd section:has(#c-h):has(> .tally:not([hidden])){display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+    html.pzstd section:has(#c-h) > :not(.tally):not(.chartbox){grid-column:1 / -1}
+    html.pzstd section:has(#c-h) > .tally{grid-column:1;grid-row:3;grid-template-columns:1fr 1fr!important}
+    html.pzstd section:has(#c-h) > .chartbox{grid-column:2;grid-row:3}
+    html.pzstd #chart svg{max-height:190px}
+    html.pzstd section:has(#r-h){display:none!important}
+    html.pzstd .gt td, html.pzstd .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
     html.pz57 body{page:rrland;zoom:.78}
     html.pz57 #cat-point, html.pz57 #cat-ret, html.pz57 #cat-hold, html.pz57 section:has(#b-h){break-before:page;page-break-before:always}
     html.pz57 #cat-info{zoom:.70}
@@ -69,6 +87,7 @@ BLOCK = r"""<style>
 <script>
 (function(){
   if(/rrot\.html$/.test(location.pathname)) document.documentElement.classList.add('pz57');
+  if(/(sgc|sbc|dtck|rd)\.html$/.test(location.pathname)) document.documentElement.classList.add('pzstd');
   if(/sgc\.html$/.test(location.pathname)) document.documentElement.classList.add('pz53');
   if(/sbc\.html$/.test(location.pathname)) document.documentElement.classList.add('pz43');
   function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
@@ -188,3 +207,4 @@ if __name__ == "__main__":
     print("PDF 버튼: %d곳 갱신%s" % (len(ch), (" (" + ", ".join(ch) + ")") if ch else ""))
     print("KB 서식만: %d곳 갱신" % len([f for f in KB_ONLY if kb_apply(f)]))
     import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "build", "layout_kit.py")], check=True)   # 공통 분류 틀(2026-12-03)
+    subprocess.run([sys.executable, os.path.join(ROOT, "build", "std_layout.py")], check=True)   # 성과 구역 rrot 틀로(2026-12-07)
