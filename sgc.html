@@ -492,9 +492,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   var UN={SPX:'S&P 500 TR',NDX:'나스닥 100 TR'};
   // 페이지별 자료와 첫 칸(이번 달 상태)
   var CFG={
-    'sgc.html':{tabs:null,src:function(){return ['data/sgc_track.json'];},
+    'sgc.html':{tabs:'u',src:function(u){return [u==='ndx'?'data/sgc_track_ndx.json':'data/sgc_track.json'];},
       rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,g:r.shares?(r.shares.V>=.99?'V':r.shares.V>0?'H':'E'):null};});},
-      ix:function(){return 'S&P 500 TR';},
+      ix:function(u){return u==='ndx'?'나스닥 100 TR':'S&P 500 TR';},
       tile:function(a){var s=a[0].shares||{};return {edge:s.V>0?'vcol':'gcol',v:'E '+Math.round((s.E||0)*100)+' / V '+Math.round((s.V||0)*100),l:(a[0].exec_date||'').slice(0,7)+' 구성',e:'기대성장 / 가치주 (%)'};},
       band:function(r){return r.g==='V'?['var(--vcol)',.22]:r.g==='H'?['var(--vcol)',.10]:r.g==='E'?['var(--gcol)',.10]:null;},
       legend:'배경: 진한 파랑 = 가치주 100%, 연한 파랑 = 반반, 흰 배경 = 기대성장 100%',
@@ -563,7 +563,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       var ALL=C.rows(a,u).filter(function(r){return r.fund!=null&&r.bench!=null;}), R=ALL.slice(-120), IX=C.ix(u); if(R.length<13)return;
       var S=st(R), H=st(R.slice(-36)), T=C.tile(a,u);
       function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
-      el('skpi').innerHTML=ty(T.edge,T.v,T.l,T.e)+ty('deploy',S.cagr.toFixed(1)+'%','연수익률','지수 '+S.bcagr.toFixed(1)+'%')+ty('champ',pp(S.ex),'지수 대비 연 초과','IR '+S.ir.toFixed(2)+', t '+S.t.toFixed(2))+
+      document.getElementById('skpi').innerHTML=ty(T.edge,T.v,T.l,T.e)+ty('deploy',S.cagr.toFixed(1)+'%','연수익률','지수 '+S.bcagr.toFixed(1)+'%')+ty('champ',pp(S.ex),'지수 대비 연 초과','IR '+S.ir.toFixed(2)+', t '+S.t.toFixed(2))+
         ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2))+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'%');
       el('sb-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
       el('sb-note').textContent=C.cost+' 비교 기준 '+IX+'.';
@@ -989,20 +989,21 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 <main class="wrap wide" id="main">
   <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 성장 전환</nav>
   <h1>성장 전환 전략</h1>
-  <p class="lede"><b>선별 종목만 100%</b> 들고 가는 전략 기준입니다. 평소 <b>기대성장 상위 40</b>이고, 실질금리가 오르면 절반을, 금리와 추세 신호가 함께 켜지면 전부를 <b>가치주 40</b>으로 옮깁니다. 월말 종가로 판단하고 다음 거래일 종가에 체결합니다. 비교 기준은 S&amp;P 500 TR 입니다. 펀드 2A81 은 이 전략을 NAV 의 10% 로 담고 나머지 90% 는 지수를 복제합니다.</p>
+  <p class="lede"><b>선별 종목만 100%</b> 들고 가는 전략 기준입니다. 평소 <b>기대성장 상위 40</b>이고, 실질금리가 오르면 절반을, 금리와 추세 신호가 함께 켜지면 전부를 <b>가치주 40</b>으로 옮깁니다. 월말 종가로 판단하고 다음 거래일 종가에 체결합니다. 비교 기준은 <span class="bnn">S&amp;P 500 TR</span> 입니다. S&amp;P 500 판은 펀드 2A81 이 NAV 의 10% 로 담고 나머지 90% 는 지수를 복제합니다. 나스닥 100 판은 후보로, 2026-12 체결부터 표본 밖 추적합니다(그 전 기록은 같은 규칙의 재구성 백테스트).</p>
+  <div class="pbtn" id="utab"><button data-u="spx">S&amp;P 500</button><button data-u="ndx">나스닥 100</button></div>
   <div class="note" id="hd">불러오는 중…</div>
   <div id="warns"></div>
   <div class="tally" id="kpi"></div>
 
   <section aria-labelledby="b-h">
     <h2 class="lbl" id="b-h">최근 10년 성과 <span class="sub" id="b-sub"></span></h2>
-    <p class="lblnote">전략 100% 기준, 월말 판단 다음 거래일 체결, 비용 편도 10bp. 비교 기준 S&amp;P 500 TR.</p>
+    <p class="lblnote">전략 100% 기준, 월말 판단 다음 거래일 체결, 비용 편도 10bp. 비교 기준 <span class="bnn">S&amp;P 500 TR</span>.</p>
     <div class="tblwrap"><table class="gt" id="bt"></table></div>
   </section>
 
   <section aria-labelledby="p-h">
     <h2 class="lbl" id="p-h">기간별 누적 성과 <span class="sub" id="p-sub"></span></h2>
-    <p class="lblnote">월별 기록을 이어 붙인 누적 수익입니다. 실선 전략, 점선 S&amp;P 500 TR, 아래 막대는 달마다 초과(%p).</p>
+    <p class="lblnote">월별 기록을 이어 붙인 누적 수익입니다. 실선 전략, 점선 <span class="bnn">S&amp;P 500 TR</span>, 아래 막대는 달마다 초과(%p).</p>
     <div class="pbtn" id="pbtn"></div>
     <div class="chartbox" id="pchart"></div>
     <div class="tblwrap" style="margin-top:10px"><table class="gt" id="ptbl"></table></div>
@@ -1024,7 +1025,117 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
   .gd .one{font-size:.92rem;margin:0 0 4px}
 </style>
-<details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">S&amp;P 500 종목 가운데 앞으로 투자가 늘 것 같은 회사 40종목(기대성장 묶음 E)을 담습니다. 실질금리가 뛰는 달에는 절반을, 금리가 뛰고 시장 추세까지 꺾인 달에는 전부를 싼 회사 40종목(가치 묶음 V)으로 옮깁니다.</p><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일(판단일)의 S&amp;P 500 구성 종목</td></tr><tr><td class="k">2. E 점수</td><td>다음 해 투자가 얼마나 늘지 예측한 기대성장 점수. 재료는 토빈 q(시장 가치 ÷ 장부상 자산), 현금 기준 영업수익성, 최근 투자 변화</td></tr><tr><td class="k">3. V 점수</td><td>B/P(장부 가치 ÷ 시가총액), E/P(이익 ÷ 시가총액), S/P(매출 ÷ 시가총액) 세 순위의 평균. 높을수록 쌈</td></tr><tr><td class="k">4. 선정</td><td>E 묶음 = E 점수 상위 40종목, V 묶음 = V 점수 상위 40종목</td></tr><tr><td class="k">5. 비중</td><td>묶음 안에서 시가총액 가중, 합이 100% 가 되게 다시 나눔. 한 종목 10% 상한</td></tr><tr><td class="k">6. 스위치</td><td>평소 E 100%. 10년 실질금리(FRED DFII10)가 한 달에 +0.10%p 이상 오르면 E 50% + V 50%(묶음마다 점수 상위 20종목씩). 여기에 S&amp;P 500 TR 이 최근 12개 월말 평균 아래면 V 100%</td></tr><tr><td class="k">7. 매매</td><td>판단일 종가로 계산, 다음 거래일 종가에 체결. 비용 편도 10bp</td></tr><tr><td class="k">운용</td><td>펀드 2A81 이 NAV 10% 로 운용(나머지 90% 는 S&amp;P 500 복제)</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Hou, Mo, Xue, Zhang (2021)<br><span style="color:var(--muted);font-size:.78rem">Review of Finance</span></td><td>다음 해 투자 증가가 높을 것으로 예측되는 회사의 기대수익이 높다(q5 기대성장 요인)</td><td>E 묶음의 점수 정의</td></tr><tr><td>Hou, Xue, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies</span></td><td>투자 계획과 주가 수익의 관계를 설명하는 q-이론 요인 모형</td><td>왜 투자 증가가 수익을 부르는지의 이론</td></tr><tr><td>Tobin (1969)<br><span style="color:var(--muted);font-size:.78rem">Journal of Money, Credit and Banking</span></td><td>시장 가치 ÷ 대체 비용(q)이 높을수록 투자가 늘어난다</td><td>점수 지표 1 (log q)</td></tr><tr><td>Ball, Gerakos, Linnainmaa, Nikolaev (2016)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics</span></td><td>현금 기준 영업수익성이 미래 수익을 예측한다</td><td>점수 지표 2 (현금 영업수익성)</td></tr></table><h3>약점, 언제 지나</h3><ul><li>가치주 강세 해(2016, 2022)에 E 묶음이 진다. 실질금리 스위치가 이 손실을 줄이려는 장치지만 금리가 한 달에 0.10%p 넘게 오르지 않고 서서히 오르면 늦게 켜진다.</li><li>금리 스위치는 논문이 아니라 하우스 규칙이다(성장주의 금리 민감도라는 상식에 기댄 방어 장치).</li><li>나스닥 100에 옮겨 심으면 통하지 않았다(IR −0.02). S&amp;P 500 전용 전략이다.</li></ul></div></details>
+<style>
+  .ptree{overflow-x:auto;margin:4px 0 10px}
+  .ptree svg,.forest svg{display:block;margin:0 auto;max-width:100%;height:auto}
+  .pt-n rect{stroke-width:1.2}
+  .pt-data rect{fill:color-mix(in srgb,#16a34a 12%,var(--panel));stroke:#16a34a}
+  .pt-step rect{fill:color-mix(in srgb,#2563eb 10%,var(--panel));stroke:#2563eb}
+  .pt-out rect{fill:color-mix(in srgb,var(--accent) 14%,var(--panel));stroke:var(--accent)}
+  .pt-n text{fill:var(--ink);font-size:12px}
+  .pt-n text.b{font-weight:700;font-size:12.5px}
+  .pt-n text.s{fill:var(--muted);font-size:11px}
+  .pt-e{stroke:var(--muted);stroke-width:1.1;fill:none;opacity:.75}
+  .pt-key{font-size:.76rem;color:var(--muted);margin:4px 0 0;line-height:1.6}
+  .pt-key i{display:inline-block;width:10px;height:10px;border:1.2px solid;margin:0 4px -1px 10px}
+  .forest{border:1px solid var(--line);background:var(--panel);padding:12px 14px;margin:8px 0 28px}
+  .forest .fctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.86rem;margin-bottom:8px}
+  .forest .seg button{font:inherit;font-size:.82rem;padding:3px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+  .forest .seg button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+  .forest label{cursor:pointer;white-space:nowrap}
+  .forest .fsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 4px}
+  .forest .fsum div{border-top:1px solid var(--line-soft);padding-top:6px}
+  .forest .fsum span{display:block;font-size:.72rem;color:var(--muted)}
+  .forest .fsum b{font-family:var(--mono);font-size:1.05rem}
+  .forest table{border-collapse:collapse;font-size:.8rem;margin-top:10px}
+  .forest td,.forest th{border-top:1px solid var(--line-soft);padding:4px 8px;text-align:right;font-family:var(--mono)}
+  .forest th{color:var(--muted);font-weight:600;font-family:inherit;text-align:left}
+  .ft-c{cursor:pointer}
+  .ft-c:hover circle{stroke:var(--ink);stroke-width:1.5}
+</style>
+<script>
+(function(){
+  if(window.__ptree) return; window.__ptree=1;
+  var NS='http://www.w3.org/2000/svg', DATA=null, UN={SPX:'S&P 500',NDX:'나스닥 100'};
+  function el(t,a,p){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+  function wrap(s,n){ s=String(s||''); var out=[],cur=''; s.split(' ').forEach(function(w){ if((cur+' '+w).trim().length>n&&cur){out.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur) out.push(cur); return out.slice(0,2); }
+  function stats(x){ var n=x.length; if(n<2) return null; var mu=x.reduce(function(a,c){return a+c;},0)/n, sd=Math.sqrt(x.reduce(function(a,c){return a+(c-mu)*(c-mu);},0)/(n-1));
+    return {n:n, ex:mu*12, te:sd*Math.sqrt(12), ir:sd?mu/sd*Math.sqrt(12):null, worst:Math.min.apply(null,x)}; }
+  function sg(v,d){ return v==null?'—':(v>0?'+':'')+v.toFixed(d==null?2:d); }
+  function sers(key){ var o=[]; Object.keys(DATA.univ).forEach(function(u){ DATA.univ[u].forEach(function(s){ if(s.tree===key) o.push({u:u,s:s}); }); }); return o; }
+  function marker(svg,id){ var df=el('defs',{},svg), mk=el('marker',{id:id,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:7,markerHeight:7,orient:'auto'},df); el('path',{d:'M0,0 L8,4 L0,8 z',fill:'var(--muted)'},mk); }
+  function curve(svg,x1,y1,x2,y2,id){ var my=(y1+y2)/2; el('path',{d:'M'+x1+' '+y1+' C'+x1+' '+my+' '+x2+' '+my+' '+x2+' '+(y2-1),'class':'pt-e','marker-end':'url(#'+id+')'},svg); }
+  // ---- 전략 하나: 데이터 → 계산 → 결과
+  function drawTree(box){
+    var key=box.getAttribute('data-tree'), T=DATA.trees[key]; if(!T){ box.style.display='none'; var h=box.previousElementSibling; if(h) h.style.display='none'; return; }
+    var W=176,H=62,GX=16,GY=46, maxN=Math.max.apply(null,T.map(function(l){return l.length;})), width=Math.max(maxN*(W+GX),W+40), id='ah-'+key;
+    var res=sers(key).map(function(o){ var m=DATA.series[o.s.id], st=stats(Object.keys(m).map(function(k){return m[k];})); return UN[o.u]+' IR '+(st&&st.ir!=null?st.ir.toFixed(2):'—')+', 연 '+sg(st&&st.ex,1)+'%p'; });
+    var height=T.length*(H+GY)-GY+4, svg=el('svg',{viewBox:'0 0 '+width+' '+height,width:width,role:'img','aria-label':'데이터에서 결과까지 흐름'});
+    marker(svg,id);
+    var pos=T.map(function(l,i){ var tot=l.length*W+(l.length-1)*GX, x0=(width-tot)/2; return l.map(function(nd,j){ return {x:x0+j*(W+GX), y:i*(H+GY)}; }); });
+    T.forEach(function(l,i){ if(!i) return; l.forEach(function(nd,j){ var b=pos[i][j]; (nd.p||[]).forEach(function(pi){ var a=pos[i-1][pi]; if(a) curve(svg,a.x+W/2,a.y+H,b.x+W/2,b.y,id); }); }); });
+    T.forEach(function(l,i){ l.forEach(function(nd,j){ var p=pos[i][j], g=el('g',{'class':'pt-n pt-'+nd.k},svg);
+      el('rect',{x:p.x,y:p.y,width:W,height:H,rx:6},g);
+      var lines=nd.k==='out'&&res.length?res:wrap(nd.d,19), y=p.y+(H-(16+lines.length*14))/2+13;
+      var t=el('text',{x:p.x+W/2,y:y,'text-anchor':'middle','class':'b'},g); t.textContent=nd.t;
+      lines.forEach(function(s,k){ var tt=el('text',{x:p.x+W/2,y:y+16+k*14,'text-anchor':'middle','class':'s'},g); tt.textContent=s; }); }); });
+    box.innerHTML=''; box.appendChild(svg);
+    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과(최근 10년, 전략 100%, 지수 대비)'; box.appendChild(k);
+  }
+  // ---- 여러 전략 결합: 나무 숲
+  function drawForest(root){
+    var st={u:'SPX',mode:'risk',on:{}}; Object.keys(DATA.univ).forEach(function(u){ DATA.univ[u].forEach(function(s){ st.on[s.id]=true; }); });
+    var h=(location.hash.match(/f=(spx|ndx)/)||[])[1]; if(h) st.u=h.toUpperCase();
+    function render(){
+      var U=DATA.univ[st.u], pick=U.filter(function(s){return st.on[s.id];});
+      var ctl='<div class="fctl"><span class="seg">'+['SPX','NDX'].map(function(a){return '<button data-u="'+a+'" class="'+(st.u===a?'on':'')+'">'+UN[a]+'</button>';}).join('')+'</span>'+
+        '<span class="seg">'+[['risk','같은 위험으로'],['money','같은 금액으로']].map(function(a){return '<button data-m="'+a[0]+'" class="'+(st.mode===a[0]?'on':'')+'">'+a[1]+'</button>';}).join('')+'</span>'+
+        U.map(function(s){return '<label><input type="checkbox" data-s="'+s.id+'"'+(st.on[s.id]?' checked':'')+'> '+s.name+'</label>';}).join('')+'</div>';
+      var ms=null; pick.forEach(function(s){ var k=Object.keys(DATA.series[s.id]); ms=ms?ms.filter(function(m){return k.indexOf(m)>=0;}):k; }); ms=(ms||[]).sort();
+      var each=pick.map(function(s){ var x=ms.map(function(m){return DATA.series[s.id][m];}); return {s:s,x:x,st:stats(x)}; });
+      var avgTE=each.reduce(function(a,c){return a+(c.st?c.st.te:0);},0)/(each.length||1);
+      var comb=ms.map(function(m,i){ return each.reduce(function(a,c){ return a+c.x[i]*(st.mode==='risk'&&c.st&&c.st.te?avgTE/c.st.te:1); },0)/(each.length||1); });
+      var cs=stats(comb), best=each.reduce(function(a,c){return (c.st&&c.st.ir!=null&&(a==null||c.st.ir>a.st.ir))?c:a;},null);
+      var yrs={}; ms.forEach(function(m,i){ var y=m.slice(0,4); yrs[y]=(yrs[y]||0)+comb[i]; }); var lose=Object.keys(yrs).filter(function(y){return yrs[y]<0;});
+      var n=Math.max(each.length,1), CW=200, width=Math.max(n*CW,640), svg=el('svg',{viewBox:'0 0 '+width+' 510',width:width,role:'img','aria-label':'전략 결합 나무'});
+      marker(svg,'fah');
+      function box(x,y,w,hh,t,cls,sub,par){ var g=el('g',{'class':'pt-n '+(cls||'pt-step')},par||svg); el('rect',{x:x-w/2,y:y,width:w,height:hh,rx:6},g);
+        var tt=el('text',{x:x,y:y+(sub&&sub.length?18:hh/2+4),'text-anchor':'middle','class':'b'},g); tt.textContent=t;
+        (sub||[]).forEach(function(s,k){ var q=el('text',{x:x,y:y+34+k*15,'text-anchor':'middle','class':'s'},g); q.textContent=s; }); return g; }
+      var cx=width/2; box(cx,4,200,34,'데이터','pt-data');
+      each.forEach(function(c,i){ var x=(i+.5)*width/n, T=DATA.trees[c.s.tree]||[], y0=84;
+        curve(svg,cx,38,x,y0-15,'fah');
+        var g=el('g',{'class':'ft-c'},svg); g.addEventListener('click',function(){ location.href=c.s.file; });
+        var tl=el('title',{},g); tl.textContent=c.s.name+' 페이지로';
+        var lv=[1,Math.max(2,Math.min(3,(T[1]||[]).length)),Math.max(2,Math.min(4,(T[0]||[]).length))], P=[];
+        lv.forEach(function(k,li){ P[li]=[]; for(var j=0;j<k;j++) P[li].push([x+(j-(k-1)/2)*(li===2?40:48), y0+li*46]); });
+        P.forEach(function(row,li){ if(!li) return; row.forEach(function(p,j){ var q=P[li-1][Math.min(P[li-1].length-1,Math.floor(j*P[li-1].length/row.length))]; el('line',{x1:q[0],y1:q[1],x2:p[0],y2:p[1],stroke:'var(--ink-2)','stroke-width':1.3},g); }); });
+        P.forEach(function(row,li){ row.forEach(function(p,j){ var green=li===0||(li+j)%3===0; el('circle',{cx:p[0],cy:p[1],r:li?12:14,fill:green?'#16a34a':'#1d4ed8',stroke:'var(--panel)','stroke-width':2},g); }); });
+        var tn=el('text',{x:x,y:y0+2*46+36,'text-anchor':'middle',style:'font-weight:700;font-size:13px;fill:var(--ink)'},g); tn.textContent=c.s.name;
+        box(x,y0+2*46+50,178,50,'IR '+(c.st&&c.st.ir!=null?c.st.ir.toFixed(2):'—'),'pt-step',['연 초과 '+sg(c.st&&c.st.ex,1)+'%p, 추적오차 '+(c.st?c.st.te.toFixed(1):'—')+'%'],g);
+        curve(svg,x,y0+2*46+100,cx,362,'fah'); });
+      box(cx,362,250,34,st.mode==='risk'?'같은 위험으로 합치기':'같은 금액으로 합치기','pt-step');
+      curve(svg,cx,396,cx,424,'fah');
+      box(cx,424,320,74,'결합 IR '+(cs&&cs.ir!=null?cs.ir.toFixed(2):'—'),'pt-out',[cs?'연 초과 '+sg(cs.ex,1)+'%p, 추적오차 '+cs.te.toFixed(1)+'%':'전략을 하나 이상 고르세요', ms.length?ms[0]+' ~ '+ms[ms.length-1]+', '+ms.length+'개월':'']);
+      var sum=cs?'<div class="fsum"><div><span>결합 정보비율</span><b>'+cs.ir.toFixed(2)+'</b></div><div><span>가장 좋은 전략 하나</span><b>'+(best?best.st.ir.toFixed(2):'—')+'</b> <small>'+(best?best.s.name:'')+'</small></div>'+
+        '<div><span>연 초과(산술)</span><b>'+sg(cs.ex,1)+'%p</b></div><div><span>추적오차</span><b>'+cs.te.toFixed(1)+'%</b></div><div><span>최악의 달</span><b>'+sg(cs.worst,1)+'%p</b></div><div><span>진 해</span><b>'+(lose.length?lose.join(', '):'없음')+'</b></div></div>':'';
+      var cor=each.length>1?'<table><tr><th>월 초과 상관</th>'+each.map(function(c){return '<th>'+c.s.name+'</th>';}).join('')+'</tr>'+each.map(function(a){ return '<tr><th>'+a.s.name+'</th>'+each.map(function(b){
+        var m1=a.st.ex/12, m2=b.st.ex/12, c=0; for(var i=0;i<ms.length;i++) c+=(a.x[i]-m1)*(b.x[i]-m2); c/=(ms.length-1)*(a.st.te/Math.sqrt(12))*(b.st.te/Math.sqrt(12)); var v=c.toFixed(2); return '<td>'+(v==='-0.00'?'0.00':v)+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>':'';
+      root.innerHTML=ctl; var w=document.createElement('div'); w.style.overflowX='auto'; w.appendChild(svg); root.appendChild(w);
+      root.insertAdjacentHTML('beforeend',sum+cor+'<p class="pt-key">같은 위험 = 공통 기간에 추적오차가 같아지게 전략마다 초과수익 크기를 맞춘 뒤 평균. 같은 금액 = 초과수익을 그대로 평균. 월 초과수익은 전략 100% 기준, 지수 대비이고 모든 전략에 기록이 있는 달만 씁니다. 결합은 매달 다시 맞춘다는 가정이라 실제 운용 비중과 다를 수 있습니다. 나무를 누르면 그 전략 페이지로 갑니다.</p>');
+      root.querySelectorAll('[data-u]').forEach(function(b){ b.onclick=function(){ st.u=b.getAttribute('data-u'); render(); }; });
+      root.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){ st.mode=b.getAttribute('data-m'); render(); }; });
+      root.querySelectorAll('[data-s]').forEach(function(b){ b.onchange=function(){ st.on[b.getAttribute('data-s')]=b.checked; render(); }; });
+    }
+    render();
+  }
+  function go(){ fetch('data/strategy_tree.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){ DATA=d;
+    document.querySelectorAll('.ptree').forEach(drawTree); var f=document.getElementById('forest'); if(f) drawForest(f); }).catch(function(){}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
+</script>
+
+<div class="gu" data-gu="spx"><details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">S&amp;P 500 종목 가운데 앞으로 투자가 늘 것 같은 회사 40종목(기대성장 묶음 E)을 담습니다. 실질금리가 뛰는 달에는 절반을, 금리가 뛰고 시장 추세까지 꺾인 달에는 전부를 싼 회사 40종목(가치 묶음 V)으로 옮깁니다.</p><h3>데이터에서 결과까지</h3><div class="ptree" data-tree="sgc"></div><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일(판단일)의 S&amp;P 500 구성 종목</td></tr><tr><td class="k">2. E 점수</td><td>다음 해 투자가 얼마나 늘지 예측한 기대성장 점수. 재료는 토빈 q(시장 가치 ÷ 장부상 자산), 현금 기준 영업수익성, 최근 투자 변화</td></tr><tr><td class="k">3. V 점수</td><td>B/P(장부 가치 ÷ 시가총액), E/P(이익 ÷ 시가총액), S/P(매출 ÷ 시가총액) 세 순위의 평균. 높을수록 쌈</td></tr><tr><td class="k">4. 선정</td><td>E 묶음 = E 점수 상위 40종목, V 묶음 = V 점수 상위 40종목</td></tr><tr><td class="k">5. 비중</td><td>묶음 안에서 시가총액 가중, 합이 100% 가 되게 다시 나눔. 한 종목 10% 상한</td></tr><tr><td class="k">6. 스위치</td><td>평소 E 100%. 10년 실질금리(FRED DFII10)가 3개월 전 월말보다 +0.20%p 이상 오르면 E 50% + V 50%(묶음마다 점수 상위 20종목씩). 여기에 S&amp;P 500 TR 이 최근 12개 월말 평균 아래면 V 100%</td></tr><tr><td class="k">7. 매매</td><td>판단일 종가로 계산, 다음 거래일 종가에 체결. 비용 편도 10bp</td></tr><tr><td class="k">운용</td><td>펀드 2A81 이 NAV 10% 로 운용(나머지 90% 는 S&amp;P 500 복제)</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Hou, Mo, Xue, Zhang (2021)<br><span style="color:var(--muted);font-size:.78rem">Review of Finance</span></td><td>다음 해 투자 증가가 높을 것으로 예측되는 회사의 기대수익이 높다(q5 기대성장 요인)</td><td>E 묶음의 점수 정의</td></tr><tr><td>Hou, Xue, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies</span></td><td>투자 계획과 주가 수익의 관계를 설명하는 q-이론 요인 모형</td><td>왜 투자 증가가 수익을 부르는지의 이론</td></tr><tr><td>Tobin (1969)<br><span style="color:var(--muted);font-size:.78rem">Journal of Money, Credit and Banking</span></td><td>시장 가치 ÷ 대체 비용(q)이 높을수록 투자가 늘어난다</td><td>점수 지표 1 (log q)</td></tr><tr><td>Ball, Gerakos, Linnainmaa, Nikolaev (2016)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics</span></td><td>현금 기준 영업수익성이 미래 수익을 예측한다</td><td>점수 지표 2 (현금 영업수익성)</td></tr></table><h3>약점, 언제 지나</h3><ul><li>가치주 강세 해(2016, 2022)에 E 묶음이 진다. 실질금리 스위치가 이 손실을 줄이려는 장치지만 금리가 3개월에 0.20%p 넘게 오르지 않고 아주 천천히 오르면 늦게 켜진다.</li><li>금리 스위치는 논문이 아니라 하우스 규칙이다(성장주의 금리 민감도라는 상식에 기댄 방어 장치).</li><li>2026-12-07 금리 신호를 1개월 +0.10%p 에서 3개월 +0.20%p 로 바꿨다. 저장소 공식 묶음 수익 기준 10년 선별 IR 은 1.42 에서 1.35 로 조금 낮아졌고(앞 5년 손해, 뒤 5년 이득), 나스닥 100 판과 같은 규칙을 쓰려고 택했다.</li></ul></div></details></div><div class="gu" data-gu="ndx" hidden><details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">나스닥 100 종목 가운데 앞으로 투자가 늘 것 같은 회사 40종목(기대성장 묶음 E)을 담습니다. 실질금리가 3개월에 0.20%p 넘게 뛰면 절반을, 여기에 나스닥 100 추세까지 꺾이면 전부를 싼 회사 40종목(가치 묶음 V)으로 옮깁니다.</p><h3>데이터에서 결과까지</h3><div class="ptree" data-tree="sgc_ndx"></div><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일(판단일)의 나스닥 100 구성 종목</td></tr><tr><td class="k">2. E 점수</td><td>S&amp;P 500 판과 같은 기대성장 점수(분기 교체 형성 점수)를 섹터 안 z 로. 금융 제외. 점수는 S&amp;P 500 종목에만 있어 나스닥 100 중 S&amp;P 500 밖 종목은 후보 밖</td></tr><tr><td class="k">3. V 점수</td><td>B/P, E/P, S/P(S&amp;P 팩터, 판단일) 1~99% 절단 z 평균. 높을수록 쌈</td></tr><tr><td class="k">4. 선정</td><td>E 묶음 = E 점수 상위 40종목(분기마다 교체), V 묶음 = V 점수 상위 40종목(매달)</td></tr><tr><td class="k">5. 비중</td><td>묶음 안에서 시가총액 가중, 한 종목 20% 상한</td></tr><tr><td class="k">6. 스위치</td><td>평소 E 100%. 10년 실질금리(FRED DFII10)가 3개월 전 월말보다 +0.20%p 이상 오르면 E 50% + V 50%(묶음마다 상위 20종목씩). 여기에 나스닥 100(QQQ 수정 종가)이 최근 12개 월말 평균 아래면 V 100%. 한 달 변화는 절반까지</td></tr><tr><td class="k">7. 매매</td><td>판단일 종가로 계산, 다음 거래일 종가에 체결. 비용 편도 10bp</td></tr><tr><td class="k">단계</td><td>후보. 2026-12 체결부터 표본 밖 추적. 그 전 기록은 같은 규칙의 재구성 백테스트(_research/sgc_improve)</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Hou, Mo, Xue, Zhang (2021)<br><span style="color:var(--muted);font-size:.78rem">Review of Finance</span></td><td>다음 해 투자 증가가 높을 것으로 예측되는 회사의 기대수익이 높다(q5 기대성장 요인)</td><td>E 묶음의 점수 정의</td></tr><tr><td>Hou, Xue, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies</span></td><td>투자 계획과 주가 수익의 관계를 설명하는 q-이론 요인 모형</td><td>왜 투자 증가가 수익을 부르는지의 이론</td></tr></table><h3>약점, 언제 지나</h3><ul><li>10년 선별 IR 0.58(t 1.83)로 S&amp;P 500 판보다 약하고, 앞 5년(2016-12~2021-10)은 IR 0.03 으로 지수와 같았다. 개선분은 거의 다 뒤 5년에서 나왔다.</li><li>금리 신호를 1개월 +0.10%p 그대로 쓰면 IR −0.05 였다. 3개월 +0.20%p 문턱은 실질금리 전환 전략 연구에서 같은 10년 자료로 고른 값이라 표본 밖 검증이 아니다.</li><li>기대성장 점수가 없는 종목(ASML, MELI 등 S&amp;P 500 밖 약 20%)은 E 후보에서 빠진다.</li></ul></div></details></div>
 <!-- GUIDE:END -->
 
   <section aria-labelledby="m-h">
@@ -1035,7 +1146,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
   <section aria-labelledby="c-h">
     <h2 class="lbl" id="c-h">체결일 이후 성과 <span class="sub" id="c-sub"></span></h2>
-    <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 S&amp;P 500 TR(배당 재투자), 아래 막대는 날마다 누적 초과(%p).</p>
+    <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 <span class="bnn">S&amp;P 500 TR</span>(배당 재투자), 아래 막대는 날마다 누적 초과(%p).</p>
     <div class="chartbox" id="chart"></div>
   </section>
 
@@ -1071,7 +1182,12 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function onoff(b){return b?'<span class="pill on">켜짐</span>':'<span class="pill">꺼짐</span>';}
   function sgn(v,d){return (v>0?'+':'')+v.toFixed(d==null?2:d);}
 
-  fetch('data/sgc_track.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+  // 2026-12-07 사용자: S&P 500, 나스닥 100 각각
+  var U=(location.hash.match(/u=(ndx|spx)/)||[])[1]||'spx', IXN0=U==='ndx'?'나스닥 100':'S&amp;P 500', BN=U==='ndx'?'나스닥 100 TR':'S&amp;P 500 TR';
+  [].forEach.call(document.querySelectorAll('#utab button'),function(b){b.className=b.getAttribute('data-u')===U?'on':'';b.onclick=function(){if(b.getAttribute('data-u')!==U){location.hash='u='+b.getAttribute('data-u');location.reload();}};});
+  [].forEach.call(document.querySelectorAll('.bnn'),function(x){x.innerHTML=BN;}); [].forEach.call(document.querySelectorAll('.ixn'),function(x){x.innerHTML=IXN0;});
+  [].forEach.call(document.querySelectorAll('.gu'),function(x){x.hidden=x.getAttribute('data-gu')!==U;});
+  fetch(U==='ndx'?'data/sgc_track_ndx.json':'data/sgc_track.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
     if(!j){el('hd').innerHTML='<b>불러오지 못했습니다</b>';return;}
     var N=j.book_nm, S=j.since, sh=j.shares;
     el('hd').innerHTML='기준일 <b>'+esc(j.decision_date)+'</b> 종가로 판단, <b>'+esc(j.exec_date)+'</b> 종가에 체결'+(j.started?', 성과는 '+esc(j.as_of)+' 종가까지':'')+'.'+(j.next_decision_month?' 다음 판단 '+esc(j.next_decision_month)+' 월말.':'');
@@ -1086,15 +1202,15 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
     // ── 이번 달 구성 ──
     var ws=j.w_sleeve||.1, wi=1-ws;
-    el('mix').innerHTML='<div class="mix"><div class="mixI" style="width:'+(wi*100)+'%">S&amp;P 500 '+w(wi,0)+'</div>'+
+    el('mix').innerHTML='<div class="mix"><div class="mixI" style="width:'+(wi*100)+'%">'+IXN0+' '+w(wi,0)+'</div>'+
       (sh.E>0?'<div class="mixE" style="width:'+(ws*sh.E*100)+'%;min-width:34px" title="'+esc(N.E)+'">E</div>':'')+(sh.V>0?'<div class="mixV" style="width:'+(ws*sh.V*100)+'%;min-width:34px" title="'+esc(N.V)+'">V</div>':'')+'</div>'+
       '<p class="lblnote">E = '+esc(N.E)+' '+w(ws*sh.E,1)+' · V = '+esc(N.V)+' '+w(ws*sh.V,1)+' (전략 100% 대비). 지난달 '+w(j.shares_prev.E,0)+' / '+w(j.shares_prev.V,0)+'.</p>';
     var D=j.states.decision, P=j.preview;
     el('m-sub').textContent='기준일 '+j.decision_date;
     el('sig').innerHTML='<thead><tr><th>신호</th><th>켜지는 조건</th><th>이번 판단 ('+esc(j.decision_date)+')</th><th>오늘 값으로 미리 보면</th></tr></thead><tbody>'+
-      '<tr><td>금리</td><td>10년 실질금리 1개월 변화 ≥ +0.10%p</td><td>'+D.R.value.toFixed(2)+'% − '+D.R.base.toFixed(2)+'% = <b>'+sgn(D.R.change)+'%p</b> '+onoff(D.R.on)+'</td>'+
+      '<tr><td>금리</td><td>10년 실질금리 3개월 변화 ≥ +0.20%p</td><td>'+D.R.value.toFixed(2)+'% − '+D.R.base.toFixed(2)+'% = <b>'+sgn(D.R.change)+'%p</b> '+onoff(D.R.on)+'</td>'+
         '<td>'+P.rate.value.toFixed(2)+'% ('+esc(P.rate.date)+') − '+P.rate.base.toFixed(2)+'% = <b>'+sgn(P.rate.change)+'%p</b> '+onoff(P.rate.on)+'</td></tr>'+
-      '<tr><td>추세</td><td>S&amp;P 500 TR 이 최근 12개 월말 평균 아래</td><td>평균 대비 <b>'+sgn(D.TR.gap_pct)+'%</b> '+onoff(D.TR.on)+'</td><td>평균 대비 <b>'+sgn(P.trend.gap_pct)+'%</b> '+onoff(P.trend.on)+'</td></tr>'+
+      '<tr><td>추세</td><td>'+BN+' 이 최근 12개 월말 평균 아래</td><td>평균 대비 <b>'+sgn(D.TR.gap_pct)+'%</b> '+onoff(D.TR.on)+'</td><td>평균 대비 <b>'+sgn(P.trend.gap_pct)+'%</b> '+onoff(P.trend.on)+'</td></tr>'+
       '<tr><td>결과</td><td>금리만 → V ½ · 둘 다 → V 전부 · 한 달 변화 ½ 이하</td><td><b>E '+w(sh.E,0)+' / V '+w(sh.V,0)+'</b></td><td>E '+w(P.shares.E,0)+' / V '+w(P.shares.V,0)+' <span class="mu">(월말 확정)</span></td></tr></tbody>';
 
     // ── 차트 ──
@@ -1119,13 +1235,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
     // ── 선별 종목 ──
     var Hd=j.holdings, showAll=false;
-    (function(HH,IXK,IXN){var SWc={};HH.forEach(function(r){var v=(r.w_now!=null?r.w_now:r.w0)||0;if(v>0)SWc[r.sector||'기타']=(SWc[r.sector||'기타']||0)+v;});el('hold').setAttribute('data-sw',JSON.stringify(SWc));el('hold').setAttribute('data-bmix',IXK);el('hold').setAttribute('data-bmnm',IXN);})(Hd,'SPX','S&P 500');
+    (function(HH,IXK,IXN){var SWc={};HH.forEach(function(r){var v=(r.w_now!=null?r.w_now:r.w0)||0;if(v>0)SWc[r.sector||'기타']=(SWc[r.sector||'기타']||0)+v;});el('hold').setAttribute('data-sw',JSON.stringify(SWc));el('hold').setAttribute('data-bmix',IXK);el('hold').setAttribute('data-bmnm',IXN);})(Hd,U==='ndx'?'NDX':'SPX',IXN0);
     // 초과 기여 = 비중 × (종목 수익 − 지수 수익). 전일은 어제 종가 비중, 누적은 체결 비중. 합치면 전략 초과(2026-12-03)
     var SS=j.series||[], nS=SS.length, B1=nS>1?SS[nS-1].bench/SS[nS-2].bench-1:null, BC=nS?SS[nS-1].bench/SS[0].bench-1:null, WY=0;
     Hd.forEach(function(r){var v=(r.w_now!=null?r.w_now:r.w0)||0;r._wy=r.ret_1d!=null?v/(1+r.ret_1d):v;WY+=r._wy;});
     Hd.forEach(function(r){r.c1=(r.ret_1d!=null&&B1!=null&&WY)?r._wy/WY*(r.ret_1d-B1):null;r.cx=(r.ret!=null&&BC!=null)?(r.w0||0)*(r.ret-BC):null;});
     function sumrow(){var a=0,c1=0,cx=0,nE=0,nV=0;Hd.forEach(function(r){a+=(r.w_now!=null?r.w_now:r.w0)||0;c1+=r.c1||0;cx+=r.cx||0;if(r.books.indexOf('E')>=0)nE++;if(r.books.indexOf('V')>=0)nV++;});
-      return '<tr><td><b>S&amp;P 500 TR</b> <span class="mu">지수</span></td><td></td><td></td><td class="r">—</td><td class="r '+cls(B1)+'">'+pct(B1)+'</td><td class="r">—</td><td class="r '+cls(BC)+'">'+pct(BC)+'</td><td class="r">—</td></tr>'+
+      return '<tr><td><b>'+BN+'</b> <span class="mu">지수</span></td><td></td><td></td><td class="r">—</td><td class="r '+cls(B1)+'">'+pct(B1)+'</td><td class="r">—</td><td class="r '+cls(BC)+'">'+pct(BC)+'</td><td class="r">—</td></tr>'+
         '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">('+Hd.length+'종) 초과 = 전략 − 지수</span></td><td>E '+nE+' / V '+nV+'</td><td></td><td class="r">'+w(a)+'</td><td></td><td class="r '+cls(c1)+'">'+pp(c1,2)+'</td><td></td><td class="r '+cls(cx)+'">'+pp(cx,2)+'</td></tr>';}
     function drawHold(){
       var rows=showAll?Hd:Hd.slice(0,15);
@@ -1143,15 +1259,15 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     if(y10){el('b-sub').textContent=y10.from+' ~ '+y10.to+' ('+y10.n+'개월'+')';
       function c2(f){return '<td class="r">'+f(y10)+'</td><td class="r">'+(y3?f(y3):'—')+'</td>';}
       var f2=function(v){return (v>0?'+':'')+v.toFixed(2);};
-      el('bt').innerHTML='<thead><tr><th>S&amp;P 500 TR 대비</th><th class="r">최근 10년 '+y10.from+' ~ '+y10.to+'</th><th class="r">최근 3년 '+(y3?y3.from+' ~ '+y3.to:'')+'</th></tr></thead><tbody>'+
-        '<tr><td>연 수익률 (전략 / S&amp;P 500 TR)</td>'+c2(function(o){return o.cagr.toFixed(2)+'% / '+o.b_cagr.toFixed(2)+'%';})+'</tr>'+
+      el('bt').innerHTML='<thead><tr><th>'+BN+' 대비</th><th class="r">최근 10년 '+y10.from+' ~ '+y10.to+'</th><th class="r">최근 3년 '+(y3?y3.from+' ~ '+y3.to:'')+'</th></tr></thead><tbody>'+
+        '<tr><td>연 수익률 (전략 / '+BN+')</td>'+c2(function(o){return o.cagr.toFixed(2)+'% / '+o.b_cagr.toFixed(2)+'%';})+'</tr>'+
         '<tr><td>연 초과수익</td>'+c2(function(o){return f2(o.ex)+'%p';})+'</tr>'+
         '<tr><td>추적오차</td>'+c2(function(o){return o.te.toFixed(2)+'%';})+'</tr>'+
         '<tr><td>정보비율</td>'+c2(function(o){return o.ir.toFixed(2);})+'</tr>'+
         '<tr><td>월 승률 (지수 대비)</td>'+c2(function(o){return o.win.toFixed(1)+'%';})+'</tr>'+
         '<tr><td>상승월 승률 (지수 오른 달)</td><td class="r">'+udw((j.monthly||[]).slice(-120)).up+'</td><td class="r">'+(y3?udw((j.monthly||[]).slice(-36)).up:'—')+'</td></tr>'+
         '<tr><td>하락월 승률 (지수 내린 달)</td><td class="r">'+udw((j.monthly||[]).slice(-120)).dn+'</td><td class="r">'+(y3?udw((j.monthly||[]).slice(-36)).dn:'—')+'</td></tr>'+
-        '<tr><td>최대 낙폭 (전략 / S&amp;P 500 TR)</td>'+c2(function(o){return o.mdd.toFixed(2)+'% / '+o.b_mdd.toFixed(2)+'%';})+'</tr></tbody>';}
+        '<tr><td>최대 낙폭 (전략 / '+BN+')</td>'+c2(function(o){return o.mdd.toFixed(2)+'% / '+o.b_mdd.toFixed(2)+'%';})+'</tr></tbody>';}
     // ── 기간별 누적 성과 ──
     var MA=(j.monthly||[]).slice(), PER=[['1개월',1],['3개월',3],['6개월',6],['1년',12],['3년',36],['5년',60],['10년',120]];
     var ytdN=MA.filter(function(r){return r.m.slice(0,4)===MA[MA.length-1].m.slice(0,4);}).length; PER.splice(2,0,['올해',ytdN]);
@@ -1180,7 +1296,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       el('pchart').innerHTML='<svg class="ch" viewBox="0 0 '+W+' '+(H+ex)+'" role="img">'+g+'</svg>';
       el('p-sub').textContent=rows[0].m+' ~ '+rows[n-1].m+' · '+n+'개월';
     }
-    el('ptbl').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">S&amp;P 500 TR</th><th class="r">초과</th><th class="r">정보비율</th><th class="r">월 승률</th><th class="r">상승월 승률</th><th class="r">하락월 승률</th><th class="r">최대 낙폭 (전략 / TR)</th></tr></thead><tbody>'+
+    el('ptbl').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">'+BN+'</th><th class="r">초과</th><th class="r">정보비율</th><th class="r">월 승률</th><th class="r">상승월 승률</th><th class="r">하락월 승률</th><th class="r">최대 낙폭 (전략 / TR)</th></tr></thead><tbody>'+
       PER.map(function(p){var q=pstat(MA.slice(-p[1]));return '<tr><td>'+p[0]+' <span class="mu">('+MA.slice(-p[1])[0].m+'~)</span></td><td class="r '+cls(q.f)+'">'+pct(q.f)+'</td><td class="r '+cls(q.b)+'">'+pct(q.b)+'</td><td class="r '+cls(q.f-q.b)+'"><b>'+pp(q.f-q.b)+'</b></td><td class="r">'+(q.n>=12&&q.ir!=null?q.ir.toFixed(2):'—')+'</td><td class="r">'+(q.win*100).toFixed(0)+'%</td><td class=\"r\">'+udw(MA.slice(-p[1])).up+'</td><td class=\"r\">'+udw(MA.slice(-p[1])).dn+'</td><td class="r">'+pct(q.dd,1)+' / '+pct(q.db,1)+'</td></tr>';}).join('')+'</tbody>';
     pdraw();
 
@@ -1188,7 +1304,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var ml=(j.monthly||[]).slice().reverse(); if(S)ml.unshift({m:j.exec_date.slice(0,7)+' (진행 중)',fund:S.fund*100,bench:S.bench*100,ex:S.excess*100,shares:sh,src:'live'});
     var allM=false;
     function drawMon(){var rows=allM?ml:ml.slice(0,12);
-      el('mon').innerHTML='<thead><tr><th>보유 달</th><th>구성 E / V</th><th class="r">전략</th><th class="r">S&amp;P 500 TR</th><th class="r">초과</th></tr></thead><tbody>'+
+      el('mon').innerHTML='<thead><tr><th>보유 달</th><th>구성 E / V</th><th class="r">전략</th><th class="r">'+BN+'</th><th class="r">초과</th></tr></thead><tbody>'+
         rows.map(function(h){return '<tr><td>'+esc(h.m)+'</td><td>'+(h.shares?w(h.shares.E,0)+' / '+w(h.shares.V,0):'—')+'</td><td class="r '+cls(h.fund)+'">'+pct(h.fund/100)+'</td><td class="r '+cls(h.bench)+'">'+pct(h.bench/100)+'</td><td class="r '+cls(h.ex)+'"><b>'+pp(h.ex/100)+'</b></td></tr>';}).join('')+'</tbody>';
       el('monbtn').textContent=allM?'최근 12개월만 보기':'전체 '+ml.length+'개월 보기';}
     el('monbtn').onclick=function(){allM=!allM;drawMon();}; drawMon();

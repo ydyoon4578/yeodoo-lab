@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B, E = "<!-- GUIDE:BEGIN -->", "<!-- GUIDE:END -->"
 
 GUIDES = [
-    {"id": "sgc", "file": "sgc.html", "univ": "S&P 500", "fund": "2A81",
+    {"id": "sgc", "tab": "spx", "file": "sgc.html", "univ": "S&P 500", "fund": "2A81",
      "name": "성장 전환",
      "one": "S&P 500 종목 가운데 앞으로 투자가 늘 것 같은 회사 40종목(기대성장 묶음 E)을 담습니다. 실질금리가 뛰는 달에는 절반을, 금리가 뛰고 시장 추세까지 꺾인 달에는 전부를 싼 회사 40종목(가치 묶음 V)으로 옮깁니다.",
      "rules": [
@@ -30,7 +30,7 @@ GUIDES = [
          ("3. V 점수", "B/P(장부 가치 ÷ 시가총액), E/P(이익 ÷ 시가총액), S/P(매출 ÷ 시가총액) 세 순위의 평균. 높을수록 쌈"),
          ("4. 선정", "E 묶음 = E 점수 상위 40종목, V 묶음 = V 점수 상위 40종목"),
          ("5. 비중", "묶음 안에서 시가총액 가중, 합이 100% 가 되게 다시 나눔. 한 종목 10% 상한"),
-         ("6. 스위치", "평소 E 100%. 10년 실질금리(FRED DFII10)가 한 달에 +0.10%p 이상 오르면 E 50% + V 50%(묶음마다 점수 상위 20종목씩). 여기에 S&P 500 TR 이 최근 12개 월말 평균 아래면 V 100%"),
+         ("6. 스위치", "평소 E 100%. 10년 실질금리(FRED DFII10)가 3개월 전 월말보다 +0.20%p 이상 오르면 E 50% + V 50%(묶음마다 점수 상위 20종목씩). 여기에 S&P 500 TR 이 최근 12개 월말 평균 아래면 V 100%"),
          ("7. 매매", "판단일 종가로 계산, 다음 거래일 종가에 체결. 비용 편도 10bp"),
          ("운용", "펀드 2A81 이 NAV 10% 로 운용(나머지 90% 는 S&P 500 복제)"),
      ],
@@ -41,9 +41,31 @@ GUIDES = [
          ("Ball, Gerakos, Linnainmaa, Nikolaev (2016)", "Journal of Financial Economics", "현금 기준 영업수익성이 미래 수익을 예측한다", "점수 지표 2 (현금 영업수익성)"),
      ],
      "weak": [
-         "가치주 강세 해(2016, 2022)에 E 묶음이 진다. 실질금리 스위치가 이 손실을 줄이려는 장치지만 금리가 한 달에 0.10%p 넘게 오르지 않고 서서히 오르면 늦게 켜진다.",
+         "가치주 강세 해(2016, 2022)에 E 묶음이 진다. 실질금리 스위치가 이 손실을 줄이려는 장치지만 금리가 3개월에 0.20%p 넘게 오르지 않고 아주 천천히 오르면 늦게 켜진다.",
          "금리 스위치는 논문이 아니라 하우스 규칙이다(성장주의 금리 민감도라는 상식에 기댄 방어 장치).",
-         "나스닥 100에 옮겨 심으면 통하지 않았다(IR −0.02). S&P 500 전용 전략이다.",
+         "2026-12-07 금리 신호를 1개월 +0.10%p 에서 3개월 +0.20%p 로 바꿨다. 저장소 공식 묶음 수익 기준 10년 선별 IR 은 1.42 에서 1.35 로 조금 낮아졌고(앞 5년 손해, 뒤 5년 이득), 나스닥 100 판과 같은 규칙을 쓰려고 택했다.",
+     ]},
+    {"id": "sgc_ndx", "tab": "ndx", "file": "sgc.html", "univ": "나스닥 100", "fund": "",
+     "name": "성장 전환 (나스닥 100)",
+     "one": "나스닥 100 종목 가운데 앞으로 투자가 늘 것 같은 회사 40종목(기대성장 묶음 E)을 담습니다. 실질금리가 3개월에 0.20%p 넘게 뛰면 절반을, 여기에 나스닥 100 추세까지 꺾이면 전부를 싼 회사 40종목(가치 묶음 V)으로 옮깁니다.",
+     "rules": [
+         ("1. 유니버스", "매달 마지막 거래일(판단일)의 나스닥 100 구성 종목"),
+         ("2. E 점수", "S&P 500 판과 같은 기대성장 점수(분기 교체 형성 점수)를 섹터 안 z 로. 금융 제외. 점수는 S&P 500 종목에만 있어 나스닥 100 중 S&P 500 밖 종목은 후보 밖"),
+         ("3. V 점수", "B/P, E/P, S/P(S&P 팩터, 판단일) 1~99% 절단 z 평균. 높을수록 쌈"),
+         ("4. 선정", "E 묶음 = E 점수 상위 40종목(분기마다 교체), V 묶음 = V 점수 상위 40종목(매달)"),
+         ("5. 비중", "묶음 안에서 시가총액 가중, 한 종목 20% 상한"),
+         ("6. 스위치", "평소 E 100%. 10년 실질금리(FRED DFII10)가 3개월 전 월말보다 +0.20%p 이상 오르면 E 50% + V 50%(묶음마다 상위 20종목씩). 여기에 나스닥 100(QQQ 수정 종가)이 최근 12개 월말 평균 아래면 V 100%. 한 달 변화는 절반까지"),
+         ("7. 매매", "판단일 종가로 계산, 다음 거래일 종가에 체결. 비용 편도 10bp"),
+         ("단계", "후보. 2026-12 체결부터 표본 밖 추적. 그 전 기록은 같은 규칙의 재구성 백테스트(_research/sgc_improve)"),
+     ],
+     "papers": [
+         ("Hou, Mo, Xue, Zhang (2021)", "Review of Finance", "다음 해 투자 증가가 높을 것으로 예측되는 회사의 기대수익이 높다(q5 기대성장 요인)", "E 묶음의 점수 정의"),
+         ("Hou, Xue, Zhang (2015)", "Review of Financial Studies", "투자 계획과 주가 수익의 관계를 설명하는 q-이론 요인 모형", "왜 투자 증가가 수익을 부르는지의 이론"),
+     ],
+     "weak": [
+         "10년 선별 IR 0.58(t 1.83)로 S&P 500 판보다 약하고, 앞 5년(2016-12~2021-10)은 IR 0.03 으로 지수와 같았다. 개선분은 거의 다 뒤 5년에서 나왔다.",
+         "금리 신호를 1개월 +0.10%p 그대로 쓰면 IR −0.05 였다. 3개월 +0.20%p 문턱은 실질금리 전환 전략 연구에서 같은 10년 자료로 고른 값이라 표본 밖 검증이 아니다.",
+         "기대성장 점수가 없는 종목(ASML, MELI 등 S&P 500 밖 약 20%)은 E 후보에서 빠진다.",
      ]},
     {"id": "sbc_spx", "tab": "spx", "file": "sbc.html", "univ": "S&P 500", "fund": "",
      "name": "S&P 500 주식 보상 전략",
@@ -186,6 +208,9 @@ CSS = """<style>
 </style>"""
 
 
+TREE_ASSET = io.open(os.path.join(ROOT, "build", "tree_asset.html"), encoding="utf-8").read()   # 나무 그림(자료 = build/strategy_tree.py) 2026-12-07
+
+
 def esc(s):
     return html.escape(s, quote=False)
 
@@ -197,9 +222,10 @@ def guide_html(g, open_=True):
     w = "".join("<li>%s</li>" % esc(x) for x in g["weak"])
     return ('<details class="gd"%s><summary>전략 설명서</summary><div class="gb">'
             '<p class="one">%s</p>'
+            '<h3>데이터에서 결과까지</h3><div class="ptree" data-tree="%s"></div>'
             '<h3>규칙</h3><table>%s</table>'
             '<h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr>%s</table>'
-            '<h3>약점, 언제 지나</h3><ul>%s</ul></div></details>') % (" open" if open_ else "", esc(g["one"]), r, p, w)
+            '<h3>약점, 언제 지나</h3><ul>%s</ul></div></details>') % (" open" if open_ else "", esc(g["one"]), g["id"], r, p, w)
 
 
 def inject(g, gs=None):
@@ -209,7 +235,7 @@ def inject(g, gs=None):
         body = "".join('<div class="gu" data-gu="%s"%s>%s</div>' % (x["tab"], "" if j == 0 else " hidden", guide_html(x)) for j, x in enumerate(gs))
     else:
         body = guide_html(g)
-    block = B + "\n" + CSS + "\n" + body + "\n" + E
+    block = B + "\n" + CSS + "\n" + TREE_ASSET + "\n" + body + "\n" + E
     if B in s:
         s = re.sub(re.escape(B) + ".*?" + re.escape(E), lambda m: block, s, flags=re.S)
     else:  # 첫 설치 — 첫 <section 앞에
@@ -224,6 +250,10 @@ HUB_MAIN = """
   <h1>완성 전략</h1>
   <p class="lede">사전에 정한 확인 검정을 통과하고 <b>표본 밖 추적</b>을 시작한 전략만 여기에 둡니다. 성과는 모두 <b>전략 100% 기준</b>입니다. 성장 전환과 주식 보상 전략은 선별 종목만 들고 간 값이고(펀드는 이를 NAV 10% 로 담음),
     잔고 일수 + 무형자산과 R&amp;D 자본은 지수 전체를 섹터 안에서 기울인 포트폴리오 그 자체입니다. 실질금리 성장/가치 전환은 후보 단계로, 30종목 바구니 그 자체입니다. 아직 후보인 전략은 연구실 메뉴의 <a href="strat.html">후보 전략</a>에 있습니다.</p>
+  <h2 class="lbl">전략 결합 나무</h2>
+  <p class="lede" style="margin-top:0">전략 여럿을 함께 쓰면 어떻게 되는지 나무 그림으로 봅니다. 데이터에서 전략마다 나무가 자라고, 각 결과를 합쳐 최종 결과가 나옵니다. 지수와 전략을 고르면 결합 성과를 바로 다시 계산합니다.</p>
+  <div class="forest" id="forest"><p>불러오는 중…</p></div>
+  <h2 class="lbl">전략별 카드</h2>
   <div class="cards" id="cards"><p>불러오는 중…</p></div>
   <h2 class="lbl">전략 설명서</h2>
   @@GUIDES@@
@@ -315,7 +345,7 @@ def hub():
     s = s[:i] + HUB_CSS + "\n" + CSS + s[j:]
     i = s.index("<main"); j = s.index("</body>")
     guides = "\n  ".join('<h3 style="margin:18px 0 6px">%s</h3>' % esc(g["name"]) + guide_html(g, open_=False) for g in GUIDES)
-    s = s[:i] + HUB_MAIN.replace("@@GUIDES@@", guides).strip() + "\n\n" + s[j:]
+    s = s[:i] + HUB_MAIN.replace("@@GUIDES@@", guides).strip() + "\n" + TREE_ASSET + "\n\n" + s[j:]
     io.open(os.path.join(ROOT, "strategies.html"), "w", encoding="utf-8", newline="\n").write(s)
 
 

@@ -492,9 +492,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   var UN={SPX:'S&P 500 TR',NDX:'나스닥 100 TR'};
   // 페이지별 자료와 첫 칸(이번 달 상태)
   var CFG={
-    'sgc.html':{tabs:null,src:function(){return ['data/sgc_track.json'];},
+    'sgc.html':{tabs:'u',src:function(u){return [u==='ndx'?'data/sgc_track_ndx.json':'data/sgc_track.json'];},
       rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,g:r.shares?(r.shares.V>=.99?'V':r.shares.V>0?'H':'E'):null};});},
-      ix:function(){return 'S&P 500 TR';},
+      ix:function(u){return u==='ndx'?'나스닥 100 TR':'S&P 500 TR';},
       tile:function(a){var s=a[0].shares||{};return {edge:s.V>0?'vcol':'gcol',v:'E '+Math.round((s.E||0)*100)+' / V '+Math.round((s.V||0)*100),l:(a[0].exec_date||'').slice(0,7)+' 구성',e:'기대성장 / 가치주 (%)'};},
       band:function(r){return r.g==='V'?['var(--vcol)',.22]:r.g==='H'?['var(--vcol)',.10]:r.g==='E'?['var(--gcol)',.10]:null;},
       legend:'배경: 진한 파랑 = 가치주 100%, 연한 파랑 = 반반, 흰 배경 = 기대성장 100%',
@@ -563,7 +563,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       var ALL=C.rows(a,u).filter(function(r){return r.fund!=null&&r.bench!=null;}), R=ALL.slice(-120), IX=C.ix(u); if(R.length<13)return;
       var S=st(R), H=st(R.slice(-36)), T=C.tile(a,u);
       function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
-      el('skpi').innerHTML=ty(T.edge,T.v,T.l,T.e)+ty('deploy',S.cagr.toFixed(1)+'%','연수익률','지수 '+S.bcagr.toFixed(1)+'%')+ty('champ',pp(S.ex),'지수 대비 연 초과','IR '+S.ir.toFixed(2)+', t '+S.t.toFixed(2))+
+      document.getElementById('skpi').innerHTML=ty(T.edge,T.v,T.l,T.e)+ty('deploy',S.cagr.toFixed(1)+'%','연수익률','지수 '+S.bcagr.toFixed(1)+'%')+ty('champ',pp(S.ex),'지수 대비 연 초과','IR '+S.ir.toFixed(2)+', t '+S.t.toFixed(2))+
         ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2))+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'%');
       el('sb-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
       el('sb-note').textContent=C.cost+' 비교 기준 '+IX+'.';
@@ -1038,7 +1038,117 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
   .gd .one{font-size:.92rem;margin:0 0 4px}
 </style>
-<div class="gu" data-gu="spx"><details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">S&amp;P 500 종목 가운데 직원에게 주식으로 보상을 많이 준 회사 250종목(지수의 절반)을 골라, 많이 준 순서대로 지수보다 비중을 더 얹습니다.</p><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일(판단일)의 S&amp;P 500 구성 종목. GOOGL, GOOG 처럼 한 회사의 여러 종류주는 큰 쪽 하나만 남김</td></tr><tr><td class="k">2. 신호 계산</td><td>주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (마지막 회계연도 초 주식 수 × 최근 4개 회계연도 말 종가 평균). 보상 비용으로 평균 주가에 준 주식이 회계연도 초 주식의 몇 %인지, 곧 주식이 얼마나 희석됐는지 보는 값(Sloan, Wang 식 그대로). 시점은 회사마다 회계연도에 따라 다름. 예) 애플: 주식 수 2024년 9월 말, 종가 2022 ~ 2025년 각 9월 말. 마이크로소프트: 2024년 6월 말, 2022 ~ 2025년 각 6월 말. 엔비디아: 2025년 1월 말, 2023 ~ 2026년 각 1월 말. 비용은 SEC 10-K 에 처음 공시된 값을 판단일 전날까지 제출된 것만 씀</td></tr><tr><td class="k">3. 쓸 수 있는 기간</td><td>회계연도가 끝나고 3개월(10-K 제출 기한) 뒤부터 씀. 회계연도 말에서 456일(1년 + 3개월)이 지나도록 새 10-K 가 없으면 낡은 값으로 보고 신호 없음 처리(배수 1)</td></tr><tr><td class="k">4. 선정</td><td>신호 순위 상위 250종목(지수의 절반). 나머지 종목은 담지 않음</td></tr><tr><td class="k">5. 비중</td><td>지수 비중 × 배수, 합이 100% 가 되게 다시 나눔. 배수 = 1 + k × (2 × 백분위 − 1). 백분위는 신호 있는 종목 안 순위(1 = 가장 많이 발행). 예) k 1 이면 1등 2배, 중간(백분위 50) 1배, 꼴등 0배. 한 회사 20% 상한</td></tr><tr><td class="k">6. 세기 k</td><td>늘 1 로 고정(2026-12-04 결정). 금리 · 추세로 세기를 바꾸던 규칙은 10년 검증에서 성과를 더하지 못하고 매매만 늘려 뺐다</td></tr><tr><td class="k">7. 매매</td><td>판단일 종가로 계산, 다음 거래일 종가에 체결. 새로 들어오거나 빠지는 종목은 늘 매매. 계속 보유 종목은 목표와 차이가 전략 안 1% 이상일 때만 매매하고 아니면 그대로 둠</td></tr><tr><td class="k">지수 비중</td><td>실제 S&amp;P 500 지수 비중(판단일 기준). 10년 기록은 2020-10 보유 달부터 실제 비중, 그 전은 시가총액 비례로 대신</td></tr><tr><td class="k">운용</td><td>후보. 펀드 편입 전, 2026-12 체결부터 표본 밖 추적</td></tr><tr><td class="k">10년 기록</td><td>같은 규칙의 시점정합 백테스트(2016-12 ~ 2026-10)</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Sloan, Wang (2026)<br><span style="color:var(--muted);font-size:.78rem">원고(SSRN), 2026-10</span></td><td>미국 전체 상장 주식(Compustat · CRSP, 2006 ~ 2023, 주가 5달러 이상, 4만 4,822 회사-해)을 주식 보상 발행으로 <b>십분위</b>로 나눠 회계연도 말 4개월 뒤부터 보유하면, 같은 비중 기준 <b>상위 10% − 하위 10%</b> 3년 누적 수익 차이가 +16.19%(t 3.22). 시가총액 가중 +14.88%, 업종 안 +12.12%</td><td>신호 정의 그대로</td></tr><tr><td>Hochberg, Lindsey (2010)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies 23(11)</span></td><td>임원이 아닌 직원에게 넓게 준 스톡옵션의 유인이 클수록 뒤 영업 성과가 좋다. 직원이 적고 성장 기회가 큰 회사에서 뚜렷</td><td>주식 보상이 성과로 이어지는 기전</td></tr><tr><td>Chang, Fu, Low, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics 115(1)</span></td><td>일반 직원 스톡옵션이 많은 회사일수록 특허 수와 인용이 많다. 주로 위험을 감수하게 만드는 유인 때문</td><td>주식 보상 → 혁신</td></tr><tr><td>Eisfeldt, Papanikolaou (2013)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 68(4)</span></td><td>핵심 인재에 붙은 조직 자본이 큰 회사는 인재 이탈 위험만큼 기대수익이 높다</td><td>주식 보상 = 인재 붙잡기 비용, 그 위험 프리미엄</td></tr><tr><td>Eisfeldt, Falato, Xiaolan (2023)<br><span style="color:var(--muted);font-size:.78rem">NBER Macroeconomics Annual 37</span></td><td>고숙련 인재는 주식 보상으로 회사의 일부 주주가 된다. 이를 넣으면 고숙련 노동 몫의 감소가 거의 사라진다</td><td>주식 보상이 인적 자본 몫이라는 해석</td></tr></table><h3>약점, 언제 지나</h3><ul><li>나스닥 100 판보다 약하다(10년 IR 0.59 대 1.16, 세기 1, 비용 없음 기준). 진 해 2022, 2025.</li><li>250종목 규칙은 종목 수와 문턱을 여러 가지 본 뒤 고른 것이라 표본 밖 추적으로 확인해야 한다.</li><li>이득의 상당 부분은 규모와 업종(소프트웨어, 기술주) 쏠림이다. 성장 전환과 상관 0.51.</li><li>수익을 직접 예측한 근거는 원고 한 편이다. 나머지 논문은 기전을 받친다.</li></ul></div></details></div><div class="gu" data-gu="ndx" hidden><details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">나스닥 100 종목 가운데 직원에게 주식으로 보상을 많이 준 회사 50종목(지수의 절반)을 골라, 많이 준 순서대로 지수보다 비중을 더 얹습니다.</p><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일(판단일)의 나스닥 100 구성 종목. GOOGL, GOOG 처럼 한 회사의 여러 종류주는 큰 쪽 하나만 남김</td></tr><tr><td class="k">2. 신호 계산</td><td>주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (마지막 회계연도 초 주식 수 × 최근 4개 회계연도 말 종가 평균). 보상 비용으로 평균 주가에 준 주식이 회계연도 초 주식의 몇 %인지, 곧 주식이 얼마나 희석됐는지 보는 값(Sloan, Wang 식 그대로). 시점은 회사마다 회계연도에 따라 다름. 예) 애플: 주식 수 2024년 9월 말, 종가 2022 ~ 2025년 각 9월 말. 마이크로소프트: 2024년 6월 말, 2022 ~ 2025년 각 6월 말. 엔비디아: 2025년 1월 말, 2023 ~ 2026년 각 1월 말. 비용은 SEC 10-K 에 처음 공시된 값을 판단일 전날까지 제출된 것만 씀</td></tr><tr><td class="k">3. 쓸 수 있는 기간</td><td>회계연도가 끝나고 3개월(10-K 제출 기한) 뒤부터 씀. 회계연도 말에서 456일(1년 + 3개월)이 지나도록 새 10-K 가 없으면 낡은 값으로 보고 신호 없음 처리(배수 1)</td></tr><tr><td class="k">4. 선정</td><td>신호 순위 상위 50종목(지수의 절반). 나머지 종목은 담지 않음</td></tr><tr><td class="k">5. 비중</td><td>지수 비중 × 배수, 합이 100% 가 되게 다시 나눔. 배수 = 1 + k × (2 × 백분위 − 1). 백분위는 신호 있는 종목 안 순위(1 = 가장 많이 발행). 예) k 1 이면 1등 2배, 중간(백분위 50) 1배, 꼴등 0배. 한 회사 20% 상한</td></tr><tr><td class="k">6. 세기 k</td><td>늘 1 로 고정(2026-12-04 결정). 금리 · 추세로 세기를 바꾸던 규칙은 10년 검증에서 성과를 더하지 못하고 매매만 늘려 뺐다</td></tr><tr><td class="k">7. 매매</td><td>판단일 종가로 계산, 다음 거래일 종가에 체결. 새로 들어오거나 빠지는 종목은 늘 매매. 계속 보유 종목은 목표와 차이가 전략 안 1% 이상일 때만 매매하고 아니면 그대로 둠</td></tr><tr><td class="k">지수 비중</td><td>실제 나스닥 100 지수 비중(판단일 기준). 10년 기록도 전 기간 실제 비중</td></tr><tr><td class="k">운용</td><td>펀드 2Z30 이 NAV 10% 로 운용(나머지 90% 는 나스닥 100 종목 복제)</td></tr><tr><td class="k">10년 기록</td><td>운용 저장소 엔진 백테스트(2016-12 ~ 2026-10) + 실제 보유 달</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Sloan, Wang (2026)<br><span style="color:var(--muted);font-size:.78rem">원고(SSRN), 2026-10</span></td><td>미국 전체 상장 주식(Compustat · CRSP, 2006 ~ 2023, 주가 5달러 이상, 4만 4,822 회사-해)을 주식 보상 발행으로 <b>십분위</b>로 나눠 회계연도 말 4개월 뒤부터 보유하면, 같은 비중 기준 <b>상위 10% − 하위 10%</b> 3년 누적 수익 차이가 +16.19%(t 3.22). 시가총액 가중 +14.88%, 업종 안 +12.12%</td><td>신호 정의 그대로</td></tr><tr><td>Hochberg, Lindsey (2010)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies 23(11)</span></td><td>임원이 아닌 직원에게 넓게 준 스톡옵션의 유인이 클수록 뒤 영업 성과가 좋다. 직원이 적고 성장 기회가 큰 회사에서 뚜렷</td><td>주식 보상이 성과로 이어지는 기전</td></tr><tr><td>Chang, Fu, Low, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics 115(1)</span></td><td>일반 직원 스톡옵션이 많은 회사일수록 특허 수와 인용이 많다. 주로 위험을 감수하게 만드는 유인 때문</td><td>주식 보상 → 혁신</td></tr><tr><td>Eisfeldt, Papanikolaou (2013)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 68(4)</span></td><td>핵심 인재에 붙은 조직 자본이 큰 회사는 인재 이탈 위험만큼 기대수익이 높다</td><td>주식 보상 = 인재 붙잡기 비용, 그 위험 프리미엄</td></tr><tr><td>Eisfeldt, Falato, Xiaolan (2023)<br><span style="color:var(--muted);font-size:.78rem">NBER Macroeconomics Annual 37</span></td><td>고숙련 인재는 주식 보상으로 회사의 일부 주주가 된다. 이를 넣으면 고숙련 노동 몫의 감소가 거의 사라진다</td><td>주식 보상이 인적 자본 몫이라는 해석</td></tr></table><h3>약점, 언제 지나</h3><ul><li>빅테크가 강한 해에 수익이 몰린다. 상위 3종목(TSLA, AVGO, MU)을 빼면 IR 이 크게 떨어진다(1.23 → 0.89, 1.1 판 기준).</li><li>금리가 오르는 해에 약하다(2022 패배).</li><li>수익을 직접 예측한 근거는 원고 한 편이다. 나머지 논문은 기전을 받친다.</li></ul></div></details></div>
+<style>
+  .ptree{overflow-x:auto;margin:4px 0 10px}
+  .ptree svg,.forest svg{display:block;margin:0 auto;max-width:100%;height:auto}
+  .pt-n rect{stroke-width:1.2}
+  .pt-data rect{fill:color-mix(in srgb,#16a34a 12%,var(--panel));stroke:#16a34a}
+  .pt-step rect{fill:color-mix(in srgb,#2563eb 10%,var(--panel));stroke:#2563eb}
+  .pt-out rect{fill:color-mix(in srgb,var(--accent) 14%,var(--panel));stroke:var(--accent)}
+  .pt-n text{fill:var(--ink);font-size:12px}
+  .pt-n text.b{font-weight:700;font-size:12.5px}
+  .pt-n text.s{fill:var(--muted);font-size:11px}
+  .pt-e{stroke:var(--muted);stroke-width:1.1;fill:none;opacity:.75}
+  .pt-key{font-size:.76rem;color:var(--muted);margin:4px 0 0;line-height:1.6}
+  .pt-key i{display:inline-block;width:10px;height:10px;border:1.2px solid;margin:0 4px -1px 10px}
+  .forest{border:1px solid var(--line);background:var(--panel);padding:12px 14px;margin:8px 0 28px}
+  .forest .fctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.86rem;margin-bottom:8px}
+  .forest .seg button{font:inherit;font-size:.82rem;padding:3px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+  .forest .seg button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+  .forest label{cursor:pointer;white-space:nowrap}
+  .forest .fsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 4px}
+  .forest .fsum div{border-top:1px solid var(--line-soft);padding-top:6px}
+  .forest .fsum span{display:block;font-size:.72rem;color:var(--muted)}
+  .forest .fsum b{font-family:var(--mono);font-size:1.05rem}
+  .forest table{border-collapse:collapse;font-size:.8rem;margin-top:10px}
+  .forest td,.forest th{border-top:1px solid var(--line-soft);padding:4px 8px;text-align:right;font-family:var(--mono)}
+  .forest th{color:var(--muted);font-weight:600;font-family:inherit;text-align:left}
+  .ft-c{cursor:pointer}
+  .ft-c:hover circle{stroke:var(--ink);stroke-width:1.5}
+</style>
+<script>
+(function(){
+  if(window.__ptree) return; window.__ptree=1;
+  var NS='http://www.w3.org/2000/svg', DATA=null, UN={SPX:'S&P 500',NDX:'나스닥 100'};
+  function el(t,a,p){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+  function wrap(s,n){ s=String(s||''); var out=[],cur=''; s.split(' ').forEach(function(w){ if((cur+' '+w).trim().length>n&&cur){out.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur) out.push(cur); return out.slice(0,2); }
+  function stats(x){ var n=x.length; if(n<2) return null; var mu=x.reduce(function(a,c){return a+c;},0)/n, sd=Math.sqrt(x.reduce(function(a,c){return a+(c-mu)*(c-mu);},0)/(n-1));
+    return {n:n, ex:mu*12, te:sd*Math.sqrt(12), ir:sd?mu/sd*Math.sqrt(12):null, worst:Math.min.apply(null,x)}; }
+  function sg(v,d){ return v==null?'—':(v>0?'+':'')+v.toFixed(d==null?2:d); }
+  function sers(key){ var o=[]; Object.keys(DATA.univ).forEach(function(u){ DATA.univ[u].forEach(function(s){ if(s.tree===key) o.push({u:u,s:s}); }); }); return o; }
+  function marker(svg,id){ var df=el('defs',{},svg), mk=el('marker',{id:id,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:7,markerHeight:7,orient:'auto'},df); el('path',{d:'M0,0 L8,4 L0,8 z',fill:'var(--muted)'},mk); }
+  function curve(svg,x1,y1,x2,y2,id){ var my=(y1+y2)/2; el('path',{d:'M'+x1+' '+y1+' C'+x1+' '+my+' '+x2+' '+my+' '+x2+' '+(y2-1),'class':'pt-e','marker-end':'url(#'+id+')'},svg); }
+  // ---- 전략 하나: 데이터 → 계산 → 결과
+  function drawTree(box){
+    var key=box.getAttribute('data-tree'), T=DATA.trees[key]; if(!T){ box.style.display='none'; var h=box.previousElementSibling; if(h) h.style.display='none'; return; }
+    var W=176,H=62,GX=16,GY=46, maxN=Math.max.apply(null,T.map(function(l){return l.length;})), width=Math.max(maxN*(W+GX),W+40), id='ah-'+key;
+    var res=sers(key).map(function(o){ var m=DATA.series[o.s.id], st=stats(Object.keys(m).map(function(k){return m[k];})); return UN[o.u]+' IR '+(st&&st.ir!=null?st.ir.toFixed(2):'—')+', 연 '+sg(st&&st.ex,1)+'%p'; });
+    var height=T.length*(H+GY)-GY+4, svg=el('svg',{viewBox:'0 0 '+width+' '+height,width:width,role:'img','aria-label':'데이터에서 결과까지 흐름'});
+    marker(svg,id);
+    var pos=T.map(function(l,i){ var tot=l.length*W+(l.length-1)*GX, x0=(width-tot)/2; return l.map(function(nd,j){ return {x:x0+j*(W+GX), y:i*(H+GY)}; }); });
+    T.forEach(function(l,i){ if(!i) return; l.forEach(function(nd,j){ var b=pos[i][j]; (nd.p||[]).forEach(function(pi){ var a=pos[i-1][pi]; if(a) curve(svg,a.x+W/2,a.y+H,b.x+W/2,b.y,id); }); }); });
+    T.forEach(function(l,i){ l.forEach(function(nd,j){ var p=pos[i][j], g=el('g',{'class':'pt-n pt-'+nd.k},svg);
+      el('rect',{x:p.x,y:p.y,width:W,height:H,rx:6},g);
+      var lines=nd.k==='out'&&res.length?res:wrap(nd.d,19), y=p.y+(H-(16+lines.length*14))/2+13;
+      var t=el('text',{x:p.x+W/2,y:y,'text-anchor':'middle','class':'b'},g); t.textContent=nd.t;
+      lines.forEach(function(s,k){ var tt=el('text',{x:p.x+W/2,y:y+16+k*14,'text-anchor':'middle','class':'s'},g); tt.textContent=s; }); }); });
+    box.innerHTML=''; box.appendChild(svg);
+    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과(최근 10년, 전략 100%, 지수 대비)'; box.appendChild(k);
+  }
+  // ---- 여러 전략 결합: 나무 숲
+  function drawForest(root){
+    var st={u:'SPX',mode:'risk',on:{}}; Object.keys(DATA.univ).forEach(function(u){ DATA.univ[u].forEach(function(s){ st.on[s.id]=true; }); });
+    var h=(location.hash.match(/f=(spx|ndx)/)||[])[1]; if(h) st.u=h.toUpperCase();
+    function render(){
+      var U=DATA.univ[st.u], pick=U.filter(function(s){return st.on[s.id];});
+      var ctl='<div class="fctl"><span class="seg">'+['SPX','NDX'].map(function(a){return '<button data-u="'+a+'" class="'+(st.u===a?'on':'')+'">'+UN[a]+'</button>';}).join('')+'</span>'+
+        '<span class="seg">'+[['risk','같은 위험으로'],['money','같은 금액으로']].map(function(a){return '<button data-m="'+a[0]+'" class="'+(st.mode===a[0]?'on':'')+'">'+a[1]+'</button>';}).join('')+'</span>'+
+        U.map(function(s){return '<label><input type="checkbox" data-s="'+s.id+'"'+(st.on[s.id]?' checked':'')+'> '+s.name+'</label>';}).join('')+'</div>';
+      var ms=null; pick.forEach(function(s){ var k=Object.keys(DATA.series[s.id]); ms=ms?ms.filter(function(m){return k.indexOf(m)>=0;}):k; }); ms=(ms||[]).sort();
+      var each=pick.map(function(s){ var x=ms.map(function(m){return DATA.series[s.id][m];}); return {s:s,x:x,st:stats(x)}; });
+      var avgTE=each.reduce(function(a,c){return a+(c.st?c.st.te:0);},0)/(each.length||1);
+      var comb=ms.map(function(m,i){ return each.reduce(function(a,c){ return a+c.x[i]*(st.mode==='risk'&&c.st&&c.st.te?avgTE/c.st.te:1); },0)/(each.length||1); });
+      var cs=stats(comb), best=each.reduce(function(a,c){return (c.st&&c.st.ir!=null&&(a==null||c.st.ir>a.st.ir))?c:a;},null);
+      var yrs={}; ms.forEach(function(m,i){ var y=m.slice(0,4); yrs[y]=(yrs[y]||0)+comb[i]; }); var lose=Object.keys(yrs).filter(function(y){return yrs[y]<0;});
+      var n=Math.max(each.length,1), CW=200, width=Math.max(n*CW,640), svg=el('svg',{viewBox:'0 0 '+width+' 510',width:width,role:'img','aria-label':'전략 결합 나무'});
+      marker(svg,'fah');
+      function box(x,y,w,hh,t,cls,sub,par){ var g=el('g',{'class':'pt-n '+(cls||'pt-step')},par||svg); el('rect',{x:x-w/2,y:y,width:w,height:hh,rx:6},g);
+        var tt=el('text',{x:x,y:y+(sub&&sub.length?18:hh/2+4),'text-anchor':'middle','class':'b'},g); tt.textContent=t;
+        (sub||[]).forEach(function(s,k){ var q=el('text',{x:x,y:y+34+k*15,'text-anchor':'middle','class':'s'},g); q.textContent=s; }); return g; }
+      var cx=width/2; box(cx,4,200,34,'데이터','pt-data');
+      each.forEach(function(c,i){ var x=(i+.5)*width/n, T=DATA.trees[c.s.tree]||[], y0=84;
+        curve(svg,cx,38,x,y0-15,'fah');
+        var g=el('g',{'class':'ft-c'},svg); g.addEventListener('click',function(){ location.href=c.s.file; });
+        var tl=el('title',{},g); tl.textContent=c.s.name+' 페이지로';
+        var lv=[1,Math.max(2,Math.min(3,(T[1]||[]).length)),Math.max(2,Math.min(4,(T[0]||[]).length))], P=[];
+        lv.forEach(function(k,li){ P[li]=[]; for(var j=0;j<k;j++) P[li].push([x+(j-(k-1)/2)*(li===2?40:48), y0+li*46]); });
+        P.forEach(function(row,li){ if(!li) return; row.forEach(function(p,j){ var q=P[li-1][Math.min(P[li-1].length-1,Math.floor(j*P[li-1].length/row.length))]; el('line',{x1:q[0],y1:q[1],x2:p[0],y2:p[1],stroke:'var(--ink-2)','stroke-width':1.3},g); }); });
+        P.forEach(function(row,li){ row.forEach(function(p,j){ var green=li===0||(li+j)%3===0; el('circle',{cx:p[0],cy:p[1],r:li?12:14,fill:green?'#16a34a':'#1d4ed8',stroke:'var(--panel)','stroke-width':2},g); }); });
+        var tn=el('text',{x:x,y:y0+2*46+36,'text-anchor':'middle',style:'font-weight:700;font-size:13px;fill:var(--ink)'},g); tn.textContent=c.s.name;
+        box(x,y0+2*46+50,178,50,'IR '+(c.st&&c.st.ir!=null?c.st.ir.toFixed(2):'—'),'pt-step',['연 초과 '+sg(c.st&&c.st.ex,1)+'%p, 추적오차 '+(c.st?c.st.te.toFixed(1):'—')+'%'],g);
+        curve(svg,x,y0+2*46+100,cx,362,'fah'); });
+      box(cx,362,250,34,st.mode==='risk'?'같은 위험으로 합치기':'같은 금액으로 합치기','pt-step');
+      curve(svg,cx,396,cx,424,'fah');
+      box(cx,424,320,74,'결합 IR '+(cs&&cs.ir!=null?cs.ir.toFixed(2):'—'),'pt-out',[cs?'연 초과 '+sg(cs.ex,1)+'%p, 추적오차 '+cs.te.toFixed(1)+'%':'전략을 하나 이상 고르세요', ms.length?ms[0]+' ~ '+ms[ms.length-1]+', '+ms.length+'개월':'']);
+      var sum=cs?'<div class="fsum"><div><span>결합 정보비율</span><b>'+cs.ir.toFixed(2)+'</b></div><div><span>가장 좋은 전략 하나</span><b>'+(best?best.st.ir.toFixed(2):'—')+'</b> <small>'+(best?best.s.name:'')+'</small></div>'+
+        '<div><span>연 초과(산술)</span><b>'+sg(cs.ex,1)+'%p</b></div><div><span>추적오차</span><b>'+cs.te.toFixed(1)+'%</b></div><div><span>최악의 달</span><b>'+sg(cs.worst,1)+'%p</b></div><div><span>진 해</span><b>'+(lose.length?lose.join(', '):'없음')+'</b></div></div>':'';
+      var cor=each.length>1?'<table><tr><th>월 초과 상관</th>'+each.map(function(c){return '<th>'+c.s.name+'</th>';}).join('')+'</tr>'+each.map(function(a){ return '<tr><th>'+a.s.name+'</th>'+each.map(function(b){
+        var m1=a.st.ex/12, m2=b.st.ex/12, c=0; for(var i=0;i<ms.length;i++) c+=(a.x[i]-m1)*(b.x[i]-m2); c/=(ms.length-1)*(a.st.te/Math.sqrt(12))*(b.st.te/Math.sqrt(12)); var v=c.toFixed(2); return '<td>'+(v==='-0.00'?'0.00':v)+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>':'';
+      root.innerHTML=ctl; var w=document.createElement('div'); w.style.overflowX='auto'; w.appendChild(svg); root.appendChild(w);
+      root.insertAdjacentHTML('beforeend',sum+cor+'<p class="pt-key">같은 위험 = 공통 기간에 추적오차가 같아지게 전략마다 초과수익 크기를 맞춘 뒤 평균. 같은 금액 = 초과수익을 그대로 평균. 월 초과수익은 전략 100% 기준, 지수 대비이고 모든 전략에 기록이 있는 달만 씁니다. 결합은 매달 다시 맞춘다는 가정이라 실제 운용 비중과 다를 수 있습니다. 나무를 누르면 그 전략 페이지로 갑니다.</p>');
+      root.querySelectorAll('[data-u]').forEach(function(b){ b.onclick=function(){ st.u=b.getAttribute('data-u'); render(); }; });
+      root.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){ st.mode=b.getAttribute('data-m'); render(); }; });
+      root.querySelectorAll('[data-s]').forEach(function(b){ b.onchange=function(){ st.on[b.getAttribute('data-s')]=b.checked; render(); }; });
+    }
+    render();
+  }
+  function go(){ fetch('data/strategy_tree.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){ DATA=d;
+    document.querySelectorAll('.ptree').forEach(drawTree); var f=document.getElementById('forest'); if(f) drawForest(f); }).catch(function(){}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
+</script>
+
+<div class="gu" data-gu="spx"><details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">S&amp;P 500 종목 가운데 직원에게 주식으로 보상을 많이 준 회사 250종목(지수의 절반)을 골라, 많이 준 순서대로 지수보다 비중을 더 얹습니다.</p><h3>데이터에서 결과까지</h3><div class="ptree" data-tree="sbc_spx"></div><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일(판단일)의 S&amp;P 500 구성 종목. GOOGL, GOOG 처럼 한 회사의 여러 종류주는 큰 쪽 하나만 남김</td></tr><tr><td class="k">2. 신호 계산</td><td>주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (마지막 회계연도 초 주식 수 × 최근 4개 회계연도 말 종가 평균). 보상 비용으로 평균 주가에 준 주식이 회계연도 초 주식의 몇 %인지, 곧 주식이 얼마나 희석됐는지 보는 값(Sloan, Wang 식 그대로). 시점은 회사마다 회계연도에 따라 다름. 예) 애플: 주식 수 2024년 9월 말, 종가 2022 ~ 2025년 각 9월 말. 마이크로소프트: 2024년 6월 말, 2022 ~ 2025년 각 6월 말. 엔비디아: 2025년 1월 말, 2023 ~ 2026년 각 1월 말. 비용은 SEC 10-K 에 처음 공시된 값을 판단일 전날까지 제출된 것만 씀</td></tr><tr><td class="k">3. 쓸 수 있는 기간</td><td>회계연도가 끝나고 3개월(10-K 제출 기한) 뒤부터 씀. 회계연도 말에서 456일(1년 + 3개월)이 지나도록 새 10-K 가 없으면 낡은 값으로 보고 신호 없음 처리(배수 1)</td></tr><tr><td class="k">4. 선정</td><td>신호 순위 상위 250종목(지수의 절반). 나머지 종목은 담지 않음</td></tr><tr><td class="k">5. 비중</td><td>지수 비중 × 배수, 합이 100% 가 되게 다시 나눔. 배수 = 1 + k × (2 × 백분위 − 1). 백분위는 신호 있는 종목 안 순위(1 = 가장 많이 발행). 예) k 1 이면 1등 2배, 중간(백분위 50) 1배, 꼴등 0배. 한 회사 20% 상한</td></tr><tr><td class="k">6. 세기 k</td><td>늘 1 로 고정(2026-12-04 결정). 금리 · 추세로 세기를 바꾸던 규칙은 10년 검증에서 성과를 더하지 못하고 매매만 늘려 뺐다</td></tr><tr><td class="k">7. 매매</td><td>판단일 종가로 계산, 다음 거래일 종가에 체결. 새로 들어오거나 빠지는 종목은 늘 매매. 계속 보유 종목은 목표와 차이가 전략 안 1% 이상일 때만 매매하고 아니면 그대로 둠</td></tr><tr><td class="k">지수 비중</td><td>실제 S&amp;P 500 지수 비중(판단일 기준). 10년 기록은 2020-10 보유 달부터 실제 비중, 그 전은 시가총액 비례로 대신</td></tr><tr><td class="k">운용</td><td>후보. 펀드 편입 전, 2026-12 체결부터 표본 밖 추적</td></tr><tr><td class="k">10년 기록</td><td>같은 규칙의 시점정합 백테스트(2016-12 ~ 2026-10)</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Sloan, Wang (2026)<br><span style="color:var(--muted);font-size:.78rem">원고(SSRN), 2026-10</span></td><td>미국 전체 상장 주식(Compustat · CRSP, 2006 ~ 2023, 주가 5달러 이상, 4만 4,822 회사-해)을 주식 보상 발행으로 <b>십분위</b>로 나눠 회계연도 말 4개월 뒤부터 보유하면, 같은 비중 기준 <b>상위 10% − 하위 10%</b> 3년 누적 수익 차이가 +16.19%(t 3.22). 시가총액 가중 +14.88%, 업종 안 +12.12%</td><td>신호 정의 그대로</td></tr><tr><td>Hochberg, Lindsey (2010)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies 23(11)</span></td><td>임원이 아닌 직원에게 넓게 준 스톡옵션의 유인이 클수록 뒤 영업 성과가 좋다. 직원이 적고 성장 기회가 큰 회사에서 뚜렷</td><td>주식 보상이 성과로 이어지는 기전</td></tr><tr><td>Chang, Fu, Low, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics 115(1)</span></td><td>일반 직원 스톡옵션이 많은 회사일수록 특허 수와 인용이 많다. 주로 위험을 감수하게 만드는 유인 때문</td><td>주식 보상 → 혁신</td></tr><tr><td>Eisfeldt, Papanikolaou (2013)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 68(4)</span></td><td>핵심 인재에 붙은 조직 자본이 큰 회사는 인재 이탈 위험만큼 기대수익이 높다</td><td>주식 보상 = 인재 붙잡기 비용, 그 위험 프리미엄</td></tr><tr><td>Eisfeldt, Falato, Xiaolan (2023)<br><span style="color:var(--muted);font-size:.78rem">NBER Macroeconomics Annual 37</span></td><td>고숙련 인재는 주식 보상으로 회사의 일부 주주가 된다. 이를 넣으면 고숙련 노동 몫의 감소가 거의 사라진다</td><td>주식 보상이 인적 자본 몫이라는 해석</td></tr></table><h3>약점, 언제 지나</h3><ul><li>나스닥 100 판보다 약하다(10년 IR 0.59 대 1.16, 세기 1, 비용 없음 기준). 진 해 2022, 2025.</li><li>250종목 규칙은 종목 수와 문턱을 여러 가지 본 뒤 고른 것이라 표본 밖 추적으로 확인해야 한다.</li><li>이득의 상당 부분은 규모와 업종(소프트웨어, 기술주) 쏠림이다. 성장 전환과 상관 0.51.</li><li>수익을 직접 예측한 근거는 원고 한 편이다. 나머지 논문은 기전을 받친다.</li></ul></div></details></div><div class="gu" data-gu="ndx" hidden><details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">나스닥 100 종목 가운데 직원에게 주식으로 보상을 많이 준 회사 50종목(지수의 절반)을 골라, 많이 준 순서대로 지수보다 비중을 더 얹습니다.</p><h3>데이터에서 결과까지</h3><div class="ptree" data-tree="sbc_ndx"></div><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일(판단일)의 나스닥 100 구성 종목. GOOGL, GOOG 처럼 한 회사의 여러 종류주는 큰 쪽 하나만 남김</td></tr><tr><td class="k">2. 신호 계산</td><td>주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (마지막 회계연도 초 주식 수 × 최근 4개 회계연도 말 종가 평균). 보상 비용으로 평균 주가에 준 주식이 회계연도 초 주식의 몇 %인지, 곧 주식이 얼마나 희석됐는지 보는 값(Sloan, Wang 식 그대로). 시점은 회사마다 회계연도에 따라 다름. 예) 애플: 주식 수 2024년 9월 말, 종가 2022 ~ 2025년 각 9월 말. 마이크로소프트: 2024년 6월 말, 2022 ~ 2025년 각 6월 말. 엔비디아: 2025년 1월 말, 2023 ~ 2026년 각 1월 말. 비용은 SEC 10-K 에 처음 공시된 값을 판단일 전날까지 제출된 것만 씀</td></tr><tr><td class="k">3. 쓸 수 있는 기간</td><td>회계연도가 끝나고 3개월(10-K 제출 기한) 뒤부터 씀. 회계연도 말에서 456일(1년 + 3개월)이 지나도록 새 10-K 가 없으면 낡은 값으로 보고 신호 없음 처리(배수 1)</td></tr><tr><td class="k">4. 선정</td><td>신호 순위 상위 50종목(지수의 절반). 나머지 종목은 담지 않음</td></tr><tr><td class="k">5. 비중</td><td>지수 비중 × 배수, 합이 100% 가 되게 다시 나눔. 배수 = 1 + k × (2 × 백분위 − 1). 백분위는 신호 있는 종목 안 순위(1 = 가장 많이 발행). 예) k 1 이면 1등 2배, 중간(백분위 50) 1배, 꼴등 0배. 한 회사 20% 상한</td></tr><tr><td class="k">6. 세기 k</td><td>늘 1 로 고정(2026-12-04 결정). 금리 · 추세로 세기를 바꾸던 규칙은 10년 검증에서 성과를 더하지 못하고 매매만 늘려 뺐다</td></tr><tr><td class="k">7. 매매</td><td>판단일 종가로 계산, 다음 거래일 종가에 체결. 새로 들어오거나 빠지는 종목은 늘 매매. 계속 보유 종목은 목표와 차이가 전략 안 1% 이상일 때만 매매하고 아니면 그대로 둠</td></tr><tr><td class="k">지수 비중</td><td>실제 나스닥 100 지수 비중(판단일 기준). 10년 기록도 전 기간 실제 비중</td></tr><tr><td class="k">운용</td><td>펀드 2Z30 이 NAV 10% 로 운용(나머지 90% 는 나스닥 100 종목 복제)</td></tr><tr><td class="k">10년 기록</td><td>운용 저장소 엔진 백테스트(2016-12 ~ 2026-10) + 실제 보유 달</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Sloan, Wang (2026)<br><span style="color:var(--muted);font-size:.78rem">원고(SSRN), 2026-10</span></td><td>미국 전체 상장 주식(Compustat · CRSP, 2006 ~ 2023, 주가 5달러 이상, 4만 4,822 회사-해)을 주식 보상 발행으로 <b>십분위</b>로 나눠 회계연도 말 4개월 뒤부터 보유하면, 같은 비중 기준 <b>상위 10% − 하위 10%</b> 3년 누적 수익 차이가 +16.19%(t 3.22). 시가총액 가중 +14.88%, 업종 안 +12.12%</td><td>신호 정의 그대로</td></tr><tr><td>Hochberg, Lindsey (2010)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies 23(11)</span></td><td>임원이 아닌 직원에게 넓게 준 스톡옵션의 유인이 클수록 뒤 영업 성과가 좋다. 직원이 적고 성장 기회가 큰 회사에서 뚜렷</td><td>주식 보상이 성과로 이어지는 기전</td></tr><tr><td>Chang, Fu, Low, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics 115(1)</span></td><td>일반 직원 스톡옵션이 많은 회사일수록 특허 수와 인용이 많다. 주로 위험을 감수하게 만드는 유인 때문</td><td>주식 보상 → 혁신</td></tr><tr><td>Eisfeldt, Papanikolaou (2013)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 68(4)</span></td><td>핵심 인재에 붙은 조직 자본이 큰 회사는 인재 이탈 위험만큼 기대수익이 높다</td><td>주식 보상 = 인재 붙잡기 비용, 그 위험 프리미엄</td></tr><tr><td>Eisfeldt, Falato, Xiaolan (2023)<br><span style="color:var(--muted);font-size:.78rem">NBER Macroeconomics Annual 37</span></td><td>고숙련 인재는 주식 보상으로 회사의 일부 주주가 된다. 이를 넣으면 고숙련 노동 몫의 감소가 거의 사라진다</td><td>주식 보상이 인적 자본 몫이라는 해석</td></tr></table><h3>약점, 언제 지나</h3><ul><li>빅테크가 강한 해에 수익이 몰린다. 상위 3종목(TSLA, AVGO, MU)을 빼면 IR 이 크게 떨어진다(1.23 → 0.89, 1.1 판 기준).</li><li>금리가 오르는 해에 약하다(2022 패배).</li><li>수익을 직접 예측한 근거는 원고 한 편이다. 나머지 논문은 기전을 받친다.</li></ul></div></details></div>
 <!-- GUIDE:END -->
 
   <section aria-labelledby="m-h">

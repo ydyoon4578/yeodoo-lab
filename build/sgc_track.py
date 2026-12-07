@@ -10,10 +10,11 @@
      P    = 수정 종가(data/sd/{T}.json · 배당 · 분할 조정) · TR = ^SP500TR
 
 신호는 «오늘 월말이라면» 미리보기다 — 확정은 월말 종가다.
-  금리: DFII10 오늘 − 직전 월말 ≥ +0.10%p
+  금리: DFII10 오늘 − 3개월 전 월말 ≥ +0.20%p (2026-12-07 규칙 변경, 이전 직전 월말 대비 +0.10)
   추세: S&P 500 TR 오늘 < (직전 11개 월말 + 오늘) 평균
 
   python build/sgc_track.py        → data/sgc_track.json
+  python build/sgc_track.py ndx    → data/sgc_track_ndx.json (2026-12-07 나스닥 100 판, 비교 기준 = QQQ 수정 종가, 입력 data/sgc/inputs_ndx.json)
 """
 from __future__ import annotations
 import datetime as dt
@@ -28,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 SGC = os.path.join(DATA, "sgc")
 OUT = os.path.join(DATA, "sgc_track.json")
-RATE_TH = 0.10
+RATE_TH = 0.20
 
 
 def load(p):
@@ -81,12 +82,20 @@ def month_ends(dates):
 
 
 def main() -> int:
-    inp = load(os.path.join(SGC, "inputs.json"))
-    trp = os.path.join(SGC, "sp500tr_daily.json")
-    tr = load(trp)
-    tr_src = update_tr(tr)
-    with open(trp, "w", encoding="utf-8") as f:
-        json.dump(tr, f, separators=(",", ":"))
+    global OUT
+    U = sys.argv[1] if len(sys.argv) > 1 else "spx"
+    if U == "ndx":
+        inp = load(os.path.join(SGC, "inputs_ndx.json")); OUT = os.path.join(DATA, "sgc_track_ndx.json")
+        a = load(os.path.join(DATA, "assets.json"))
+        pr = [(d, v) for d, v in zip(a["dates"], a["px"]["QQQ"]) if v]
+        tr = {"dates": [d for d, _ in pr], "px": [v for _, v in pr]}; tr_src = "QQQ 수정 종가(나스닥 100 TR 대용)"
+    else:
+        inp = load(os.path.join(SGC, "inputs.json"))
+        trp = os.path.join(SGC, "sp500tr_daily.json")
+        tr = load(trp)
+        tr_src = update_tr(tr)
+        with open(trp, "w", encoding="utf-8") as f:
+            json.dump(tr, f, separators=(",", ":"))
 
     stk = load(os.path.join(DATA, "stocks.json"))
     pdates = stk["pxd_dates"]
@@ -151,7 +160,8 @@ def main() -> int:
     pairs = [(d, v) for d, v in zip(rd, rs) if v is not None]
     r_last_d, r_last = pairs[-1]
     cur_m = r_last_d[:7]
-    prev_me = [p for p in pairs if p[0][:7] < cur_m]
+    import pandas as _pd; b_m = str(_pd.Period(cur_m, 'M') - 2)
+    prev_me = [p for p in pairs if p[0][:7] < b_m]   # 3개월 전 월말
     r_base_d, r_base = prev_me[-1]
     r_chg = r_last - r_base
     me = month_ends(tr["dates"])
@@ -211,6 +221,7 @@ def main() -> int:
                       "gap_pct": (tr["px"][-1] / ma - 1) * 100, "on": trend_on},
             "shares": {"E": 1 - v_share, "V": v_share},
         },
+        "univ": U, "bench_nm": "나스닥 100 TR" if U == "ndx" else "S&P 500 TR",
         "backtest": inp["backtest"], "monthly": ml, "bt_sum": bt_sum,
         "src_repo": inp["src_repo"], "src_files": inp["src_files"],
     }
