@@ -26,6 +26,14 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
   #bt .gL{border-left:1px solid var(--line-soft)} #bt tr.cst td{color:var(--muted);font-size:.92em}
   footer{margin-top:40px;font-size:12.5px;color:var(--muted)}
+  /* 2026-12-07 사용자: 카드가 너무 큼 → 작게 */
+  #kpi.tally,#dsec .tally{margin-top:12px;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  #kpi .ty,#dsec .ty{padding:7px 11px}
+  #kpi .ty b,#dsec .ty b{font-size:18px}
+  #kpi .ty span,#dsec .ty span{margin-top:3px;font-size:10.5px}
+  #kpi .ty em,#dsec .ty em{margin-top:2px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ty em i{font-style:normal;font-weight:700}
+  .ty em i.up{color:var(--deploy)} .ty em i.dn{color:var(--hot)}
 </style>
 <main class="wrap wide" id="main">
   <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 실질금리 성장/가치 전환 전략</nav>
@@ -59,14 +67,20 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   </section>
 
   <section class="half" aria-labelledby="y-h">
-    <h2 class="lbl" id="y-h">해마다, 국면마다</h2>
-    <div class="two"><div class="tblwrap"><table class="gt" id="yr"></table></div><div class="tblwrap"><table class="gt" id="rg"></table></div></div>
+    <h2 class="lbl" id="y-h">해마다</h2>
+    <div class="tblwrap"><table class="gt" id="yr"></table></div>
   </section>
 
   <section aria-labelledby="x-h">
     <h2 class="lbl" id="x-h">월별 초과 <span class="sub" id="x-sub"></span></h2>
     <p class="lblnote">칸 = 그 달 전략 − 지수(%p). 연간 = 그 해 전략 누적 − 지수 누적. 평균 = 그 달 칸들의 평균.</p>
     <div class="tblwrap"><table class="gt" id="mx"></table></div>
+    <div class="chartbox" id="xbar" style="margin-top:12px"></div>
+  </section>
+
+  <section aria-labelledby="g-h">
+    <h2 class="lbl" id="g-h">국면마다 <span class="sub">보유 바구니별, 지수 오른 달과 내린 달</span></h2>
+    <div class="tblwrap"><table class="gt" id="rg"></table></div>
   </section>
 
   <section class="half" aria-labelledby="m-h">
@@ -141,7 +155,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
     el('kpi').innerHTML=ty(({'가치':'vcol','성장':'gcol'})[d.pick]||'accent',TX[d.pick],esc(d.hold_month)+' 보유','3개월 변화 '+sg(d.d3))+
       ty('deploy',S.cagr.toFixed(1)+'%','연수익률','지수 '+S.bcagr.toFixed(1)+'%')+ty('champ',pp(S.ex),'지수 대비 연 초과','IR '+S.ir.toFixed(2)+', t '+S.t.toFixed(2))+
-      ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2)+' · <span class="'+cls(S.sh-S.bsh)+'">'+sn(S.sh-S.bsh)+'</span>')+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'% · <span class="'+cls(S.mdd-S.bmdd)+'">'+sn(S.mdd-S.bmdd,1)+'%p</span>');
+      ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2)+' · <i class="'+cls(S.sh-S.bsh)+'">'+sn(S.sh-S.bsh)+'</i>')+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'% · <i class="'+cls(S.mdd-S.bmdd)+'">'+sn(S.mdd-S.bmdd,1)+'%p</i>');
     el('b-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
     window._FM=R[0].m; var H2=st(R.slice(-36)), CST=.001, SC=st(R,CST), H2C=st(R.slice(-36),CST);   // 2026-12-04 사용자: 거래비용 반영 성과(한쪽 0.10%, 비용 = 편도 회전율 × 2 × 0.10%, 첫 달 매수 비용 뺌)
     el('bt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률<br><span class="mu">지수 보유 달 제외</span></th><th class="r gL">샤프<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">최대 낙폭<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">변동성 (지수)</th><th class="r">연 회전율<br><span class="mu">편도</span></th></tr></thead><tbody>'+
@@ -189,6 +203,10 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
         return '<tr><td>'+y+'</td>'+MM.map(function(_,i){return cell(byM[i+1]);}).join('')+cell((f-b)*100,1)+'</tr>';}).join('');
       var av='<tr><td><b>평균</b></td>'+col.map(function(c){return cell(c.length?c.reduce(function(s,v){return s+v;},0)/c.length:null,1);}).join('')+'<td></td></tr>';
       el('x-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · %p';
+      var ys=Object.keys(Y).sort(), xv=ys.map(function(y){var a=Y[y],f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1,b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;return (f-b)*100;});
+      var W=900,H=190,pd=40,mx=Math.max.apply(null,xv.concat([0])),mn=Math.min.apply(null,xv.concat([0])),rg=(mx-mn)||1,bw=(W-pd-10)/ys.length, yy=function(v){return 14+(mx-v)/rg*(H-40);};
+      el('xbar').innerHTML='<div class="mu" style="font-size:12px;margin:0 0 4px">해마다 '+esc(IX)+' 대비 초과(%p, 연간 칸과 같음)</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="해마다 초과"><line x1="'+pd+'" x2="'+(W-10)+'" y1="'+yy(0)+'" y2="'+yy(0)+'" stroke="var(--muted)"/>'+
+        ys.map(function(y,i){var v=xv[i],x=pd+i*bw+bw*.18,w=bw*.64,y0=yy(Math.max(v,0)),h=Math.abs(yy(v)-yy(0));return '<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+Math.max(h,1)+'" fill="var(--'+(v>=0?'deploy':'hot')+')" opacity=".8"/><text x="'+(x+w/2)+'" y="'+(v>=0?y0-4:y0+h+11)+'" text-anchor="middle" font-size="10" fill="var(--ink-2)">'+(v>0?'+':'')+v.toFixed(1)+'</text><text x="'+(x+w/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+y+(Y[y].length<12?'*':'')+'</text>';}).join('')+'</svg><div class="mu" style="font-size:11px">* 열두 달이 안 되는 해</div>';
       el('mx').innerHTML='<thead><tr><th>연도</th>'+MM.map(function(m){return '<th class="r">'+m+'</th>';}).join('')+'<th class="r">연간</th></tr></thead><tbody>'+body+av+'</tbody>';})();
     function rgrow(lab,a,sub){if(!a.length)return '';var f=a.reduce(function(s,r){return s+r.fund;},0)/a.length,b=a.reduce(function(s,r){return s+r.bench;},0)/a.length,
       w=a.filter(function(r){return Math.abs(r.fund-r.bench)>1e-9;}),wn=w.length?(w.filter(function(r){return r.fund>r.bench;}).length/w.length*100).toFixed(0)+'%':'—';
