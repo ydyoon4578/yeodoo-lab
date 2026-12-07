@@ -59,7 +59,7 @@ BLOCK = r"""<style>
     (s.hist||[]).forEach(function(r){mm[r.m]={m:r.m,fund:r.fund,bench:r.bench};});
     return Object.keys(mm).sort().map(function(k){return mm[k];});}
   function tiltTile(a,u){var s=(a[0].strats||[]).filter(function(x){return x.id===u;})[0]||{};
-    return {edge:'accent',v:s.active_share==null?'—':(s.active_share*100).toFixed(1)+'%',l:(a[0].exec_date||'').slice(0,7)+' 능동 비중',e:(s.n_hold||0)+'종 보유, 지수 대비 비중 차이 합 ÷ 2'};}
+    return {edge:'accent',v:s.active_share==null?'—':(s.active_share*100).toFixed(1)+'%',l:(a[0].exec_date||'').slice(0,7)+' 액티브 비중',e:(s.n_hold||0)+'종 보유, 지수 대비 비중 차이 합 ÷ 2'};}
   var el=function(i){return document.getElementById(i);};
   function esc(x){return (x==null?'':String(x)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function p1(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%';}

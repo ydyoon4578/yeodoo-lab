@@ -22,12 +22,12 @@ PAGES = [
     {"file": "dtck.html", "ids": ["ndx_dtck", "spx_dtck"], "title": "잔고 일수 + 무형자산 헤지",
      "desc": "S&P 500, 나스닥 100 섹터 중립 기울임 — 공매도 적은 종목과 무형자산 대비 싼 종목을 더 담는 완성 전략의 이번 달 기울임, 표본 밖 추적, 10년 성과",
      "lede": "지수 전체를 그대로 들고 가되, 섹터 안에서 <b>잔고 일수(공매도 잔고 ÷ 60일 거래량)가 낮은 종목</b>과 <b>무형자산(R&amp;D, 판관비로 쌓은 자본)에 비해 싼 종목</b>의 비중을 늘리고 반대쪽을 줄입니다. "
-             "그 자체로 <b>100% 포트폴리오</b>이고 지수와 다른 비중(능동 비중)은 약 10% 입니다. 월말에 판단해 다음 거래일 종가에 체결합니다. 나스닥 100, S&amp;P 500 두 판을 따로 운용합니다.",
+             "그 자체로 <b>100% 포트폴리오</b>이고 지수와 다른 비중(액티브 비중)은 약 10% 입니다. 월말에 판단해 다음 거래일 종가에 체결합니다. 나스닥 100, S&amp;P 500 두 판을 따로 운용합니다.",
      "foot": "기울임 = 확인 검정(사전등록 PREREG_DTCK) 규칙 그대로 · 일간 평가 <code>build/strat_track.py</code> · 백테스트 월 기록 <code>data/tilt_bt.json</code> · 공매도 잔고 FINRA"},
     {"file": "rd.html", "ids": ["spx_rd"], "title": "S&P 500 R&D 자본 기울임",
      "desc": "S&P 500 섹터 중립 기울임 — 쌓인 R&D 자본이 큰 종목을 더 담는 완성 전략의 이번 달 기울임, 표본 밖 추적, 10년 성과",
      "lede": "S&amp;P 500 전체를 들고 가되, 섹터 안에서 <b>지난 5년 R&amp;D 지출을 쌓은 자본(총자산 대비)이 큰 종목</b>의 비중을 늘리고 작은 종목을 줄입니다. "
-             "그 자체로 <b>100% 포트폴리오</b>이고 능동 비중은 10% 입니다. 월말에 판단해 다음 거래일 종가에 체결합니다. 2026-10 판단부터 표본 밖으로 추적하고 있습니다.",
+             "그 자체로 <b>100% 포트폴리오</b>이고 액티브 비중은 10% 입니다. 월말에 판단해 다음 거래일 종가에 체결합니다. 2026-10 판단부터 표본 밖으로 추적하고 있습니다.",
      "foot": "규칙 = 사전등록(PREREG_TRACK, 2026-11-25 고정) · 일간 평가 <code>build/strat_track.py</code> · 백테스트 월 기록 <code>data/tilt_bt.json</code> · R&amp;D SEC 10-K"},
 ]
 
@@ -108,7 +108,7 @@ MAIN = r"""<main class="wrap wide" id="main">
     el('kpi').innerHTML=[
       ['체결 이후 초과',L?pp(ex):'—',L?cls(ex):'',L?'전략 '+pct((b||0)+ex)+' · 지수 '+pct(b):'체결 대기'],
       ['오늘 초과',s.day_ex!=null?pp(s.day_ex/100):'—',s.day_ex!=null?cls(s.day_ex):'',''],
-      ['능동 비중',w(s.active_share,1),'','지수와 다른 비중의 합 ÷ 2'],
+      ['액티브 비중',w(s.active_share,1),'','지수와 다른 비중의 합 ÷ 2'],
       ['보유 종목',s.n_hold+'종','',UNm+' 전체 (섹터 중립)']
     ].map(function(k){return '<div class="ty"><span>'+k[0]+'</span><b class="'+k[2]+'">'+k[1]+'</b><em>'+k[3]+'</em></div>';}).join('');
 
@@ -117,7 +117,7 @@ MAIN = r"""<main class="wrap wide" id="main">
     el('hold').setAttribute('data-neutral','1');el('hold').setAttribute('data-bmix',s.univ);el('hold').setAttribute('data-bmnm',UNm);el('hold').removeAttribute('data-sw');   // 섹터 중립: 업종 비중 = 지수(layout_kit)
     el('m-sub').textContent='기준일 '+T.decision_date+' · 지수 대비 차이 큰 '+big.length+'종';
     function sumrow(){var up=0,dn=0,c=0,c1=0;big.forEach(function(r){if(r.a>0)up+=r.a;else dn+=r.a;c+=r.c||0;c1+=r.ret_1d==null?0:r.a*r.ret_1d;});
-      return '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">(아래 '+big.length+'종)</span></td><td class="mu">능동 비중 '+w(s.active_share,1)+'</td><td class="r">더 담음 <span class="up">+'+(up*100).toFixed(2)+'%p</span> / 덜 담음 <span class="dn">'+(dn*100).toFixed(2)+'%p</span></td><td></td><td class="r '+cls(c1)+'">'+pp(c1/100,3)+'</td><td></td><td class="r '+cls(c)+'">'+pp(c/100,3)+'</td></tr>';}
+      return '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">(아래 '+big.length+'종)</span></td><td class="mu">액티브 비중 '+w(s.active_share,1)+'</td><td class="r">더 담음 <span class="up">+'+(up*100).toFixed(2)+'%p</span> / 덜 담음 <span class="dn">'+(dn*100).toFixed(2)+'%p</span></td><td></td><td class="r '+cls(c1)+'">'+pp(c1/100,3)+'</td><td></td><td class="r '+cls(c)+'">'+pp(c/100,3)+'</td></tr>';}
     function drawHold(){var rows=all?big:big.slice(0,10);
       el('hold').innerHTML='<thead><tr><th>종목</th><th>섹터</th><th class="r">지수 대비 비중</th><th class="r">전일 %</th><th class="r">전일 초과 기여 %p</th><th class="r">누적 %<br><span class="mu">체결 이후</span></th><th class="r">누적 초과 기여 %p</th></tr></thead><tbody>'+sumrow()+
         rows.map(function(r){return '<tr><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sector)+'</td>'+
