@@ -540,8 +540,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     'sbc.html':{tabs:'u',src:function(u){return [u==='ndx'?'data/sbc_track.json':'data/sbc_track_spx.json'];},
       rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,g:r.k==null?null:String(Math.round(r.k))};});},
       ix:function(u){return u==='ndx'?'나스닥 100 TR':'S&P 500 TR';},
-      tile:function(a,u){var j=a[0];return {edge:'accent',v:(u==='ndx'?'50':'250')+'종목',l:(j.exec_date||'').slice(0,7)+' 보유',e:'한 회사 '+(u==='ndx'?'10':'20')+'% 상한'};},   // 2026-12-07 세기 1 고정이라 세기 칸 뺌(rrot 처럼 보유 표시)
-      band:null,legend:'',grp:null,
+      tile:function(a){var j=a[0];return {edge:'accent',v:'세기 '+j.k,l:(j.exec_date||'').slice(0,7)+' 기울임',e:'지난달 세기 '+(j.k_prev==null?'—':Math.round(j.k_prev))};},
+      band:function(r){return r.g==='2'?['var(--champ)',.18]:r.g==='1'?['var(--champ)',.08]:null;},
+      legend:'배경: 진한 색 = 세기 2, 연한 색 = 세기 1, 흰 배경 = 세기 0',
+      grp:{t:'세기',keys:[['2','세기 2'],['1','세기 1'],['0','세기 0']]},
       cost:'매매 비용 없음 기준입니다(월말 판단, 다음 거래일 체결).'},
     'dtck.html':{tabs:'id',ids:['spx_dtck','ndx_dtck'],src:function(){return ['data/strat_track.json','data/tilt_bt.json'];},
       rows:tiltRows,ix:function(u){return /^ndx/.test(u)?'나스닥 100 TR':'S&P 500 TR';},tile:tiltTile,band:null,grp:null,costRow:1,
