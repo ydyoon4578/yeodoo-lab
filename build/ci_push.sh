@@ -97,6 +97,7 @@ data/index_ledger.json|build/index_ledger.py
 data/sgc_track.json|build/sgc_track.py
 data/sgc/sp500tr_daily.json|build/sgc_track.py
 data/sgc_track_ndx.json|build/sgc_track.py ndx
+data/strategy_tree.json|build/strategy_tree.py
 data/strat_track.json|build/strat_track.py
 data/sbc_track.json|build/sbc_track.py
 data/sbc_track_spx.json|build/sbc_track.py

@@ -236,6 +236,9 @@ jobs:
         run: python build/rrot_track.py
       - name: Rebuild as-of index
         run: python build/asof_index.py
+      - name: Strategy trees
+        continue-on-error: true
+        run: python build/strategy_tree.py
       - name: Validate (display)
         run: python build/validate_gate.py check
       # ══ 커밋 1/2 — 표시용 ═══════════════════════════════════════════════
@@ -269,7 +272,7 @@ jobs:
             data/market_board.json data/home_perf.json \
             data/home_flow.json data/asof.json \
             data/verdicts.json data/_restate16.json data/_month_map.json data/_flags.json \
-            data/sgc_track.json data/sgc_track_ndx.json data/sgc/sp500tr_daily.json data/strat_track.json data/sbc_track.json data/sbc_track_spx.json data/rrot_track.json
+            data/sgc_track.json data/sgc_track_ndx.json data/strategy_tree.json data/sgc/sp500tr_daily.json data/strat_track.json data/sbc_track.json data/sbc_track_spx.json data/rrot_track.json
       # 신선도는 커밋 직후에 본다 — 뒤가 죽어도 '패널이 낡았나'는 답이 나와야 한다.
       - name: Verify freshness
         run: python build/check_freshness.py data/assets.json "자산 패널" 10

@@ -402,7 +402,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pzstd .gt td, html.pzstd .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
     html.pz57 body{page:rrland;zoom:.78}
     html.pz57 #cat-point, html.pz57 #cat-ret, html.pz57 #cat-hold, html.pz57 section:has(#b-h){break-before:page;page-break-before:always}
-    html.pz57 #cat-info{zoom:.70}
+    html.pz57 #cat-info{zoom:.53}
+    html.pz57 .ptree svg{max-height:250px;width:auto}   /* 2026-12-07 사용자: 전략은 1쪽 */
     /* 2026-12-04 사용자: 2~4쪽 빈 곳 줄이기 — 2쪽은 누적 차트(가로로 넓음)를 위, 신호 표를 아래로 */
     html.pz57 section:has(#b-h), html.pz57 section:has(#q-h), html.pz57 section:has(#y-h){zoom:1.2}
     html.pz57 #cat-point{display:flex!important;flex-direction:column}
@@ -415,6 +416,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 #sig tbody tr:nth-child(n+11){display:none!important}   /* 인쇄 신호 표 = 최근 12개월 + 이번 달 */
     html.pz57 #cat-ret{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:0 16px;align-items:start}
     html.pz57 #cat-ret > h2, html.pz57 #cat-ret > section:has(#b-h){grid-column:1 / -1}
+    html.pz57 #cat-ret > section:has(#x-h){grid-column:1 / -1;break-before:page;page-break-before:always}
+    html.pz57 section:has(#x-h){zoom:1.15}
     html.pz57 #dsec{grid-column:1 / -1;display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}   /* 3쪽: 위 = 카드 | 일간 차트, 아래 = 종목 표 전체 폭 */
     html.pz57 #dsec > h2, html.pz57 #dsec > h3, html.pz57 #dsec > .tblwrap{grid-column:1 / -1}
     html.pz57 #dsec > .tally{grid-column:1;grid-row:2;align-self:start}
@@ -537,13 +540,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var x=h2t(el);
     if(/전략설명서/.test(x)) return 'info';
     if(/신호/.test(x)) return 'point';
-    if(/월별기록|일간|체결일이후|10년|기간별|누적|해마다/.test(x)) return 'ret';
+    if(/월별기록|일간|체결일이후|10년|기간별|누적|해마다|월별초과/.test(x)) return 'ret';
     if(/바구니|선별종목|비중/.test(x)) return 'hold';
     return null;
   }
   function rank(el){var x=h2t(el);
     if(el.matches('p.lede')) return 0; if(el.id==='hd') return 1;
-    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별기록/];
+    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별초과/,/월별기록/];
     for(var i=0;i<o.length;i++) if(o[i].test(x)) return 10+i; return 5;}
   function sectors(box){   // 보유 표에서 업종별 비중(섹터 열과 비중 열이 있는 표)
     var acc={}, tot=0, mb=document.getElementById('morebtn'), be=box.querySelector('[data-bm],[data-bmix]'), neu=be&&be.getAttribute('data-neutral')==='1';
@@ -916,6 +919,12 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     <div class="two"><div class="tblwrap"><table class="gt" id="yr"></table></div><div class="tblwrap"><table class="gt" id="rg"></table></div></div>
   </section>
 
+  <section aria-labelledby="x-h">
+    <h2 class="lbl" id="x-h">월별 초과 <span class="sub" id="x-sub"></span></h2>
+    <p class="lblnote">칸 = 그 달 전략 − 지수(%p). 연간 = 그 해 전략 누적 − 지수 누적. 평균 = 그 달 칸들의 평균.</p>
+    <div class="tblwrap"><table class="gt" id="mx"></table></div>
+  </section>
+
   <section class="half" aria-labelledby="m-h">
     <h2 class="lbl" id="m-h">신호 <span class="sub" id="m-sub"></span></h2>
     <div class="tblwrap"><table class="gt" id="sig"></table></div>
@@ -961,15 +970,17 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   function sers(key){ var o=[]; Object.keys(DATA.univ).forEach(function(u){ DATA.univ[u].forEach(function(s){ if(s.tree===key) o.push({u:u,s:s}); }); }); return o; }
   function marker(svg,id){ var df=el('defs',{},svg), mk=el('marker',{id:id,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:7,markerHeight:7,orient:'auto'},df); el('path',{d:'M0,0 L8,4 L0,8 z',fill:'var(--muted)'},mk); }
   function curve(svg,x1,y1,x2,y2,id){ var my=(y1+y2)/2; el('path',{d:'M'+x1+' '+y1+' C'+x1+' '+my+' '+x2+' '+my+' '+x2+' '+(y2-1),'class':'pt-e','marker-end':'url(#'+id+')'},svg); }
+  function hcurve(svg,x1,y1,x2,y2,id){ var mx=(x1+x2)/2; el('path',{d:'M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+(x2-1)+' '+y2,'class':'pt-e','marker-end':'url(#'+id+')'},svg); }
   // ---- 전략 하나: 데이터 → 계산 → 결과
   function drawTree(box){
     var key=box.getAttribute('data-tree'), T=DATA.trees[key]; if(!T){ box.style.display='none'; var h=box.previousElementSibling; if(h) h.style.display='none'; return; }
-    var W=176,H=62,GX=16,GY=46, maxN=Math.max.apply(null,T.map(function(l){return l.length;})), width=Math.max(maxN*(W+GX),W+40), id='ah-'+key;
+    // 2026-12-07 사용자: 왼쪽 → 오른쪽(가로 PDF 에서 세로 공간 절약)
+    var W=176,H=62,GX=44,GY=12, maxN=Math.max.apply(null,T.map(function(l){return l.length;})), width=T.length*(W+GX)-GX+4, id='ah-'+key;
     var res=sers(key).map(function(o){ var m=DATA.series[o.s.id], st=stats(Object.keys(m).map(function(k){return m[k];})); return UN[o.u]+' IR '+(st&&st.ir!=null?st.ir.toFixed(2):'—')+', 연 '+sg(st&&st.ex,1)+'%p'; });
-    var height=T.length*(H+GY)-GY+4, svg=el('svg',{viewBox:'0 0 '+width+' '+height,width:width,role:'img','aria-label':'데이터에서 결과까지 흐름'});
+    var height=maxN*(H+GY)-GY+4, svg=el('svg',{viewBox:'0 0 '+width+' '+height,width:width,role:'img','aria-label':'데이터에서 결과까지 흐름'});
     marker(svg,id);
-    var pos=T.map(function(l,i){ var tot=l.length*W+(l.length-1)*GX, x0=(width-tot)/2; return l.map(function(nd,j){ return {x:x0+j*(W+GX), y:i*(H+GY)}; }); });
-    T.forEach(function(l,i){ if(!i) return; l.forEach(function(nd,j){ var b=pos[i][j]; (nd.p||[]).forEach(function(pi){ var a=pos[i-1][pi]; if(a) curve(svg,a.x+W/2,a.y+H,b.x+W/2,b.y,id); }); }); });
+    var pos=T.map(function(l,i){ var tot=l.length*H+(l.length-1)*GY, y0=(height-tot)/2; return l.map(function(nd,j){ return {x:i*(W+GX), y:y0+j*(H+GY)}; }); });
+    T.forEach(function(l,i){ if(!i) return; l.forEach(function(nd,j){ var b=pos[i][j]; (nd.p||[]).forEach(function(pi){ var a=pos[i-1][pi]; if(a) hcurve(svg,a.x+W,a.y+H/2,b.x,b.y+H/2,id); }); }); });
     T.forEach(function(l,i){ l.forEach(function(nd,j){ var p=pos[i][j], g=el('g',{'class':'pt-n pt-'+nd.k},svg);
       el('rect',{x:p.x,y:p.y,width:W,height:H,rx:6},g);
       var lines=nd.k==='out'&&res.length?res:wrap(nd.d,19), y=p.y+(H-(16+lines.length*14))/2+13;
@@ -1140,6 +1151,14 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     var Y={};R.forEach(function(r){(Y[r.m.slice(0,4)]=Y[r.m.slice(0,4)]||[]).push(r);});
     el('yr').innerHTML='<thead><tr><th>해</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th><th class="r">월 승률</th></tr></thead><tbody>'+Object.keys(Y).sort().map(function(y){var a=Y[y],f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1,b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;
       return '<tr><td>'+y+(a.length<12?' <span class="mu">('+a.length+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r">'+wr(a)+'</td></tr>';}).join('')+'</tbody>';
+    // 2026-12-07 사용자: 해 × 달 초과 표
+    (function(){var MM=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'], cell=function(v,b){return v==null?'<td></td>':'<td class="r '+cls(v)+'">'+(b?'<b>':'')+(v>0?'+':'')+v.toFixed(2)+(b?'</b>':'')+'</td>';}, col=MM.map(function(){return [];});
+      var body=Object.keys(Y).sort().map(function(y){var a=Y[y], byM={}; a.forEach(function(r){var e=r.fund-r.bench; byM[+r.m.slice(5)]=e; col[+r.m.slice(5)-1].push(e);});
+        var f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1, b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;
+        return '<tr><td>'+y+'</td>'+MM.map(function(_,i){return cell(byM[i+1]);}).join('')+cell((f-b)*100,1)+'</tr>';}).join('');
+      var av='<tr><td><b>평균</b></td>'+col.map(function(c){return cell(c.length?c.reduce(function(s,v){return s+v;},0)/c.length:null,1);}).join('')+'<td></td></tr>';
+      el('x-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · %p';
+      el('mx').innerHTML='<thead><tr><th>연도</th>'+MM.map(function(m){return '<th class="r">'+m+'</th>';}).join('')+'<th class="r">연간</th></tr></thead><tbody>'+body+av+'</tbody>';})();
     function rgrow(lab,a,sub){if(!a.length)return '';var f=a.reduce(function(s,r){return s+r.fund;},0)/a.length,b=a.reduce(function(s,r){return s+r.bench;},0)/a.length,
       w=a.filter(function(r){return Math.abs(r.fund-r.bench)>1e-9;}),wn=w.length?(w.filter(function(r){return r.fund>r.bench;}).length/w.length*100).toFixed(0)+'%':'—';
       return '<tr'+(sub?' class="mu"':'')+'><td>'+(sub?'&nbsp;&nbsp;└ ':'<b>')+lab+(sub?'':'</b>')+'</td><td class="r">'+a.length+'</td><td class="r '+cls(f)+'">'+p1(f)+'</td><td class="r '+cls(b)+'">'+p1(b)+'</td><td class="r '+cls(f-b)+'">'+pp(f-b)+'</td><td class="r">'+wn+'</td></tr>';}

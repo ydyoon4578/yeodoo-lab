@@ -63,6 +63,12 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     <div class="two"><div class="tblwrap"><table class="gt" id="yr"></table></div><div class="tblwrap"><table class="gt" id="rg"></table></div></div>
   </section>
 
+  <section aria-labelledby="x-h">
+    <h2 class="lbl" id="x-h">월별 초과 <span class="sub" id="x-sub"></span></h2>
+    <p class="lblnote">칸 = 그 달 전략 − 지수(%p). 연간 = 그 해 전략 누적 − 지수 누적. 평균 = 그 달 칸들의 평균.</p>
+    <div class="tblwrap"><table class="gt" id="mx"></table></div>
+  </section>
+
   <section class="half" aria-labelledby="m-h">
     <h2 class="lbl" id="m-h">신호 <span class="sub" id="m-sub"></span></h2>
     <div class="tblwrap"><table class="gt" id="sig"></table></div>
@@ -176,6 +182,14 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     var Y={};R.forEach(function(r){(Y[r.m.slice(0,4)]=Y[r.m.slice(0,4)]||[]).push(r);});
     el('yr').innerHTML='<thead><tr><th>해</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th><th class="r">월 승률</th></tr></thead><tbody>'+Object.keys(Y).sort().map(function(y){var a=Y[y],f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1,b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;
       return '<tr><td>'+y+(a.length<12?' <span class="mu">('+a.length+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r">'+wr(a)+'</td></tr>';}).join('')+'</tbody>';
+    // 2026-12-07 사용자: 해 × 달 초과 표
+    (function(){var MM=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'], cell=function(v,b){return v==null?'<td></td>':'<td class="r '+cls(v)+'">'+(b?'<b>':'')+(v>0?'+':'')+v.toFixed(2)+(b?'</b>':'')+'</td>';}, col=MM.map(function(){return [];});
+      var body=Object.keys(Y).sort().map(function(y){var a=Y[y], byM={}; a.forEach(function(r){var e=r.fund-r.bench; byM[+r.m.slice(5)]=e; col[+r.m.slice(5)-1].push(e);});
+        var f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1, b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;
+        return '<tr><td>'+y+'</td>'+MM.map(function(_,i){return cell(byM[i+1]);}).join('')+cell((f-b)*100,1)+'</tr>';}).join('');
+      var av='<tr><td><b>평균</b></td>'+col.map(function(c){return cell(c.length?c.reduce(function(s,v){return s+v;},0)/c.length:null,1);}).join('')+'<td></td></tr>';
+      el('x-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · %p';
+      el('mx').innerHTML='<thead><tr><th>연도</th>'+MM.map(function(m){return '<th class="r">'+m+'</th>';}).join('')+'<th class="r">연간</th></tr></thead><tbody>'+body+av+'</tbody>';})();
     function rgrow(lab,a,sub){if(!a.length)return '';var f=a.reduce(function(s,r){return s+r.fund;},0)/a.length,b=a.reduce(function(s,r){return s+r.bench;},0)/a.length,
       w=a.filter(function(r){return Math.abs(r.fund-r.bench)>1e-9;}),wn=w.length?(w.filter(function(r){return r.fund>r.bench;}).length/w.length*100).toFixed(0)+'%':'—';
       return '<tr'+(sub?' class="mu"':'')+'><td>'+(sub?'&nbsp;&nbsp;└ ':'<b>')+lab+(sub?'':'</b>')+'</td><td class="r">'+a.length+'</td><td class="r '+cls(f)+'">'+p1(f)+'</td><td class="r '+cls(b)+'">'+p1(b)+'</td><td class="r '+cls(f-b)+'">'+pp(f-b)+'</td><td class="r">'+wn+'</td></tr>';}

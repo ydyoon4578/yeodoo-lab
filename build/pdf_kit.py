@@ -43,7 +43,8 @@ BLOCK = r"""<style>
     html.pzstd .gt td, html.pzstd .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
     html.pz57 body{page:rrland;zoom:.78}
     html.pz57 #cat-point, html.pz57 #cat-ret, html.pz57 #cat-hold, html.pz57 section:has(#b-h){break-before:page;page-break-before:always}
-    html.pz57 #cat-info{zoom:.70}
+    html.pz57 #cat-info{zoom:.53}
+    html.pz57 .ptree svg{max-height:250px;width:auto}   /* 2026-12-07 사용자: 전략은 1쪽 */
     /* 2026-12-04 사용자: 2~4쪽 빈 곳 줄이기 — 2쪽은 누적 차트(가로로 넓음)를 위, 신호 표를 아래로 */
     html.pz57 section:has(#b-h), html.pz57 section:has(#q-h), html.pz57 section:has(#y-h){zoom:1.2}
     html.pz57 #cat-point{display:flex!important;flex-direction:column}
@@ -56,6 +57,8 @@ BLOCK = r"""<style>
     html.pz57 #sig tbody tr:nth-child(n+11){display:none!important}   /* 인쇄 신호 표 = 최근 12개월 + 이번 달 */
     html.pz57 #cat-ret{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:0 16px;align-items:start}
     html.pz57 #cat-ret > h2, html.pz57 #cat-ret > section:has(#b-h){grid-column:1 / -1}
+    html.pz57 #cat-ret > section:has(#x-h){grid-column:1 / -1;break-before:page;page-break-before:always}
+    html.pz57 section:has(#x-h){zoom:1.15}
     html.pz57 #dsec{grid-column:1 / -1;display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}   /* 3쪽: 위 = 카드 | 일간 차트, 아래 = 종목 표 전체 폭 */
     html.pz57 #dsec > h2, html.pz57 #dsec > h3, html.pz57 #dsec > .tblwrap{grid-column:1 / -1}
     html.pz57 #dsec > .tally{grid-column:1;grid-row:2;align-self:start}

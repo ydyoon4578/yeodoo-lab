@@ -75,13 +75,13 @@ BLOCK = r"""<style>
     var x=h2t(el);
     if(/전략설명서/.test(x)) return 'info';
     if(/신호/.test(x)) return 'point';
-    if(/월별기록|일간|체결일이후|10년|기간별|누적|해마다/.test(x)) return 'ret';
+    if(/월별기록|일간|체결일이후|10년|기간별|누적|해마다|월별초과/.test(x)) return 'ret';
     if(/바구니|선별종목|비중/.test(x)) return 'hold';
     return null;
   }
   function rank(el){var x=h2t(el);
     if(el.matches('p.lede')) return 0; if(el.id==='hd') return 1;
-    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별기록/];
+    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별초과/,/월별기록/];
     for(var i=0;i<o.length;i++) if(o[i].test(x)) return 10+i; return 5;}
   function sectors(box){   // 보유 표에서 업종별 비중(섹터 열과 비중 열이 있는 표)
     var acc={}, tot=0, mb=document.getElementById('morebtn'), be=box.querySelector('[data-bm],[data-bmix]'), neu=be&&be.getAttribute('data-neutral')==='1';
