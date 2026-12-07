@@ -272,19 +272,22 @@ HUB_MAIN = """
       '<div class="nums"><div><span>표본 밖 누적 초과</span><b>'+o.live+'</b></div><div><span>10년 연 초과</span><b>'+o.ex+'</b></div><div><span>10년 IR</span><b>'+o.ir+'</b></div></div>'+
       '<p class="go">전략 보기 →</p></a>';
   }
-  Promise.all(['sgc_track','sbc_track','strat_track','tilt_bt','rrot'].map(function(n){
+  Promise.all(['sgc_track','sbc_track','strat_track','tilt_bt','rrot','sgc_track_ndx','sbc_track_spx'].map(function(n){
     return fetch('data/'+n+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}); }))
   .then(function(D){
-    var sg=D[0],sb=D[1],st=D[2],bt=D[3],out=[];
-    if(sg){ var sh=sg.shares||{}, l=live(sg.monthly), y=(sg.bt_sum||{}).y10||{};
-      var e=Math.round((sh.E||0)*100), v=Math.round((sh.V||0)*100);
-      out.push(card({file:'sgc.html',univ:'S&P 500',fund:'2A81',name:'성장 전환',
+    var st=D[2],bt=D[3],out=[];
+    // 2026-12-07 사용자: 두 지수 판 모두, S&P 500 먼저
+    [[D[0],'sgc.html','S&P 500','2A81'],[D[5],'sgc.html#u=ndx','나스닥 100','']].forEach(function(a){ var sg=a[0]; if(!sg) return;
+      var sh=sg.shares||{}, l=live(sg.monthly), y=(sg.bt_sum||{}).y10||{}, e=Math.round((sh.E||0)*100), v=Math.round((sh.V||0)*100);
+      out.push(card({file:a[1],univ:a[2],fund:a[3],name:'성장 전환',
         state:'기대성장 '+e+'% · 가치주 '+v+'% ('+esc(sg.exec_date||'')+' 체결)',
-        live:l?f(l.ex)+'%p <small>'+l.n+'개월</small>':'시작 전', ex:f(y.ex)+'%p', ir:y.ir==null?'—':y.ir.toFixed(2)})); }
-    if(sb){ var l2=live(sb.monthly), y2=(sb.bt_sum||{}).y10||{}, kd={0:'기울임 끔(시총 상위 50)',1:'약하게(k 1)',2:'평소(k 2)'};
-      out.push(card({file:'sbc.html',univ:'나스닥 100',fund:'2Z30',name:'나스닥 100 주식 보상 전략',
-        state:(kd[sb.k]||('k '+sb.k))+' · '+(sb.n_hold||'—')+'종목 ('+esc(sb.exec_date||'')+' 체결)',
-        live:l2?f(l2.ex)+'%p <small>'+l2.n+'개월</small>':'시작 전', ex:f(y2.ex)+'%p', ir:y2.ir==null?'—':y2.ir.toFixed(2)})); }
+        live:l?f(l.ex)+'%p <small>'+l.n+'개월</small>':'시작 전', ex:f(y.ex)+'%p', ir:y.ir==null?'—':y.ir.toFixed(2)})); });
+    var kd={0:'기울임 끔',1:'세기 1',2:'세기 2'};
+    [[D[6],'sbc.html#u=spx','S&P 500',''],[D[1],'sbc.html#u=ndx','나스닥 100','2Z30']].forEach(function(a){ var sb=a[0]; if(!sb) return;
+      var l2=live(sb.monthly), y2=(sb.bt_sum||{}).y10||{};
+      out.push(card({file:a[1],univ:a[2],fund:a[3],name:'주식 보상 전략',
+        state:(kd[sb.k]||('세기 '+sb.k))+' · '+(sb.n_hold||'—')+'종목 ('+esc(sb.exec_date||'')+' 체결)',
+        live:l2?f(l2.ex)+'%p <small>'+l2.n+'개월</small>':'시작 전', ex:f(y2.ex)+'%p', ir:y2.ir==null?'—':y2.ir.toFixed(2)})); });
     function tstat(id){ var mm={}; (((bt||{}).s||{})[id]||[]).forEach(function(r){mm[r.m]={f:r.bench+r.ex,b:r.bench};});
       var s=(st.strats||[]).filter(function(x){return x.id===id;})[0]||{}; (s.hist||[]).forEach(function(r){mm[r.m]={f:r.fund,b:r.bench};});
       var ks=Object.keys(mm).sort().slice(-120), n=ks.length; if(n<12) return {s:s};
@@ -297,7 +300,7 @@ HUB_MAIN = """
         state:'섹터 중립 기울임 · 액티브 '+(s.active_share!=null?(s.active_share*100).toFixed(1)+'%':'—')+(st.exec_date?' ('+esc(st.exec_date)+' 체결)':''),
         live:o.live?f(o.live.ex)+'%p <small>'+o.live.n+'개월</small>':'시작 전',
         ex:o.ex==null?'—':f(o.ex)+'%p'+(o.n<120?' <small>'+o.from.slice(0,4)+'~</small>':''), ir:o.ir==null?'—':o.ir.toFixed(2)})); }
-    if(st&&bt){ tcard('ndx_dtck','dtck.html','나스닥 100','잔고 일수 + 무형자산 헤지'); tcard('spx_dtck','dtck.html','S&P 500','잔고 일수 + 무형자산 헤지');
+    if(st&&bt){ tcard('spx_dtck','dtck.html','S&P 500','잔고 일수 + 무형자산 헤지'); tcard('ndx_dtck','dtck.html','나스닥 100','잔고 일수 + 무형자산 헤지');
       tcard('spx_rd','rd.html','S&P 500','R&D 자본 기울임'); }
     var rr=D[4], TXR={'가치':'가치 30종목','성장':'성장 30종목','가치+성장':'지수 그대로'};
     if(rr) [['SPX','S&P 500','spx'],['NDX','나스닥 100','ndx']].forEach(function(a){ var X=rr[a[0]]; if(!X) return;
