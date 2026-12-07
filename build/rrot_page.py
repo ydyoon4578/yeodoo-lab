@@ -19,7 +19,7 @@ body = io.open(os.path.join(ROOT, "build", "rrot_body.html"), encoding="utf-8").
 k = '<details class="gd" open><summary>전략 설명서</summary><div class="gb">'
 assert body.count(k) == 1, "rrot 설명서 머리 못 찾음"
 tree = io.open(os.path.join(ROOT, "build", "tree_asset.html"), encoding="utf-8").read()
-body = body.replace(k, tree + "\n  " + k + '\n    <h3>데이터에서 결과까지</h3><div class="ptree" data-tree="rrot"></div>', 1)
+body = body.replace(k, tree + "\n  " + k + '\n    <div class="ptree" data-tree="rrot"></div>', 1)
 io.open(os.path.join(ROOT, "rrot.html"), "w", encoding="utf-8", newline="\n").write(head + "\n" + body)
 import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "build", "sync_nav.py")], check=True, capture_output=True)   # 머리를 sbc.html 에서 가져오므로 메뉴 정본으로 다시 맞춤
 print("rrot.html ok")
