@@ -26,14 +26,18 @@ BLOCK = r"""<style>
     /* 2026-12-07 사용자: sgc sbc dtck rd 도 rrot 처럼 A4 가로 */
     html.pzstd body{page:rrland;zoom:.78}
     html.pzstd #cat-point, html.pzstd #cat-ret, html.pzstd #cat-hold{break-before:page;page-break-before:always}
-    html.pzstd #cat-info{zoom:.70}
+    html.pzstd #cat-info{zoom:.66}
     html.pzstd #cat-ret{zoom:.86}
-    html.pzstd #spc svg{max-height:260px}
     html.pzstd #spc .pctl{display:none!important}
     html.pzstd #cat-ret{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
     html.pzstd #cat-ret > *{grid-column:1 / -1}
     html.pzstd #cat-ret > #std-per{grid-column:1}
     html.pzstd #cat-ret > #std-yr{grid-column:2}
+    html.pzstd #spc svg{max-height:300px}
+    html.pzstd #cat-ret > #std-rg{grid-column:1 / -1;order:1}
+    html.pzstd #cat-ret > #std-mx{grid-column:1 / -1;order:2;break-before:page;page-break-before:always}
+    html.pzstd #cat-ret > #std-mx ~ *:not(#std-rg){order:3}
+    html.pzstd #smx td, html.pzstd #smx th{padding-top:7px!important;padding-bottom:7px!important;font-size:14px!important}
     html.pzstd section:has(#c-h):has(> .tally:not([hidden])){display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
     html.pzstd section:has(#c-h) > :not(.tally):not(.chartbox){grid-column:1 / -1}
     html.pzstd section:has(#c-h) > .tally{grid-column:1;grid-row:3;grid-template-columns:1fr 1fr!important}
