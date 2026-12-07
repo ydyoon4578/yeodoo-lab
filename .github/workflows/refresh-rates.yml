@@ -93,6 +93,9 @@ jobs:
       - name: rrot daily track
         continue-on-error: true
         run: python build/rrot_track.py
+      - name: 비교 기준 TR 덮어쓰기 (data/bench_tr_monthly.json, 사내 DB 지수 TR 표)
+        continue-on-error: true
+        run: python build/bench_tr.py
       - name: Validate
         run: python build/validate_gate.py check
       - name: Commit if changed

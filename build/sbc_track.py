@@ -57,7 +57,9 @@ def main(u="ndx"):
         sd = load(os.path.join(DATA, "sgc_track.json"))["states"]["decision"]
         inp["states"] = {"R": {k: sd["R"][k] for k in ("value", "base", "change", "on", "value_date", "base_date")}, "T": {"gap_pct": sd["TR"]["gap_pct"], "on": sd["TR"]["on"]}}
     stk = load(os.path.join(DATA, "stocks.json")); pdates = stk["pxd_dates"]; meta = {x["t"]: x for x in stk["stocks"]}
-    ast = load(os.path.join(DATA, "assets.json")); Q = dict(zip(ast["dates"], ast["px"][PX_]))
+    ast = load(os.path.join(DATA, "assets.json"))
+    from _sptr import sp_tr_into; sp_tr_into(ast)   # 2026-12-07 S&P 500 = ^SP500TR
+    Q = dict(zip(ast["dates"], ast["px"][PX_]))
     ex = inp["exec_date"]; started = ex in pdates and ex in Q
     i0 = pdates.index(ex) if started else len(pdates) - 1
     days = [d for d in pdates[i0:] if d in Q] if started else []

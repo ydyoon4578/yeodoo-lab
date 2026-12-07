@@ -65,7 +65,7 @@ MAIN = r"""<main class="wrap wide" id="main">
 
   <section aria-labelledby="c-h">
     <h2 class="lbl" id="c-h">체결일 이후 성과 <span class="sub" id="c-sub"></span></h2>
-    <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 지수(ETF 수정 종가 대용), 아래 막대는 날마다 누적 초과(%p).</p>
+    <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 지수 TR(S&amp;P 500 은 ^SP500TR, 나스닥 100 은 월중 QQQ 수정 종가로 잇고 월말 XNDX), 아래 막대는 날마다 누적 초과(%p).</p>
     <div class="chartbox" id="chart"></div>
   </section>
 
@@ -103,7 +103,7 @@ MAIN = r"""<main class="wrap wide" id="main">
     var s=strat(cur); if(!s){el('hd').innerHTML='자료 없음';return;}
     [].forEach.call(el('utab').querySelectorAll('button'),function(b){b.className=b.getAttribute('data-id')===cur?'on':'';});
     var UNm=UN[s.univ]||s.univ, ser=s.series||[], L=ser.length?ser[ser.length-1]:null;
-    el('hd').innerHTML='기준일 <b>'+esc(T.decision_date)+'</b> 종가로 판단, <b>'+esc(T.exec_date)+'</b> 종가에 체결'+(T.started&&L?', 성과는 '+esc(T.as_of)+' 종가까지':'')+'. 비교 '+esc(UNm)+' ('+esc(s.bench_proxy)+' 대용).';
+    el('hd').innerHTML='기준일 <b>'+esc(T.decision_date)+'</b> 종가로 판단, <b>'+esc(T.exec_date)+'</b> 종가에 체결'+(T.started&&L?', 성과는 '+esc(T.as_of)+' 종가까지':'')+'. 비교 '+esc(UNm)+' TR ('+esc(s.bench_proxy==='QQQ'?'월중 QQQ 수정 종가로 잇고 월말 XNDX':s.bench_proxy)+').';
     var ex=L?L.ex/100:null, b=L&&L.bench!=null?L.bench/100:null;
     el('kpi').innerHTML=[
       ['체결 이후 초과',L?pp(ex):'—',L?cls(ex):'',L?'전략 '+pct((b||0)+ex)+' · 지수 '+pct(b):'체결 대기'],

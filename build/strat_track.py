@@ -20,7 +20,8 @@ except Exception: pass
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(DATA, "strat_track.json")
-PROXY = {"SPX": "SPY", "NDX": "QQQ", "VG": "VG5050"}
+PROXY = {"SPX": "SPY", "NDX": "QQQ", "VG": "VG5050"}   # amap 열쇠. SPY 칸은 _sptr 가 ^SP500TR 로 바꿔 끼움
+PXNM = {"SPY": "^SP500TR", "QQQ": "QQQ", "VG5050": "VG5050"}
 
 
 def load(p):
@@ -34,6 +35,7 @@ def main():
     pdates = stk["pxd_dates"]
     meta = {x["t"]: x for x in stk["stocks"]}
     ast = load(os.path.join(DATA, "assets.json"))
+    from _sptr import sp_tr_into; sp_tr_into(ast)   # 2026-12-07 S&P 500 = ^SP500TR
     amap = {k: dict(zip(ast["dates"], ast["px"][k])) for k in ("SPY", "QQQ")}
     # 가치·성장 반반(매일 재조정 근사 = 두 ETF 수익 평균 누적)
     _v, _g, _lv = ast["px"]["IVE"], ast["px"]["IVW"], 1.0
@@ -69,7 +71,7 @@ def main():
         miss = [t for t in act if px(t) is None]
         bmap = amap[PROXY[s["univ"]]]
         rec = {k: s[k] for k in ("id", "name", "mode", "univ", "status", "rule", "repo", "n_hold", "active_share", "hist")}
-        rec.update(bench_proxy=PROXY[s["univ"]], missing=miss, series=[], rows=[], sectors=[])
+        rec.update(bench_proxy=PXNM[PROXY[s["univ"]]], missing=miss, series=[], rows=[], sectors=[])
         if started:
             i0 = pdates.index(ex)
             last = {}
