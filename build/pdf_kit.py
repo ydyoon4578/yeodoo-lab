@@ -26,7 +26,8 @@ BLOCK = r"""<style>
     /* 2026-12-07 사용자: sgc sbc dtck rd 도 rrot 처럼 A4 가로 */
     html.pzstd body{page:rrland;zoom:.78}
     html.pzstd #cat-point, html.pzstd #cat-ret, html.pzstd #cat-hold{break-before:page;page-break-before:always}
-    html.pzstd #cat-info{zoom:.66}
+    html.pzstd #cat-info{zoom:.62}
+    html.pzstd:has(#utab [data-id="ndx_dtck"]) #cat-info{zoom:.57}   /* 잔고 일수: 설명서가 길어 1쪽에 맞춤 */
     html.pzstd #cat-ret{zoom:.86}
     html.pzstd #spc .pctl{display:none!important}
     html.pzstd #cat-ret{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
@@ -36,7 +37,22 @@ BLOCK = r"""<style>
     html.pzstd #spc svg{max-height:300px}
     html.pzstd #cat-ret > #std-rg{grid-column:1 / -1;order:1}
     html.pzstd #cat-ret > #std-mx{grid-column:1 / -1;order:2;break-before:page;page-break-before:always}
-    html.pzstd #cat-ret > #std-mx ~ *:not(#std-rg){order:3}
+    html.pzstd #cat-ret > #std-mx ~ *:not(#std-rg):not(#std-epi){order:4}
+    html.pzstd #cat-ret > #std-epi{grid-column:1 / -1;order:3;break-before:page;page-break-before:always}
+    html.pzstd #sxbar svg, html.pz57 #xbar svg{max-height:170px}
+    html.pzstd .epiw, html.pz57 .epiw{grid-template-columns:1fr!important;gap:6px}
+    html.pzstd .episvg, html.pz57 .episvg{max-height:96px}
+    html.pzstd .epiw .gt td, html.pzstd .epiw .gt th, html.pz57 .epiw .gt td, html.pz57 .epiw .gt th{padding-top:5px!important;padding-bottom:5px!important;font-size:14px!important}
+    html.pzstd .epiw .lblnote, html.pz57 .epiw .lblnote{font-size:14px!important}
+    html.pzstd .epih, html.pz57 .epih{font-size:17px!important}
+    html.pzstd #cat-ret > #std-rg{zoom:.9}
+    html.pzlong #cat-info{zoom:.52}
+    html.pzlong #cat-hold{zoom:.94}
+    html.pzlong #cat-ret > #std-rg{zoom:.66}
+    html.pzstd #cat-ret > #std-rg{margin-bottom:0!important;padding-bottom:0!important}
+    html.pzstd #cat-ret > #std-rg ~ *{margin-top:0!important}
+    html.pzlong #cat-ret > #std-bt, html.pzlong #cat-ret > #std-per, html.pzlong #cat-ret > #std-yr{zoom:.92}
+    html.pzstd #sxbar svg, html.pz57 #xbar svg{max-height:200px!important}
     html.pzstd #smx td, html.pzstd #smx th{padding-top:7px!important;padding-bottom:7px!important;font-size:14px!important}
     html.pzstd section:has(#c-h):has(> .tally:not([hidden])){display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
     html.pzstd section:has(#c-h) > :not(.tally):not(.chartbox){grid-column:1 / -1}
@@ -68,6 +84,7 @@ BLOCK = r"""<style>
     html.pz57 #mx th{font-size:13px!important}
     html.pz57 #cat-ret > section:has(#g-h){grid-column:1 / -1;order:1;zoom:1.0}   /* 4쪽 아래: 국면 */
     html.pz57 #cat-ret > section:has(#x-h){order:2}
+    html.pz57 #cat-ret > section:has(#e-h){grid-column:1 / -1;order:3;break-before:page;page-break-before:always}
     html.pz57 #rg{width:100%}
     html.pz57 #dsec{grid-column:1 / -1;display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}   /* 3쪽: 위 = 카드 | 일간 차트, 아래 = 종목 표 전체 폭 */
     html.pz57 #dsec > h2, html.pz57 #dsec > h3, html.pz57 #dsec > .tblwrap{grid-column:1 / -1}
@@ -81,8 +98,6 @@ BLOCK = r"""<style>
     html.pz57 #cat-hold .secw{zoom:.72}
     html,body{background:#fff!important;color:#111!important}
     body{zoom:.62}   /* A4 세로, 글자 전체를 줄여 쪽수를 줄인다 */
-    html.pz53 body{zoom:.53}   /* sgc: 3쪽에 맞춤 */
-    html.pz43 body{zoom:.50}   /* sbc */
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .topnav,.skiplink,.pdfbtn,.themebtn,.navtoggle,#monbtn,button.more{display:none!important}
     .crumb,footer,#h-sub{display:none!important}   /* 잠정 주석 · 위아래 안내 빼기 */
@@ -101,8 +116,7 @@ BLOCK = r"""<style>
 (function(){
   if(/rrot\.html$/.test(location.pathname)) document.documentElement.classList.add('pz57');
   if(/(sgc|sbc|dtck|rd)\.html$/.test(location.pathname)) document.documentElement.classList.add('pzstd');
-  if(/sgc\.html$/.test(location.pathname)) document.documentElement.classList.add('pz53');
-  if(/sbc\.html$/.test(location.pathname)) document.documentElement.classList.add('pz43');
+  if(/(sgc|sbc)\.html$/.test(location.pathname)) document.documentElement.classList.add('pzlong');   // 설명서와 표가 길어 몇 곳만 줄임
   function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
   ready(function(){
     var main=document.getElementById('main')||document.body, h=main.querySelector('h1');

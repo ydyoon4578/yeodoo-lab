@@ -75,13 +75,13 @@ BLOCK = r"""<style>
     var x=h2t(el);
     if(/전략설명서/.test(x)) return 'info';
     if(/신호/.test(x)) return 'point';
-    if(/월별기록|일간|체결일이후|10년|기간별|누적|해마다|월별초과|국면마다/.test(x)) return 'ret';
+    if(/월별기록|일간|체결일이후|10년|기간별|누적|해마다|월별초과|국면마다|급등급락/.test(x)) return 'ret';
     if(/바구니|선별종목|비중/.test(x)) return 'hold';
     return null;
   }
   function rank(el){var x=h2t(el);
     if(el.matches('p.lede')) return 0; if(el.id==='hd') return 1;
-    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별초과/,/국면마다/,/월별기록/];
+    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별초과/,/국면마다/,/급등급락/,/월별기록/];
     for(var i=0;i<o.length;i++) if(o[i].test(x)) return 10+i; return 5;}
   function sectors(box){   // 보유 표에서 업종별 비중(섹터 열과 비중 열이 있는 표)
     var acc={}, tot=0, mb=document.getElementById('morebtn'), be=box.querySelector('[data-bm],[data-bmix]'), neu=be&&be.getAttribute('data-neutral')==='1';
@@ -112,9 +112,9 @@ BLOCK = r"""<style>
     k.sort(function(a,b){return hasB?(Bw(b)-Bw(a))||(S(b)-S(a)):S(b)-S(a);});
     var mx=Math.max.apply(null,k.map(function(x){return Math.max(S(x),Bw(x));}));
     var d=document.createElement('section'); d.className='secw';
-    var lg=hasB?'<span class="lg"><i class="sw s"></i>전략 <i class="sw b"></i>'+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>':'';
-    d.innerHTML='<h2 class="sh2" style="margin:0 0 10px">업종별 투자 비중'+(hasB?' — '+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' 대비':'')+' <span class="mu" style="font-weight:400;font-size:.8rem">'+(neu?'섹터 중립 규칙이라 업종 비중은 지수와 같음(차이는 업종 안 종목에서)':(be&&be.getAttribute('data-sw')?'보유 전 종목 기준':'아래 보유 표 기준'))+'</span>'+lg+'</h2>'+
-      '<div class="secbars'+(hasB?' bm':'')+'">'+(hasB?'<b></b><b></b><b class="r">전략</b><b class="r">'+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b><b class="r">차이</b>':'')+
+    var lg=hasB?'<span class="lg"><i class="sw s"></i>전략 <i class="sw b"></i>'+bn.replace(/&amp;/g,'&').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>':'';
+    d.innerHTML='<h2 class="sh2" style="margin:0 0 10px">업종별 투자 비중'+(hasB?' — '+bn.replace(/&amp;/g,'&').replace(/&/g,'&amp;').replace(/</g,'&lt;')+' 대비':'')+' <span class="mu" style="font-weight:400;font-size:.8rem">'+(neu?'섹터 중립 규칙이라 업종 비중은 지수와 같음(차이는 업종 안 종목에서)':(be&&be.getAttribute('data-sw')?'보유 전 종목 기준':'아래 보유 표 기준'))+'</span>'+lg+'</h2>'+
+      '<div class="secbars'+(hasB?' bm':'')+'">'+(hasB?'<b></b><b></b><b class="r">전략</b><b class="r">'+bn.replace(/&amp;/g,'&').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b><b class="r">차이</b>':'')+
       k.map(function(x){var a=S(x),b=Bw(x),df=a-b;
         return '<span>'+x.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span><span class="bars"><i style="width:'+(a/mx*100).toFixed(1)+'%"></i>'+(hasB?'<i class="b" style="width:'+(b/mx*100).toFixed(1)+'%"></i>':'')+'</span>'+
           (hasB?'<span class="r">'+a.toFixed(1)+'%</span><span class="r mu">'+b.toFixed(1)+'%</span><span class="r '+(df>0.05?'up':df<-0.05?'dn':'mu')+'"><b>'+(df>=0.05?'+':'')+(Math.abs(df)<0.05?0:df).toFixed(1)+'%p</b></span>':'<span class="r">'+a.toFixed(1)+'%</span>');}).join('')+'</div>';

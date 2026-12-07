@@ -385,7 +385,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     /* 2026-12-07 사용자: sgc sbc dtck rd 도 rrot 처럼 A4 가로 */
     html.pzstd body{page:rrland;zoom:.78}
     html.pzstd #cat-point, html.pzstd #cat-ret, html.pzstd #cat-hold{break-before:page;page-break-before:always}
-    html.pzstd #cat-info{zoom:.66}
+    html.pzstd #cat-info{zoom:.62}
+    html.pzstd:has(#utab [data-id="ndx_dtck"]) #cat-info{zoom:.57}   /* 잔고 일수: 설명서가 길어 1쪽에 맞춤 */
     html.pzstd #cat-ret{zoom:.86}
     html.pzstd #spc .pctl{display:none!important}
     html.pzstd #cat-ret{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
@@ -395,7 +396,22 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pzstd #spc svg{max-height:300px}
     html.pzstd #cat-ret > #std-rg{grid-column:1 / -1;order:1}
     html.pzstd #cat-ret > #std-mx{grid-column:1 / -1;order:2;break-before:page;page-break-before:always}
-    html.pzstd #cat-ret > #std-mx ~ *:not(#std-rg){order:3}
+    html.pzstd #cat-ret > #std-mx ~ *:not(#std-rg):not(#std-epi){order:4}
+    html.pzstd #cat-ret > #std-epi{grid-column:1 / -1;order:3;break-before:page;page-break-before:always}
+    html.pzstd #sxbar svg, html.pz57 #xbar svg{max-height:170px}
+    html.pzstd .epiw, html.pz57 .epiw{grid-template-columns:1fr!important;gap:6px}
+    html.pzstd .episvg, html.pz57 .episvg{max-height:96px}
+    html.pzstd .epiw .gt td, html.pzstd .epiw .gt th, html.pz57 .epiw .gt td, html.pz57 .epiw .gt th{padding-top:5px!important;padding-bottom:5px!important;font-size:14px!important}
+    html.pzstd .epiw .lblnote, html.pz57 .epiw .lblnote{font-size:14px!important}
+    html.pzstd .epih, html.pz57 .epih{font-size:17px!important}
+    html.pzstd #cat-ret > #std-rg{zoom:.9}
+    html.pzlong #cat-info{zoom:.52}
+    html.pzlong #cat-hold{zoom:.94}
+    html.pzlong #cat-ret > #std-rg{zoom:.66}
+    html.pzstd #cat-ret > #std-rg{margin-bottom:0!important;padding-bottom:0!important}
+    html.pzstd #cat-ret > #std-rg ~ *{margin-top:0!important}
+    html.pzlong #cat-ret > #std-bt, html.pzlong #cat-ret > #std-per, html.pzlong #cat-ret > #std-yr{zoom:.92}
+    html.pzstd #sxbar svg, html.pz57 #xbar svg{max-height:200px!important}
     html.pzstd #smx td, html.pzstd #smx th{padding-top:7px!important;padding-bottom:7px!important;font-size:14px!important}
     html.pzstd section:has(#c-h):has(> .tally:not([hidden])){display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
     html.pzstd section:has(#c-h) > :not(.tally):not(.chartbox){grid-column:1 / -1}
@@ -427,6 +443,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 #mx th{font-size:13px!important}
     html.pz57 #cat-ret > section:has(#g-h){grid-column:1 / -1;order:1;zoom:1.0}   /* 4쪽 아래: 국면 */
     html.pz57 #cat-ret > section:has(#x-h){order:2}
+    html.pz57 #cat-ret > section:has(#e-h){grid-column:1 / -1;order:3;break-before:page;page-break-before:always}
     html.pz57 #rg{width:100%}
     html.pz57 #dsec{grid-column:1 / -1;display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}   /* 3쪽: 위 = 카드 | 일간 차트, 아래 = 종목 표 전체 폭 */
     html.pz57 #dsec > h2, html.pz57 #dsec > h3, html.pz57 #dsec > .tblwrap{grid-column:1 / -1}
@@ -440,8 +457,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 #cat-hold .secw{zoom:.72}
     html,body{background:#fff!important;color:#111!important}
     body{zoom:.62}   /* A4 세로, 글자 전체를 줄여 쪽수를 줄인다 */
-    html.pz53 body{zoom:.53}   /* sgc: 3쪽에 맞춤 */
-    html.pz43 body{zoom:.50}   /* sbc */
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .topnav,.skiplink,.pdfbtn,.themebtn,.navtoggle,#monbtn,button.more{display:none!important}
     .crumb,footer,#h-sub{display:none!important}   /* 잠정 주석 · 위아래 안내 빼기 */
@@ -460,8 +475,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 (function(){
   if(/rrot\.html$/.test(location.pathname)) document.documentElement.classList.add('pz57');
   if(/(sgc|sbc|dtck|rd)\.html$/.test(location.pathname)) document.documentElement.classList.add('pzstd');
-  if(/sgc\.html$/.test(location.pathname)) document.documentElement.classList.add('pz53');
-  if(/sbc\.html$/.test(location.pathname)) document.documentElement.classList.add('pz43');
+  if(/(sgc|sbc)\.html$/.test(location.pathname)) document.documentElement.classList.add('pzlong');   // 설명서와 표가 길어 몇 곳만 줄임
   function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
   ready(function(){
     var main=document.getElementById('main')||document.body, h=main.querySelector('h1');
@@ -506,6 +520,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .ty em i{font-style:normal;font-weight:700}
   .ty em i.up{color:var(--deploy)} .ty em i.dn{color:var(--hot)}
   #sbt .gL{border-left:1px solid var(--line-soft)}
+  .epiw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px} .epih{font-size:14px;margin:4px 0 2px} .episvg{max-height:96px;display:block;margin:4px 0}
+  #spc svg{max-height:300px;display:block;margin:0 auto} #chart svg{max-height:250px;display:block;margin:0 auto} #sxbar svg{max-height:170px;display:block;margin:0 auto}
 </style>
 <script>
 (function(){
@@ -545,6 +561,36 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function tiltTile(a,u){var s=(a[0].strats||[]).filter(function(x){return x.id===u;})[0]||{};
     return {edge:'accent',v:s.active_share==null?'—':(s.active_share*100).toFixed(1)+'%',l:(a[0].exec_date||'').slice(0,7)+' 액티브 비중',e:(s.n_hold||0)+'종 보유, 지수 대비 비중 차이 합 ÷ 2'};}
   var el=function(i){return document.getElementById(i);};
+  // 2026-12-07 사용자: 급등, 급락 구간별 성과(이름난 구간만, S&P 500 과 나스닥 100 같은 구간, 급등 급락 6개씩). 월말 기준.
+  var EPI=[['up','2018년 4분기 급락 뒤 반등','2019-01','2019-04'],['up','코로나 뒤 반등','2020-04','2020-08'],['up','백신과 실적 회복','2020-11','2021-12'],
+    ['up','생성형 AI 상승','2023-01','2023-07'],['up','연준 금리 인하 기대','2023-11','2024-03'],['up','관세 유예 뒤 반등','2025-05','2025-10'],
+    ['dn','2018년 2월 변동성 급락','2018-02','2018-03'],['dn','2018년 4분기 긴축 우려','2018-10','2018-12'],['dn','2019년 5월 무역 분쟁','2019-05','2019-05'],
+    ['dn','코로나19 폭락','2020-02','2020-03'],['dn','2022년 긴축 약세장','2022-01','2022-09'],['dn','2025년 관세 충격','2025-02','2025-04']];
+  function epiHTML(R,IX){
+    var M={}; R.forEach(function(r){M[r.m]=r;});
+    var nm=function(a,b){return (+b.slice(0,4)*12+ +b.slice(5))-(+a.slice(0,4)*12+ +a.slice(5))+1;};
+    var c=function(v){return v>0?'up':(v<0?'dn':'');}, f1=function(v,u){return (v>0?'+':'')+v.toFixed(2)+u;};
+    var e_=function(x){return String(x).replace(/[&<>"]/g,function(q){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[q];});};
+    function one(k,ttl){
+      var rows=EPI.filter(function(e){return e[0]===k;}).map(function(e){
+        var ms=Object.keys(M).filter(function(m){return m>=e[2]&&m<=e[3];});
+        if(ms.length<nm(e[2],e[3]))return {e:e,v:null};
+        var f=1,b=1; ms.forEach(function(m){f*=1+M[m].fund/100;b*=1+M[m].bench/100;});
+        return {e:e,v:{f:(f-1)*100,b:(b-1)*100,x:(f-b)*100}};});
+      var ok=rows.filter(function(r){return r.v;}), n=ok.length, win=ok.filter(function(r){return r.v.x>0;}).length;
+      var av=function(k2){return n?ok.reduce(function(s,r){return s+r.v[k2];},0)/n:0;};
+      var W=900,H=78,pd=10,bw=(W-2*pd)/rows.length, mx=Math.max.apply(null,ok.map(function(r){return Math.abs(r.v.x);}).concat([0.01])), y0=H/2-4, hh=H/2-16;
+      var bars=rows.map(function(r,i){var x=pd+i*bw+bw*.25,w=bw*.5,lab=r.e[1].replace(/^20(\d\d)년 /,'$1 ');
+        if(!r.v)return '<text x="'+(x+w/2)+'" y="'+(y0+4)+'" text-anchor="middle" font-size="10" fill="var(--muted)">기록 없음</text><text x="'+(x+w/2)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9.5" fill="var(--muted)">'+e_(lab)+'</text>';
+        var v=r.v.x,h=Math.max(1,Math.abs(v)/mx*hh),yy=v>=0?y0-h:y0;
+        return '<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+h+'" fill="var(--'+(v>=0?'deploy':'hot')+')" opacity=".85"/><text x="'+(x+w/2)+'" y="'+(v>=0?yy-3:yy+h+10)+'" text-anchor="middle" font-size="10" fill="var(--ink-2)">'+(v>0?'+':'')+v.toFixed(2)+'</text><text x="'+(x+w/2)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9.5" fill="var(--muted)">'+e_(lab)+'</text>';}).join('');
+      return '<div class="epib"><h3 class="epih">'+ttl+'</h3><p class="lblnote">'+rows.length+'개 구간 중 기록 있는 '+n+'개, 전략이 앞선 구간 <b>'+win+'개</b>, 평균 초과 <b class="'+c(av('x'))+'">'+f1(av('x'),'%p')+'</b></p>'+
+        '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+ttl+'" class="episvg"><line x1="'+pd+'" x2="'+(W-pd)+'" y1="'+y0+'" y2="'+y0+'" stroke="var(--line)"/>'+bars+'</svg>'+
+        '<div class="tblwrap"><table class="gt"><thead><tr><th>구간</th><th>기간</th><th class="r">'+e_(IX)+'</th><th class="r">전략</th><th class="r">초과</th></tr></thead><tbody>'+
+        rows.map(function(r){var p=r.e[2].slice(2).replace('-','.')+(r.e[3]!==r.e[2]?' ~ '+r.e[3].slice(2).replace('-','.'):'');
+          return '<tr><td>'+e_(r.e[1])+'</td><td class="mu">'+p+'</td>'+(r.v?'<td class="r '+c(r.v.b)+'">'+f1(r.v.b,'%')+'</td><td class="r '+c(r.v.f)+'">'+f1(r.v.f,'%')+'</td><td class="r '+c(r.v.x)+'">'+f1(r.v.x,'%p')+'</td>':'<td class="r mu">—</td><td class="r mu">—</td><td class="r mu">—</td>')+'</tr>';}).join('')+
+        (n?'<tr><td><b>평균</b></td><td></td><td class="r"><b>'+f1(av('b'),'%')+'</b></td><td class="r"><b>'+f1(av('f'),'%')+'</b></td><td class="r '+c(av('x'))+'"><b>'+f1(av('x'),'%p')+'</b></td></tr>':'')+'</tbody></table></div></div>';}
+    return '<div class="epiw">'+one('up','급등 구간 '+EPI.filter(function(e){return e[0]==='up';}).length+'개')+one('dn','급락 구간 '+EPI.filter(function(e){return e[0]==='dn';}).length+'개')+'</div>';}
   function esc(x){return (x==null?'':String(x)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function p1(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%';}
   function pp(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%p';}
@@ -563,7 +609,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     '<section class="half" aria-labelledby="sq-h" id="std-per"><h2 class="lbl" id="sq-h">기간별 성과 <span class="sub" id="sq-sub"></span></h2><div class="tblwrap"><table class="gt" id="sper"></table></div></section>'+
     '<section class="half" aria-labelledby="sy-h" id="std-yr"><h2 class="lbl" id="sy-h">해마다</h2><div class="tblwrap"><table class="gt" id="syr"></table></div></section>'+
     '<section aria-labelledby="sx-h" id="std-mx"><h2 class="lbl" id="sx-h">월별 초과 <span class="sub" id="sx-sub"></span></h2><p class="lblnote">칸 = 그 달 전략 − 지수(%p). 연간 = 그 해 전략 누적 − 지수 누적. 평균 = 그 달 칸들의 평균.</p><div class="tblwrap"><table class="gt" id="smx"></table></div><div class="chartbox" id="sxbar" style="margin-top:12px"></div></section>'+
-    '<section aria-labelledby="sg-h" id="std-rg"><h2 class="lbl" id="sg-h">국면마다</h2><div class="tblwrap"><table class="gt" id="srg"></table></div></section>';
+    '<section aria-labelledby="sg-h" id="std-rg"><h2 class="lbl" id="sg-h">국면마다</h2><div class="tblwrap"><table class="gt" id="srg"></table></div></section>'+
+    '<section aria-labelledby="se-h" id="std-epi"><h2 class="lbl" id="se-h">급등 급락 구간 <span class="sub">월말 기준, 두 지수 같은 구간</span></h2><div id="sepi"></div></section>';
   var SECP='<section aria-labelledby="sp-h" id="std-cum" data-cat="point"><h2 class="lbl" id="sp-h">누적 성과 <span class="sub" id="sp-sub"></span></h2><div class="chartbox" id="spc"></div></section>';
   function setup(){
     var main=el('main'); if(!main) return;
@@ -638,6 +685,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         var W=900,H=190,pd=40,mx=Math.max.apply(null,xv.concat([0])),mn=Math.min.apply(null,xv.concat([0])),rg=(mx-mn)||1,bw=(W-pd-10)/yk.length, yy=function(v){return 14+(mx-v)/rg*(H-40);};
         el('sxbar').innerHTML='<div class="mu" style="font-size:12px;margin:0 0 4px">해마다 '+esc(IX)+' 대비 초과(%p, 연간 칸과 같음)</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="해마다 초과"><line x1="'+pd+'" x2="'+(W-10)+'" y1="'+yy(0)+'" y2="'+yy(0)+'" stroke="var(--muted)"/>'+
           yk.map(function(y,i){var v=xv[i],x=pd+i*bw+bw*.18,w=bw*.64,t0=yy(Math.max(v,0)),h=Math.abs(yy(v)-yy(0));return '<rect x="'+x+'" y="'+t0+'" width="'+w+'" height="'+Math.max(h,1)+'" fill="var(--'+(v>=0?'deploy':'hot')+')" opacity=".8"/><text x="'+(x+w/2)+'" y="'+(v>=0?t0-4:t0+h+11)+'" text-anchor="middle" font-size="10" fill="var(--ink-2)">'+(v>0?'+':'')+v.toFixed(1)+'</text><text x="'+(x+w/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+y+(Y[y].length<12?'*':'')+'</text>';}).join('')+'</svg><div class="mu" style="font-size:11px">* 열두 달이 안 되는 해</div>';})();
+      el('sepi').innerHTML=epiHTML(R,IX);
       function rgrow(lab,a,sub){if(!a.length)return '';var f=a.reduce(function(s,r){return s+r.fund;},0)/a.length,b=a.reduce(function(s,r){return s+r.bench;},0)/a.length,
         w=a.filter(function(r){return Math.abs(r.fund-r.bench)>1e-9;}),wn=w.length?(w.filter(function(r){return r.fund>r.bench;}).length/w.length*100).toFixed(0)+'%':'—';
         return '<tr'+(sub?' class="mu"':'')+'><td>'+(sub?'&nbsp;&nbsp;└ ':'<b>')+lab+(sub?'':'</b>')+'</td><td class="r">'+a.length+'</td><td class="r '+cls(f)+'">'+p1(f)+'</td><td class="r '+cls(b)+'">'+p1(b)+'</td><td class="r '+cls(f-b)+'">'+pp(f-b)+'</td><td class="r">'+wn+'</td></tr>';}
@@ -713,13 +761,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var x=h2t(el);
     if(/전략설명서/.test(x)) return 'info';
     if(/신호/.test(x)) return 'point';
-    if(/월별기록|일간|체결일이후|10년|기간별|누적|해마다|월별초과|국면마다/.test(x)) return 'ret';
+    if(/월별기록|일간|체결일이후|10년|기간별|누적|해마다|월별초과|국면마다|급등급락/.test(x)) return 'ret';
     if(/바구니|선별종목|비중/.test(x)) return 'hold';
     return null;
   }
   function rank(el){var x=h2t(el);
     if(el.matches('p.lede')) return 0; if(el.id==='hd') return 1;
-    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별초과/,/국면마다/,/월별기록/];
+    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별초과/,/국면마다/,/급등급락/,/월별기록/];
     for(var i=0;i<o.length;i++) if(o[i].test(x)) return 10+i; return 5;}
   function sectors(box){   // 보유 표에서 업종별 비중(섹터 열과 비중 열이 있는 표)
     var acc={}, tot=0, mb=document.getElementById('morebtn'), be=box.querySelector('[data-bm],[data-bmix]'), neu=be&&be.getAttribute('data-neutral')==='1';
@@ -750,9 +798,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     k.sort(function(a,b){return hasB?(Bw(b)-Bw(a))||(S(b)-S(a)):S(b)-S(a);});
     var mx=Math.max.apply(null,k.map(function(x){return Math.max(S(x),Bw(x));}));
     var d=document.createElement('section'); d.className='secw';
-    var lg=hasB?'<span class="lg"><i class="sw s"></i>전략 <i class="sw b"></i>'+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>':'';
-    d.innerHTML='<h2 class="sh2" style="margin:0 0 10px">업종별 투자 비중'+(hasB?' — '+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' 대비':'')+' <span class="mu" style="font-weight:400;font-size:.8rem">'+(neu?'섹터 중립 규칙이라 업종 비중은 지수와 같음(차이는 업종 안 종목에서)':(be&&be.getAttribute('data-sw')?'보유 전 종목 기준':'아래 보유 표 기준'))+'</span>'+lg+'</h2>'+
-      '<div class="secbars'+(hasB?' bm':'')+'">'+(hasB?'<b></b><b></b><b class="r">전략</b><b class="r">'+bn.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b><b class="r">차이</b>':'')+
+    var lg=hasB?'<span class="lg"><i class="sw s"></i>전략 <i class="sw b"></i>'+bn.replace(/&amp;/g,'&').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>':'';
+    d.innerHTML='<h2 class="sh2" style="margin:0 0 10px">업종별 투자 비중'+(hasB?' — '+bn.replace(/&amp;/g,'&').replace(/&/g,'&amp;').replace(/</g,'&lt;')+' 대비':'')+' <span class="mu" style="font-weight:400;font-size:.8rem">'+(neu?'섹터 중립 규칙이라 업종 비중은 지수와 같음(차이는 업종 안 종목에서)':(be&&be.getAttribute('data-sw')?'보유 전 종목 기준':'아래 보유 표 기준'))+'</span>'+lg+'</h2>'+
+      '<div class="secbars'+(hasB?' bm':'')+'">'+(hasB?'<b></b><b></b><b class="r">전략</b><b class="r">'+bn.replace(/&amp;/g,'&').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b><b class="r">차이</b>':'')+
       k.map(function(x){var a=S(x),b=Bw(x),df=a-b;
         return '<span>'+x.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span><span class="bars"><i style="width:'+(a/mx*100).toFixed(1)+'%"></i>'+(hasB?'<i class="b" style="width:'+(b/mx*100).toFixed(1)+'%"></i>':'')+'</span>'+
           (hasB?'<span class="r">'+a.toFixed(1)+'%</span><span class="r mu">'+b.toFixed(1)+'%</span><span class="r '+(df>0.05?'up':df<-0.05?'dn':'mu')+'"><b>'+(df>=0.05?'+':'')+(Math.abs(df)<0.05?0:df).toFixed(1)+'%p</b></span>':'<span class="r">'+a.toFixed(1)+'%</span>');}).join('')+'</div>';

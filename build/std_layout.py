@@ -30,6 +30,8 @@ BLOCK = r"""<style>
   .ty em i{font-style:normal;font-weight:700}
   .ty em i.up{color:var(--deploy)} .ty em i.dn{color:var(--hot)}
   #sbt .gL{border-left:1px solid var(--line-soft)}
+  .epiw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px} .epih{font-size:14px;margin:4px 0 2px} .episvg{max-height:96px;display:block;margin:4px 0}
+  #spc svg{max-height:300px;display:block;margin:0 auto} #chart svg{max-height:250px;display:block;margin:0 auto} #sxbar svg{max-height:170px;display:block;margin:0 auto}
 </style>
 <script>
 (function(){
@@ -69,6 +71,36 @@ BLOCK = r"""<style>
   function tiltTile(a,u){var s=(a[0].strats||[]).filter(function(x){return x.id===u;})[0]||{};
     return {edge:'accent',v:s.active_share==null?'—':(s.active_share*100).toFixed(1)+'%',l:(a[0].exec_date||'').slice(0,7)+' 액티브 비중',e:(s.n_hold||0)+'종 보유, 지수 대비 비중 차이 합 ÷ 2'};}
   var el=function(i){return document.getElementById(i);};
+  // 2026-12-07 사용자: 급등, 급락 구간별 성과(이름난 구간만, S&P 500 과 나스닥 100 같은 구간, 급등 급락 6개씩). 월말 기준.
+  var EPI=[['up','2018년 4분기 급락 뒤 반등','2019-01','2019-04'],['up','코로나 뒤 반등','2020-04','2020-08'],['up','백신과 실적 회복','2020-11','2021-12'],
+    ['up','생성형 AI 상승','2023-01','2023-07'],['up','연준 금리 인하 기대','2023-11','2024-03'],['up','관세 유예 뒤 반등','2025-05','2025-10'],
+    ['dn','2018년 2월 변동성 급락','2018-02','2018-03'],['dn','2018년 4분기 긴축 우려','2018-10','2018-12'],['dn','2019년 5월 무역 분쟁','2019-05','2019-05'],
+    ['dn','코로나19 폭락','2020-02','2020-03'],['dn','2022년 긴축 약세장','2022-01','2022-09'],['dn','2025년 관세 충격','2025-02','2025-04']];
+  function epiHTML(R,IX){
+    var M={}; R.forEach(function(r){M[r.m]=r;});
+    var nm=function(a,b){return (+b.slice(0,4)*12+ +b.slice(5))-(+a.slice(0,4)*12+ +a.slice(5))+1;};
+    var c=function(v){return v>0?'up':(v<0?'dn':'');}, f1=function(v,u){return (v>0?'+':'')+v.toFixed(2)+u;};
+    var e_=function(x){return String(x).replace(/[&<>"]/g,function(q){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[q];});};
+    function one(k,ttl){
+      var rows=EPI.filter(function(e){return e[0]===k;}).map(function(e){
+        var ms=Object.keys(M).filter(function(m){return m>=e[2]&&m<=e[3];});
+        if(ms.length<nm(e[2],e[3]))return {e:e,v:null};
+        var f=1,b=1; ms.forEach(function(m){f*=1+M[m].fund/100;b*=1+M[m].bench/100;});
+        return {e:e,v:{f:(f-1)*100,b:(b-1)*100,x:(f-b)*100}};});
+      var ok=rows.filter(function(r){return r.v;}), n=ok.length, win=ok.filter(function(r){return r.v.x>0;}).length;
+      var av=function(k2){return n?ok.reduce(function(s,r){return s+r.v[k2];},0)/n:0;};
+      var W=900,H=78,pd=10,bw=(W-2*pd)/rows.length, mx=Math.max.apply(null,ok.map(function(r){return Math.abs(r.v.x);}).concat([0.01])), y0=H/2-4, hh=H/2-16;
+      var bars=rows.map(function(r,i){var x=pd+i*bw+bw*.25,w=bw*.5,lab=r.e[1].replace(/^20(\d\d)년 /,'$1 ');
+        if(!r.v)return '<text x="'+(x+w/2)+'" y="'+(y0+4)+'" text-anchor="middle" font-size="10" fill="var(--muted)">기록 없음</text><text x="'+(x+w/2)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9.5" fill="var(--muted)">'+e_(lab)+'</text>';
+        var v=r.v.x,h=Math.max(1,Math.abs(v)/mx*hh),yy=v>=0?y0-h:y0;
+        return '<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+h+'" fill="var(--'+(v>=0?'deploy':'hot')+')" opacity=".85"/><text x="'+(x+w/2)+'" y="'+(v>=0?yy-3:yy+h+10)+'" text-anchor="middle" font-size="10" fill="var(--ink-2)">'+(v>0?'+':'')+v.toFixed(2)+'</text><text x="'+(x+w/2)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9.5" fill="var(--muted)">'+e_(lab)+'</text>';}).join('');
+      return '<div class="epib"><h3 class="epih">'+ttl+'</h3><p class="lblnote">'+rows.length+'개 구간 중 기록 있는 '+n+'개, 전략이 앞선 구간 <b>'+win+'개</b>, 평균 초과 <b class="'+c(av('x'))+'">'+f1(av('x'),'%p')+'</b></p>'+
+        '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+ttl+'" class="episvg"><line x1="'+pd+'" x2="'+(W-pd)+'" y1="'+y0+'" y2="'+y0+'" stroke="var(--line)"/>'+bars+'</svg>'+
+        '<div class="tblwrap"><table class="gt"><thead><tr><th>구간</th><th>기간</th><th class="r">'+e_(IX)+'</th><th class="r">전략</th><th class="r">초과</th></tr></thead><tbody>'+
+        rows.map(function(r){var p=r.e[2].slice(2).replace('-','.')+(r.e[3]!==r.e[2]?' ~ '+r.e[3].slice(2).replace('-','.'):'');
+          return '<tr><td>'+e_(r.e[1])+'</td><td class="mu">'+p+'</td>'+(r.v?'<td class="r '+c(r.v.b)+'">'+f1(r.v.b,'%')+'</td><td class="r '+c(r.v.f)+'">'+f1(r.v.f,'%')+'</td><td class="r '+c(r.v.x)+'">'+f1(r.v.x,'%p')+'</td>':'<td class="r mu">—</td><td class="r mu">—</td><td class="r mu">—</td>')+'</tr>';}).join('')+
+        (n?'<tr><td><b>평균</b></td><td></td><td class="r"><b>'+f1(av('b'),'%')+'</b></td><td class="r"><b>'+f1(av('f'),'%')+'</b></td><td class="r '+c(av('x'))+'"><b>'+f1(av('x'),'%p')+'</b></td></tr>':'')+'</tbody></table></div></div>';}
+    return '<div class="epiw">'+one('up','급등 구간 '+EPI.filter(function(e){return e[0]==='up';}).length+'개')+one('dn','급락 구간 '+EPI.filter(function(e){return e[0]==='dn';}).length+'개')+'</div>';}
   function esc(x){return (x==null?'':String(x)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function p1(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%';}
   function pp(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%p';}
@@ -87,7 +119,8 @@ BLOCK = r"""<style>
     '<section class="half" aria-labelledby="sq-h" id="std-per"><h2 class="lbl" id="sq-h">기간별 성과 <span class="sub" id="sq-sub"></span></h2><div class="tblwrap"><table class="gt" id="sper"></table></div></section>'+
     '<section class="half" aria-labelledby="sy-h" id="std-yr"><h2 class="lbl" id="sy-h">해마다</h2><div class="tblwrap"><table class="gt" id="syr"></table></div></section>'+
     '<section aria-labelledby="sx-h" id="std-mx"><h2 class="lbl" id="sx-h">월별 초과 <span class="sub" id="sx-sub"></span></h2><p class="lblnote">칸 = 그 달 전략 − 지수(%p). 연간 = 그 해 전략 누적 − 지수 누적. 평균 = 그 달 칸들의 평균.</p><div class="tblwrap"><table class="gt" id="smx"></table></div><div class="chartbox" id="sxbar" style="margin-top:12px"></div></section>'+
-    '<section aria-labelledby="sg-h" id="std-rg"><h2 class="lbl" id="sg-h">국면마다</h2><div class="tblwrap"><table class="gt" id="srg"></table></div></section>';
+    '<section aria-labelledby="sg-h" id="std-rg"><h2 class="lbl" id="sg-h">국면마다</h2><div class="tblwrap"><table class="gt" id="srg"></table></div></section>'+
+    '<section aria-labelledby="se-h" id="std-epi"><h2 class="lbl" id="se-h">급등 급락 구간 <span class="sub">월말 기준, 두 지수 같은 구간</span></h2><div id="sepi"></div></section>';
   var SECP='<section aria-labelledby="sp-h" id="std-cum" data-cat="point"><h2 class="lbl" id="sp-h">누적 성과 <span class="sub" id="sp-sub"></span></h2><div class="chartbox" id="spc"></div></section>';
   function setup(){
     var main=el('main'); if(!main) return;
@@ -162,6 +195,7 @@ BLOCK = r"""<style>
         var W=900,H=190,pd=40,mx=Math.max.apply(null,xv.concat([0])),mn=Math.min.apply(null,xv.concat([0])),rg=(mx-mn)||1,bw=(W-pd-10)/yk.length, yy=function(v){return 14+(mx-v)/rg*(H-40);};
         el('sxbar').innerHTML='<div class="mu" style="font-size:12px;margin:0 0 4px">해마다 '+esc(IX)+' 대비 초과(%p, 연간 칸과 같음)</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="해마다 초과"><line x1="'+pd+'" x2="'+(W-10)+'" y1="'+yy(0)+'" y2="'+yy(0)+'" stroke="var(--muted)"/>'+
           yk.map(function(y,i){var v=xv[i],x=pd+i*bw+bw*.18,w=bw*.64,t0=yy(Math.max(v,0)),h=Math.abs(yy(v)-yy(0));return '<rect x="'+x+'" y="'+t0+'" width="'+w+'" height="'+Math.max(h,1)+'" fill="var(--'+(v>=0?'deploy':'hot')+')" opacity=".8"/><text x="'+(x+w/2)+'" y="'+(v>=0?t0-4:t0+h+11)+'" text-anchor="middle" font-size="10" fill="var(--ink-2)">'+(v>0?'+':'')+v.toFixed(1)+'</text><text x="'+(x+w/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+y+(Y[y].length<12?'*':'')+'</text>';}).join('')+'</svg><div class="mu" style="font-size:11px">* 열두 달이 안 되는 해</div>';})();
+      el('sepi').innerHTML=epiHTML(R,IX);
       function rgrow(lab,a,sub){if(!a.length)return '';var f=a.reduce(function(s,r){return s+r.fund;},0)/a.length,b=a.reduce(function(s,r){return s+r.bench;},0)/a.length,
         w=a.filter(function(r){return Math.abs(r.fund-r.bench)>1e-9;}),wn=w.length?(w.filter(function(r){return r.fund>r.bench;}).length/w.length*100).toFixed(0)+'%':'—';
         return '<tr'+(sub?' class="mu"':'')+'><td>'+(sub?'&nbsp;&nbsp;└ ':'<b>')+lab+(sub?'':'</b>')+'</td><td class="r">'+a.length+'</td><td class="r '+cls(f)+'">'+p1(f)+'</td><td class="r '+cls(b)+'">'+p1(b)+'</td><td class="r '+cls(f-b)+'">'+pp(f-b)+'</td><td class="r">'+wn+'</td></tr>';}
