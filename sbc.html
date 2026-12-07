@@ -1238,7 +1238,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 <!-- GUIDE:END -->
 
   <section aria-labelledby="m-h">
-    <h2 class="lbl" id="m-h">최근 12개월 <span class="sub" id="m-sub"></span></h2>
+    <h2 class="lbl" id="m-h">신호 <span class="sub" id="m-sub"></span></h2>
     <div id="mix"></div>
     <div class="tblwrap"><table class="gt" id="sig"></table></div>
   </section>
@@ -1310,7 +1310,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var D=j.states, P=j.preview;
     el('mix').innerHTML='';
     el('m-sub').textContent='기준일 '+j.decision_date;
-    el('m-sub').textContent='월말 판단, 다음 거래일 체결, 전략 100% 기준';
+    el('m-sub').textContent='최근 12개월';
     var ML=(j.monthly||[]).slice(-12).reverse(), pc=function(v){return v==null?'—':(v>=0?'+':'')+v.toFixed(1)+'%';};
     el('sig').innerHTML='<thead><tr><th>보유 달</th><th>판단 월말</th><th>매매 종목</th><th>회전율(편도)</th><th>전략</th><th>'+esc(IX)+' TR</th><th>초과</th></tr></thead><tbody>'+
       ML.map(function(r){var dm=(function(m){var y=+m.slice(0,4),k=+m.slice(5,7)-1;if(k<1){k=12;y--;}return y+'-'+(k<10?'0':'')+k;})(r.m);
