@@ -407,7 +407,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pzstd #cat-ret > #std-rg{zoom:.9}
     html.pzlong #cat-info{zoom:.52}
     html.pzlong #cat-hold{zoom:.94}
-    html.pzlong #cat-ret > #std-rg{zoom:.66}
+    html.pzlong #cat-ret > #std-rg{zoom:.6}
     html.pzstd #cat-ret > #std-rg{margin-bottom:0!important;padding-bottom:0!important}
     html.pzstd #cat-ret > #std-rg ~ *{margin-top:0!important}
     html.pzlong #cat-ret > #std-bt, html.pzlong #cat-ret > #std-per, html.pzlong #cat-ret > #std-yr{zoom:.92}
@@ -914,7 +914,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   #kpi .ty em,#dsec .ty em{margin-top:2px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ty em i{font-style:normal;font-weight:700}
   .epiw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px} .epih{font-size:14px;margin:4px 0 2px} .episvg{max-height:96px;display:block;margin:4px 0}
-  #dchart svg{max-height:250px;display:block;margin:0 auto} #xbar svg{max-height:170px;display:block;margin:0 auto}
+  @media screen{#dsec{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:16px;align-items:start} #dsec > *{grid-column:1 / -1} #dsec > .tally{grid-column:1;grid-row:2;grid-template-columns:1fr!important;margin-top:8px} #dsec > .chartbox{grid-column:2;grid-row:2;margin-top:8px} @media (max-width:760px){#dsec{display:block}}}
   .ty em i.up{color:var(--deploy)} .ty em i.dn{color:var(--hot)}
 </style>
 <main class="wrap wide" id="main">
@@ -1234,9 +1234,9 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       var av='<tr><td><b>평균</b></td>'+col.map(function(c){return cell(c.length?c.reduce(function(s,v){return s+v;},0)/c.length:null,1);}).join('')+'<td></td></tr>';
       el('x-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · %p';
       var ys=Object.keys(Y).sort(), xv=ys.map(function(y){var a=Y[y],f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1,b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;return (f-b)*100;});
-      var W=900,H=190,pd=40,mx=Math.max.apply(null,xv.concat([0])),mn=Math.min.apply(null,xv.concat([0])),rg=(mx-mn)||1,bw=(W-pd-10)/ys.length, yy=function(v){return 14+(mx-v)/rg*(H-40);};
+      var W=1400,H=190,pd=40,mx=Math.max.apply(null,xv.concat([0])),mn=Math.min.apply(null,xv.concat([0])),rg=(mx-mn)||1,bw=(W-pd-10)/ys.length, yy=function(v){return 14+(mx-v)/rg*(H-40);};
       el('xbar').innerHTML='<div class="mu" style="font-size:12px;margin:0 0 4px">해마다 '+esc(IX)+' 대비 초과(%p, 연간 칸과 같음)</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="해마다 초과"><line x1="'+pd+'" x2="'+(W-10)+'" y1="'+yy(0)+'" y2="'+yy(0)+'" stroke="var(--muted)"/>'+
-        ys.map(function(y,i){var v=xv[i],x=pd+i*bw+bw*.18,w=bw*.64,y0=yy(Math.max(v,0)),h=Math.abs(yy(v)-yy(0));return '<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+Math.max(h,1)+'" fill="var(--'+(v>=0?'deploy':'hot')+')" opacity=".8"/><text x="'+(x+w/2)+'" y="'+(v>=0?y0-4:y0+h+11)+'" text-anchor="middle" font-size="10" fill="var(--ink-2)">'+(v>0?'+':'')+v.toFixed(1)+'</text><text x="'+(x+w/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+y+(Y[y].length<12?'*':'')+'</text>';}).join('')+'</svg><div class="mu" style="font-size:11px">* 열두 달이 안 되는 해</div>';
+        ys.map(function(y,i){var v=xv[i],x=pd+i*bw+bw*.18,w=bw*.64,y0=yy(Math.max(v,0)),h=Math.abs(yy(v)-yy(0));return '<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+Math.max(h,1)+'" fill="var(--'+(v>=0?'deploy':'hot')+')" opacity=".8"/><text x="'+(x+w/2)+'" y="'+(v>=0?y0-4:y0+h+11)+'" text-anchor="middle" font-size="14" fill="var(--ink-2)">'+(v>0?'+':'')+v.toFixed(1)+'</text><text x="'+(x+w/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="14" fill="var(--muted)">'+y+(Y[y].length<12?'*':'')+'</text>';}).join('')+'</svg><div class="mu" style="font-size:11px">* 열두 달이 안 되는 해</div>';
       el('mx').innerHTML='<thead><tr><th>연도</th>'+MM.map(function(m){return '<th class="r">'+m+'</th>';}).join('')+'<th class="r">연간</th></tr></thead><tbody>'+body+av+'</tbody>';})();
     el('epi').innerHTML=epiHTML(R,IX);
     function rgrow(lab,a,sub){if(!a.length)return '';var f=a.reduce(function(s,r){return s+r.fund;},0)/a.length,b=a.reduce(function(s,r){return s+r.bench;},0)/a.length,
