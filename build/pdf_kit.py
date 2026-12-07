@@ -49,11 +49,11 @@ BLOCK = r"""<style>
     html.pz57 #cat-point{display:flex!important;flex-direction:column}
     html.pz57 #cat-point > section:has(#p-h){order:1}
     html.pz57 #cat-point > section:has(#m-h){order:2}
-    html.pz57 #pchart svg{max-height:228px}
+    html.pz57 #pchart svg{max-height:268px}
     html.pz57 #pchart .pctl{display:none!important}
     html.pz57 #m-sub{display:none!important}
     html.pz57 #sig td, html.pz57 #sig th{white-space:nowrap}   /* 날짜 한 줄 */
-    html.pz57 #sig tbody tr:nth-child(n+14){display:none!important}   /* 인쇄 신호 표 = 최근 12개월 + 이번 달 */
+    html.pz57 #sig tbody tr:nth-child(n+11){display:none!important}   /* 인쇄 신호 표 = 최근 12개월 + 이번 달 */
     html.pz57 #cat-ret{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:0 16px;align-items:start}
     html.pz57 #cat-ret > h2, html.pz57 #cat-ret > section:has(#b-h){grid-column:1 / -1}
     html.pz57 #dsec{grid-column:1 / -1;display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}   /* 3쪽: 위 = 카드 | 일간 차트, 아래 = 종목 표 전체 폭 */

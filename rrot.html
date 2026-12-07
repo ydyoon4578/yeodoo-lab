@@ -408,11 +408,11 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 #cat-point{display:flex!important;flex-direction:column}
     html.pz57 #cat-point > section:has(#p-h){order:1}
     html.pz57 #cat-point > section:has(#m-h){order:2}
-    html.pz57 #pchart svg{max-height:228px}
+    html.pz57 #pchart svg{max-height:268px}
     html.pz57 #pchart .pctl{display:none!important}
     html.pz57 #m-sub{display:none!important}
     html.pz57 #sig td, html.pz57 #sig th{white-space:nowrap}   /* 날짜 한 줄 */
-    html.pz57 #sig tbody tr:nth-child(n+14){display:none!important}   /* 인쇄 신호 표 = 최근 12개월 + 이번 달 */
+    html.pz57 #sig tbody tr:nth-child(n+11){display:none!important}   /* 인쇄 신호 표 = 최근 12개월 + 이번 달 */
     html.pz57 #cat-ret{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:0 16px;align-items:start}
     html.pz57 #cat-ret > h2, html.pz57 #cat-ret > section:has(#b-h){grid-column:1 / -1}
     html.pz57 #dsec{grid-column:1 / -1;display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}   /* 3쪽: 위 = 카드 | 일간 차트, 아래 = 종목 표 전체 폭 */
@@ -877,7 +877,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   .gd td,.gd th{border-top:1px solid var(--line-soft);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.6}
   .gd th{color:var(--muted);font-weight:600;font-size:.78rem;white-space:nowrap} .gd td.k{white-space:nowrap;font-weight:600;width:6.5em}
   .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
-  #bt tr.cst td{color:var(--muted);font-size:.92em}
+  #bt .gL{border-left:1px solid var(--line-soft)} #bt tr.cst td{color:var(--muted);font-size:.92em}
   footer{margin-top:40px;font-size:12.5px;color:var(--muted)}
 </style>
 <main class="wrap wide" id="main">
@@ -1075,6 +1075,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   function p1(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%';}
   function pp(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%p';}
   function cls(v){return v>0?'up':(v<0?'dn':'');}
+  function sn(v,d){return (v>0?'+':'')+v.toFixed(d==null?2:d);}
   function sg(v){return (v>0?'+':'')+v.toFixed(2)+'%p';}
   var NM={'가치':'<span class="pill v">가치</span>','성장':'<span class="pill g">성장</span>','가치+성장':'<span class="pill">지수</span>'};
   var TX={'가치':'가치','성장':'성장','가치+성장':'지수'};
@@ -1092,27 +1093,29 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     [].forEach.call(document.querySelectorAll('#utab button'),function(b){b.className=b.getAttribute('data-u')===u?'on':'';});
     [].forEach.call(document.querySelectorAll('.ixn'),function(x){x.textContent=UI[u].nm;}); if(J)draw();drawDay();}
   [].forEach.call(document.querySelectorAll('#utab button'),function(b){b.onclick=function(){go(b.getAttribute('data-u'));};});
+  function wr(a){var w=a.filter(function(r){return Math.abs(r.fund-r.bench)>1e-9;});return w.length?Math.round(w.filter(function(r){return r.fund>r.bench;}).length/w.length*100)+'% <span class="mu">('+w.filter(function(r){return r.fund>r.bench;}).length+'/'+w.length+')</span>':'—';}
   function draw(){var X=J[UI[U].k], R=X.rows, IX=UI[U].nm, d=X.decision, S=st(R);
     el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 10년 실질금리 '+d.dfii10.toFixed(2)+'% (3개월 전 '+d.base.toFixed(2)+'%), 3개월 변화 <b>'+sg(d.d3)+'</b> → <b>'+esc(d.hold_month)+'</b> 보유 '+NM[d.pick]+'. 다음 판단 '+esc(d.hold_month)+' 월말.';
     function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
     el('kpi').innerHTML=ty(({'가치':'vcol','성장':'gcol'})[d.pick]||'accent',TX[d.pick],esc(d.hold_month)+' 보유','3개월 변화 '+sg(d.d3))+
       ty('deploy',S.cagr.toFixed(1)+'%','연수익률','지수 '+S.bcagr.toFixed(1)+'%')+ty('champ',pp(S.ex),'지수 대비 연 초과','IR '+S.ir.toFixed(2)+', t '+S.t.toFixed(2))+
-      ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2))+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'%');
+      ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2)+' · <span class="'+cls(S.sh-S.bsh)+'">'+sn(S.sh-S.bsh)+'</span>')+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'% · <span class="'+cls(S.mdd-S.bmdd)+'">'+sn(S.mdd-S.bmdd,1)+'%p</span>');
     el('b-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
     window._FM=R[0].m; var H2=st(R.slice(-36)), CST=.001, SC=st(R,CST), H2C=st(R.slice(-36),CST);   // 2026-12-04 사용자: 거래비용 반영 성과(한쪽 0.10%, 비용 = 편도 회전율 × 2 × 0.10%, 첫 달 매수 비용 뺌)
-    el('bt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률<br><span class="mu">지수 보유 달 제외</span></th><th class="r">샤프 (지수)</th><th class="r">변동성 (지수)</th><th class="r">최대 낙폭 (지수)</th><th class="r">연 회전율<br><span class="mu">편도</span></th></tr></thead><tbody>'+
-      [['전체',S],['전체, 거래비용 반영',SC,1],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H2],['최근 3년, 거래비용 반영',H2C,1]].map(function(a){var s=a[1];return '<tr'+(a[2]?' class="cst"':'')+'><td>'+(a[2]?'&nbsp;&nbsp;└ ':'')+a[0]+'</td><td class="r">'+p1(s.cagr)+'</td><td class="r">'+p1(s.bcagr)+'</td><td class="r '+cls(s.ex)+'">'+pp(s.ex)+'</td><td class="r">'+s.ir.toFixed(2)+'</td><td class="r">'+s.t.toFixed(2)+'</td><td class="r">'+(s.win==null?'—':s.win.toFixed(0)+'%')+'</td><td class="r">'+s.sh.toFixed(2)+' ('+s.bsh.toFixed(2)+')</td><td class="r">'+s.vol.toFixed(1)+'% ('+s.bvol.toFixed(1)+'%)</td><td class="r">'+s.mdd.toFixed(1)+'% ('+s.bmdd.toFixed(1)+'%)</td><td class="r">'+(s.turn==null?'—':s.turn.toFixed(0)+'%')+'</td></tr>';}).join('')+'</tbody>';
+    el('bt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률<br><span class="mu">지수 보유 달 제외</span></th><th class="r gL">샤프<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">최대 낙폭<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">변동성 (지수)</th><th class="r">연 회전율<br><span class="mu">편도</span></th></tr></thead><tbody>'+
+      [['전체',S],['전체, 거래비용 반영',SC,1],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H2],['최근 3년, 거래비용 반영',H2C,1]].map(function(a){var s=a[1];return '<tr'+(a[2]?' class="cst"':'')+'><td>'+(a[2]?'&nbsp;&nbsp;└ ':'')+a[0]+'</td><td class="r">'+p1(s.cagr)+'</td><td class="r">'+p1(s.bcagr)+'</td><td class="r '+cls(s.ex)+'">'+pp(s.ex)+'</td><td class="r">'+s.ir.toFixed(2)+'</td><td class="r">'+s.t.toFixed(2)+'</td><td class="r">'+(s.win==null?'—':s.win.toFixed(0)+'%')+'</td><td class="r gL"><b>'+s.sh.toFixed(2)+'</b></td><td class="r mu">'+s.bsh.toFixed(2)+'</td><td class="r '+cls(s.sh-s.bsh)+'">'+sn(s.sh-s.bsh)+'</td><td class="r gL"><b>'+s.mdd.toFixed(1)+'%</b></td><td class="r mu">'+s.bmdd.toFixed(1)+'%</td><td class="r '+cls(s.mdd-s.bmdd)+'">'+sn(s.mdd-s.bmdd,1)+'%p</td><td class="r gL">'+s.vol.toFixed(1)+'% ('+s.bvol.toFixed(1)+'%)</td><td class="r">'+(s.turn==null?'—':s.turn.toFixed(0)+'%')+'</td></tr>';}).join('')+'</tbody>';
     var last=R[R.length-1].m, PER=[['1개월',1],['3개월',3],['6개월',6],['올해',+last.slice(5)],['1년',12],['3년',36],['5년',60],['전체',R.length]];
     el('q-sub').textContent=last+' 말까지';
-    el('per').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th><th class="r">전략 연율</th><th class="r">'+esc(IX)+' 연율</th><th class="r">연율 초과</th></tr></thead><tbody>'+
+    el('per').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th><th class="r">전략 연율</th><th class="r">'+esc(IX)+' 연율</th><th class="r">연율 초과</th><th class="r">월 승률</th></tr></thead><tbody>'+
       PER.map(function(a){var k=Math.min(a[1],R.length), sub=R.slice(-k), f=sub.reduce(function(x,r){return x*(1+r.fund/100);},1)-1, b=sub.reduce(function(x,r){return x*(1+r.bench/100);},1)-1;
         var an=k>12, fa=an?(Math.pow(1+f,12/k)-1)*100:null, ba=an?(Math.pow(1+b,12/k)-1)*100:null;
-        return '<tr><td>'+a[0]+(a[0]==='전체'||a[0]==='올해'?' <span class="mu">('+k+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r '+(an?cls(fa):'')+'">'+(an?p1(fa):'—')+'</td><td class="r '+(an?cls(ba):'')+'">'+(an?p1(ba):'—')+'</td><td class="r '+(an?cls(fa-ba):'')+'">'+(an?pp(fa-ba):'—')+'</td></tr>';}).join('')+'</tbody>';
+        return '<tr><td>'+a[0]+(a[0]==='전체'||a[0]==='올해'?' <span class="mu">('+k+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r '+(an?cls(fa):'')+'">'+(an?p1(fa):'—')+'</td><td class="r '+(an?cls(ba):'')+'">'+(an?p1(ba):'—')+'</td><td class="r '+(an?cls(fa-ba):'')+'">'+(an?pp(fa-ba):'—')+'</td><td class="r">'+wr(sub)+'</td></tr>';}).join('')+'</tbody>';
     // 2026-12-04 사용자 요청: 누적 성과 차트를 기간별로(버튼 + 시작/끝 달 고르기). 고른 구간 첫 달 직전 = 0%
     var PB=[['1년',12],['3년',36],['5년',60],['전체',0]];
     if(!window._CR||window._CR.n!==R.length)window._CR={a:0,b:R.length-1,n:R.length,k:'전체'};
     function drawCum(){var A0=window._CR.a,B0=window._CR.b,RR=R.slice(A0,B0+1);
-    var W=900,Hh=300,pad=40,lf=1,lb=1,F=[1],B=[1];RR.forEach(function(r){lf*=1+r.fund/100;lb*=1+r.bench/100;F.push(lf);B.push(lb);});
+    var W=900,Hh=300,EH=86,pad=40,lf=1,lb=1,F=[1],B=[1];RR.forEach(function(r){lf*=1+r.fund/100;lb*=1+r.bench/100;F.push(lf);B.push(lb);});
+    var XC=F.map(function(v,i){return (v/B[i]-1)*100;}), xmx=Math.max(0,Math.max.apply(null,XC)), xmn=Math.min(0,Math.min.apply(null,XC)), xr=(xmx-xmn)||1, y0=Hh+8, ye=function(v){return y0+4+(xmx-v)/xr*(EH-14);};
     var all=F.concat(B),mx=Math.max.apply(null,all),mn=Math.min.apply(null,all),lhi=Math.log(mx)+.02,llo=Math.log(mn)-.02,N=RR.length;
     var xs=function(i){return pad+i*(W-pad-10)/N;},ys=function(v){return Hh-24-((Math.log(v)-llo)/(lhi-llo))*(Hh-40);};
     var bg=RR.map(function(r,i){var c=r.cs?'url(#cshatch)':r.sig==='가치'?'var(--vcol)':r.sig==='성장'?'var(--gcol)':null, op=r.cs?'.9':'.16';
@@ -1126,15 +1129,17 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     var ctl='<div class="pctl" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;font-size:12px">'+PB.map(function(a){var on=window._CR.k===a[0];return '<button type="button" data-k="'+a[0]+'" data-n="'+a[1]+'" style="padding:3px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:'+(on?'var(--panel-2)':'transparent')+';color:var(--ink);font-weight:'+(on?'700':'400')+'">'+a[0]+'</button>';}).join('')+
       '<span class="mu" style="margin-left:8px">직접</span><select id="pc-a" style="font-size:12px">'+opt(A0)+'</select><span class="mu">~</span><select id="pc-b" style="font-size:12px">'+opt(B0)+'</select>'+
       '<span class="mu" style="margin-left:auto">'+RR[0].m+' ~ '+RR[N-1].m+', '+N+'개월, 누적 차이 '+pp((lf-lb)*100)+'</span></div>';
-    el('pchart').innerHTML=ctl+'<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="누적 성과"><defs><pattern id="cshatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--hot)" opacity=".10"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--hot)" stroke-width="1.6" opacity=".55"/></pattern></defs>'+bg+yt+xt+'<path d="'+path(B)+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="'+path(F)+'" fill="none" stroke="var(--accent)" stroke-width="2.2"/><text x="'+(W-12)+'" y="'+(ys(lf)-6)+'" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">전략 '+pp0(lf)+'%</text><text x="'+(W-12)+'" y="'+(ys(lb)+16)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IX)+' '+pp0(lb)+'%</text></svg>';
+    var xa='M'+xs(0).toFixed(1)+' '+ye(0).toFixed(1)+XC.map(function(v,i){return 'L'+xs(i).toFixed(1)+' '+ye(v).toFixed(1);}).join('')+'L'+xs(N).toFixed(1)+' '+ye(0).toFixed(1)+'Z';
+    var ex='<line x1="'+pad+'" x2="'+(W-10)+'" y1="'+ye(0)+'" y2="'+ye(0)+'" stroke="var(--muted)" stroke-width=".6"/><path d="'+xa+'" fill="var(--muted)" opacity=".32"/><path d="'+XC.map(function(v,i){return (i?'L':'M')+xs(i).toFixed(1)+' '+ye(v).toFixed(1);}).join('')+'" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/><text x="'+(pad+4)+'" y="'+(y0+12)+'" font-size="10" fill="var(--ink-2)">누적 초과 (전략 ÷ 지수 − 1)</text><text x="'+(W-12)+'" y="'+(ye(XC[N])+(XC[N]>=0?-5:13))+'" text-anchor="end" font-size="10" font-weight="700" fill="var(--ink-2)">'+(XC[N]>=0?'+':'')+XC[N].toFixed(1)+'%</text><text x="'+(pad-6)+'" y="'+(ye(xmx)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+(xmx>0?'+':'')+xmx.toFixed(0)+'%</text><text x="'+(pad-6)+'" y="'+(ye(0)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">0</text>'+(xmn<0?'<text x="'+(pad-6)+'" y="'+(ye(xmn)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+xmn.toFixed(0)+'%</text>':'');
+    el('pchart').innerHTML=ctl+'<svg viewBox="0 0 '+W+' '+(Hh+EH+8)+'" width="100%" role="img" aria-label="누적 성과"><defs><pattern id="cshatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--hot)" opacity=".10"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--hot)" stroke-width="1.6" opacity=".55"/></pattern></defs>'+bg+yt+xt+'<path d="'+path(B)+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="'+path(F)+'" fill="none" stroke="var(--accent)" stroke-width="2.2"/><text x="'+(W-12)+'" y="'+(ys(lf)-6)+'" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">전략 '+pp0(lf)+'%</text><text x="'+(W-12)+'" y="'+(ys(lb)+16)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IX)+' '+pp0(lb)+'%</text>'+ex+'</svg>';
     var bx=el('pchart'); [].forEach.call(bx.querySelectorAll('button[data-k]'),function(b){b.onclick=function(){var n=+b.dataset.n;window._CR.k=b.dataset.k;window._CR.b=R.length-1;window._CR.a=n?Math.max(0,R.length-n):0;drawCum();};});
     el('pc-a').onchange=function(){var a=+this.value;window._CR.a=Math.min(a,window._CR.b);window._CR.k='';drawCum();};
     el('pc-b').onchange=function(){var b=+this.value;window._CR.b=Math.max(b,window._CR.a);window._CR.k='';drawCum();};
     }
     drawCum();
     var Y={};R.forEach(function(r){(Y[r.m.slice(0,4)]=Y[r.m.slice(0,4)]||[]).push(r);});
-    el('yr').innerHTML='<thead><tr><th>해</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th></tr></thead><tbody>'+Object.keys(Y).sort().map(function(y){var a=Y[y],f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1,b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;
-      return '<tr><td>'+y+(a.length<12?' <span class="mu">('+a.length+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td></tr>';}).join('')+'</tbody>';
+    el('yr').innerHTML='<thead><tr><th>해</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th><th class="r">월 승률</th></tr></thead><tbody>'+Object.keys(Y).sort().map(function(y){var a=Y[y],f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1,b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;
+      return '<tr><td>'+y+(a.length<12?' <span class="mu">('+a.length+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r">'+wr(a)+'</td></tr>';}).join('')+'</tbody>';
     function rgrow(lab,a,sub){if(!a.length)return '';var f=a.reduce(function(s,r){return s+r.fund;},0)/a.length,b=a.reduce(function(s,r){return s+r.bench;},0)/a.length,
       w=a.filter(function(r){return Math.abs(r.fund-r.bench)>1e-9;}),wn=w.length?(w.filter(function(r){return r.fund>r.bench;}).length/w.length*100).toFixed(0)+'%':'—';
       return '<tr'+(sub?' class="mu"':'')+'><td>'+(sub?'&nbsp;&nbsp;└ ':'<b>')+lab+(sub?'':'</b>')+'</td><td class="r">'+a.length+'</td><td class="r '+cls(f)+'">'+p1(f)+'</td><td class="r '+cls(b)+'">'+p1(b)+'</td><td class="r '+cls(f-b)+'">'+pp(f-b)+'</td><td class="r">'+wn+'</td></tr>';}
