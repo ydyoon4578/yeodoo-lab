@@ -75,7 +75,7 @@ def ndays(ym):
     return calendar.monthrange(int(ym[:4]), int(ym[5:]))[1]
 
 
-def solve(px, meets):
+def solve(px, meets, r0=None):
     """월별 선물가격 + 회의일 → (앵커금리, [(회의, 직후금리, 방법)…]).
 
     ⚠ 회의가 없는 달의 선물은 그 달 내내 유지되는 금리를 그대로 말한다 — 그것을 정본으로
@@ -83,10 +83,11 @@ def solve(px, meets):
     """
     months = sorted(px)
     mset = {m[:7]: m for m in meets}
-    if months[0][:7] in mset:
+    if months[0][:7] in mset and r0 is None:
         raise SystemExit("첫 달에 회의가 있다 — 앵커로 쓸 «회의 없는 달» 이 없다")
     imp = {m: round(100 - px[m], 6) for m in months}
-    r0 = imp[months[0]]
+    if r0 is None:
+        r0 = imp[months[0]]
     out, r_cur = [], r0
     for i, ym in enumerate(months):
         mt = mset.get(ym)
@@ -190,6 +191,14 @@ def fetch_px():
     return px, miss, (asof[0] or today.isoformat())
 
 
+def fetch_effr():
+    """FRED 실효 연방기금금리 최신값(키 없이 CSV)."""
+    import urllib.request, csv
+    raw = urllib.request.urlopen("https://fred.stlouisfed.org/graph/fredgraph.csv?id=EFFR", timeout=30).read().decode()
+    vals = [r[1] for r in csv.reader(raw.splitlines()[1:]) if len(r) > 1 and r[1] not in ("", ".")]
+    return float(vals[-1])
+
+
 def main() -> int:
     check_gold()
 
@@ -200,14 +209,17 @@ def main() -> int:
         raise SystemExit("선물 월물을 %d개밖에 못 받았다 — 갱신 중단(이전본 유지)" % len(px))
     if miss:
         print("  못 받은 월물 %d개: %s" % (len(miss), ", ".join(miss)))
-    # 앵커가 되려면 첫 달에 회의가 없어야 한다 — 있으면 그 달을 버리고 다음 달부터.
+    # 🚨 2026-12-07 바로잡음: 예전엔 «첫 달에 회의가 있으면 그 달을 버렸다» → 12월(12/9)·1월(1/27)이
+    #   연달아 버려져 앵커가 2027-02(이미 인하가 반영된 값)가 되고 가까운 회의 둘이 표에서 빠졌다.
+    #   이제 첫 달에 회의가 있으면 앵커 = 지금 실효금리(FRED EFFR) 로 잡고 그 달부터 푼다.
     months = sorted(px)
     mset = {m[:7] for m in meets}
-    while months and months[0][:7] in mset:
-        px.pop(months[0]); months = sorted(px)
-    fut = [m for m in meets if m[:7] in {x[:7] for x in months} and m >= months[0]]
-
-    r0, path = solve(px, fut)
+    r_anchor = None
+    if months[0][:7] in mset:
+        r_anchor = fetch_effr()
+        print("  첫 달 %s 에 회의 → 앵커 = FRED EFFR %.2f%%" % (months[0], r_anchor))
+    fut = [m for m in meets if m[:7] in {x[:7] for x in months} and m >= dt.date.today().isoformat()]
+    r0, path = solve(px, fut, r_anchor)
     lo0, rows = tree(r0, path)
     print("앵커 %s = %.4f%% · 현재 목표범위 %d-%d · 회의 %d개"
           % (months[0], r0, round(lo0 * 100), round(lo0 * 100) + 25, len(rows)))
