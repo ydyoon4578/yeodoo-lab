@@ -33,7 +33,7 @@ BLOCK = r"""<style>
       rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,g:r.shares?(r.shares.V>=.99?'V':r.shares.V>0?'H':'E'):null};});},
       ix:function(){return 'S&P 500 TR';},
       tile:function(a){var s=a[0].shares||{};return {edge:s.V>0?'vcol':'gcol',v:'E '+Math.round((s.E||0)*100)+' / V '+Math.round((s.V||0)*100),l:(a[0].exec_date||'').slice(0,7)+' 구성',e:'기대성장 / 가치주 (%)'};},
-      band:function(r){return r.g==='V'?['var(--vcol)',.22]:r.g==='H'?['var(--vcol)',.10]:null;},
+      band:function(r){return r.g==='V'?['var(--vcol)',.22]:r.g==='H'?['var(--vcol)',.10]:r.g==='E'?['var(--gcol)',.10]:null;},
       legend:'배경: 진한 파랑 = 가치주 100%, 연한 파랑 = 반반, 흰 배경 = 기대성장 100%',
       grp:{t:'구성',keys:[['E','기대성장 100%'],['H','반반'],['V','가치주 100%']]},
       cost:'비용 편도 0.10% 반영된 기록입니다(월말 판단, 다음 거래일 체결).'},

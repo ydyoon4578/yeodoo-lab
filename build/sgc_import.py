@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""build/sgc_import.py — S&P 500 성장 전환 전략 저장소의 월말 산출물을 랩으로 옮긴다.
+"""build/sgc_import.py — 성장 전환 전략 저장소의 월말 산출물을 랩으로 옮긴다.
 
 전략 저장소(ydyoon4578/Growth-Conversion-Strategy)는 월말에 판단 문서와
 실제 보유(체결 문턱을 거친 장부)를 snapshot/ 에 낸다. 이 스크립트는 그중 일간 추적에

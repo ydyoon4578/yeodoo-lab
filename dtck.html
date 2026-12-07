@@ -496,7 +496,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,g:r.shares?(r.shares.V>=.99?'V':r.shares.V>0?'H':'E'):null};});},
       ix:function(){return 'S&P 500 TR';},
       tile:function(a){var s=a[0].shares||{};return {edge:s.V>0?'vcol':'gcol',v:'E '+Math.round((s.E||0)*100)+' / V '+Math.round((s.V||0)*100),l:(a[0].exec_date||'').slice(0,7)+' 구성',e:'기대성장 / 가치주 (%)'};},
-      band:function(r){return r.g==='V'?['var(--vcol)',.22]:r.g==='H'?['var(--vcol)',.10]:null;},
+      band:function(r){return r.g==='V'?['var(--vcol)',.22]:r.g==='H'?['var(--vcol)',.10]:r.g==='E'?['var(--gcol)',.10]:null;},
       legend:'배경: 진한 파랑 = 가치주 100%, 연한 파랑 = 반반, 흰 배경 = 기대성장 100%',
       grp:{t:'구성',keys:[['E','기대성장 100%'],['H','반반'],['V','가치주 100%']]},
       cost:'비용 편도 0.10% 반영된 기록입니다(월말 판단, 다음 거래일 체결).'},
@@ -850,7 +850,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         <button aria-expanded="false" aria-controls="mm-track">추적<span class="cv" aria-hidden="true">▼</span></button>
         <div class="mmpanel" id="mm-track" hidden role="group" aria-label="전략">
           <a class="mmi" href="strategies.html" data-nav="strategies.html"><span class="mmn">완성 전략 한눈에</span></a>
-          <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">S&amp;P 500 성장 전환 전략</span></a>
+          <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">성장 전환 전략</span></a>
           <a class="mmi" href="sbc.html" data-nav="sbc.html"><span class="mmn">주식 보상 전략</span></a>
           <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 전략</span></a>
           <a class="mmi" href="rd.html" data-nav="rd.html"><span class="mmn">S&amp;P 500 R&amp;D 자본 기울임 전략</span></a>

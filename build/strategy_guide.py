@@ -22,7 +22,7 @@ B, E = "<!-- GUIDE:BEGIN -->", "<!-- GUIDE:END -->"
 
 GUIDES = [
     {"id": "sgc", "file": "sgc.html", "univ": "S&P 500", "fund": "2A81",
-     "name": "S&P 500 성장 전환",
+     "name": "성장 전환",
      "one": "S&P 500 종목 가운데 앞으로 투자가 늘 것 같은 회사 40종목(기대성장 묶음 E)을 담습니다. 실질금리가 뛰는 달에는 절반을, 금리가 뛰고 시장 추세까지 꺾인 달에는 전부를 싼 회사 40종목(가치 묶음 V)으로 옮깁니다.",
      "rules": [
          ("1. 유니버스", "매달 마지막 거래일(판단일)의 S&P 500 구성 종목"),
@@ -248,7 +248,7 @@ HUB_MAIN = """
     var sg=D[0],sb=D[1],st=D[2],bt=D[3],out=[];
     if(sg){ var sh=sg.shares||{}, l=live(sg.monthly), y=(sg.bt_sum||{}).y10||{};
       var e=Math.round((sh.E||0)*100), v=Math.round((sh.V||0)*100);
-      out.push(card({file:'sgc.html',univ:'S&P 500',fund:'2A81',name:'S&P 500 성장 전환',
+      out.push(card({file:'sgc.html',univ:'S&P 500',fund:'2A81',name:'성장 전환',
         state:'기대성장 '+e+'% · 가치주 '+v+'% ('+esc(sg.exec_date||'')+' 체결)',
         live:l?f(l.ex)+'%p <small>'+l.n+'개월</small>':'시작 전', ex:f(y.ex)+'%p', ir:y.ir==null?'—':y.ir.toFixed(2)})); }
     if(sb){ var l2=live(sb.monthly), y2=(sb.bt_sum||{}).y10||{}, kd={0:'기울임 끔(시총 상위 50)',1:'약하게(k 1)',2:'평소(k 2)'};
