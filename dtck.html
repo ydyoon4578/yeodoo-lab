@@ -508,7 +508,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       legend:'배경: 진한 색 = 세기 2, 연한 색 = 세기 1, 흰 배경 = 세기 0',
       grp:{t:'세기',keys:[['2','세기 2'],['1','세기 1'],['0','세기 0']]},
       cost:'매매 비용 없음 기준입니다(월말 판단, 다음 거래일 체결).'},
-    'dtck.html':{tabs:'id',ids:['ndx_dtck','spx_dtck'],src:function(){return ['data/strat_track.json','data/tilt_bt.json'];},
+    'dtck.html':{tabs:'id',ids:['spx_dtck','ndx_dtck'],src:function(){return ['data/strat_track.json','data/tilt_bt.json'];},
       rows:tiltRows,ix:function(u){return /^ndx/.test(u)?'나스닥 100 TR':'S&P 500 TR';},tile:tiltTile,band:null,grp:null,
       cost:'비용 편도 0.10% 반영된 기록입니다(월말 판단, 다음 거래일 체결).'},
     'rd.html':{tabs:'id',ids:['spx_rd'],src:function(){return ['data/strat_track.json','data/tilt_bt.json'];},
@@ -1054,7 +1054,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
 <script>
 (function(){
-  var IDS=["ndx_dtck", "spx_dtck"], UN={NDX:'나스닥 100',SPX:'S&P 500'};
+  var IDS=["spx_dtck", "ndx_dtck"], UN={NDX:'나스닥 100',SPX:'S&P 500'};
   var el=function(i){return document.getElementById(i);};
   function esc(x){return (x==null?'':String(x)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function pct(v,d){return v==null?'—':(v>0?'+':'')+(v*100).toFixed(d==null?2:d)+'%';}

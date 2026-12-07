@@ -19,7 +19,7 @@ except Exception: pass
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 PAGES = [
-    {"file": "dtck.html", "ids": ["ndx_dtck", "spx_dtck"], "title": "잔고 일수 + 무형자산 헤지",
+    {"file": "dtck.html", "ids": ["spx_dtck", "ndx_dtck"], "title": "잔고 일수 + 무형자산 헤지",
      "desc": "S&P 500, 나스닥 100 섹터 중립 기울임 — 공매도 적은 종목과 무형자산 대비 싼 종목을 더 담는 완성 전략의 이번 달 기울임, 표본 밖 추적, 10년 성과",
      "lede": "지수 전체를 그대로 들고 가되, 섹터 안에서 <b>잔고 일수(공매도 잔고 ÷ 60일 거래량)가 낮은 종목</b>과 <b>무형자산(R&amp;D, 판관비로 쌓은 자본)에 비해 싼 종목</b>의 비중을 늘리고 반대쪽을 줄입니다. "
              "그 자체로 <b>100% 포트폴리오</b>이고 지수와 다른 비중(액티브 비중)은 약 10% 입니다. 월말에 판단해 다음 거래일 종가에 체결합니다. 나스닥 100, S&amp;P 500 두 판을 따로 운용합니다.",
