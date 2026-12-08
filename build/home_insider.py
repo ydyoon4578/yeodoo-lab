@@ -292,6 +292,8 @@ def main() -> int:
     # 겹치는 구간이 없어 절반(50%)은 넉넉한 자리다(공휴일 때문에 100%는 원래 안 나온다).
     y, m = y0, m0
     _n = (datetime.date(y + (m == 12), (m % 12) + 1, 1) - datetime.timedelta(days=1)).day
+    # 2026-12-08 Form 4 원문 보충 뒤 as_of 는 월 중간일 수 있다 — 분모는 as_of 까지의 평일만 센다(월초 오경보 방지).
+    _n = min(_n, int(as_of[8:10]))
     wd = sum(1 for i in range(1, _n + 1) if datetime.date(y, m, i).weekday() < 5)
     cov = 100.0 * len(days_seen) / wd if wd else 0.0
     if cov < 50.0:
