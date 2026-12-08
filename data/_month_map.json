@@ -76,10 +76,10 @@
   ]
  },
  "persistence": {
-  "top5_carry_pct": 12.727272727272727,
+  "top5_carry_pct": 12.561983471074381,
   "random_pct": 5.810630596304058,
   "rank_rho_median": -0.003539854179141277,
-  "rank_rho_mean": -0.004125099809524346
+  "rank_rho_mean": -0.004727969347344563
  },
  "kinds": [
   {
@@ -165,14 +165,6 @@
      "lift": 9.9
     },
     {
-     "sid": "a-sec-lowvol",
-     "name": "저변동 섹터 상위 3",
-     "hit": 4,
-     "in_pct": 13.8,
-     "all_pct": 4.9,
-     "lift": 8.9
-    },
-    {
      "sid": "a-fx-factorsw-mom",
      "name": "달러 축 팩터 전환 (모멘텀 ↔ 저변동)",
      "hit": 3,
@@ -195,6 +187,14 @@
      "in_pct": 20.7,
      "all_pct": 13.9,
      "lift": 6.8
+    },
+    {
+     "sid": "a-taa-baa-b",
+     "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
+     "hit": 3,
+     "in_pct": 10.3,
+     "all_pct": 4.1,
+     "lift": 6.2
     }
    ]
   },
@@ -1019,6 +1019,14 @@
    "med_ex": 0.12,
    "recur": [
     {
+     "sid": "t-x-revdrift-n25",
+     "name": "투자의견 리비전 드리프트 — 상위 25 (원 전략 크기)",
+     "hit": 4,
+     "in_pct": 10.0,
+     "all_pct": 4.1,
+     "lift": 5.9
+    },
+    {
      "sid": "a-fx-factorsw-mom",
      "name": "달러 축 팩터 전환 (모멘텀 ↔ 저변동)",
      "hit": 3,
@@ -1049,14 +1057,6 @@
      "in_pct": 17.5,
      "all_pct": 13.1,
      "lift": 4.4
-    },
-    {
-     "sid": "t-x-revdrift-n25",
-     "name": "투자의견 리비전 드리프트 — 상위 25 (원 전략 크기)",
-     "hit": 3,
-     "in_pct": 7.5,
-     "all_pct": 3.3,
-     "lift": 4.2
     },
     {
      "sid": "g-overlap-top10-ov",
@@ -9204,39 +9204,39 @@
      "ex": 3.71
     },
     {
-     "sid": "a-sec-lowvol",
-     "name": "저변동 섹터 상위 3",
-     "ex": 2.21
-    },
-    {
      "sid": "a-curve-factorsw",
      "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
-     "ex": 2.07
+     "ex": 2.08
     },
     {
      "sid": "a-fx-factorsw-mom",
      "name": "달러 축 팩터 전환 (모멘텀 ↔ 저변동)",
-     "ex": 2.07
+     "ex": 2.08
+    },
+    {
+     "sid": "t-x-revdrift-n25",
+     "name": "투자의견 리비전 드리프트 — 상위 25 (원 전략 크기)",
+     "ex": 1.56
     }
    ],
    "bot": [
     {
      "sid": "a-overnight",
      "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
-     "ex": -0.03
+     "ex": -0.28
     },
     {
      "sid": "a-crypto-sat",
      "name": "디지털자산 변동성 타깃 위성",
-     "ex": -0.88
+     "ex": -0.98
     },
     {
      "sid": "a-overnight-ndx",
      "name": "오버나이트 보유 (QQQ 종가→시가)",
-     "ex": -1.16
+     "ex": -1.74
     }
    ],
-   "med": 0.95
+   "med": 0.61
   }
  ]
 }
