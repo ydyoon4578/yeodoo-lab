@@ -104,13 +104,14 @@ def build_json():
         if F is not None: PX[s["t"]] = F["c"]
     cols = ("t", "name", "sec", "idx", "mc", "r1w", "r1m", "r3m", "ytd")
     sp = spx.loc[:D1]; sp21 = sp.iloc[-22:]
+    nq = pd.Series(B["series"]["ndx"]["px"], index=B["dates"], dtype=float).dropna().loc[:D1]; nq21 = nq.reindex(sp21.index).ffill()
     out = []
     for k, desc, rule, mn, col, fm in CH:
         qn, qp = rank(now, k), rank(prev, k)
         tn, tp = qn[:10], qp[:10]; sn, spv = {r["t"] for r in tn}, {r["t"] for r in tp}
-        top = [{x: r.get(x) for x in cols} | {"v": r.get(col), "st": "유지" if r["t"] in spv else "편입"} for r in tn]
-        cur = {r["t"]: r for r in now}
-        drop = [{x: cur.get(r["t"], r).get(x) for x in cols} | {"v": cur.get(r["t"], {}).get(col)} for r in tp if r["t"] not in sn]
+        rp = {r["t"]: i + 1 for i, r in enumerate(tp)}; rn = {r["t"]: i + 1 for i, r in enumerate(tn)}; cur = {r["t"]: r for r in now}
+        top = [{x: r.get(x) for x in cols} | {"v": r.get(col), "pr": rp.get(r["t"])} for r in tn]
+        drop = [{x: r.get(x) for x in ("t", "name", "sec", "mc")} | {"v": r.get(col), "nr": rn.get(r["t"]), "after": cur.get(r["t"], {}).get("r1w")} for r in tp]
         avg = {x: r1(np.mean([r[x] for r in top if r.get(x) is not None])) if any(r.get(x) is not None for r in top) else None for x in ("r1w", "r1m", "r3m", "ytd")}
         # 1개월 차트: 오늘 상위 10, 1주 전 상위 10 각각 동일가중(21거래일 전 = 100), S&P 500
         def ew(ts):
@@ -118,10 +119,13 @@ def build_json():
             if m.empty: return None
             m = m / m.iloc[0]; return [r1(x * 100, 2) for x in m.mean(axis=1)]
         out.append({"k": k, "desc": desc, "rule": rule, "mname": mn, "fmt": fm, "n": len(qn), "n_prev": len(qp), "ord": ORD[k][2], "top": top, "drop": drop, "avg": avg,
-                    "ch": {"now": ew(sn), "prev": ew(spv), "spx": [r1(x / sp21.iloc[0] * 100, 2) for x in sp21]}})
+                    "ch": {"now": ew(sn), "prev": ew(spv), "spx": [r1(x / sp21.iloc[0] * 100, 2) for x in sp21],
+                           "ndx": [r1(x / nq21.iloc[0] * 100, 2) for x in nq21]}})
     J = {"as_of": AS, "prev_as_of": D0, "n_stocks": S["n_stocks"], "dates21": list(sp21.index),
          "spx": {"r1w": r1((sp.iloc[-1] / sp.iloc[-6] - 1) * 100), "r1m": r1((sp.iloc[-1] / sp.iloc[-22] - 1) * 100), "r3m": r1((sp.iloc[-1] / sp.iloc[-64] - 1) * 100),
-                 "ytd": r1((sp.iloc[-1] / sp[sp.index < AS[:4]].iloc[-1] - 1) * 100)}, "lists": out,
+                 "ytd": r1((sp.iloc[-1] / sp[sp.index < AS[:4]].iloc[-1] - 1) * 100)},
+         "ndx": {"r1w": r1((nq.iloc[-1] / nq.iloc[-6] - 1) * 100), "r1m": r1((nq.iloc[-1] / nq.iloc[-22] - 1) * 100), "r3m": r1((nq.iloc[-1] / nq.iloc[-64] - 1) * 100),
+                 "ytd": r1((nq.iloc[-1] / nq[nq.index < AS[:4]].iloc[-1] - 1) * 100)}, "lists": out,
          "note": "오늘 칩은 stocks.json 판정, 1주 전 칩은 같은 함수(refresh_stocks.flags)로 5거래일 전 종가까지 다시 판정. 가격 Yahoo(data/sd)."}
     json.dump(J, io.open(P("data", "chip_lists.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("칩 재판정 일치 %d/%d" % tuple(agree))
@@ -148,7 +152,9 @@ STYLE = """<style>
   .sec h2{font-size:1.1rem;margin:0 0 6px;padding-left:9px;border-left:4px solid var(--accent)} .sec h2 span{font-size:.9rem;color:var(--ink-2);font-weight:400;margin-left:8px}
   .rule{border:1px solid var(--line);background:var(--panel);padding:5px 10px;font-size:.86rem;margin:0 0 6px;display:flex;gap:10px}
   .rule em{margin-left:auto;color:var(--muted);font-style:normal}
-  .two{display:grid;grid-template-columns:minmax(260px,1fr) 2.6fr;gap:14px;align-items:start}
+  .two{display:grid;grid-template-columns:1fr;gap:10px}
+  .tt{font-size:.84rem;font-weight:700;margin:4px 0 3px}
+  .mv{font-family:var(--mono);font-size:.78rem}
   .chbox{border:1px solid var(--line);background:var(--panel);padding:8px 10px}
   .chbox .ct{font-size:.8rem;font-weight:700;color:var(--ink-2);margin-bottom:4px}
   .chbox svg{width:100%;height:auto;display:block}
@@ -159,14 +165,14 @@ STYLE = """<style>
   .bg.in{color:#1a8f4c;border-color:#1a8f4c55;background:#1a8f4c14} .bg.keep{color:var(--muted);border-color:var(--line)} .bg.out{color:#d0453f;border-color:#d0453f55;background:#d0453f12}
   .cl tr.out td{color:var(--muted)} .cl tr.out td b{color:var(--muted)} .cl tr.sep td{background:var(--panel-2);font-size:.76rem;color:var(--muted);font-weight:700;text-align:left}
   @media print{
-    @page{size:A4 landscape;margin:10mm 11mm}
+    @page{size:A4 portrait;margin:9mm 9mm}
     .topnav,.skiplink,.pbtn,footer,.site-foot{display:none!important}
     body{background:#fff!important;color:#1d2330!important;font-size:9pt}
     .wrap{max-width:none!important;padding:0!important}
     .tw{border:0;overflow:visible} table.cl{min-width:0;font-size:8.4pt} .cl th,.cl td{padding:2.6px 5px}
     .cl th{background:#FFF7DC!important;color:#646B74!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .rule,.cl tr.avg td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .sec{margin-bottom:14px} #lists .sec{break-after:page} #lists .sec:last-child{break-after:auto} .two{grid-template-columns:1fr 2.7fr} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.8} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px} #summary{break-after:page} table.cl{font-size:9pt}
+    .sec{margin-bottom:14px} #lists .sec{break-after:page} #lists .sec:last-child{break-after:auto} .two{grid-template-columns:1fr!important;gap:8px} .chbox svg{max-height:230px} .tw{margin-bottom:10px} table.cl{font-size:8.6pt} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.86} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px} #summary{break-after:page} table.cl{font-size:9pt}
   }
 </style>"""
 
@@ -188,7 +194,7 @@ MAIN = """<main id="main">
   function fv(v,f){ if(v==null) return '-'; if(f==='x') return v.toFixed(1)+'배'; if(f==='n') return v.toFixed(0); if(f==='pp') return (v>0?'+':'')+v.toFixed(1)+'%p'; if(f==='d') return v.toFixed(1)+'일'; if(f==='p0') return v.toFixed(1)+'%'; return (v>0?'+':'')+v.toFixed(1)+'%'; }
   function ix(a){ return (a||[]).slice().sort(function(x,y){return x==='SPX'?-1:y==='SPX'?1:0;}).map(function(x){ return x==='SPX'?'S&amp;P 500':x==='NDX'?'나스닥 100':esc(x); }).join(', '); }
   function chart(c,dates){
-    var W=300,H=190,L=34,R=8,T=8,B=20,ser=[[c.now,'var(--accent)',''],[c.prev,'#5b7fb5','4 3'],[c.spx,'#98a1ab','']];
+    var W=760,H=200,L=40,R=10,T=10,B=20,ser=[[c.now,'var(--accent)',''],[c.prev,'#5b7fb5','4 3'],[c.spx,'#98a1ab',''],[c.ndx,'#c9a227','2 2']];
     var all=[]; ser.forEach(function(s){ (s[0]||[]).forEach(function(v){ if(v!=null) all.push(v-100); }); });
     var m=Math.max(1,Math.max.apply(null,all.map(Math.abs)))*1.08, st=[1,2,2.5,5,10,20,25,50].find(function(x){return 2*x>=m;})||100, lo=-2*st, hi=2*st;
     var n=(c.spx||[]).length, X=function(i){return L+(W-L-R)*i/(n-1);}, Y=function(v){return T+(H-T-B)*(hi-(v-100))/(hi-lo);};
@@ -199,7 +205,7 @@ MAIN = """<main id="main">
     ser.forEach(function(s){ if(!s[0]) return; var pts=s[0].map(function(v,i){ return v==null?null:X(i).toFixed(1)+','+Y(v).toFixed(1); }).filter(Boolean);
       g+='<polyline fill="none" stroke="'+s[1]+'" stroke-width="'+(s[1]==='var(--accent)'?2:1.5)+'"'+(s[2]?' stroke-dasharray="'+s[2]+'"':'')+' points="'+pts.join(' ')+'"/>'; });
     var last=function(a){ return a&&a[a.length-1]!=null?a[a.length-1]-100:null; }, lv=function(v){ return v==null?'-':(v>0?'+':'')+v.toFixed(1)+'%'; };
-    return g+'</svg><div class="lg"><span><i style="border-color:var(--accent)"></i>오늘 상위 10 <b>'+lv(last(c.now))+'</b></span><span><i style="border-color:#5b7fb5;border-top-style:dashed"></i>1주 전 상위 10 <b>'+lv(last(c.prev))+'</b></span><span><i style="border-color:#98a1ab"></i>S&amp;P 500 <b>'+lv(last(c.spx))+'</b></span></div>';
+    return g+'</svg><div class="lg"><span><i style="border-color:var(--accent)"></i>오늘 상위 10 <b>'+lv(last(c.now))+'</b></span><span><i style="border-color:#5b7fb5;border-top-style:dashed"></i>1주 전 상위 10 <b>'+lv(last(c.prev))+'</b></span><span><i style="border-color:#98a1ab"></i>S&amp;P 500 <b>'+lv(last(c.spx))+'</b></span><span><i style="border-color:#c9a227;border-top-style:dotted"></i>나스닥 100 <b>'+lv(last(c.ndx))+'</b></span></div>';
   }
   $('pbtn').onclick=function(){ var r=document.documentElement, th=r.getAttribute('data-theme'), tt=document.title;
     r.setAttribute('data-theme','light'); document.title='여두_조건별_종목리스트_'+(window._asof||'');
@@ -209,19 +215,23 @@ MAIN = """<main id="main">
     $('sub').innerHTML='기준일 '+esc(d.as_of)+' 장 마감, 대상 S&amp;P 500, 나스닥 100 구성종목 '+d.n_stocks+'개, 조건별 세기 상위 10종목, 1주 전 = '+esc(d.prev_as_of);
     var h='<div class="tw"><table class="cl"><thead><tr><th class="l">조건</th><th class="l">쉬운 설명</th><th class="l">판정 기준</th><th>해당 종목</th><th class="l">세기 순서</th><th class="l">상위 5</th></tr></thead><tbody>';
     d.lists.forEach(function(L){ h+='<tr><td class="l"><a href="#c-'+esc(L.k)+'"><b>'+esc(L.k)+'</b></a></td><td class="l">'+esc(L.desc)+'</td><td class="l">'+esc(L.rule)+'</td><td class="num">'+L.n+'</td><td class="l">'+esc(L.ord)+'</td><td class="l">'+L.top.slice(0,5).map(function(r){return esc(r.t);}).join(', ')+'</td></tr>'; });
-    h+='</tbody></table></div><div class="rule"><b>같은 기간 S&amp;P 500</b>&nbsp; 1주 '+fv(s.r1w)+', 1개월 '+fv(s.r1m)+', 3개월 '+fv(s.r3m)+', 연초 이후 '+fv(s.ytd)+'</div>';
+    h+='</tbody></table></div><div class="rule"><b>S&amp;P 500</b>&nbsp; 1주 '+fv(s.r1w)+', 1개월 '+fv(s.r1m)+', 3개월 '+fv(s.r3m)+', 연초 이후 '+fv(s.ytd)+'&nbsp;&nbsp;|&nbsp;&nbsp;<b>나스닥 100</b>&nbsp; 1주 '+fv(d.ndx.r1w)+', 1개월 '+fv(d.ndx.r1m)+', 3개월 '+fv(d.ndx.r3m)+', 연초 이후 '+fv(d.ndx.ytd)+'</div>';
     $('summary').innerHTML=h;
     $('lists').innerHTML=d.lists.map(function(L){
-      var nin=L.top.filter(function(r){return r.st==='편입';}).length;
-      var t='<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>'+esc(L.ord)+' 상위 10, 해당 '+L.n_prev+' → '+L.n+'종목, 편입 '+nin+' 편출 '+L.drop.length+'</em></div>'+
-        '<div class="two"><div class="chbox"><div class="ct">1개월 누적 수익률 (동일가중)</div>'+chart(L.ch,d.dates21)+'</div>'+
-        '<div class="tw"><table class="cl"><thead><tr><th class="c">순위</th><th class="c">구분</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th>시가총액</th><th>'+esc(L.mname)+'</th><th>1주</th><th>1개월</th><th>3개월</th><th>연초 이후</th></tr></thead><tbody>';
-      function row(r,i,cls,bd){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td class="c">'+i+'</td><td class="c">'+bd+'</td><td class="l"><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a></td><td class="l nm">'+esc(r.name)+'</td><td class="c">'+esc(r.sec)+'</td>'+
-        '<td class="num">'+(r.mc==null?'-':Math.round(r.mc).toLocaleString())+'</td><td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.r1w)+pc(r.r1m)+pc(r.r3m)+pc(r.ytd)+'</tr>'; }
-      L.top.forEach(function(r,i){ t+=row(r,i+1,'',r.st==='편입'?'<span class="bg in">편입</span>':'<span class="bg keep">유지</span>'); });
-      var a=L.avg; t+='<tr class="avg"><td class="c" colspan="7">오늘 상위 '+L.top.length+'종목 단순 평균</td>'+pc(a.r1w)+pc(a.r1m)+pc(a.r3m)+pc(a.ytd)+'</tr>';
-      if(L.drop.length){ t+='<tr class="sep"><td colspan="11">1주 전('+esc(d.prev_as_of)+') 상위 10 에서 빠진 종목</td></tr>'; L.drop.forEach(function(r){ t+=row(r,'-','out','<span class="bg out">편출</span>'); }); }
-      return t+'</tbody></table></div></div></section>'; }).join('');
+      var nin=L.top.filter(function(r){return !r.pr;}).length;
+      function mv(r){ if(!r.pr) return '<span class="bg in">편입</span>'; var x=r.pr-L.top.indexOf(r)-1; return x>0?'<span class="mv g">▲'+x+'</span>':x<0?'<span class="mv r">▼'+(-x)+'</span>':'<span class="mv" style="color:var(--muted)">-</span>'; }
+      function mv0(r,i){ if(!r.nr) return '<span class="bg out">편출</span>'; var x=i+1-r.nr; return x>0?'<span class="mv g">▲'+x+'</span>':x<0?'<span class="mv r">▼'+(-x)+'</span>':'<span class="mv" style="color:var(--muted)">-</span>'; }
+      function nm(r){ return '<td class="l"><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a></td><td class="l nm">'+esc(r.name)+'</td><td class="c">'+esc(r.sec)+'</td><td class="num">'+(r.mc==null?'-':Math.round(r.mc).toLocaleString())+'</td>'; }
+      var t='<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>'+esc(L.ord)+', 해당 '+L.n_prev+' → '+L.n+'종목, 편입 '+nin+'</em></div>'+
+        '<div class="two"><div class="chbox"><div class="ct">1개월 누적 수익률 (상위 10 동일가중)</div>'+chart(L.ch,d.dates21)+'</div>'+
+        '<div><div class="tt">이번 주 상위 10 ('+esc(d.as_of)+')</div><div class="tw"><table class="cl"><thead><tr><th class="c">순위</th><th class="c">변동</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th>시가총액</th><th>'+esc(L.mname)+'</th><th>1주</th><th>1개월</th><th>3개월</th><th>연초 이후</th></tr></thead><tbody>';
+      L.top.forEach(function(r,i){ t+='<tr><td class="c">'+(i+1)+'</td><td class="c">'+mv(r)+'</td>'+nm(r)+'<td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.r1w)+pc(r.r1m)+pc(r.r3m)+pc(r.ytd)+'</tr>'; });
+      var a=L.avg; t+='<tr class="avg"><td class="c" colspan="7">단순 평균</td>'+pc(a.r1w)+pc(a.r1m)+pc(a.r3m)+pc(a.ytd)+'</tr></tbody></table></div>';
+      t+='<div class="tt">전주 상위 10 ('+esc(d.prev_as_of)+')</div><div class="tw"><table class="cl"><thead><tr><th class="c">순위</th><th class="c">이번 주</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th>시가총액</th><th>'+esc(L.mname)+' (당시)</th><th>이후 1주</th></tr></thead><tbody>';
+      L.drop.forEach(function(r,i){ t+='<tr'+(r.nr?'':' class="out"')+'><td class="c">'+(i+1)+'</td><td class="c">'+mv0(r,i)+'</td>'+nm(r)+'<td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.after)+'</tr>'; });
+      var af=L.drop.map(function(r){return r.after;}).filter(function(x){return x!=null;});
+      t+='<tr class="avg"><td class="c" colspan="7">단순 평균</td>'+pc(af.length?af.reduce(function(x,y){return x+y;},0)/af.length:null)+'</tr></tbody></table></div></div>';
+      return t+'</div></section>'; }).join('');
   }).catch(function(e){ $('sub').textContent='자료를 불러오지 못했습니다 ('+(e&&e.message)+')'; });
 })();
 </script>
