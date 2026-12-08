@@ -676,6 +676,32 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     <details class="more"><summary>무엇을 못 재나</summary><div class="mbody" id="rulim"></div></details>
   </section>
 
+  <section class="sec" id="wtsec">
+    <h2 class="lbl">S&amp;P 500 비중은 어떻게 만들었나 <span class="sub">2026-12-08 점검</span></h2>
+    <p class="lblnote">S&amp;P 500 실제 지수 비중은 비공개 DB 에 <b>2020-09 부터만</b> 있습니다. 그래서 랩의 S&amp;P 500 백테스트는
+      <b>2020-10 보유 달부터 실제 비중</b>, 그 앞(2016-12~2020-09)은 <b>시가총액 근사 비중</b>을 씁니다.</p>
+    <p class="lblnote"><b>근사 방법</b>: 명단은 위 편입 원장(위키백과 과거 판, 보유 달 m 은 전월 말 명단).
+      비중 = 판단일 종가 × 그때 주식 수를 그달 합으로 나눈 몫. 주식 수는 SEC 재무 자료의 발행 주식 수를 먼저 쓰고,
+      없으면 공시 표지 주식 수(dei)를 씁니다. 판단일 전에 제출된 값만 쓰고, 그 뒤 분할은 배수로 맞춥니다.
+      편출 종목 종가가 없으면 비공개 DB 종가로, 그래도 비면 비공개 월간 자료의 시가총액과 수익률로 메웠습니다.
+      이렇게 매달 496~504 종목을 담습니다(메우기 전 435~492).</p>
+    <p class="lblnote"><b>실제와 다른 점</b>: 유동주식 보정(IWF)이 없어 대주주 지분이 큰 회사가 무겁게 잡히고,
+      종류주가 둘인 회사의 나눔, 비중을 다시 매기는 시점이 실제 지수와 다릅니다.</p>
+    <div class="drk"><table class="tbl" style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead><tr><th style="text-align:left">SPY 와 비교(같은 수익 구간: 첫 거래일 종가 → 다음 달 첫 거래일 종가)</th><th>기간</th><th>추적오차(연)</th><th>평균 차(연)</th><th>수익 상관</th></tr></thead>
+      <tbody>
+        <tr><td>실제 비중(비공개 DB)</td><td>2020-10~2026-10</td><td>0.46%</td><td>+0.23%p</td><td>0.9995</td></tr>
+        <tr><td>근사 비중</td><td>2020-10~2026-10</td><td>1.39%</td><td>+0.42%p</td><td>0.9957</td></tr>
+        <tr><td>근사 비중</td><td>2016-12~2020-09</td><td>0.64%</td><td>+0.26%p</td><td>0.9994</td></tr>
+        <tr><td>근사 비중(메우기 전)</td><td>2016-12~2020-09</td><td>0.76%</td><td>+0.70%p</td><td>0.9992</td></tr>
+      </tbody></table></div>
+    <p class="lblnote">2020-10 이후 근사 대 실제 비중: 비중 상관 0.963, 비중 거리(차이 절댓값 합의 절반) 7.6%, 지수 수익 추적오차 1.40%.
+      실제 비중의 0.46% 가 바닥선(SPY 보수와 배당 시점 차이)이고, 앞 구간 근사 0.64% 는 그 바닥선에 가깝습니다.
+      2020 년 이후 근사 오차가 커진 것은 대형 기술주 쏠림 속에서 유동주식 보정이 없는 탓으로 보입니다.</p>
+    <details class="more"><summary>무엇을 못 재나</summary><div class="mbody">2016~2020 실제 비중은 없어 직접 대조하지 못하고 SPY 수익으로만 간접 확인합니다.
+      AGN, CSRA, YHOO, XL 등 몇 종목은 어느 자료에도 없어 여전히 빠져 있습니다. 수익 구간이 달력 한 달과 어긋나 급변 달(2020-03 등)은 달력 기준 차이가 크게 보입니다.</div></details>
+  </section>
+
   <section class="sec" id="panel"></section>
 
   <section class="sec">
