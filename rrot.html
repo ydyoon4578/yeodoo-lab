@@ -595,7 +595,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   }
   function rank(el){var x=h2t(el);
     if(el.matches('p.lede')) return 0; if(el.id==='hd') return 1;
-    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별초과/,/국면마다/,/급등급락/,/월별기록/];
+    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별초과/,/국면마다/,/급등급락/,/월별기록/,/신호재료/];   // 2026-12-08 rrot: 신호 | 누적 성과 나란히, 그 아래 신호 재료 월말 수준
     for(var i=0;i<o.length;i++) if(o[i].test(x)) return 10+i; return 5;}
   function sectors(box){   // 보유 표에서 업종별 비중(섹터 열과 비중 열이 있는 표)
     var acc={}, tot=0, mb=document.getElementById('morebtn'), be=box.querySelector('[data-bm],[data-bmix]'), neu=be&&be.getAttribute('data-neutral')==='1';
