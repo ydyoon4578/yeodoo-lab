@@ -1,4 +1,4 @@
-# 조건별 종목 리스트(lists.html) — stocks.json 의 칩 판정 그대로, 조건마다 시가총액 상위 10종목.
+# 조건별 종목 리스트(lists.html) — stocks.json 의 칩 판정 그대로, 조건마다 세기 상위 10종목.
 # 입력: data/stocks.json(칩, 섹터, 시가총액 억$), data/sd/<T>.json(일별 종가 pxd, 거래량 vd, Yahoo), data/bench_px.json(S&P 500 가격지수).
 # 출력: data/chip_lists.json, lists.html(셸은 short.html 에서 가져옴 — 메뉴는 sync_nav 가 다시 씀).
 import io, json, os, re, sys
@@ -17,10 +17,17 @@ CH = [("거래급증", "평소보다 거래가 크게 늘어난 종목", "최근
       ("시장강세", "최근 3개월 시장보다 크게 앞선 종목", "3개월 수익률이 S&P 500 보다 20%p 이상 높음", "3개월 초과", "rs3", "pp"),
       ("눌림목", "오름세 속에서 잠시 쉬어 가는 종목", "상승추세 중 RSI 45 미만, 볼린저 %b 0.3 미만", "RSI", "rsi", "n"),
       ("깊은눌림", "장기로는 오르는데 단기로 조정 중인 종목", "200일선 위, 50일선 아래, RSI 45 미만", "50일선 대비", "d50", "p"),
-      ("약세반등", "장기로는 내리는데 단기로 반등 중인 종목", "200일선 아래, 50일선 위, RSI 55 초과", "200일선 대비", "d200", "p"),
+      ("약세반등", "장기로는 내리는데 단기로 반등 중인 종목", "200일선 아래, 50일선 위, RSI 55 초과", "50일선 대비", "d50", "p"),
       ("200일이탈", "장기 추세선 아래로 내려간 종목", "종가가 200일 이동평균 아래", "200일선 대비", "d200", "p"),
       ("변동수축", "가격 움직임이 좁아져 큰 방향을 기다리는 종목", "볼린저 밴드폭 8% 이하", "밴드폭", "bbw", "p0"),
-      ("과밀숏", "공매도가 몰려 있는 종목", "공매도 커버 일수 7일 이상 또는 공매도 잔량이 유동주식의 15% 이상", "RSI", "rsi", "n")]
+      ("과밀숏", "공매도가 몰려 있는 종목", "공매도 커버 일수 7일 이상 또는 공매도 잔량이 유동주식의 15% 이상", "잔고 일수", "dtc", "d")]
+# 세기 순서: (정렬 열, 1=큰 값 먼저 / -1=작은 값 먼저 / 0=0에 가까운 순, 화면 문구)
+ORD = {"거래급증": ("rvol", 1, "거래량 배율 높은 순"), "과매수": ("rsi", 1, "RSI 높은 순"), "과매도": ("rsi", -1, "RSI 낮은 순"),
+       "52주돌파": ("hi52", 1, "52주 고점에 가까운 순(같으면 3개월 수익률 높은 순)"), "상승추세": ("d50", 1, "50일선 위로 많이 오른 순"),
+       "골든임박": ("gap", 0, "50일선과 200일선이 가까운 순"), "시장강세": ("rs3", 1, "3개월 초과 수익 큰 순"),
+       "눌림목": ("rsi", -1, "RSI 낮은 순"), "깊은눌림": ("d50", -1, "50일선 아래로 많이 빠진 순"),
+       "약세반등": ("d50", 1, "50일선 위로 많이 오른 순"), "200일이탈": ("d200", -1, "200일선 아래로 많이 빠진 순"),
+       "변동수축": ("bbw", -1, "밴드폭 좁은 순"), "과밀숏": ("dtc", 1, "잔고 일수 긴 순")}
 KS = {"Information Technology": "정보기술", "Financials": "금융", "Health Care": "헬스케어", "Industrials": "산업재", "Consumer Discretionary": "경기소비재",
       "Consumer Staples": "필수소비재", "Utilities": "유틸리티", "Real Estate": "부동산", "Materials": "소재", "Communication Services": "커뮤니케이션", "Energy": "에너지"}
 
@@ -65,6 +72,7 @@ def build_json():
     bs = bs[:bd.index(AS) + 1] if AS in bd else bs
     b0 = next(bs[i] for i in range(max(j for j, d in enumerate(bd[:len(bs)]) if d < AS[:4]), -1, -1) if bs[i] is not None)
     spx = {"r1w": r1(ret(bs, 5)), "r1m": r1(ret(bs, 21)), "r3m": r1(ret(bs, 63)), "ytd": r1(([x for x in bs if x is not None][-1] / b0 - 1) * 100)}
+    SH = {r["t"]: r.get("dtc") for r in json.load(io.open(P("data", "short.json"), encoding="utf-8"))["rows"]}
     rows = {}
     for s in S["stocks"]:
         f = P("data", "sd", s["t"] + ".json")
@@ -72,13 +80,15 @@ def build_json():
         sd = json.load(io.open(f, encoding="utf-8")); m = metrics(sd.get("pxd") or [], sd.get("vd") or [], dates, ytd_i, spx["r3m"])
         mc = (s.get("fund") or {}).get("mc")
         rows[s["t"]] = dict(t=s["t"], name=str(s.get("name") or "").title(), sec=KS.get(s.get("sector"), s.get("sector") or ""), idx=s.get("idx") or [],
-                            mc=round(mc / 10, 1) if mc else None, flags=s.get("flags") or [], **(m or {}))
+                            mc=round(mc / 10, 1) if mc else None, dtc=SH.get(s["t"]), flags=s.get("flags") or [], **(m or {}))
     out = []
     for k, desc, rule, mn, col, fm in CH:
-        q = sorted([r for r in rows.values() if k in r["flags"] and r["mc"]], key=lambda r: -r["mc"])
+        oc, od, otx = ORD[k]
+        q = [r for r in rows.values() if k in r["flags"]]
+        q = sorted([r for r in q if r.get(oc) is not None], key=lambda r: (abs(r[oc]) if od == 0 else -od * r[oc], -(r.get("r3m") or 0))) + [r for r in q if r.get(oc) is None]
         top = [{x: r.get(x) for x in ("t", "name", "sec", "idx", "mc", "r1w", "r1m", "r3m", "ytd")} | {"v": r.get(col)} for r in q[:10]]
         avg = {x: r1(np.mean([r[x] for r in top if r.get(x) is not None])) if any(r.get(x) is not None for r in top) else None for x in ("r1w", "r1m", "r3m", "ytd")}
-        out.append({"k": k, "desc": desc, "rule": rule, "mname": mn, "fmt": fm, "n": len(q), "top": top, "avg": avg})
+        out.append({"k": k, "desc": desc, "rule": rule, "mname": mn, "fmt": fm, "n": len(q), "ord": otx, "top": top, "avg": avg})
     J = {"as_of": AS, "n_stocks": S["n_stocks"], "spx": spx, "lists": out,
          "note": "칩 판정은 stocks.json 그대로, 수익률과 지표 값은 Yahoo 일별 종가(data/sd)로 계산. 시가총액 십억 달러."}
     json.dump(J, io.open(P("data", "chip_lists.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -126,7 +136,7 @@ MAIN = """<main id="main">
   </header>
   <section id="summary"></section>
   <div id="lists"></div>
-  <p class="foot">조건은 <a href="stocks.html">종목 탐색</a> 페이지의 칩과 같은 정의입니다. 조건마다 해당 종목 중 시가총액이 큰 순서로 10개를 보여 줍니다.
+  <p class="foot">조건은 <a href="stocks.html">종목 탐색</a> 페이지의 칩과 같은 정의입니다. 조건마다 해당 종목 중 조건이 가장 세게 나타난 순서(조건별 세기 순서 참고)로 10개를 보여 줍니다.
   수익률은 기준일까지의 과거 가격 수익률(배당 제외)이며 앞으로의 성과를 뜻하지 않습니다. 1주 = 5거래일, 1개월 = 21거래일, 3개월 = 63거래일.
   한 종목이 여러 조건에 동시에 해당할 수 있습니다. 시가총액 단위는 십억 달러. 자료: Yahoo Finance.</p>
 </div>
@@ -136,20 +146,20 @@ MAIN = """<main id="main">
   function $(i){ return document.getElementById(i); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function pc(x){ if(x==null) return '<td class="num">-</td>'; return '<td class="num '+(x>0?'g':x<0?'r':'')+'">'+(x>0?'+':'')+x.toFixed(1)+'%</td>'; }
-  function fv(v,f){ if(v==null) return '-'; if(f==='x') return v.toFixed(1)+'배'; if(f==='n') return v.toFixed(0); if(f==='pp') return (v>0?'+':'')+v.toFixed(1)+'%p'; if(f==='p0') return v.toFixed(1)+'%'; return (v>0?'+':'')+v.toFixed(1)+'%'; }
+  function fv(v,f){ if(v==null) return '-'; if(f==='x') return v.toFixed(1)+'배'; if(f==='n') return v.toFixed(0); if(f==='pp') return (v>0?'+':'')+v.toFixed(1)+'%p'; if(f==='d') return v.toFixed(1)+'일'; if(f==='p0') return v.toFixed(1)+'%'; return (v>0?'+':'')+v.toFixed(1)+'%'; }
   function ix(a){ return (a||[]).slice().sort(function(x,y){return x==='SPX'?-1:y==='SPX'?1:0;}).map(function(x){ return x==='SPX'?'S&amp;P 500':x==='NDX'?'나스닥 100':esc(x); }).join(', '); }
   $('pbtn').onclick=function(){ var r=document.documentElement, th=r.getAttribute('data-theme'), tt=document.title;
     r.setAttribute('data-theme','light'); document.title='여두_조건별_종목리스트_'+(window._asof||'');
     setTimeout(function(){ window.print(); document.title=tt; if(th) r.setAttribute('data-theme',th); else r.removeAttribute('data-theme'); },50); };
   fetch('data/chip_lists.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
     var s=d.spx; window._asof=d.as_of;
-    $('sub').innerHTML='기준일 '+esc(d.as_of)+' 장 마감, 대상 S&amp;P 500, 나스닥 100 구성종목 '+d.n_stocks+'개, 조건별 시가총액 상위 10종목';
-    var h='<div class="tw"><table class="cl"><thead><tr><th class="l">조건</th><th class="l">쉬운 설명</th><th class="l">판정 기준</th><th>해당 종목</th><th class="l">시가총액 상위 5</th></tr></thead><tbody>';
-    d.lists.forEach(function(L){ h+='<tr><td class="l"><a href="#c-'+esc(L.k)+'"><b>'+esc(L.k)+'</b></a></td><td class="l">'+esc(L.desc)+'</td><td class="l">'+esc(L.rule)+'</td><td class="num">'+L.n+'</td><td class="l">'+L.top.slice(0,5).map(function(r){return esc(r.t);}).join(', ')+'</td></tr>'; });
+    $('sub').innerHTML='기준일 '+esc(d.as_of)+' 장 마감, 대상 S&amp;P 500, 나스닥 100 구성종목 '+d.n_stocks+'개, 조건별 세기 상위 10종목';
+    var h='<div class="tw"><table class="cl"><thead><tr><th class="l">조건</th><th class="l">쉬운 설명</th><th class="l">판정 기준</th><th>해당 종목</th><th class="l">세기 순서</th><th class="l">상위 5</th></tr></thead><tbody>';
+    d.lists.forEach(function(L){ h+='<tr><td class="l"><a href="#c-'+esc(L.k)+'"><b>'+esc(L.k)+'</b></a></td><td class="l">'+esc(L.desc)+'</td><td class="l">'+esc(L.rule)+'</td><td class="num">'+L.n+'</td><td class="l">'+esc(L.ord)+'</td><td class="l">'+L.top.slice(0,5).map(function(r){return esc(r.t);}).join(', ')+'</td></tr>'; });
     h+='</tbody></table></div><div class="rule"><b>같은 기간 S&amp;P 500</b>&nbsp; 1주 '+fv(s.r1w)+', 1개월 '+fv(s.r1m)+', 3개월 '+fv(s.r3m)+', 연초 이후 '+fv(s.ytd)+'</div>';
     $('summary').innerHTML=h;
     $('lists').innerHTML=d.lists.map(function(L){
-      var t='<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>해당 '+L.n+'종목 중 시가총액 상위 '+L.top.length+'</em></div>'+
+      var t='<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>해당 '+L.n+'종목 중 '+esc(L.ord)+' 상위 '+L.top.length+'</em></div>'+
         '<div class="tw"><table class="cl"><thead><tr><th class="c">순위</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th class="c">지수</th><th>시가총액</th><th>'+esc(L.mname)+'</th><th>1주</th><th>1개월</th><th>3개월</th><th>연초 이후</th></tr></thead><tbody>';
       L.top.forEach(function(r,i){ t+='<tr><td class="c">'+(i+1)+'</td><td class="l"><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a></td><td class="l nm">'+esc(r.name)+'</td><td class="c">'+esc(r.sec)+'</td><td class="c">'+ix(r.idx)+'</td>'+
         '<td class="num">'+(r.mc==null?'-':Math.round(r.mc).toLocaleString())+'</td><td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.r1w)+pc(r.r1m)+pc(r.r3m)+pc(r.ytd)+'</tr>'; });
@@ -164,7 +174,7 @@ MAIN = """<main id="main">
 def build_html():
     src = io.open(P("short.html"), encoding="utf-8").read()
     head = src[:src.index("<!-- NAVCSS:END -->") + len("<!-- NAVCSS:END -->")]
-    desc = "여두 전략 랩 — 기술적 조건(거래급증, 과매수, 과매도, 52주돌파 등)별 S&amp;P 500, 나스닥 100 시가총액 상위 10종목 리스트와 1주, 1개월, 3개월 수익률."
+    desc = "여두 전략 랩 — 기술적 조건(거래급증, 과매수, 과매도, 52주돌파 등)별 S&amp;P 500, 나스닥 100 세기 상위 10종목 리스트와 1주, 1개월, 3개월 수익률."
     head = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"', lambda m: m.group(1) + desc + '"', head)
     head = head.replace("<title>여두 · 공매도 현황</title>", "<title>여두 · 조건별 종목 리스트</title>").replace("short.html", "lists.html")
     head = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"', lambda m: m.group(1) + '여두 · 조건별 종목 리스트"', head)
