@@ -114,12 +114,14 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     <h3>매수 비용 계산기 <span class="mu" id="rc-ix"></span></h3>
     <label>펀드 NAV (억원)<input id="rc-nav" type="number" value="10000" min="0" step="100"></label>
     <label>환율 (원/달러)<input id="rc-fx" type="number" value="1450" min="0" step="1"></label>
-    <label>이 포트 매수 비중 (NAV 대비 %)<input id="rc-pct" type="number" value="100" min="0" max="100" step="1"></label>
+    <label>매수 비중 (NAV 대비 %)<input id="rc-pct" type="number" value="100" min="0" max="100" step="1"></label>
+    <label>매도 비중 (NAV 대비 %)<input id="rc-spct" type="number" value="100" min="0" max="100" step="1"></label>
     <label>거래비용 (bp)<input id="rc-bp" type="number" value="8" min="0" step="0.5"></label>
     <label>수탁비용 ($ / 종목)<input id="rc-fee" type="number" value="5" min="0" step="1"></label>
     <label>매수 종목 수<input id="rc-n" type="number" value="30" min="0" step="1"></label>
+    <label>매도 종목 수<input id="rc-sn" type="number" value="1" min="0" step="1"></label>
     <table><tbody id="rc-out"></tbody></table>
-    <p class="note">거래비용 = 매수 금액 × bp. 수탁비용 = 종목 수 × $/종목 × 환율. 본전 = 비용 합계 ÷ NAV, 펀드 전체가 지수를 이만큼 앞서야 비용을 메운다. 종목 수는 이번 달 보유 바구니(1% 미만 안 사는 종목 제외)에서, 지수 보유 달이면 지수 구성 종목 수. 수탁비용은 2A81(S&P 500) $5, 2Z30(나스닥 100) $7.</p>
+    <p class="note">거래비용 = (매수 금액 + 매도 금액) × bp. 수탁비용 = (매수 종목 수 + 매도 종목 수) × $/종목 × 환율. 본전 = 비용 합계 ÷ NAV, 펀드 전체가 지수를 이만큼 앞서야 비용을 메운다. 종목 수 기본값: 매수 = 이번 달 바구니(1% 미만 안 사는 종목 제외), 매도 = 지난달 보유에서 빠지는 종목. 지수를 들고 가는 달은 ETF 1종목. 수탁비용은 2A81(S&P 500) $5, 2Z30(나스닥 100) $7.</p>
   </div>
   <details class="gd" open><summary>전략 설명서</summary><div class="gb">
     <h3>규칙</h3>
@@ -216,17 +218,23 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   // 2026-12-08 사용자: 매수 비용 계산기(NAV, 환율, 매수 비중 → 거래비용, 수탁비용, 본전 초과 %p)
   var RC_IX=null;
   window.rcalc=function(){var el=function(i){return document.getElementById(i);}; if(!el('rc-out'))return;
-    var X=J[UI[U].k], hm=X.hold_month, b=(X.book||{})[hm]||{}, w=b.w||{}, ks=Object.keys(w).filter(function(t){return w[t]>0;});
+    var X=J[UI[U].k], hm=X.hold_month, bk=X.book||{}, pm=Object.keys(bk).filter(function(m){return m<hm;}).sort().pop();
+    var nm_=function(m){var w=(bk[m]||{}).w||{};return Object.keys(w).filter(function(t){return w[t]>0;}).map(function(t){return t==='IDX'?'ETF':t;});};
+    var cur=nm_(hm), prv=pm?nm_(pm):[];
     if(RC_IX!==U){RC_IX=U; el('rc-fee').value=UI[U].k==='NDX'?7:5;
-      el('rc-n').value=(ks.length===1&&ks[0]==='IDX')?(UI[U].k==='NDX'?101:503):ks.length;
-      el('rc-ix').textContent=UI[U].nm+', '+hm+' 바구니';}
+      el('rc-n').value=cur.filter(function(t){return prv.indexOf(t)<0;}).length;
+      el('rc-sn').value=prv.filter(function(t){return cur.indexOf(t)<0;}).length;
+      el('rc-ix').textContent=UI[U].nm+', '+(pm||'')+' → '+hm;}
     var v=function(i){var x=parseFloat(el(i).value);return isFinite(x)?x:0;};
-    var nav=v('rc-nav')*1e8, fx=v('rc-fx'), amt=nav*v('rc-pct')/100, tc=amt*v('rc-bp')/1e4, cu=v('rc-n')*v('rc-fee')*fx, tot=tc+cu;
-    var won=function(x){return x>=1e8?(x/1e8).toFixed(2)+'억원':Math.round(x/1e4).toLocaleString()+'만원';};
-    var pp=function(x,d){return nav>0?(x/nav*100).toFixed(d||3)+'%p':'—';};
-    var R=[['매수 금액',won(amt)+' ($'+(fx>0?(amt/fx/1e6).toFixed(1):'—')+'M)'],['거래비용',won(tc)+' · '+pp(tc)],['수탁비용',won(cu)+' · '+pp(cu,4)],
-      ['비용 합계',won(tot)],['<b>본전 초과 (매수만)</b>','<b class="be">'+pp(tot)+'</b>'],['사고 팔면 (왕복)',pp(2*tot)],
-      ['매수분 기준 본전',amt>0?(tot/amt*100).toFixed(3)+'%p':'—']];
+    var nav=v('rc-nav')*1e8, fx=v('rc-fx'), ba=nav*v('rc-pct')/100, sa=nav*v('rc-spct')/100, bp=v('rc-bp')/1e4,
+        tcb=ba*bp, tcs=sa*bp, cub=v('rc-n')*v('rc-fee')*fx, cus=v('rc-sn')*v('rc-fee')*fx, tc=tcb+tcs, cu=cub+cus, tot=tc+cu;
+    var won=function(x){return x>=1e8?(x/1e8).toFixed(2)+'억원':Math.round(x).toLocaleString()+'원';};
+    var pp=function(x,d){return nav>0?(x/nav*100).toFixed(d)+'%p':'—';};
+    var R=[['매수 금액',won(ba)+' ($'+(fx>0?(ba/fx/1e6).toFixed(1):'—')+'M)'],['매도 금액',won(sa)],
+      ['거래비용 매수',won(tcb)+' · '+pp(tcb,4)],['거래비용 매도',won(tcs)+' · '+pp(tcs,4)],
+      ['수탁비용 매수',won(cub)+' · '+pp(cub,6)],['수탁비용 매도',won(cus)+' · '+pp(cus,6)],
+      ['거래비용 합계',won(tc)+' · '+pp(tc,4)],['수탁비용 합계',won(cu)+' · '+pp(cu,6)],
+      ['<b>본전 초과 (NAV 기준)</b>','<b class="be">'+pp(tot,6)+'</b>']];
     el('rc-out').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="r">'+r[1]+'</td></tr>';}).join('');};
   document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.rcalc'))window.rcalc();});
   var BT0='2020-09';   // 2026-12-08 사용자 결정: 백테스트 기간 2020-09 부터
