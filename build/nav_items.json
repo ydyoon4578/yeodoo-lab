@@ -80,6 +80,15 @@
           "effort": "S"
         },
         {
+          "name": "조건별 종목 리스트",
+          "file": "lists.html",
+          "status": "existing",
+          "desc": "거래급증, 과매수, 과매도, 52주돌파 등 조건마다 시가총액 상위 10종목과 1주, 1개월, 3개월 수익률 · PDF 저장",
+          "src": "raw",
+          "verdict": "na",
+          "effort": "S"
+        },
+        {
           "name": "종목 정보",
           "file": "co.html",
           "status": "existing",

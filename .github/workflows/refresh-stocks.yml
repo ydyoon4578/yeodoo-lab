@@ -224,6 +224,9 @@ jobs:
         # 안 그러면 전 페이지 내비 칩이 어제 날짜를 말하고, validate_site.py의
         # '기준일 정본 불일치' 검사가 다음 실행에서 잡을 실패시킨다.
         run: python build/asof_index.py
+      # 조건별 종목 리스트(lists.html) — stocks.json, data/sd 를 읽어 data/chip_lists.json 을 다시 만든다
+      - name: Chip lists
+        run: python build/chip_lists.py
       # ⚠ 생성기 산출물 전부 넘긴다: stocks.json(슬림)·home_reco.json·data/sd/(종목별 상세, 삭제 포함)
       #   + target_history.json·fund_history.json(누적 이력 — 커밋 안 하면 매 실행 fresh checkout이라 영구 유실)
       #   하나라도 빠지면 해당 화면이 낡은 채 고착된다(home_reco 누락 사고의 교훈).
@@ -254,7 +257,7 @@ jobs:
             data/home_ind_perf.json \
             data/strategy_index.json data/strategy_charts.json data/strategy_diag.json data/asof.json data/index_ledger.json data/tech_strategies.json data/pairs_strategies.json data/pairs_book.json \
             data/_restate16.json data/_month_map.json data/_flags.json data/_riskonoff.json data/_riskonoff_daily.json data/_regime_grid.json data/_monitor.json \
-            data/rrg_board.json data/short.json data/short_hist.json data/regsho.json
+            data/rrg_board.json data/short.json data/short_hist.json data/regsho.json data/chip_lists.json
       # 🚨 2026-09-18 — 미국 세션이 빠졌으면 경고(노란 주석)만 남긴다. 실패로 만들지 않는다:
       #   야후 지연은 잡의 결함이 아니고, 백업·재시도 슬롯이 gate 의 --session 으로 다시 받는다.
       - name: Report missing US session

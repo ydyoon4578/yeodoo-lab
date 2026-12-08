@@ -1,6 +1,6 @@
 {
  "note": "메뉴 정본(build/nav_items.json)에서 생성. 직접 고치지 말 것.",
- "generated_from": "7798485a6db83206",
+ "generated_from": "121447c1c0c55bc1",
  "categories": [
   {
    "name": "시장",
@@ -82,6 +82,16 @@
      "desc": "518종목 테크니컬 22지표·컴포짓·타이밍",
      "verdict": "unverified",
      "src": "agg",
+     "effort": "S",
+     "live": true
+    },
+    {
+     "name": "조건별 종목 리스트",
+     "file": "lists.html",
+     "status": "existing",
+     "desc": "거래급증, 과매수, 과매도, 52주돌파 등 조건마다 시가총액 상위 10종목과 1주, 1개월, 3개월 수익률 · PDF 저장",
+     "verdict": "na",
+     "src": "raw",
      "effort": "S",
      "live": true
     },
