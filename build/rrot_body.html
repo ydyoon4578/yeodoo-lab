@@ -19,7 +19,7 @@
   #kpi.ks .ke{display:block;font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
   #kpi.ks .ke b{font-weight:600;color:var(--ink-2,var(--ink))}
   #kpi.ks .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:2px}
-  #dkpi.ks{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
+  #dkpi.ks{display:grid;grid-template-columns:repeat(2,1fr);margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
   #dkpi.ks .kc{padding:11px 16px 12px;border-left:1px solid var(--line);min-width:0}
   #dkpi.ks .kc:first-child{border-left:0}
   #dkpi.ks .kl{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin-bottom:5px}
@@ -28,7 +28,7 @@
   #dkpi.ks .ke{display:block;font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
   #dkpi.ks .ke b{font-weight:600;color:var(--ink-2,var(--ink))}
   #dkpi.ks .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:2px}
-  #kpi.ks .ke b.kg{color:#1a8f4c} #kpi.ks .ke b.kr{color:#d0453f}
+  #kpi.ks .ke b.kg,#dkpi.ks .ke b.kg{color:#1a8f4c} #kpi.ks .ke b.kr,#dkpi.ks .ke b.kr{color:#d0453f}
   .kcap{font-size:11.5px;color:var(--muted);margin:6px 2px 0}
   @media screen and (max-width:760px){#kpi.ks{grid-template-columns:1fr 1fr} #kpi.ks .kc{border-left:0;border-top:1px solid var(--line)} #kpi.ks .kc:first-child{grid-column:1/-1;border-top:0}}
   /* 2026-12-08 사용자: 매수 비용 계산기 — 전략 칸 오른쪽, 인쇄(PDF)에는 안 나옴 */
@@ -398,7 +398,8 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     function tl(c,v,l,s2){return '<div class="ty" style="--edge:var(--'+c+')"><b>'+v+'</b><span>'+l+'</span><em>'+(s2||'')+'</em></div>';}
     var P=S[S.length-2], d1=((1+L.fund/100)/(1+P.fund/100)-1)*100, b1=((1+L.bench/100)/(1+P.bench/100)-1)*100;
     var kc2=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};   // 2026-12-08 1쪽 핵심 지표와 같은 틀
-    el('dkpi').className='ks'; el('dkpi').innerHTML=kc2('전략 이번 달',p2(L.fund),IX+' '+p2(L.bench))+kc2('지수 대비 초과',pp2(ex),'이번 달 첫날부터')+kc2('전략 마지막 하루',p2(d1),IX+' '+p2(b1));
+    var gd2=function(v){return '<b class="'+(v>0?'kg':v<0?'kr':'')+'">'+pp2(v)+'</b>'};
+    el('dkpi').className='ks'; el('dkpi').innerHTML=kc2('이번 달 수익률',p2(L.fund),'지수 '+p2(L.bench)+', 차이 '+gd2(ex))+kc2('마지막 하루 수익률',p2(d1),'지수 '+p2(b1)+', 차이 '+gd2(d1-b1));
     var W=900,Hh=260,pl=48,pr=12,pt=14,pb=26,n=S.length, all=[].concat(S.map(function(r){return r.fund;}),S.map(function(r){return r.bench;}),S.map(function(r){return r.alt==null?0:r.alt;}),[0]);
     var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all); if(hi-lo<1){var c=(hi+lo)/2;lo=c-.5;hi=c+.5;} var m=(hi-lo)*.08; lo-=m; hi+=m;
     function X(i){return pl+(W-pl-pr)*i/Math.max(1,n-1);} function Y(v){return pt+(Hh-pt-pb)*(hi-v)/(hi-lo);}
