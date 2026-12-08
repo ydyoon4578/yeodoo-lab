@@ -441,10 +441,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 section:has(#b-h){zoom:1.15}
     html.pz57 section:has(#q-h), html.pz57 section:has(#y-h){zoom:1.34}
     html.pz57 #cat-ret > section:has(#q-h), html.pz57 #cat-ret > section:has(#y-h){break-before:page;page-break-before:always}   /* 2026-12-08 나스닥 100 은 종목 표가 짧아 기간별 머리가 종목 쪽 끝에 걸치던 것 */
-    html.pz57 #cat-point{display:flex!important;flex-direction:column}
-    html.pz57 #cat-point > section:has(#p-h){order:1}
-    html.pz57 #cat-point > section:has(#m-h){order:2}
-    html.pz57 #pchart svg{max-height:370px;width:100%}   /* 2026-12-07 사용자 «2페이지 차트 더 키워» */
+    html.pz57 #cat-point{display:grid!important;grid-template-columns:1.5fr 1fr;grid-auto-flow:row dense;gap:0 16px;align-items:start}   /* 2026-12-08 월말 금리 차트 추가 뒤 한 쪽: 왼쪽 = 누적 차트 + 신호 표, 오른쪽 = 금리 차트 둘 */
+    html.pz57 #cat-point > *{grid-column:1 / -1}
+    html.pz57 #cat-point > section:has(#p-h){order:1;grid-column:1}
+    html.pz57 #cat-point > section:has(#lv-h){order:1;grid-column:2;grid-row:span 2}
+    html.pz57 #cat-point > section:has(#m-h){order:2;grid-column:1}
+    html.pz57 .lvw{grid-template-columns:1fr!important;gap:6px} html.pz57 .lvf{padding:6px 10px 4px} html.pz57 .lvf svg{max-height:none;width:100%} html.pz57 #lv-sub{display:none}
+    html.pz57 #pchart svg{max-height:300px;width:100%}   /* 2026-12-07 사용자 «2페이지 차트 더 키워» */
     html.pz57 #pchart .pctl{display:none!important}
     html.pz57 #pchart svg text{font-size:17px!important}   /* 2026-12-07 사용자: 누적 차트 축 글자 4.4pt → 키움 */
     html.pz57 #m-sub{display:none!important}
@@ -901,6 +904,16 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .tdb.tn{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)} .tdb.tu{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 45%,transparent)} .tdb.td{color:var(--deploy);border-color:color-mix(in srgb,var(--deploy) 45%,transparent)}
 </style>
 <style>
+  /* 2026-12-08 사용자 «월말 기준 실질금리와 신용 스프레드 값도, 각각 차트로» */
+  .lvw{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .lvf{margin:0;border:1px solid var(--line);border-radius:6px;padding:10px 12px 6px}
+  .lvf figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin-bottom:2px}
+  .lvf figcaption b{font-weight:600}
+  .lvf figcaption span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+  .lvf .lvk{font-size:11.5px;color:var(--muted);margin:2px 0 0}
+  .lvf .lvk i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 10px;vertical-align:0}
+  .lvf .lvk i:first-child{margin-left:0}
+  @media screen and (max-width:760px){.lvw{grid-template-columns:1fr}}
   /* 2026-12-08 사용자 «캡처한 부분 AI가 대충 만든 느낌»: 핵심 지표 = 팩트시트식 한 줄(색 테두리, 고정폭 글꼴 뺌) */
   #kpi.ks{display:grid;grid-template-columns:1.15fr repeat(4,1fr);margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
   #kpi.ks .kc{padding:11px 16px 12px;border-left:1px solid var(--line);min-width:0}
@@ -1031,6 +1044,11 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   <section class="half" aria-labelledby="m-h">
     <h2 class="lbl" id="m-h">신호 <span class="sub" id="m-sub"></span></h2>
     <div class="tblwrap"><table class="gt" id="sig"></table></div>
+  </section>
+
+  <section aria-labelledby="lv-h">
+    <h2 class="lbl" id="lv-h">신호 재료 월말 수준 <span class="sub" id="lv-sub"></span></h2>
+    <div class="lvw"><figure class="lvf" id="lv1"></figure><figure class="lvf" id="lv2"></figure></div>
   </section>
 
   <div class="rcalc" data-cat="info" role="complementary" aria-label="매수 비용 계산기">
@@ -1272,6 +1290,34 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       ['<b>본전 초과 (NAV 기준)</b>','<b class="be">'+pp(tot,4)+(nav>0?' · '+(tot/nav*1e4).toFixed(2)+'bp':'')+'</b>']];
     el('rc-out').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="r">'+r[1]+'</td></tr>';}).join('');};
   document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.rcalc'))window.rcalc();});
+  // 2026-12-08 월말 수준 차트(판단 월말 값). 점 = 그 달 판단이 바꾼 것: 실질금리 3개월 +0.20%p 이상 → 가치, −0.20%p 이하 → 성장 / 신용 스프레드 3개월 +0.20%p 이상(가치 국면이면 지수로)
+  function lvChart(LV,d,R){
+    var f0=(function(m){var y=+m.slice(0,4),mo=+m.slice(5)-1;if(mo===0){y--;mo=12;}return y+'-'+(mo<10?'0':'')+mo;})(R[0].m);   // 첫 보유 달의 판단 월말
+    var idx=LV.m.map(function(m,i){return i;}).filter(function(i){return LV.m[i]>=f0&&LV.m[i]<=d.month;});
+    var last=LV.m.length-1, live=LV.m[last]>d.month;
+    var ch3=function(k,i){return i>=3?LV[k][i]-LV[k][i-3]:null;};
+    document.getElementById('lv-sub').textContent=LV.m[idx[0]]+' ~ '+d.month+' 판단 월말 · FRED'+(live?' · 최신 '+LV.d[last]:'');
+    function one(id,k,ttl,unit,mark){
+      var W=600,H=210,L=40,Rr=14,T=12,B=26, xs=idx.map(function(i){return i;}), vals=idx.map(function(i){return LV[k][i];}).concat(live?[LV[k][last]]:[]);
+      var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals), pd_=(hi-lo)*.08||.1; lo-=pd_; hi+=pd_;
+      var st=(function(r){var c=[.1,.2,.25,.5,1,2],j=0;while(j<c.length-1&&r/c[j]>5)j++;return c[j];})(hi-lo);
+      var n=idx.length+(live?1:0), X=function(j){return L+(W-L-Rr)*j/(n-1);}, Y=function(v){return T+(H-T-B)*(hi-v)/(hi-lo);};
+      var g='';
+      for(var v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st){g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(v)+3.5)+'" text-anchor="end" font-size="10.5" fill="var(--muted)">'+v.toFixed(st<1?(st<.25?2:1):0)+'</text>';}
+      idx.forEach(function(i,j){if(LV.m[i].slice(5)==='01')g+='<line x1="'+X(j)+'" x2="'+X(j)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--line)" stroke-dasharray="2 3"/><text x="'+X(j)+'" y="'+(H-B+15)+'" text-anchor="middle" font-size="10.5" fill="var(--muted)">'+LV.m[i].slice(0,4)+'</text>';});
+      var pts=idx.map(function(i,j){return X(j).toFixed(1)+','+Y(LV[k][i]).toFixed(1);});
+      g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--ink-2,var(--ink))" stroke-width="1.6"/>';
+      if(live)g+='<line x1="'+X(n-2)+'" y1="'+Y(LV[k][idx[idx.length-1]])+'" x2="'+X(n-1)+'" y2="'+Y(LV[k][last])+'" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="'+X(n-1)+'" cy="'+Y(LV[k][last])+'" r="3" fill="var(--bg,#fff)" stroke="var(--muted)" stroke-width="1.3"/>';
+      idx.forEach(function(i,j){var c=ch3(k,i),col=mark(c);if(col)g+='<circle cx="'+X(j)+'" cy="'+Y(LV[k][i])+'" r="3.4" fill="var(--'+col+')"><title>'+LV.m[i]+' 월말 '+LV[k][i].toFixed(2)+'%, 3개월 '+(c>0?'+':'')+c.toFixed(2)+'%p</title></circle>';});
+      var li=idx[idx.length-1], c3=ch3(k,li);
+      var cap='<figcaption><b>'+ttl+'</b><span>'+d.month+' 말 '+LV[k][li].toFixed(2)+unit+' · 3개월 '+(c3>0?'+':'')+c3.toFixed(2)+'%p'+(live?' · 최신 '+LV[k][last].toFixed(2)+unit:'')+'</span></figcaption>';
+      document.getElementById(id).innerHTML=cap+'<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+ttl+' 월말 추이">'+g+'</svg>';
+      return id;}
+    one('lv1','dfii','10년 실질금리 (DFII10)','%',function(c){return c==null?null:(c>=.2-1e-9?'vcol':(c<=-.2+1e-9?'gcol':null));});
+    one('lv2','baa','신용 스프레드 (BAA10Y)','%p',function(c){return c!=null&&c>=.2-1e-9?'hot':null;});
+    document.getElementById('lv1').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--vcol)"></i>3개월 +0.20%p 이상 → 다음 달 가치<i style="background:var(--gcol)"></i>−0.20%p 이하 → 성장</p>');
+    document.getElementById('lv2').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--hot)"></i>3개월 +0.20%p 이상 → 가치로 나와도 지수 보유</p>');
+  }
   var BT0='2020-09';   // 2026-12-08 사용자 결정: 백테스트 기간 2020-09 부터
   function draw(){setTimeout(function(){window.rcalc&&window.rcalc();},0);var X=J[UI[U].k], R=X.rows.filter(function(r){return r.m>=BT0;}), IX=UI[U].nm+' TR', d=X.decision, S=st(R);
     el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 10년 실질금리 '+d.dfii10.toFixed(2)+'% (3개월 전 '+d.base.toFixed(2)+'%), 3개월 변화 <b>'+sg(d.d3)+'</b> → <b>'+esc(d.hold_month)+'</b> 보유 '+NM[d.pick]+'. 다음 판단 '+esc(d.hold_month)+' 월말.';
@@ -1342,10 +1388,13 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       return '<tr'+(sub?' class="mu"':'')+'><td>'+(sub?'&nbsp;&nbsp;└ ':'<b>')+lab+(sub?'':'</b>')+'</td><td class="r">'+a.length+'</td><td class="r '+cls(f)+'">'+p1(f)+'</td><td class="r '+cls(b)+'">'+p1(b)+'</td><td class="r '+cls(f-b)+'">'+pp(f-b)+'</td><td class="r">'+wn+'</td></tr>';}
     el('rg').innerHTML='<thead><tr><th>국면</th><th class="r">개월</th><th class="r">전략 월평균</th><th class="r">'+esc(IX)+' 월평균</th><th class="r">월 초과</th><th class="r">월 승률</th></tr></thead><tbody>'+['가치','성장','가치+성장'].map(function(k){var a=R.filter(function(r){return r.sig===k;});
       return rgrow(NM[k],a,0)+rgrow(esc(IX)+' 상승 달',a.filter(function(r){return r.bench>0;}),1)+rgrow(esc(IX)+' 하락 달',a.filter(function(r){return r.bench<=0;}),1);}).join('')+'</tbody>';
+    var LV=J.lv||{m:[]}, LVM={}; LV.m.forEach(function(m,i){LVM[m]={dfii:LV.dfii[i],baa:LV.baa[i],d:LV.d[i]};});
+    var lvf=function(o,k){return o&&o[k]!=null?o[k].toFixed(2)+(k==='baa'?'%p':'%'):'—';};
+    lvChart(LV,d,R);
     var sh=R.slice(-11).concat([{m:d.hold_month,sig:d.pick,d3:d.d3,b3:d.baa3,cs:(d.d3>=0.2&&d.pick==='가치+성장')?1:0,now:1}]).reverse();
     el('m-sub').textContent='최근 12개월';
-    el('sig').innerHTML='<thead><tr><th>보유 달</th><th>판단 월말</th><th class="r">실질금리 3개월 변화</th><th class="r">신용 스프레드 3개월 변화</th><th>보유</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th></tr></thead><tbody>'+sh.map(function(r){var y=+r.m.slice(0,4),mo=+r.m.slice(5)-1;if(mo===0){y--;mo=12;}var pms=y+'-'+(mo<10?'0':'')+mo;
-      return '<tr'+(r.now?' class="sum"':'')+'><td>'+esc(r.m)+(r.now?' (이번 달)':'')+'</td><td>'+pms+'</td><td class="r">'+sg(r.d3)+'</td><td class="r">'+(r.b3==null?'—':(r.cs?'<b>'+sg(r.b3)+'</b>':sg(r.b3)))+'</td><td>'+NM[r.sig]+(r.cs?' <span class="mu">(신용)</span>':'')+'</td><td class="r">'+(r.now?'—':p1(r.fund))+'</td><td class="r">'+(r.now?'—':p1(r.bench))+'</td></tr>';}).join('')+'</tbody>';
+    el('sig').innerHTML='<thead><tr><th>보유 달</th><th>판단 월말</th><th class="r">실질금리 월말</th><th class="r">3개월 변화</th><th class="r">신용 스프레드 월말</th><th class="r">3개월 변화</th><th>보유</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th></tr></thead><tbody>'+sh.map(function(r){var y=+r.m.slice(0,4),mo=+r.m.slice(5)-1;if(mo===0){y--;mo=12;}var pms=y+'-'+(mo<10?'0':'')+mo;
+      return '<tr'+(r.now?' class="sum"':'')+'><td>'+esc(r.m)+(r.now?' (이번 달)':'')+'</td><td>'+pms+'</td><td class="r">'+lvf(LVM[pms],'dfii')+'</td><td class="r">'+sg(r.d3)+'</td><td class="r">'+lvf(LVM[pms],'baa')+'</td><td class="r">'+(r.b3==null?'—':(r.cs?'<b>'+sg(r.b3)+'</b>':sg(r.b3)))+'</td><td>'+NM[r.sig]+(r.cs?' <span class="mu">(신용)</span>':'')+'</td><td class="r">'+(r.now?'—':p1(r.fund))+'</td><td class="r">'+(r.now?'—':p1(r.bench))+'</td></tr>';}).join('')+'</tbody>';
     var hm=X.hold_month||d.hold_month, wait=X.basket_wait; el('h-sub').textContent=hm+' 보유 바구니 · 팩터와 구성 종목 '+X.factor_month+' 말 기준'+(X.basket_prov&&hm===d.hold_month?' · 잠정: '+X.factor_month+' 말 S&P 팩터가 구성 종목의 '+X.basket_prov+' 만 적재된 상태로 만듦, 적재가 늘면 매일 다시 만들고 95% 이상이면 확정':'')+(wait?' · '+d.hold_month+' 바구니는 '+wait+' 말 S&P 팩터 적재 대기(국면 판단은 끝남'+(X.basket_cov?', 지금 구성 종목의 '+X.basket_cov+' 적재, 95% 이상이면 만듦':'')+')':'');
     el('hold').setAttribute('data-bm',JSON.stringify(X.idx_sec||{})); el('hold').setAttribute('data-bmnm',UI[U].nm);   // 업종별 비중 BM 대비(layout_kit)
     (function(){var pk0=hm===d.hold_month?d.pick:((X.book||{})[hm]||{}).pick||d.pick, SWc={};   // 보유 전 종목(실제 비중, 1% 미만 제외) — 지수 국면이면 지수 그대로
