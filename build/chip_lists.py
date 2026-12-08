@@ -152,7 +152,7 @@ STYLE = """<style>
   .sec h2{font-size:1.1rem;margin:0 0 6px;padding-left:9px;border-left:4px solid var(--accent)} .sec h2 span{font-size:.9rem;color:var(--ink-2);font-weight:400;margin-left:8px}
   .rule{border:1px solid var(--line);background:var(--panel);padding:5px 10px;font-size:.86rem;margin:0 0 6px;display:flex;gap:10px}
   .rule em{margin-left:auto;color:var(--muted);font-style:normal}
-  .two{display:grid;grid-template-columns:1fr;gap:10px}
+  .two{display:grid;grid-template-columns:1fr 1.45fr;gap:12px;align-items:start}
   .tt{font-size:.84rem;font-weight:700;margin:4px 0 3px}
   .mv{font-family:var(--mono);font-size:.78rem}
   .chbox{border:1px solid var(--line);background:var(--panel);padding:8px 10px}
@@ -165,14 +165,14 @@ STYLE = """<style>
   .bg.in{color:#1a8f4c;border-color:#1a8f4c55;background:#1a8f4c14} .bg.keep{color:var(--muted);border-color:var(--line)} .bg.out{color:#d0453f;border-color:#d0453f55;background:#d0453f12}
   .cl tr.out td{color:var(--muted)} .cl tr.out td b{color:var(--muted)} .cl tr.sep td{background:var(--panel-2);font-size:.76rem;color:var(--muted);font-weight:700;text-align:left}
   @media print{
-    @page{size:A4 portrait;margin:9mm 9mm}
+    @page{size:A4 landscape;margin:8mm 9mm}
     .topnav,.skiplink,.pbtn,footer,.site-foot{display:none!important}
     body{background:#fff!important;color:#1d2330!important;font-size:9pt}
     .wrap{max-width:none!important;padding:0!important}
     .tw{border:0;overflow:visible} table.cl{min-width:0;font-size:8.4pt} .cl th,.cl td{padding:2.6px 5px}
     .cl th{background:#FFF7DC!important;color:#646B74!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .rule,.cl tr.avg td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .sec{margin-bottom:14px} #lists .sec{break-after:page} #lists .sec:last-child{break-after:auto} .two{grid-template-columns:1fr!important;gap:8px} .chbox svg{max-height:230px} .tw{margin-bottom:10px} table.cl{font-size:8.6pt} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.86} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px} #summary{break-after:page} table.cl{font-size:9pt}
+    .sec{margin-bottom:14px} #lists .sec{break-after:page} #lists .sec:last-child{break-after:auto} .two{grid-template-columns:1fr 1.45fr!important;gap:10px} .tw{margin-bottom:6px} table.cl{font-size:8.6pt} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.8} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px} #summary{break-after:page} table.cl{font-size:9pt}
   }
 </style>"""
 
@@ -194,7 +194,7 @@ MAIN = """<main id="main">
   function fv(v,f){ if(v==null) return '-'; if(f==='x') return v.toFixed(1)+'배'; if(f==='n') return v.toFixed(0); if(f==='pp') return (v>0?'+':'')+v.toFixed(1)+'%p'; if(f==='d') return v.toFixed(1)+'일'; if(f==='p0') return v.toFixed(1)+'%'; return (v>0?'+':'')+v.toFixed(1)+'%'; }
   function ix(a){ return (a||[]).slice().sort(function(x,y){return x==='SPX'?-1:y==='SPX'?1:0;}).map(function(x){ return x==='SPX'?'S&amp;P 500':x==='NDX'?'나스닥 100':esc(x); }).join(', '); }
   function chart(c,dates){
-    var W=760,H=200,L=40,R=10,T=10,B=20,ser=[[c.now,'var(--accent)',''],[c.prev,'#5b7fb5','4 3'],[c.spx,'#98a1ab',''],[c.ndx,'#c9a227','2 2']];
+    var W=440,H=360,L=38,R=8,T=10,B=20,ser=[[c.now,'var(--accent)',''],[c.prev,'#5b7fb5','4 3'],[c.spx,'#98a1ab',''],[c.ndx,'#c9a227','2 2']];
     var all=[]; ser.forEach(function(s){ (s[0]||[]).forEach(function(v){ if(v!=null) all.push(v-100); }); });
     var m=Math.max(1,Math.max.apply(null,all.map(Math.abs)))*1.08, st=[1,2,2.5,5,10,20,25,50].find(function(x){return 2*x>=m;})||100, lo=-2*st, hi=2*st;
     var n=(c.spx||[]).length, X=function(i){return L+(W-L-R)*i/(n-1);}, Y=function(v){return T+(H-T-B)*(hi-(v-100))/(hi-lo);};
@@ -224,9 +224,9 @@ MAIN = """<main id="main">
       function nm(r){ return '<td class="l"><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a></td><td class="l nm">'+esc(r.name)+'</td><td class="c">'+esc(r.sec)+'</td><td class="num">'+(r.mc==null?'-':Math.round(r.mc).toLocaleString())+'</td>'; }
       var t='<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>'+esc(L.ord)+', 해당 '+L.n_prev+' → '+L.n+'종목, 편입 '+nin+'</em></div>'+
         '<div class="two"><div class="chbox"><div class="ct">1개월 누적 수익률 (상위 10 동일가중)</div>'+chart(L.ch,d.dates21)+'</div>'+
-        '<div><div class="tt">이번 주 상위 10 ('+esc(d.as_of)+')</div><div class="tw"><table class="cl"><thead><tr><th class="c">순위</th><th class="c">변동</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th>시가총액</th><th>'+esc(L.mname)+'</th><th>1주</th><th>1개월</th><th>3개월</th><th>연초 이후</th></tr></thead><tbody>';
-      L.top.forEach(function(r,i){ t+='<tr><td class="c">'+(i+1)+'</td><td class="c">'+mv(r)+'</td>'+nm(r)+'<td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.r1w)+pc(r.r1m)+pc(r.r3m)+pc(r.ytd)+'</tr>'; });
-      var a=L.avg; t+='<tr class="avg"><td class="c" colspan="7">단순 평균</td>'+pc(a.r1w)+pc(a.r1m)+pc(a.r3m)+pc(a.ytd)+'</tr></tbody></table></div>';
+        '<div><div class="tt">이번 주 상위 10 ('+esc(d.as_of)+')</div><div class="tw"><table class="cl"><thead><tr><th class="c">순위</th><th class="c">변동</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th>시가총액</th><th>'+esc(L.mname)+'</th><th>1주</th><th>1개월</th><th>연초 이후</th></tr></thead><tbody>';
+      L.top.forEach(function(r,i){ t+='<tr><td class="c">'+(i+1)+'</td><td class="c">'+mv(r)+'</td>'+nm(r)+'<td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.r1w)+pc(r.r1m)+pc(r.ytd)+'</tr>'; });
+      var a=L.avg; t+='<tr class="avg"><td class="c" colspan="7">단순 평균</td>'+pc(a.r1w)+pc(a.r1m)+pc(a.ytd)+'</tr></tbody></table></div>';
       t+='<div class="tt">전주 상위 10 ('+esc(d.prev_as_of)+')</div><div class="tw"><table class="cl"><thead><tr><th class="c">순위</th><th class="c">이번 주</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th>시가총액</th><th>'+esc(L.mname)+' (당시)</th><th>이후 1주</th></tr></thead><tbody>';
       L.drop.forEach(function(r,i){ t+='<tr'+(r.nr?'':' class="out"')+'><td class="c">'+(i+1)+'</td><td class="c">'+mv0(r,i)+'</td>'+nm(r)+'<td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.after)+'</tr>'; });
       var af=L.drop.map(function(r){return r.after;}).filter(function(x){return x!=null;});
