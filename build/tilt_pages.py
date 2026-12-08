@@ -232,4 +232,7 @@ def build(pg):
 if __name__ == "__main__":
     for pg in PAGES:
         build(pg)
-    print("dtck.html · rd.html 생성 — 이어서 build/strategy_guide.py")
+    # 2026-12-08: MAIN 의 설명서 자리는 비어 있다. 바로 strategy_guide 로 채운다(전에는 따로 안 돌리면 dtck, rd 설명서가 빠진 채 남았음, 12-07 ~ 12-08)
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(ROOT, "build", "strategy_guide.py")], check=True, capture_output=True)
+    print("dtck.html · rd.html 생성 + 설명서 채움")

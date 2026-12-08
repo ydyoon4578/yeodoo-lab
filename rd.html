@@ -1128,7 +1128,135 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   </section>
 
   <!-- GUIDE:BEGIN -->
-  <!-- GUIDE:END -->
+<style>
+  .gd{border:1px solid var(--line);background:var(--panel);margin:0 0 22px}
+  .gd>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}
+  .gd>summary::-webkit-details-marker{display:none}
+  .gd>summary:after{content:'펼치기 ▾';float:right;font-weight:400;font-size:.8rem;color:var(--muted)}
+  .gd[open]>summary:after{content:'접기 ▴'}
+  .gd .gb{padding:0 16px 14px}
+  .gd h3{font-size:.86rem;margin:14px 0 6px;color:var(--ink)}
+  .gd table{border-collapse:collapse;width:100%;font-size:.86rem}
+  .gd td,.gd th{border-top:1px solid var(--line-soft);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.6}
+  .gd th{color:var(--muted);font-weight:600;font-size:.78rem;white-space:nowrap}
+  .gd td.k{white-space:nowrap;font-weight:600;width:6.5em}
+  .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
+  .gd .one{font-size:.92rem;margin:0 0 4px}
+</style>
+<style>
+  .ptree{overflow-x:auto;margin:4px 0 10px}
+  .ptree svg,.forest svg{display:block;margin:0 auto;max-width:100%;height:auto}
+  .pt-n rect{stroke-width:1.2}
+  .pt-data rect{fill:color-mix(in srgb,#16a34a 12%,var(--panel));stroke:#16a34a}
+  .pt-step rect{fill:color-mix(in srgb,#2563eb 10%,var(--panel));stroke:#2563eb}
+  .pt-out rect{fill:color-mix(in srgb,var(--accent) 14%,var(--panel));stroke:var(--accent)}
+  .pt-n text{fill:var(--ink);font-size:12px}
+  .pt-n text.b{font-weight:700;font-size:12.5px}
+  .pt-n text.s{fill:var(--muted);font-size:11px}
+  .pt-e{stroke:var(--muted);stroke-width:1.1;fill:none;opacity:.75}
+  .pt-key{font-size:.76rem;color:var(--muted);margin:4px 0 0;line-height:1.6}
+  .pt-key i{display:inline-block;width:10px;height:10px;border:1.2px solid;margin:0 4px -1px 10px}
+  .forest{border:1px solid var(--line);background:var(--panel);padding:12px 14px;margin:8px 0 28px}
+  .forest .fctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.86rem;margin-bottom:8px}
+  .forest .seg button{font:inherit;font-size:.82rem;padding:3px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+  .forest .seg button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+  .forest label{cursor:pointer;white-space:nowrap}
+  .forest .fsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 4px}
+  .forest .fsum div{border-top:1px solid var(--line-soft);padding-top:6px}
+  .forest .fsum span{display:block;font-size:.72rem;color:var(--muted)}
+  .forest .fsum b{font-family:var(--mono);font-size:1.05rem}
+  .forest table{border-collapse:collapse;font-size:.8rem;margin-top:10px}
+  .forest td,.forest th{border-top:1px solid var(--line-soft);padding:4px 8px;text-align:right;font-family:var(--mono)}
+  .forest th{color:var(--muted);font-weight:600;font-family:inherit;text-align:left}
+  .ft-c{cursor:pointer}
+  .ft-c:hover circle{stroke:var(--ink);stroke-width:1.5}
+</style>
+<script>
+(function(){
+  if(window.__ptree) return; window.__ptree=1;
+  var NS='http://www.w3.org/2000/svg', DATA=null, UN={SPX:'S&P 500',NDX:'나스닥 100'};
+  function el(t,a,p){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+  function wrap(s,n){ s=String(s||''); var out=[],cur=''; s.split(' ').forEach(function(w){ if((cur+' '+w).trim().length>n&&cur){out.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur) out.push(cur); return out.slice(0,2); }
+  function stats(x){ var n=x.length; if(n<2) return null; var mu=x.reduce(function(a,c){return a+c;},0)/n, sd=Math.sqrt(x.reduce(function(a,c){return a+(c-mu)*(c-mu);},0)/(n-1));
+    return {n:n, ex:mu*12, te:sd*Math.sqrt(12), ir:sd?mu/sd*Math.sqrt(12):null, worst:Math.min.apply(null,x)}; }
+  function sg(v,d){ return v==null?'—':(v>0?'+':'')+v.toFixed(d==null?2:d); }
+  function sers(key){ var o=[]; Object.keys(DATA.univ).forEach(function(u){ DATA.univ[u].forEach(function(s){ if(s.tree===key) o.push({u:u,s:s}); }); }); return o; }
+  function marker(svg,id){ var df=el('defs',{},svg), mk=el('marker',{id:id,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:7,markerHeight:7,orient:'auto'},df); el('path',{d:'M0,0 L8,4 L0,8 z',fill:'var(--muted)'},mk); }
+  function curve(svg,x1,y1,x2,y2,id){ var my=(y1+y2)/2; el('path',{d:'M'+x1+' '+y1+' C'+x1+' '+my+' '+x2+' '+my+' '+x2+' '+(y2-1),'class':'pt-e','marker-end':'url(#'+id+')'},svg); }
+  function hcurve(svg,x1,y1,x2,y2,id){ var mx=(x1+x2)/2; el('path',{d:'M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+(x2-1)+' '+y2,'class':'pt-e','marker-end':'url(#'+id+')'},svg); }
+  // ---- 전략 하나: 데이터 → 계산 → 결과
+  function drawTree(box){
+    var key=box.getAttribute('data-tree'), T=DATA.trees[key]; if(!T){ box.style.display='none'; var h=box.previousElementSibling; if(h) h.style.display='none'; return; }
+    // 2026-12-07 사용자: 왼쪽 → 오른쪽(가로 PDF 에서 세로 공간 절약)
+    var W=176,H=62,GX=44,GY=12, maxN=Math.max.apply(null,T.map(function(l){return l.length;})), width=T.length*(W+GX)-GX+4, id='ah-'+key;
+    var res=sers(key).map(function(o){ var m=DATA.series[o.s.id], st=stats(Object.keys(m).map(function(k){return m[k];})); return UN[o.u]+' IR '+(st&&st.ir!=null?st.ir.toFixed(2):'—')+', 연 '+sg(st&&st.ex,1)+'%p'; });
+    var height=maxN*(H+GY)-GY+4, svg=el('svg',{viewBox:'0 0 '+width+' '+height,width:width,role:'img','aria-label':'데이터에서 결과까지 흐름'});
+    marker(svg,id);
+    var pos=T.map(function(l,i){ var tot=l.length*H+(l.length-1)*GY, y0=(height-tot)/2; return l.map(function(nd,j){ return {x:i*(W+GX), y:y0+j*(H+GY)}; }); });
+    T.forEach(function(l,i){ if(!i) return; l.forEach(function(nd,j){ var b=pos[i][j]; (nd.p||[]).forEach(function(pi){ var a=pos[i-1][pi]; if(a) hcurve(svg,a.x+W,a.y+H/2,b.x,b.y+H/2,id); }); }); });
+    T.forEach(function(l,i){ l.forEach(function(nd,j){ var p=pos[i][j], g=el('g',{'class':'pt-n pt-'+nd.k},svg);
+      el('rect',{x:p.x,y:p.y,width:W,height:H,rx:6},g);
+      var lines=nd.k==='out'&&res.length?res:wrap(nd.d,19), y=p.y+(H-(16+lines.length*14))/2+13;
+      var t=el('text',{x:p.x+W/2,y:y,'text-anchor':'middle','class':'b'},g); t.textContent=nd.t;
+      lines.forEach(function(s,k){ var tt=el('text',{x:p.x+W/2,y:y+16+k*14,'text-anchor':'middle','class':'s'},g); tt.textContent=s; }); }); });
+    box.innerHTML=''; box.appendChild(svg);
+    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과('+(/rrot/.test(location.pathname)?'2020-09 이후':'최근 10년')+', 전략 100%, 지수 대비)'; box.appendChild(k);
+  }
+  // ---- 여러 전략 결합: 나무 숲
+  function drawForest(root){
+    var st={u:'SPX',mode:'risk',on:{}}; Object.keys(DATA.univ).forEach(function(u){ DATA.univ[u].forEach(function(s){ st.on[s.id]=true; }); });
+    var h=(location.hash.match(/f=(spx|ndx)/)||[])[1]; if(h) st.u=h.toUpperCase();
+    function render(){
+      var U=DATA.univ[st.u], pick=U.filter(function(s){return st.on[s.id];});
+      var ctl='<div class="fctl"><span class="seg">'+['SPX','NDX'].map(function(a){return '<button data-u="'+a+'" class="'+(st.u===a?'on':'')+'">'+UN[a]+'</button>';}).join('')+'</span>'+
+        '<span class="seg">'+[['risk','같은 위험으로'],['money','같은 금액으로']].map(function(a){return '<button data-m="'+a[0]+'" class="'+(st.mode===a[0]?'on':'')+'">'+a[1]+'</button>';}).join('')+'</span>'+
+        U.map(function(s){return '<label><input type="checkbox" data-s="'+s.id+'"'+(st.on[s.id]?' checked':'')+'> '+s.name+'</label>';}).join('')+'</div>';
+      var ms=null; pick.forEach(function(s){ var k=Object.keys(DATA.series[s.id]); ms=ms?ms.filter(function(m){return k.indexOf(m)>=0;}):k; }); ms=(ms||[]).sort();
+      var each=pick.map(function(s){ var x=ms.map(function(m){return DATA.series[s.id][m];}); return {s:s,x:x,st:stats(x)}; });
+      var avgTE=each.reduce(function(a,c){return a+(c.st?c.st.te:0);},0)/(each.length||1);
+      var comb=ms.map(function(m,i){ return each.reduce(function(a,c){ return a+c.x[i]*(st.mode==='risk'&&c.st&&c.st.te?avgTE/c.st.te:1); },0)/(each.length||1); });
+      var cs=stats(comb), best=each.reduce(function(a,c){return (c.st&&c.st.ir!=null&&(a==null||c.st.ir>a.st.ir))?c:a;},null);
+      var yrs={}; ms.forEach(function(m,i){ var y=m.slice(0,4); yrs[y]=(yrs[y]||0)+comb[i]; }); var lose=Object.keys(yrs).filter(function(y){return yrs[y]<0;});
+      var n=Math.max(each.length,1), CW=200, width=Math.max(n*CW,640), svg=el('svg',{viewBox:'0 0 '+width+' 510',width:width,role:'img','aria-label':'전략 결합 나무'});
+      marker(svg,'fah');
+      function box(x,y,w,hh,t,cls,sub,par){ var g=el('g',{'class':'pt-n '+(cls||'pt-step')},par||svg); el('rect',{x:x-w/2,y:y,width:w,height:hh,rx:6},g);
+        var tt=el('text',{x:x,y:y+(sub&&sub.length?18:hh/2+4),'text-anchor':'middle','class':'b'},g); tt.textContent=t;
+        (sub||[]).forEach(function(s,k){ var q=el('text',{x:x,y:y+34+k*15,'text-anchor':'middle','class':'s'},g); q.textContent=s; }); return g; }
+      var cx=width/2; box(cx,4,200,34,'데이터','pt-data');
+      each.forEach(function(c,i){ var x=(i+.5)*width/n, T=DATA.trees[c.s.tree]||[], y0=84;
+        curve(svg,cx,38,x,y0-15,'fah');
+        var g=el('g',{'class':'ft-c'},svg); g.addEventListener('click',function(){ location.href=c.s.file; });
+        var tl=el('title',{},g); tl.textContent=c.s.name+' 페이지로';
+        var lv=[1,Math.max(2,Math.min(3,(T[1]||[]).length)),Math.max(2,Math.min(4,(T[0]||[]).length))], P=[];
+        lv.forEach(function(k,li){ P[li]=[]; for(var j=0;j<k;j++) P[li].push([x+(j-(k-1)/2)*(li===2?40:48), y0+li*46]); });
+        P.forEach(function(row,li){ if(!li) return; row.forEach(function(p,j){ var q=P[li-1][Math.min(P[li-1].length-1,Math.floor(j*P[li-1].length/row.length))]; el('line',{x1:q[0],y1:q[1],x2:p[0],y2:p[1],stroke:'var(--ink-2)','stroke-width':1.3},g); }); });
+        P.forEach(function(row,li){ row.forEach(function(p,j){ var green=li===0||(li+j)%3===0; el('circle',{cx:p[0],cy:p[1],r:li?12:14,fill:green?'#16a34a':'#1d4ed8',stroke:'var(--panel)','stroke-width':2},g); }); });
+        var tn=el('text',{x:x,y:y0+2*46+36,'text-anchor':'middle',style:'font-weight:700;font-size:13px;fill:var(--ink)'},g); tn.textContent=c.s.name;
+        box(x,y0+2*46+50,178,50,'IR '+(c.st&&c.st.ir!=null?c.st.ir.toFixed(2):'—'),'pt-step',['연 초과 '+sg(c.st&&c.st.ex,1)+'%p, 추적오차 '+(c.st?c.st.te.toFixed(1):'—')+'%'],g);
+        curve(svg,x,y0+2*46+100,cx,362,'fah'); });
+      box(cx,362,250,34,st.mode==='risk'?'같은 위험으로 합치기':'같은 금액으로 합치기','pt-step');
+      curve(svg,cx,396,cx,424,'fah');
+      box(cx,424,320,74,'결합 IR '+(cs&&cs.ir!=null?cs.ir.toFixed(2):'—'),'pt-out',[cs?'연 초과 '+sg(cs.ex,1)+'%p, 추적오차 '+cs.te.toFixed(1)+'%':'전략을 하나 이상 고르세요', ms.length?ms[0]+' ~ '+ms[ms.length-1]+', '+ms.length+'개월':'']);
+      var sum=cs?'<div class="fsum"><div><span>결합 정보비율</span><b>'+cs.ir.toFixed(2)+'</b></div><div><span>가장 좋은 전략 하나</span><b>'+(best?best.st.ir.toFixed(2):'—')+'</b> <small>'+(best?best.s.name:'')+'</small></div>'+
+        '<div><span>연 초과(산술)</span><b>'+sg(cs.ex,1)+'%p</b></div><div><span>추적오차</span><b>'+cs.te.toFixed(1)+'%</b></div><div><span>최악의 달</span><b>'+sg(cs.worst,1)+'%p</b></div><div><span>진 해</span><b>'+(lose.length?lose.join(', '):'없음')+'</b></div></div>':'';
+      var cor=each.length>1?'<table><tr><th>월 초과 상관</th>'+each.map(function(c){return '<th>'+c.s.name+'</th>';}).join('')+'</tr>'+each.map(function(a){ return '<tr><th>'+a.s.name+'</th>'+each.map(function(b){
+        var m1=a.st.ex/12, m2=b.st.ex/12, c=0; for(var i=0;i<ms.length;i++) c+=(a.x[i]-m1)*(b.x[i]-m2); c/=(ms.length-1)*(a.st.te/Math.sqrt(12))*(b.st.te/Math.sqrt(12)); var v=c.toFixed(2); return '<td>'+(v==='-0.00'?'0.00':v)+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>':'';
+      root.innerHTML=ctl; var w=document.createElement('div'); w.style.overflowX='auto'; w.appendChild(svg); root.appendChild(w);
+      root.insertAdjacentHTML('beforeend',sum+cor+'<p class="pt-key">같은 위험 = 공통 기간에 추적오차가 같아지게 전략마다 초과수익 크기를 맞춘 뒤 평균. 같은 금액 = 초과수익을 그대로 평균. 월 초과수익은 전략 100% 기준, 지수 대비이고 모든 전략에 기록이 있는 달만 씁니다. 결합은 매달 다시 맞춘다는 가정이라 실제 운용 비중과 다를 수 있습니다. 나무를 누르면 그 전략 페이지로 갑니다.</p>');
+      root.querySelectorAll('[data-u]').forEach(function(b){ b.onclick=function(){ st.u=b.getAttribute('data-u'); render(); }; });
+      root.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){ st.mode=b.getAttribute('data-m'); render(); }; });
+      root.querySelectorAll('[data-s]').forEach(function(b){ b.onchange=function(){ st.on[b.getAttribute('data-s')]=b.checked; render(); }; });
+    }
+    render();
+  }
+  function go(){ fetch('data/strategy_tree.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){ DATA=d;
+    document.querySelectorAll('.ptree').forEach(drawTree); var f=document.getElementById('forest'); if(f) drawForest(f); }).catch(function(){}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
+</script>
+
+<details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">S&amp;P 500 전체를 그대로 들고 가면서, 같은 섹터 안에서 지난 5년 R&amp;D 지출을 쌓은 자본이 큰 회사를 조금 더 담고 작은 회사를 덜 담습니다. 회계는 R&amp;D 를 비용으로 털어 내 장부에 안 잡히는데, 시장이 이 무형 투자를 덜 쳐준다는 데 기댑니다.</p><div class="ptree" data-tree="rd"></div><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일(판단일)의 S&amp;P 500 구성 종목 전체. 섹터 = GICS 섹터</td></tr><tr><td class="k">2. R&amp;D 자본</td><td>최근 5년 연간 R&amp;D 를 1, 0.8, 0.6, 0.4, 0.2 로 깎아 더한 값(해마다 20% 상각) ÷ 총자산. SEC 10-K 에 처음 공시된 값, 판단일 전 접수, 450일 넘으면 없음</td></tr><tr><td class="k">3. 점수</td><td>같은 섹터 안 순위로 바꿔 R&amp;D 자본이 클수록 1 에 가까운 점수. 자료 없으면 중간 0.5</td></tr><tr><td class="k">4. 기울임 크기</td><td>액티브 비중 = 지수 비중 × (점수 − 같은 섹터 지수 가중 평균 점수). 섹터마다 더한 몫과 뺀 몫의 합이 0 이라 섹터 비중은 지수와 같음. 지수와 다른 비중의 합 ÷ 2 가 10% 가 되게 크기를 맞춤</td></tr><tr><td class="k">5. 목표 비중</td><td>지수 비중 + 기울임. 0 아래는 0 으로 두고(공매도 없음) 합이 100% 가 되게 다시 나눔</td></tr><tr><td class="k">6. 매매</td><td>판단일 종가로 계산, 다음 거래일 종가에 체결, 1개월 보유. 비용 편도 10bp</td></tr><tr><td class="k">지수 비중</td><td>실제 S&amp;P 500 지수 비중(판단일 기준). 10년 기록은 2020-10 보유 달부터 실제 비중, 그 전은 시가총액 비례로 대신</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Lev, Sougiannis (1996)<br><span style="color:var(--muted);font-size:.78rem">Journal of Accounting and Economics</span></td><td>R&amp;D 를 자본으로 쌓아 상각하면(5년 안팎) 주가와 이익을 더 잘 설명하고, 쌓인 R&amp;D 자본이 뒤 수익을 예측한다</td><td>R&amp;D 자본 정의(5년, 연 20% 상각)</td></tr><tr><td>Chan, Lakonishok, Sougiannis (2001)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance</span></td><td>R&amp;D 집약도가 높은 회사, 특히 과거 주가가 나빴던 회사의 뒤 수익이 높다</td><td>R&amp;D ÷ 규모 신호의 근거</td></tr><tr><td>Eberhart, Maxwell, Siddique (2004)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance</span></td><td>R&amp;D 를 크게 늘린 회사가 뒤 5년 초과수익을 낸다, 시장이 R&amp;D 이득을 늦게 반영</td><td>왜 수익이 늦게 오는지의 근거</td></tr></table><h3>약점, 언제 지나</h3><ul><li>14개 신호를 동시에 검정해 하나만 통과했다(IR 0.67, t 2.10, 시가총액 비례 비중 기준). 실제 지수 비중으로 다시 계산하면 IR 0.64, t 2.01. 우연일 가능성이 있어 표본 밖 12개월 누적이 0보다 커야 유지한다(사전등록).</li><li>S&amp;P 500 에서만 통과했다. 나스닥 100 은 대부분 R&amp;D 기업이라 차이가 안 난다.</li><li>액티브 비중 10% 짜리 기울임이라 초과수익이 연 1%p 안팎으로 작다.</li></ul></div></details>
+<!-- GUIDE:END -->
 
   <section aria-labelledby="m-h">
     <h2 class="lbl" id="m-h">지수 대비 비중 <span class="sub" id="m-sub"></span></h2>
