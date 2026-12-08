@@ -537,16 +537,21 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   #sbt tr.cst td{color:var(--muted);font-size:.92em}
   .std-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media (max-width:760px){.std-two{grid-template-columns:1fr}}
-  #skpi.tally,#kpi.tally{margin-top:12px;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-  #skpi .ty,#kpi .ty{padding:7px 11px}
-  #skpi .ty b,#kpi .ty b{font-size:18px}
-  #skpi .ty span,#kpi .ty span{margin-top:3px;font-size:10.5px}
-  #skpi .ty em,#kpi .ty em{margin-top:2px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #skpi.ks,#kpi.tally{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:0;margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
+  #kpi.tally{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  #skpi .kc,#kpi .ty{padding:11px 16px 12px;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;min-width:0;display:flex;flex-direction:column;box-shadow:none}
+  #skpi .kc:first-child,#kpi .ty:first-child{border-left:0}
+  #skpi .kl,#kpi .ty span{order:1;display:block;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin:0 0 5px}
+  #skpi .kv,#kpi .ty b{order:2;font-family:inherit!important;letter-spacing:-.01em;display:block;font-size:24px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+  #skpi .ke,#kpi .ty em{order:3;display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums;white-space:normal}
+  #skpi .ke b{font-weight:600;color:var(--ink)}
+  #skpi .up,#kpi .up{color:#1a8f4c!important} #skpi .dn,#kpi .dn{color:#d0453f!important}
+  @media screen and (max-width:760px){#skpi.ks,#kpi.tally{grid-template-columns:1fr 1fr} #skpi .kc,#kpi .ty{border-left:0;border-top:1px solid var(--line)}}
   .ty em i{font-style:normal;font-weight:700}
   .ty em i.up{color:var(--deploy)} .ty em i.dn{color:var(--hot)}
   #sbt .gL{border-left:1px solid var(--line-soft)}
   .epiw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px} .epih{font-size:14px;margin:4px 0 2px} .episvg{max-height:96px;display:block;margin:4px 0}
-  @media screen{section:has(> #c-h):has(> .tally:not([hidden])){display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:16px;align-items:start} section:has(> #c-h) > *{grid-column:1 / -1} section:has(> #c-h) > .tally:not([hidden]){grid-column:1;grid-row:2;grid-template-columns:1fr!important;margin-top:8px} section:has(> #c-h) > .chartbox{grid-column:2;grid-row:2;margin-top:8px} @media (max-width:760px){section:has(> #c-h){display:block}}}
+  @media screen{section:has(> #c-h) > .tally:not([hidden]){margin:8px 0 10px} @media (max-width:760px){section:has(> #c-h){display:block}}}
 </style>
 <script>
 (function(){
@@ -644,7 +649,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var mon=el('mon'), ms=mon&&mon.closest('section'), t=document.createElement('div'); t.innerHTML=SEC+SECP;
     [].slice.call(t.children).forEach(function(n){main.insertBefore(n,ms||null);});
     // 요약 카드: 새 5칸을 기존 자리에, 기존 카드는 체결일 이후 구역 머리로(sbc 는 같은 내용이라 숨김)
-    var k=el('kpi'), sk=document.createElement('div'); sk.className='tally'; sk.id='skpi';
+    var k=el('kpi'), sk=document.createElement('div'); sk.className='ks'; sk.id='skpi';
     if(k){k.parentNode.insertBefore(sk,k);
       var cs=el('chart')&&el('chart').closest('section');
       if(FN==='sbc.html'||!cs){k.hidden=true;k.style.display='none';} else {k.id='kpi';cs.insertBefore(k,cs.querySelector('.chartbox')||null);}}
@@ -660,7 +665,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       var ALL=C.rows(a,u).filter(function(r){return r.fund!=null&&r.bench!=null;}), R=ALL.slice(-120), IX=C.ix(u); if(R.length<13)return;
       var S=st(R), H=st(R.slice(-36)), T=C.tile(a,u), nc=function(x){return x.map(function(r){return {m:r.m,bench:r.bench,fund:r.fund-(r.tc||0)};});};   // 2026-12-07 사용자: 비용은 최근 10년 성과 표에만(rrot 처럼)
       function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
-      document.getElementById('skpi').innerHTML=ty(T.edge,T.v,T.l,T.e)+ty('deploy',S.cagr.toFixed(1)+'%','연수익률','지수 '+S.bcagr.toFixed(1)+'%')+ty('champ',pp(S.ex),'지수 대비 연 초과','IR '+S.ir.toFixed(2)+', t '+S.t.toFixed(2))+
+      var kc=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';}, gd=function(v,d,u){return '<b class="'+cls(v)+'">'+sn(v,d)+u+'</b>';};   // 2026-12-08 사용자: rrot 와 같은 4칸, 차이 초록/빨강
+      document.getElementById('skpi').innerHTML=kc(T.l,T.v,T.e)+kc('연수익률',S.cagr.toFixed(1)+'%','지수 '+S.bcagr.toFixed(1)+'%, 차이 '+gd(S.ex,1,'%p')+', IR <b>'+S.ir.toFixed(2)+'</b>, t '+S.t.toFixed(2))+
+        kc('샤프 지수',S.sh.toFixed(2),'지수 '+S.bsh.toFixed(2)+', 차이 '+gd(S.sh-S.bsh,2,''))+kc('최대 낙폭',S.mdd.toFixed(1)+'%','지수 '+S.bmdd.toFixed(1)+'%, 차이 '+gd(S.mdd-S.bmdd,1,'%p'));
         ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2)+' · <i class="'+cls(S.sh-S.bsh)+'">'+sn(S.sh-S.bsh)+'</i>')+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'% · <i class="'+cls(S.mdd-S.bmdd)+'">'+sn(S.mdd-S.bmdd,1)+'%p</i>');
       el('sb-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
       el('sb-note').textContent=C.cost+' 비교 기준 '+IX+'.';
@@ -792,7 +799,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   }
   function rank(el){var x=h2t(el);
     if(el.matches('p.lede')) return 0; if(el.id==='hd') return 1;
-    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별초과/,/국면마다/,/급등급락/,/월별기록/];
+    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별초과/,/국면마다/,/급등급락/,/월별기록/,/신호재료/];   // 2026-12-08 rrot: 신호 | 누적 성과 나란히, 그 아래 신호 재료 월말 수준
     for(var i=0;i<o.length;i++) if(o[i].test(x)) return 10+i; return 5;}
   function sectors(box){   // 보유 표에서 업종별 비중(섹터 열과 비중 열이 있는 표)
     var acc={}, tot=0, mb=document.getElementById('morebtn'), be=box.querySelector('[data-bm],[data-bmix]'), neu=be&&be.getAttribute('data-neutral')==='1';
