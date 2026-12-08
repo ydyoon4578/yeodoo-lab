@@ -894,6 +894,21 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .tdb.tn{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)} .tdb.tu{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 45%,transparent)} .tdb.td{color:var(--deploy);border-color:color-mix(in srgb,var(--deploy) 45%,transparent)}
 </style>
 <style>
+  /* 2026-12-08 사용자: 매수 비용 계산기 — 전략 칸 오른쪽, 인쇄(PDF)에는 안 나옴 */
+  #cat-info:has(> .rcalc){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 20px;align-items:start}
+  #cat-info:has(> .rcalc) > .cath{grid-column:1/-1}
+  #cat-info > .rcalc{grid-column:2;grid-row:2;position:sticky;top:64px}
+  .rcalc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card,transparent);font-size:13px}
+  .rcalc h3{margin:0 0 8px;font-size:14px}
+  .rcalc label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
+  .rcalc input{width:110px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+  .rcalc table{width:100%;border-collapse:collapse;margin-top:8px}
+  .rcalc td{padding:3px 0;border-top:1px solid var(--line)}
+  .rcalc td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .rcalc .be{font-size:15px}
+  .rcalc .note{color:var(--muted);font-size:11.5px;margin:8px 0 0;line-height:1.45}
+  @media (max-width:900px){#cat-info:has(> .rcalc){display:block} #cat-info > .rcalc{position:static;margin-top:14px}}
+  @media print{.rcalc{display:none!important} #cat-info:has(> .rcalc){display:block!important}}
 /* 2026-12-04 사용자 요청: 가치 = 파랑, 성장 = 보라로 페이지 전체 통일(배경 띠, 범례, 표 표시, 이번 달 차트) */
 html:root{--vcol:#4F86D0;--gcol:#8A5CC2}
 html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
@@ -990,6 +1005,17 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     <div class="tblwrap"><table class="gt" id="sig"></table></div>
   </section>
 
+  <div class="rcalc" data-cat="info" role="complementary" aria-label="매수 비용 계산기">
+    <h3>매수 비용 계산기 <span class="mu" id="rc-ix"></span></h3>
+    <label>펀드 NAV (억원)<input id="rc-nav" type="number" value="10000" min="0" step="100"></label>
+    <label>환율 (원/달러)<input id="rc-fx" type="number" value="1450" min="0" step="1"></label>
+    <label>이 포트 매수 비중 (NAV 대비 %)<input id="rc-pct" type="number" value="100" min="0" max="100" step="1"></label>
+    <label>거래비용 (bp)<input id="rc-bp" type="number" value="8" min="0" step="0.5"></label>
+    <label>수탁비용 ($ / 종목)<input id="rc-fee" type="number" value="5" min="0" step="1"></label>
+    <label>매수 종목 수<input id="rc-n" type="number" value="30" min="0" step="1"></label>
+    <table><tbody id="rc-out"></tbody></table>
+    <p class="note">거래비용 = 매수 금액 × bp. 수탁비용 = 종목 수 × $/종목 × 환율. 본전 = 비용 합계 ÷ NAV, 펀드 전체가 지수를 이만큼 앞서야 비용을 메운다. 종목 수는 이번 달 보유 바구니(1% 미만 안 사는 종목 제외)에서, 지수 보유 달이면 지수 구성 종목 수. 수탁비용은 2A81(S&P 500) $5, 2Z30(나스닥 100) $7.</p>
+  </div>
   <style>
   .ptree{overflow-x:auto;margin:4px 0 10px}
   .ptree svg,.forest svg{display:block;margin:0 auto;max-width:100%;height:auto}
@@ -1195,8 +1221,24 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
         (n?'<tr><td><b>평균</b></td><td></td><td class="r"><b>'+f1(av('b'),'%')+'</b></td><td class="r"><b>'+f1(av('f'),'%')+'</b></td><td class="r '+c(av('x'))+'"><b>'+f1(av('x'),'%p')+'</b></td></tr>':'')+'</tbody></table></div></div>';}
     return '<div class="epiw">'+one('up','급등 구간 '+EPI.filter(function(e){return e[0]==='up';}).length+'개')+one('dn','급락 구간 '+EPI.filter(function(e){return e[0]==='dn';}).length+'개')+'</div>';}
   function wr(a){var w=a.filter(function(r){return Math.abs(r.fund-r.bench)>1e-9;});return w.length?Math.round(w.filter(function(r){return r.fund>r.bench;}).length/w.length*100)+'% <span class="mu">('+w.filter(function(r){return r.fund>r.bench;}).length+'/'+w.length+')</span>':'—';}
+  // 2026-12-08 사용자: 매수 비용 계산기(NAV, 환율, 매수 비중 → 거래비용, 수탁비용, 본전 초과 %p)
+  var RC_IX=null;
+  window.rcalc=function(){var el=function(i){return document.getElementById(i);}; if(!el('rc-out'))return;
+    var X=J[UI[U].k], hm=X.hold_month, b=(X.book||{})[hm]||{}, w=b.w||{}, ks=Object.keys(w).filter(function(t){return w[t]>0;});
+    if(RC_IX!==U){RC_IX=U; el('rc-fee').value=UI[U].k==='NDX'?7:5;
+      el('rc-n').value=(ks.length===1&&ks[0]==='IDX')?(UI[U].k==='NDX'?101:503):ks.length;
+      el('rc-ix').textContent=UI[U].nm+', '+hm+' 바구니';}
+    var v=function(i){var x=parseFloat(el(i).value);return isFinite(x)?x:0;};
+    var nav=v('rc-nav')*1e8, fx=v('rc-fx'), amt=nav*v('rc-pct')/100, tc=amt*v('rc-bp')/1e4, cu=v('rc-n')*v('rc-fee')*fx, tot=tc+cu;
+    var won=function(x){return x>=1e8?(x/1e8).toFixed(2)+'억원':Math.round(x/1e4).toLocaleString()+'만원';};
+    var pp=function(x,d){return nav>0?(x/nav*100).toFixed(d||3)+'%p':'—';};
+    var R=[['매수 금액',won(amt)+' ($'+(fx>0?(amt/fx/1e6).toFixed(1):'—')+'M)'],['거래비용',won(tc)+' · '+pp(tc)],['수탁비용',won(cu)+' · '+pp(cu,4)],
+      ['비용 합계',won(tot)],['<b>본전 초과 (매수만)</b>','<b class="be">'+pp(tot)+'</b>'],['사고 팔면 (왕복)',pp(2*tot)],
+      ['매수분 기준 본전',amt>0?(tot/amt*100).toFixed(3)+'%p':'—']];
+    el('rc-out').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="r">'+r[1]+'</td></tr>';}).join('');};
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.rcalc'))window.rcalc();});
   var BT0='2020-09';   // 2026-12-08 사용자 결정: 백테스트 기간 2020-09 부터
-  function draw(){var X=J[UI[U].k], R=X.rows.filter(function(r){return r.m>=BT0;}), IX=UI[U].nm+' TR', d=X.decision, S=st(R);
+  function draw(){setTimeout(function(){window.rcalc&&window.rcalc();},0);var X=J[UI[U].k], R=X.rows.filter(function(r){return r.m>=BT0;}), IX=UI[U].nm+' TR', d=X.decision, S=st(R);
     el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 10년 실질금리 '+d.dfii10.toFixed(2)+'% (3개월 전 '+d.base.toFixed(2)+'%), 3개월 변화 <b>'+sg(d.d3)+'</b> → <b>'+esc(d.hold_month)+'</b> 보유 '+NM[d.pick]+'. 다음 판단 '+esc(d.hold_month)+' 월말.';
     function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
     el('kpi').innerHTML=ty(({'가치':'vcol','성장':'gcol'})[d.pick]||'accent',TX[d.pick],esc(d.hold_month)+' 보유','3개월 변화 '+sg(d.d3))+
