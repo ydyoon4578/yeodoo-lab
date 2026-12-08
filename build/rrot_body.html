@@ -309,7 +309,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     var sx=function(v,d,u){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+(u||'');};
     var gd=function(v,n,u){return '<b class="'+(v>0?'kg':v<0?'kr':'')+'">'+sx(v,n)+u+'</b>'};
     el('kpi').innerHTML=kc('이번 달 보유','<i class="dot" style="background:var(--'+(({'가치':'vcol','성장':'gcol'})[d.pick]||'muted')+')"></i>'+TX[d.pick],esc(d.hold_month)+' · 실질금리 3개월 '+sg(d.d3))+
-      kc('연수익률',S.cagr.toFixed(1)+'%','지수 '+S.bcagr.toFixed(1)+'%, 차이 '+gd(S.ex,1,'%p')+', IR <b>'+S.ir.toFixed(2)+'</b>')+
+      kc('연수익률',S.cagr.toFixed(1)+'%','지수 '+S.bcagr.toFixed(1)+'%, 차이 '+gd(S.ex,1,'%p')+', IR <b>'+S.ir.toFixed(2)+'</b>, t '+S.t.toFixed(2))+
       kc('샤프 지수',S.sh.toFixed(2),'지수 '+S.bsh.toFixed(2)+', 차이 '+gd(S.sh-S.bsh,2,''))+
       kc('최대 낙폭',sx(S.mdd,1)+'%','지수 '+sx(S.bmdd,1)+'%, 차이 '+gd(S.mdd-S.bmdd,1,'%p'));
     el('b-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
