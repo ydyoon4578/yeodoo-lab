@@ -5,6 +5,8 @@
 월말 값 = 그 달 마지막 관측일 값(판단 월말 값과 같은 정의).
 """
 import json, os, sys
+try: sys.stdout.reconfigure(encoding="utf-8")
+except Exception: pass
 sys.path.insert(0, r"C:\Projects\Yeouido\strategy")
 from _common import conn
 P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "rrot.json")
