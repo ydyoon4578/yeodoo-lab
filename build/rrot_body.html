@@ -1,4 +1,25 @@
 <style>
+  /* 2026-12-08 사용자 «캡처한 부분 AI가 대충 만든 느낌»: 핵심 지표 = 팩트시트식 한 줄(색 테두리, 고정폭 글꼴 뺌) */
+  #kpi.ks{display:grid;grid-template-columns:1.15fr repeat(4,1fr);margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
+  #kpi.ks .kc{padding:11px 16px 12px;border-left:1px solid var(--line);min-width:0}
+  #kpi.ks .kc:first-child{border-left:0}
+  #kpi.ks .kl{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin-bottom:5px}
+  #kpi.ks .kv{display:block;font-size:24px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink)}
+  #kpi.ks .kv small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+  #kpi.ks .ke{display:block;font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+  #kpi.ks .ke b{font-weight:600;color:var(--ink-2,var(--ink))}
+  #kpi.ks .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:2px}
+  #dkpi.ks{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
+  #dkpi.ks .kc{padding:11px 16px 12px;border-left:1px solid var(--line);min-width:0}
+  #dkpi.ks .kc:first-child{border-left:0}
+  #dkpi.ks .kl{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin-bottom:5px}
+  #dkpi.ks .kv{display:block;font-size:24px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink)}
+  #dkpi.ks .kv small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+  #dkpi.ks .ke{display:block;font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+  #dkpi.ks .ke b{font-weight:600;color:var(--ink-2,var(--ink))}
+  #dkpi.ks .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:2px}
+  .kcap{font-size:11.5px;color:var(--muted);margin:6px 2px 0}
+  @media screen and (max-width:760px){#kpi.ks{grid-template-columns:1fr 1fr} #kpi.ks .kc{border-left:0;border-top:1px solid var(--line)} #kpi.ks .kc:first-child{grid-column:1/-1;border-top:0}}
   /* 2026-12-08 사용자: 매수 비용 계산기 — 전략 칸 오른쪽, 인쇄(PDF)에는 안 나옴 */
   #cat-info:has(> .rcalc){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 20px;align-items:start}
   #cat-info:has(> .rcalc) > .cath{grid-column:1/-1}
@@ -58,7 +79,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   <p class="lede">10년 실질금리가 <b>3개월 동안 0.20%p 이상 오르면 가치 30종목</b>, <b>0.20%p 이상 내리면 성장 30종목</b>, 그 사이면 <b>지수를 그대로</b> 들고 갑니다. 종목은 그달 지수 구성 종목 안에서 고르고 시가총액 가중(한 종목 10% 상한)입니다. 월말에 판단하고 다음 달 내내 보유합니다.</p>
   <div class="pbtn" id="utab"><button data-u="spx">S&amp;P 500</button><button data-u="ndx">나스닥 100</button></div>
   <div class="note" id="hd">불러오는 중…</div>
-  <div class="tally" id="kpi"></div>
+  <div class="ks" id="kpi"></div><p class="kcap" id="kcap"></p>
 
   <section aria-labelledby="d-h" id="dsec" hidden>
     <h2 class="lbl" id="d-h">이번 달 일간 누적 성과 <span class="sub" id="d-sub"></span></h2>
@@ -240,9 +261,14 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   function draw(){setTimeout(function(){window.rcalc&&window.rcalc();},0);var X=J[UI[U].k], R=X.rows.filter(function(r){return r.m>=BT0;}), IX=UI[U].nm+' TR', d=X.decision, S=st(R);
     el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 10년 실질금리 '+d.dfii10.toFixed(2)+'% (3개월 전 '+d.base.toFixed(2)+'%), 3개월 변화 <b>'+sg(d.d3)+'</b> → <b>'+esc(d.hold_month)+'</b> 보유 '+NM[d.pick]+'. 다음 판단 '+esc(d.hold_month)+' 월말.';
     function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
-    el('kpi').innerHTML=ty(({'가치':'vcol','성장':'gcol'})[d.pick]||'accent',TX[d.pick],esc(d.hold_month)+' 보유','3개월 변화 '+sg(d.d3))+
-      ty('deploy',S.cagr.toFixed(1)+'%','연수익률','지수 '+S.bcagr.toFixed(1)+'%')+ty('champ',pp(S.ex),'지수 대비 연 초과','IR '+S.ir.toFixed(2)+', t '+S.t.toFixed(2))+
-      ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2)+' · <i class="'+cls(S.sh-S.bsh)+'">'+sn(S.sh-S.bsh)+'</i>')+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'% · <i class="'+cls(S.mdd-S.bmdd)+'">'+sn(S.mdd-S.bmdd,1)+'%p</i>');
+    var kc=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};
+    var sx=function(v,d,u){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+(u||'');};
+    el('kpi').innerHTML=kc('이번 달 보유','<i class="dot" style="background:var(--'+(({'가치':'vcol','성장':'gcol'})[d.pick]||'muted')+')"></i>'+TX[d.pick],esc(d.hold_month)+' · 실질금리 3개월 '+sg(d.d3))+
+      kc('연수익률',S.cagr.toFixed(1)+'%','지수 '+S.bcagr.toFixed(1)+'%')+
+      kc('지수 대비 연 초과',sx(S.ex,1)+'<small>%p</small>','IR <b>'+S.ir.toFixed(2)+'</b> · t '+S.t.toFixed(2))+
+      kc('샤프 지수',S.sh.toFixed(2),'지수 '+S.bsh.toFixed(2)+' · 차이 '+sx(S.sh-S.bsh,2))+
+      kc('최대 낙폭',sx(S.mdd,1)+'%','지수 '+sx(S.bmdd,1)+'% · 차이 '+sx(S.mdd-S.bmdd,1)+'%p');
+    el('kcap').textContent=R[0].m+' ~ '+R[R.length-1].m+' 월말 기준 '+R.length+'개월, 지수 = '+IX+', 매매 비용 전. 최대 낙폭은 월말 값으로 잰다.';
     el('b-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
     window._FM=R[0].m; var H2=st(R.slice(-36)), CST=.0008, SC=st(R,CST), H2C=st(R.slice(-36),CST);   // 2026-12-08 사용자: 거래비용 = 거래금액 8bp(편도 회전율 × 2 × 0.08%), 첫 달 매수 비용 뺌
     el('bt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률<br><span class="mu">지수 보유 달 제외</span></th><th class="r gL">샤프<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">최대 낙폭<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">변동성 (지수)</th><th class="r">연 회전율<br><span class="mu">편도</span></th></tr></thead><tbody>'+
@@ -325,7 +351,8 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     el('d-sub').textContent=o.month+' 보유 · '+(NMP[o.pick]||o.pick)+' · '+o.base+' 종가 = 0%, 첫 거래일 종가 리밸런싱 · '+L.d+' 까지';
     function tl(c,v,l,s2){return '<div class="ty" style="--edge:var(--'+c+')"><b>'+v+'</b><span>'+l+'</span><em>'+(s2||'')+'</em></div>';}
     var P=S[S.length-2], d1=((1+L.fund/100)/(1+P.fund/100)-1)*100, b1=((1+L.bench/100)/(1+P.bench/100)-1)*100;
-    el('dkpi').innerHTML=tl('deploy',p2(L.fund),'전략 이번 달',IX+' '+p2(L.bench))+tl('champ',pp2(ex),'지수 대비 초과','')+tl('rp',p2(d1),'전략 마지막 하루',IX+' '+p2(b1));
+    var kc2=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};   // 2026-12-08 1쪽 핵심 지표와 같은 틀
+    el('dkpi').className='ks'; el('dkpi').innerHTML=kc2('전략 이번 달',p2(L.fund),IX+' '+p2(L.bench))+kc2('지수 대비 초과',pp2(ex),'이번 달 첫날부터')+kc2('전략 마지막 하루',p2(d1),IX+' '+p2(b1));
     var W=900,Hh=260,pl=48,pr=12,pt=14,pb=26,n=S.length, all=[].concat(S.map(function(r){return r.fund;}),S.map(function(r){return r.bench;}),S.map(function(r){return r.alt==null?0:r.alt;}),[0]);
     var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all); if(hi-lo<1){var c=(hi+lo)/2;lo=c-.5;hi=c+.5;} var m=(hi-lo)*.08; lo-=m; hi+=m;
     function X(i){return pl+(W-pl-pr)*i/Math.max(1,n-1);} function Y(v){return pt+(Hh-pt-pb)*(hi-v)/(hi-lo);}

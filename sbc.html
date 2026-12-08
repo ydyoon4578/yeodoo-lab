@@ -421,7 +421,12 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pzstd section:has(#r-h){display:none!important}
     html.pzstd .gt td, html.pzstd .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
     html.pz57 body{page:rrland;zoom:.78}
-    html.pz57 #cat-point, html.pz57 #cat-ret, html.pz57 #cat-hold, html.pz57 section:has(#b-h){break-before:page;page-break-before:always}
+    html.pz57 #cat-point, html.pz57 #cat-ret, html.pz57 #cat-hold{break-before:page;page-break-before:always}   /* 2026-12-08 사용자 «1페이지 빈칸 너무 많아»: 성과 표 앞 쪽나눔 뺌 → 1쪽 = 핵심 지표 + 성과 표 + 흐름 그림 + 근거 논문 */
+    html.pz57 #kpi.ks .kv{font-size:22px} html.pz57 #kcap{margin-bottom:6px}
+    html.pz57 #kpi.ks{grid-template-columns:1.15fr repeat(4,1fr)!important} html.pz57 #kpi.ks .kc{padding:8px 14px 9px}
+    html.pz57 #cat-info .ptree svg{max-height:235px!important}   /* 1쪽 안에 흐름 그림 + 근거 논문 */
+    html.pz57 #cat-info .gb > table:nth-of-type(2){zoom:1!important}
+    html.pz57 #cat-info .gb > table:nth-of-type(2) td{padding-top:3px!important;padding-bottom:3px!important}
     html.pz57 #cat-info{zoom:1.0}   /* 2026-12-07 사용자 «첫페이지 글자 너무 작음, 2배는 키워야»: 한 쪽에 맞추던 .53 → 1, 설명서가 2~3쪽으로 넘어감 */
     html.pz57 .ptree svg{max-height:310px;width:auto}   /* 흐름 그림 글자 5pt → 키움 */
     /* 2026-12-07 «이게 제일 깔끔해?»: 1쪽 = 핵심 숫자 + 흐름 그림 + 근거 논문, 2쪽 = 규칙 전체(규칙이 두 쪽에 걸쳐 2쪽이 거의 비던 것 없앰) */
@@ -430,11 +435,12 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 #cat-info .gb > h3:nth-of-type(2){order:2}
     html.pz57 #cat-info .gb > table:nth-of-type(2){order:3;zoom:1.2}
     html.pz57 #cat-info .gb > h3:nth-of-type(1){order:4;break-before:page;page-break-before:always}
-    html.pz57 #cat-info .gb > table:nth-of-type(1){order:5;zoom:1.3}   /* 규칙 쪽을 꽉 채워 글자 키움 */
+    html.pz57 #cat-info .gb > table:nth-of-type(1){order:5;zoom:1.5}   /* 규칙 쪽을 꽉 채워 글자 키움 */
     html.pz57 #cat-info tr, html.pz57 #cat-hold tr, html.pz57 #dsec tr{break-inside:avoid}
     /* 2026-12-04 사용자: 2~4쪽 빈 곳 줄이기 — 2쪽은 누적 차트(가로로 넓음)를 위, 신호 표를 아래로 */
     html.pz57 section:has(#b-h){zoom:1.15}
     html.pz57 section:has(#q-h), html.pz57 section:has(#y-h){zoom:1.34}
+    html.pz57 #cat-ret > section:has(#q-h), html.pz57 #cat-ret > section:has(#y-h){break-before:page;page-break-before:always}   /* 2026-12-08 나스닥 100 은 종목 표가 짧아 기간별 머리가 종목 쪽 끝에 걸치던 것 */
     html.pz57 #cat-point{display:flex!important;flex-direction:column}
     html.pz57 #cat-point > section:has(#p-h){order:1}
     html.pz57 #cat-point > section:has(#m-h){order:2}
@@ -450,7 +456,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 section:has(#x-h){zoom:1}
     html.pz57 #mx td, html.pz57 #mx th{padding-top:9px!important;padding-bottom:9px!important;font-size:15px!important}
     html.pz57 #mx th{font-size:13px!important}
-    html.pz57 #cat-ret > section:has(#g-h){grid-column:1 / -1;order:1;zoom:1.0}   /* 4쪽 아래: 국면 */
+    html.pz57 #cat-ret > section:has(#g-h){grid-column:1 / -1;order:1;zoom:1.45}   /* 4쪽 아래: 국면 */
     html.pz57 #cat-ret > section:has(#x-h){order:2}
     html.pz57 #cat-ret > section:has(#e-h){grid-column:1 / -1;order:3;break-before:page;page-break-before:always}
     html.pz57 #rg{width:100%}
@@ -459,10 +465,11 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 #dsec > .tally{grid-column:1;grid-row:2;align-self:start;display:flex!important;gap:10px}
     html.pz57 #dsec > .tally > *{flex:1}
     html.pz57 #dsec > .tally{zoom:1.45}
+    html.pz57 #dsec > #dkpi.ks{display:grid!important;grid-template-columns:repeat(3,1fr)!important;grid-column:1 / -1;zoom:1.2}
     html.pz57 #dsec > .chartbox{grid-column:1;grid-row:3}
     html.pz57 #dsec > h3{break-before:page;page-break-before:always}   /* 종목 표는 따로 한 쪽(끝 몇 줄만 다음 쪽으로 넘어가던 것 없앰) */
     html.pz57 #dsec > .tblwrap{zoom:1.22}
-    html.pz57 #dsec > .chartbox svg{max-height:430px;width:100%}   /* 일간 쪽 = 카드 한 줄 + 차트 전체 폭 */
+    html.pz57 #dsec > .chartbox svg{max-height:560px;width:100%}   /* 일간 쪽 = 카드 한 줄 + 차트 전체 폭 */
     html.pz57 section:has(#r-h){display:none!important}   /* 월별 기록은 화면 전용(신호 표에 최근 달 있음) */
     html.pz57 .gt td, html.pz57 .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
     html.pz57 #hold{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px}
@@ -1196,7 +1203,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       var t=el('text',{x:p.x+W/2,y:y,'text-anchor':'middle','class':'b'},g); t.textContent=nd.t;
       lines.forEach(function(s,k){ var tt=el('text',{x:p.x+W/2,y:y+16+k*14,'text-anchor':'middle','class':'s'},g); tt.textContent=s; }); }); });
     box.innerHTML=''; box.appendChild(svg);
-    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과(최근 10년, 전략 100%, 지수 대비)'; box.appendChild(k);
+    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과('+(/rrot/.test(location.pathname)?'2020-09 이후':'최근 10년')+', 전략 100%, 지수 대비)'; box.appendChild(k);
   }
   // ---- 여러 전략 결합: 나무 숲
   function drawForest(root){
