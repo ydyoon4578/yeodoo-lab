@@ -542,9 +542,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   #skpi .kc,#kpi .ty{padding:11px 16px 12px;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;min-width:0;display:flex;flex-direction:column;box-shadow:none}
   #skpi .kc:first-child,#kpi .ty:first-child{border-left:0}
   #skpi .kl,#kpi .ty span{order:1;display:block;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin:0 0 5px}
-  #skpi .kv,#kpi .ty b{order:2;font-family:inherit!important;letter-spacing:-.01em;display:block;font-size:24px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+  #skpi .kv,#kpi .ty > b{order:2;font-family:inherit!important;letter-spacing:-.01em;display:block;font-size:24px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
   #skpi .ke,#kpi .ty em{order:3;display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums;white-space:normal}
   #skpi .ke b{font-weight:600;color:var(--ink)}
+  #kpi .ty em b{display:inline;font-family:inherit;font-size:inherit;font-weight:600;color:var(--ink)}
   #skpi .up,#kpi .up{color:#1a8f4c!important} #skpi .dn,#kpi .dn{color:#d0453f!important}
   @media screen and (max-width:760px){#skpi.ks,#kpi.tally{grid-template-columns:1fr 1fr} #skpi .kc,#kpi .ty{border-left:0;border-top:1px solid var(--line)}}
   .ty em i{font-style:normal;font-weight:700}
@@ -1314,8 +1315,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     el('warns').innerHTML=(j.warn||[]).map(function(x){return '<div class="note warn">⚠ '+esc(x)+'</div>';}).join('');
     var day=j.day||{};
     el('kpi').innerHTML=[
-      ['체결 이후 초과',S?pp(S.excess):'—',S?cls(S.excess):'',S?'전략 '+pct(S.fund)+' · TR '+pct(S.bench):'체결 대기'],
-      ['오늘 초과',day.fund!=null?pp(day.fund-day.bench):'—',day.fund!=null?cls(day.fund-day.bench):'',day.fund!=null?'전략 '+pct(day.fund)+' · TR '+pct(day.bench):''],
+      ['체결 이후 수익률',S?pct(S.fund):'—','',S?'지수 '+pct(S.bench)+', 차이 <b class="'+cls(S.excess)+'">'+pp(S.excess)+'</b>':'체결 대기'],
+      ['오늘 수익률',day.fund!=null?pct(day.fund):'—','',day.fund!=null?'지수 '+pct(day.bench)+', 차이 <b class="'+cls(day.fund-day.bench)+'">'+pp(day.fund-day.bench)+'</b>':''],
       ['선별 몫 구성',w(sh.E,0)+' / '+w(sh.V,0),'',esc(N.E)+' / '+esc(N.V)],
       ['선별 종목',j.n_hold+'종','','전략 100% (펀드에는 NAV 10%)']
     ].map(function(k){return '<div class="ty"><span>'+k[0]+'</span><b class="'+k[2]+'">'+k[1]+'</b><em>'+k[3]+'</em></div>';}).join('');
@@ -1338,9 +1339,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     if(n<2){el('chart').innerHTML='<p class="lblnote" style="padding:30px;text-align:center">체결 후 거래일이 쌓이면 그려집니다.</p>';el('c-sub').textContent='';}
     else{
       var W=900,H=280,pl=52,pr=14,pt=14,pb=64,ex=56,ys=[0];s.forEach(function(r){ys.push(r.fund-1,r.bench-1);});
-      var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=(hi-lo)*.12||.005;lo-=pad;hi+=pad;
+      var M0=Math.max(Math.abs(Math.min.apply(null,ys)),Math.abs(Math.max.apply(null,ys)),.0005)*1.05,stp=[.0005,.001,.002,.0025,.005,.01,.02,.025,.05,.1,.2,.25,.5].find(function(x){return 2*x>=M0;})||1,lo=-2*stp,hi=2*stp;   // 2026-12-08 사용자: 0 가운데, 간격 일정
       var X=function(i){return pl+(W-pl-pr)*i/(n-1);},Y=function(v){return pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));},g='';
-      for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4;g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gl"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" class="ax" text-anchor="end">'+(v*100).toFixed(1)+'%</text>';}
+      for(var k=-2;k<=2;k++){var v=k*stp;g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="'+(k?'gl':'zl')+'"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" class="ax" text-anchor="end">'+(v>0?'+':'')+(v*100).toFixed(stp<.001?2:1)+'%</text>';}
       function path(key){return s.map(function(r,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(r[key]-1).toFixed(1);}).join('');}
       g+='<path d="'+path('bench')+'" class="l2"/><path d="'+path('fund')+'" class="ln"/>';
       var exs=s.map(function(r){return r.fund-r.bench;}),em=Math.max.apply(null,exs.map(Math.abs).concat([1e-4])),by=H-pb+22+ex/2,bw=Math.max(2,(W-pl-pr)/n*.6);

@@ -105,9 +105,10 @@ MAIN = r"""<main class="wrap wide" id="main">
     var UNm=UN[s.univ]||s.univ, ser=s.series||[], L=ser.length?ser[ser.length-1]:null;
     el('hd').innerHTML='기준일 <b>'+esc(T.decision_date)+'</b> 종가로 판단, <b>'+esc(T.exec_date)+'</b> 종가에 체결'+(T.started&&L?', 성과는 '+esc(T.as_of)+' 종가까지':'')+'. 비교 '+esc(UNm)+' TR ('+esc(s.bench_proxy==='QQQ'?'월중 QQQ 수정 종가로 잇고 월말 XNDX':s.bench_proxy)+').';
     var ex=L?L.ex/100:null, b=L&&L.bench!=null?L.bench/100:null;
+    var P0=ser.length>1?ser[ser.length-2]:null, D1=null; if(L&&P0&&L.bench!=null&&P0.bench!=null){var bb=(1+L.bench/100)/(1+P0.bench/100)-1, ff=(1+(L.bench+L.ex)/100)/(1+(P0.bench+P0.ex)/100)-1; D1={f:ff,b:bb};}
     el('kpi').innerHTML=[
-      ['체결 이후 초과',L?pp(ex):'—',L?cls(ex):'',L?'전략 '+pct((b||0)+ex)+' · 지수 '+pct(b):'체결 대기'],
-      ['오늘 초과',s.day_ex!=null?pp(s.day_ex/100):'—',s.day_ex!=null?cls(s.day_ex):'',''],
+      ['체결 이후 수익률',L?pct((b||0)+ex):'—','',L?'지수 '+pct(b)+', 차이 <b class="'+cls(ex)+'">'+pp(ex)+'</b>':'체결 대기'],
+      ['오늘 수익률',D1?pct(D1.f):'—','',D1?'지수 '+pct(D1.b)+', 차이 <b class="'+cls(D1.f-D1.b)+'">'+pp(D1.f-D1.b)+'</b>':''],
       ['액티브 비중',w(s.active_share,1),'','지수와 다른 비중의 합 ÷ 2'],
       ['보유 종목',s.n_hold+'종','',UNm+' 전체 (섹터 중립)']
     ].map(function(k){return '<div class="ty"><span>'+k[0]+'</span><b class="'+k[2]+'">'+k[1]+'</b><em>'+k[3]+'</em></div>';}).join('');
@@ -131,9 +132,9 @@ MAIN = r"""<main class="wrap wide" id="main">
     if(n<2){el('chart').innerHTML='<p class="lblnote" style="padding:30px;text-align:center">체결 후 거래일이 쌓이면 그려집니다.</p>';el('c-sub').textContent='';}
     else{var S=ser.map(function(r){var bb=(r.bench||0)/100;return {d:r.d,f:bb+r.ex/100,b:bb};});
       var W=900,H=280,pl=52,pr=14,pt=14,pb=64,exh=56,ys=[0];S.forEach(function(r){ys.push(r.f,r.b);});
-      var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=(hi-lo)*.12||.005;lo-=pad;hi+=pad;
+      var M0=Math.max(Math.abs(Math.min.apply(null,ys)),Math.abs(Math.max.apply(null,ys)),.0005)*1.05,stp=[.0005,.001,.002,.0025,.005,.01,.02,.025,.05,.1,.2,.25,.5].find(function(x){return 2*x>=M0;})||1,lo=-2*stp,hi=2*stp;   // 2026-12-08 사용자: 0 가운데, 간격 일정
       var X=function(i){return pl+(W-pl-pr)*i/(n-1);},Y=function(v){return pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));},g='';
-      for(var k=0;k<=4;k++){var v=lo+(hi-lo)*k/4;g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gl"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" class="ax" text-anchor="end">'+(v*100).toFixed(1)+'%</text>';}
+      for(var k=-2;k<=2;k++){var v=k*stp;g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="'+(k?'gl':'zl')+'"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" class="ax" text-anchor="end">'+(v>0?'+':'')+(v*100).toFixed(stp<.001?2:1)+'%</text>';}
       function path(key){return S.map(function(r,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(r[key]).toFixed(1);}).join('');}
       g+='<path d="'+path('b')+'" class="l2"/><path d="'+path('f')+'" class="ln"/>';
       var exs=S.map(function(r){return r.f-r.b;}),em=Math.max.apply(null,exs.map(Math.abs).concat([1e-4])),by=H-pb+22+exh/2,bw=Math.max(2,(W-pl-pr)/n*.6);
