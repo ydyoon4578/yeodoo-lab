@@ -1396,7 +1396,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     el('morebtn').onclick=function(){showAll=!showAll;drawHold();}; el('onlytrd').onchange=drawHold;
     [].forEach.call(el('basis').querySelectorAll('button'),function(b){b.onclick=function(){SC=+b.getAttribute('data-b');[].forEach.call(el('basis').querySelectorAll('button'),function(x){x.className=x===b?'on':'';});drawHold();};});
     drawHold();
-    el('h-sub').textContent='기준일 '+j.decision_date+' · '+(j.n_hold||0)+'종 보유 · '+(j.k===0?'세기 0 = 지수 전 종목':(u==='ndx'?'신호 상위 50':'신호 상위 250'))+' · 1% 매매 문턱 · 회사 상한 '+(u==='ndx'?'10%':'20%');
+    el('h-sub').textContent='기준일 '+j.decision_date+' · '+(j.n_hold||0)+'종 보유 · '+(j.k===0?'지수 전 종목':(u==='ndx'?'신호 상위 50':'신호 상위 250'))+' · 1% 매매 문턱 · 회사 상한 '+(u==='ndx'?'10%':'20%');
     var TC=j.trade_counts||{}; el('tradeline').innerHTML=j.n_trade!=null?('<b>기준일 '+esc(j.decision_date)+' (체결 '+esc(j.exec_date)+') 매매 '+j.n_trade+'종목</b> — 신규 '+(TC['신규']||0)+' · 늘림 '+(TC['늘림']||0)+' · 줄임 '+(TC['줄임']||0)+' · 매도 '+(TC['매도']||0)+
       '. 계속 보유 종목은 목표와 차이가 전략 안 1% 이상일 때만 매매하고, 나머지는 비중을 그대로 둡니다.'+((j.exits||[]).length?' 매도: '+j.exits.map(esc).join(', ')+'.':'')+(Hd.every(function(r){return r.trade==='신규';})?' 이 규칙의 첫 판단이라 전부 신규입니다.':'')):'';
 
@@ -1452,7 +1452,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   var G=null, gAll=false;
   function f2(v,d){return v==null?'—':Number(v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
   function drawSig(g){G=g; if(!g){el('sigt').innerHTML='';return;}
-    el('g-sub').textContent=g.decision_date+' 판단 · '+g.n+'종목 중 신호 '+g.n_sig+' · 세기 '+g.k; drawG();}
+    el('g-sub').textContent=g.decision_date+' 판단 · '+g.n+'종목 중 신호 '+g.n_sig; drawG();}
   function drawG(){if(!G)return; var q=el('gq').value.trim().toUpperCase(), ho=el('gh').checked;
     var R=G.rows.filter(function(r){return (!ho||r.w>0)&&(!q||r.t.toUpperCase().indexOf(q)>=0||String(r.name||'').toUpperCase().indexOf(q)>=0);});
     var rows=(gAll||q)?R:R.slice(0,30);
