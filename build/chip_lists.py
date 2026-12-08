@@ -194,7 +194,7 @@ MAIN = """<main id="main">
   function fv(v,f){ if(v==null) return '-'; if(f==='x') return v.toFixed(1)+'배'; if(f==='n') return v.toFixed(0); if(f==='pp') return (v>0?'+':'')+v.toFixed(1)+'%p'; if(f==='d') return v.toFixed(1)+'일'; if(f==='p0') return v.toFixed(1)+'%'; return (v>0?'+':'')+v.toFixed(1)+'%'; }
   function ix(a){ return (a||[]).slice().sort(function(x,y){return x==='SPX'?-1:y==='SPX'?1:0;}).map(function(x){ return x==='SPX'?'S&amp;P 500':x==='NDX'?'나스닥 100':esc(x); }).join(', '); }
   function chart(c,dates){
-    var W=440,H=360,L=38,R=8,T=10,B=20,ser=[[c.now,'var(--accent)',''],[c.prev,'#5b7fb5','4 3'],[c.spx,'#98a1ab',''],[c.ndx,'#c9a227','2 2']];
+    var W=440,H=360,L=38,R=8,T=10,B=20,ser=[[c.now,'var(--accent)',''],[c.prev,'#5b7fb5',''],[c.spx,'#8a939d','5 3'],[c.ndx,'#c9a227','5 3']];
     var all=[]; ser.forEach(function(s){ (s[0]||[]).forEach(function(v){ if(v!=null) all.push(v-100); }); });
     var m=Math.max(1,Math.max.apply(null,all.map(Math.abs)))*1.08, st=[1,2,2.5,5,10,20,25,50].find(function(x){return 2*x>=m;})||100, lo=-2*st, hi=2*st;
     var n=(c.spx||[]).length, X=function(i){return L+(W-L-R)*i/(n-1);}, Y=function(v){return T+(H-T-B)*(hi-(v-100))/(hi-lo);};
@@ -205,7 +205,7 @@ MAIN = """<main id="main">
     ser.forEach(function(s){ if(!s[0]) return; var pts=s[0].map(function(v,i){ return v==null?null:X(i).toFixed(1)+','+Y(v).toFixed(1); }).filter(Boolean);
       g+='<polyline fill="none" stroke="'+s[1]+'" stroke-width="'+(s[1]==='var(--accent)'?2:1.5)+'"'+(s[2]?' stroke-dasharray="'+s[2]+'"':'')+' points="'+pts.join(' ')+'"/>'; });
     var last=function(a){ return a&&a[a.length-1]!=null?a[a.length-1]-100:null; }, lv=function(v){ return v==null?'-':(v>0?'+':'')+v.toFixed(1)+'%'; };
-    return g+'</svg><div class="lg"><span><i style="border-color:var(--accent)"></i>오늘 상위 10 <b>'+lv(last(c.now))+'</b></span><span><i style="border-color:#5b7fb5;border-top-style:dashed"></i>1주 전 상위 10 <b>'+lv(last(c.prev))+'</b></span><span><i style="border-color:#98a1ab"></i>S&amp;P 500 <b>'+lv(last(c.spx))+'</b></span><span><i style="border-color:#c9a227;border-top-style:dotted"></i>나스닥 100 <b>'+lv(last(c.ndx))+'</b></span></div>';
+    return g+'</svg><div class="lg"><span><i style="border-color:var(--accent)"></i>오늘 상위 10 <b>'+lv(last(c.now))+'</b></span><span><i style="border-color:#5b7fb5"></i>1주 전 상위 10 <b>'+lv(last(c.prev))+'</b></span><span><i style="border-color:#8a939d;border-top-style:dashed"></i>S&amp;P 500 <b>'+lv(last(c.spx))+'</b></span><span><i style="border-color:#c9a227;border-top-style:dashed"></i>나스닥 100 <b>'+lv(last(c.ndx))+'</b></span></div>';
   }
   $('pbtn').onclick=function(){ var r=document.documentElement, th=r.getAttribute('data-theme'), tt=document.title;
     r.setAttribute('data-theme','light'); document.title='여두_조건별_종목리스트_'+(window._asof||'');
