@@ -111,14 +111,15 @@ def build_json():
         tn, tp = qn[:10], qp[:10]; sn, spv = {r["t"] for r in tn}, {r["t"] for r in tp}
         rp = {r["t"]: i + 1 for i, r in enumerate(tp)}; rn = {r["t"]: i + 1 for i, r in enumerate(tn)}; cur = {r["t"]: r for r in now}
         top = [{x: r.get(x) for x in cols} | {"v": r.get(col), "pr": rp.get(r["t"])} for r in tn]
-        drop = [{x: r.get(x) for x in ("t", "name", "sec", "mc")} | {"v": r.get(col), "nr": rn.get(r["t"]), "after": cur.get(r["t"], {}).get("r1w")} for r in tp]
+        drop = [{x: r.get(x) for x in cols} | {"v": r.get(col), "nr": rn.get(r["t"])} for r in tp]
+        pavg = {x: r1(np.mean([r[x] for r in drop if r.get(x) is not None])) if any(r.get(x) is not None for r in drop) else None for x in ("r1w", "r1m", "r3m", "ytd")}
         avg = {x: r1(np.mean([r[x] for r in top if r.get(x) is not None])) if any(r.get(x) is not None for r in top) else None for x in ("r1w", "r1m", "r3m", "ytd")}
         # 1개월 차트: 오늘 상위 10, 1주 전 상위 10 각각 동일가중(21거래일 전 = 100), S&P 500
         def ew(ts):
             m = pd.DataFrame({t: PX[t] for t in ts if t in PX}).reindex(sp21.index).ffill()
             if m.empty: return None
             m = m / m.iloc[0]; return [r1(x * 100, 2) for x in m.mean(axis=1)]
-        out.append({"k": k, "desc": desc, "rule": rule, "mname": mn, "fmt": fm, "n": len(qn), "n_prev": len(qp), "ord": ORD[k][2], "top": top, "drop": drop, "avg": avg,
+        out.append({"k": k, "desc": desc, "rule": rule, "mname": mn, "fmt": fm, "n": len(qn), "n_prev": len(qp), "ord": ORD[k][2], "top": top, "drop": drop, "avg": avg, "pavg": pavg,
                     "ch": {"now": ew(sn), "prev": ew(spv), "spx": [r1(x / sp21.iloc[0] * 100, 2) for x in sp21],
                            "ndx": [r1(x / nq21.iloc[0] * 100, 2) for x in nq21]}})
     J = {"as_of": AS, "prev_as_of": D0, "n_stocks": S["n_stocks"], "dates21": list(sp21.index),
@@ -146,6 +147,7 @@ STYLE = """<style>
   .cl td.l,.cl th.l{text-align:left} .cl td.c,.cl th.c{text-align:center}
   .cl td.num{font-family:var(--mono)} .cl .nm{color:var(--muted);font-size:.8rem}
   .cl a{color:inherit;text-decoration:none} .cl a:hover{color:var(--accent)}
+  table.cl.fx{table-layout:fixed} .cl.fx td.nm{overflow:hidden;text-overflow:ellipsis}
   .cl tr.avg td{background:var(--panel-2);font-weight:600}
   .g{color:#1a8f4c} .r{color:#d0453f}
   .sec{margin:0 0 22px;break-inside:avoid}
@@ -224,13 +226,12 @@ MAIN = """<main id="main">
       function nm(r){ return '<td class="l"><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a></td><td class="l nm">'+esc(r.name)+'</td><td class="c">'+esc(r.sec)+'</td><td class="num">'+(r.mc==null?'-':Math.round(r.mc).toLocaleString())+'</td>'; }
       var t='<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>'+esc(L.ord)+', 해당 '+L.n_prev+' → '+L.n+'종목, 편입 '+nin+'</em></div>'+
         '<div class="two"><div class="chbox"><div class="ct">1개월 누적 수익률 (상위 10 동일가중)</div>'+chart(L.ch,d.dates21)+'</div>'+
-        '<div><div class="tt">이번 주 상위 10 ('+esc(d.as_of)+')</div><div class="tw"><table class="cl"><thead><tr><th class="c">순위</th><th class="c">변동</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th>시가총액</th><th>'+esc(L.mname)+'</th><th>1주</th><th>1개월</th><th>연초 이후</th></tr></thead><tbody>';
+        '<div><div class="tt">이번 주 상위 10 ('+esc(d.as_of)+')</div><div class="tw"><table class="cl fx"><colgroup><col style="width:6%"><col style="width:8%"><col style="width:8%"><col style="width:25%"><col style="width:11%"><col style="width:8%"><col style="width:11%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:8%"></colgroup><thead><tr><th class="c">순위</th><th class="c">변동</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th>시가총액</th><th>'+esc(L.mname)+'</th><th>1주</th><th>1개월</th><th>연초 이후</th></tr></thead><tbody>';
       L.top.forEach(function(r,i){ t+='<tr><td class="c">'+(i+1)+'</td><td class="c">'+mv(r)+'</td>'+nm(r)+'<td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.r1w)+pc(r.r1m)+pc(r.ytd)+'</tr>'; });
       var a=L.avg; t+='<tr class="avg"><td class="c" colspan="7">단순 평균</td>'+pc(a.r1w)+pc(a.r1m)+pc(a.ytd)+'</tr></tbody></table></div>';
-      t+='<div class="tt">전주 상위 10 ('+esc(d.prev_as_of)+')</div><div class="tw"><table class="cl"><thead><tr><th class="c">순위</th><th class="c">이번 주</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th>시가총액</th><th>'+esc(L.mname)+' (당시)</th><th>이후 1주</th></tr></thead><tbody>';
-      L.drop.forEach(function(r,i){ t+='<tr'+(r.nr?'':' class="out"')+'><td class="c">'+(i+1)+'</td><td class="c">'+mv0(r,i)+'</td>'+nm(r)+'<td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.after)+'</tr>'; });
-      var af=L.drop.map(function(r){return r.after;}).filter(function(x){return x!=null;});
-      t+='<tr class="avg"><td class="c" colspan="7">단순 평균</td>'+pc(af.length?af.reduce(function(x,y){return x+y;},0)/af.length:null)+'</tr></tbody></table></div></div>';
+      t+='<div class="tt">전주 상위 10 ('+esc(d.prev_as_of)+')</div><div class="tw"><table class="cl fx"><colgroup><col style="width:6%"><col style="width:8%"><col style="width:8%"><col style="width:25%"><col style="width:11%"><col style="width:8%"><col style="width:11%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:8%"></colgroup><thead><tr><th class="c">순위</th><th class="c">변동</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th>시가총액</th><th>'+esc(L.mname)+'</th><th>1주</th><th>1개월</th><th>연초 이후</th></tr></thead><tbody>';
+      L.drop.forEach(function(r,i){ t+='<tr'+(r.nr?'':' class="out"')+'><td class="c">'+(i+1)+'</td><td class="c">'+mv0(r,i)+'</td>'+nm(r)+'<td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.r1w)+pc(r.r1m)+pc(r.ytd)+'</tr>'; });
+      var b=L.pavg; t+='<tr class="avg"><td class="c" colspan="7">단순 평균</td>'+pc(b.r1w)+pc(b.r1m)+pc(b.ytd)+'</tr></tbody></table></div></div>';
       return t+'</div></section>'; }).join('');
   }).catch(function(e){ $('sub').textContent='자료를 불러오지 못했습니다 ('+(e&&e.message)+')'; });
 })();
