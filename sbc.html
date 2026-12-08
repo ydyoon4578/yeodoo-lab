@@ -1364,7 +1364,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       exs.forEach(function(v,i){var h=Math.abs(v)/em*(ex/2-4);g+='<rect x="'+(X(i)-bw/2)+'" y="'+(v>=0?by-h:by)+'" width="'+bw+'" height="'+Math.max(h,.5)+'" class="'+(v>=0?'bu':'bd')+'"><title>'+s[i].d+' '+pp(v)+'</title></rect>';});
       var st=Math.max(1,Math.ceil(n/8));s.forEach(function(r,i){if(i%st===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(H-pb+14)+'" class="ax" text-anchor="middle">'+r.d.slice(5)+'</text>';});
       var L=s[n-1],yf=Y(L.fund-1),yb=Y(L.bench-1),up=L.fund>=L.bench;if(Math.abs(yf-yb)<20){var mm=(yf+yb)/2;yf=up?mm-10:mm+10;yb=up?mm+10:mm-10;}
-      g+='<text x="'+(X(n-1)-6)+'" y="'+(up?yf-8:yf+16)+'" class="lab" text-anchor="end" style="fill:var(--accent)">전략 '+pct(L.fund-1)+'</text><text x="'+(X(n-1)-6)+'" y="'+(up?yb+16:yb-8)+'" class="lab" text-anchor="end" style="fill:var(--ink-2)">TR '+pct(L.bench-1)+'</text>';
+      g+='<text x="'+(X(n-1)-6)+'" y="'+(up?yf-8:yf+16)+'" class="lab" text-anchor="end" style="fill:var(--accent)">전략 '+pct(L.fund-1)+'</text><text x="'+(X(n-1)-6)+'" y="'+(up?yb+16:yb-8)+'" class="lab" text-anchor="end" style="fill:var(--ink-2)">'+UI[U].tr+' '+pct(L.bench-1)+'</text>';
       el('chart').innerHTML='<svg class="ch" viewBox="0 0 '+W+' '+(H+ex)+'" role="img">'+g+'</svg>';
       el('c-sub').textContent=j.exec_date+' ~ '+j.as_of+' · '+(n-1)+'거래일';
     }
@@ -1440,8 +1440,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var ml=(j.monthly||[]).slice().reverse(); if(S)ml.unshift({m:j.exec_date.slice(0,7)+' (진행 중)',fund:S.fund*100,bench:S.bench*100,ex:S.excess*100,k:j.k});
     var allM=false;
     function drawMon(){var rows=allM?ml:ml.slice(0,12);
-      el('mon').innerHTML='<thead><tr><th>보유 달</th><th>세기</th><th class="r">전략</th><th class="r">'+IX+' TR('+TRC+')</th><th class="r">초과</th></tr></thead><tbody>'+
-        rows.map(function(h){return '<tr><td>'+esc(h.m)+'</td><td>'+(h.k!=null?h.k:'—')+'</td><td class="r '+cls(h.fund)+'">'+pct(h.fund/100)+'</td><td class="r">'+pct(h.bench/100)+'</td><td class="r '+cls(h.ex)+'"><b>'+pp(h.ex/100)+'</b></td></tr>';}).join('')+'</tbody>';
+      el('mon').innerHTML='<thead><tr><th>보유 달</th><th class="r">전략</th><th class="r">'+IX+' TR('+TRC+')</th><th class="r">초과</th></tr></thead><tbody>'+
+        rows.map(function(h){return '<tr><td>'+esc(h.m)+'</td><td class="r '+cls(h.fund)+'">'+pct(h.fund/100)+'</td><td class="r">'+pct(h.bench/100)+'</td><td class="r '+cls(h.ex)+'"><b>'+pp(h.ex/100)+'</b></td></tr>';}).join('')+'</tbody>';
       el('monbtn').textContent=allM?'최근 12개월만 보기':'전체 '+ml.length+'개월 보기';}
     el('monbtn').onclick=function(){allM=!allM;drawMon();}; drawMon();
     el('r-sub').textContent='최신순';
