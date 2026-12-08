@@ -32,66 +32,99 @@ KS = {"Information Technology": "정보기술", "Financials": "금융", "Health 
       "Consumer Staples": "필수소비재", "Utilities": "유틸리티", "Real Estate": "부동산", "Materials": "소재", "Communication Services": "커뮤니케이션", "Energy": "에너지"}
 
 
-def ret(a, n):
-    a = [x for x in a if x is not None]
-    return (a[-1] / a[-1 - n] - 1) * 100 if len(a) > n and a[-1 - n] else None
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pandas as pd
+from refresh_stocks import rsi, macd, boll, adx, sma, flags as chip_flags
 
-
-def rsi(a, n=14):
-    a = np.array([x for x in a if x is not None][-300:], float)
-    if len(a) < 30: return None
-    d = np.diff(a); u = w = None
-    for x in d:
-        g, l = max(x, 0), max(-x, 0)
-        u = g if u is None else u + (g - u) / n; w = l if w is None else w + (l - w) / n
-    return 100.0 if w == 0 else 100 - 100 / (1 + u / w)
+LAG = 5   # 1주 전 = 5거래일 전 판정
 
 
 def r1(x, k=1):
     return None if x is None or x != x else round(float(x), k)
 
 
-def metrics(pxd, vd, dates, ytd_i, spx3):
-    c = [x for x in pxd if x is not None]
+def series(a, dates):
+    return pd.Series([np.nan if x is None else float(x) for x in a], index=dates)
+
+
+def frame(sd, dates, spx):
+    """종목 하나의 날짜별 지표(stocks.html 칩과 같은 함수)."""
+    c = series(sd.get("pxd") or [], dates).dropna()
     if len(c) < 30: return None
-    v = [x for x in vd if x is not None]
-    a = np.array(c, float); ma50 = a[-50:].mean(); ma200 = a[-200:].mean() if len(a) >= 200 else None
-    y0 = next((pxd[i] for i in range(ytd_i, -1, -1) if pxd[i] is not None), None)
-    r3 = ret(c, 63)
-    return {"r1w": r1(ret(c, 5)), "r1m": r1(ret(c, 21)), "r3m": r1(r3), "ytd": r1((c[-1] / y0 - 1) * 100 if y0 else None),
-            "rsi": r1(rsi(c), 0), "rvol": r1(np.mean(v[-5:]) / np.mean(v[-60:]) if len(v) >= 60 and np.mean(v[-60:]) > 0 else None, 2),
-            "hi52": r1((a[-1] / a[-252:].max() - 1) * 100), "d50": r1((a[-1] / ma50 - 1) * 100),
-            "d200": r1((a[-1] / ma200 - 1) * 100 if ma200 else None), "gap": r1((ma50 / ma200 - 1) * 100 if ma200 else None),
-            "bbw": r1(4 * a[-20:].std(ddof=1) / a[-20:].mean() * 100), "rs3": r1(r3 - spx3 if r3 is not None and spx3 is not None else None)}
+    h = series(sd.get("hd") or [], dates).reindex(c.index); l = series(sd.get("ld") or [], dates).reindex(c.index)
+    v = series(sd.get("vd") or [], dates).reindex(c.index)
+    c, h, l, v = c.iloc[-400:], h.iloc[-400:], l.iloc[-400:], v.iloc[-400:]
+    s50, s200 = sma(c, 50), sma(c, 200); _, _, mh = macd(c); _, _, _, pb, bw = boll(c); ax, _, _ = adx(h.fillna(c), l.fillna(c), c)
+    r3 = (c / c.shift(63) - 1) * 100; sp = spx.reindex(c.index).ffill(); sp3 = (sp / sp.shift(63) - 1) * 100
+    y = c.index.str[:4]; y0 = c.groupby(y).transform("first"); prev_close = c.shift(1)
+    first_i = pd.Series(range(len(c)), index=c.index).groupby(y).transform("min")
+    ybase = pd.Series([c.iloc[i - 1] if i > 0 else np.nan for i in first_i], index=c.index)
+    return pd.DataFrame({"c": c, "rsi": rsi(c), "pctb": pb, "adx": ax, "d50": (c / s50 - 1) * 100, "d200": (c / s200 - 1) * 100, "macdh": mh,
+                         "pos52": c / c.rolling(252, min_periods=200).max() * 100, "bbw": bw, "rvol": v.rolling(5).mean() / v.rolling(60).mean(),
+                         "r1w": (c / c.shift(5) - 1) * 100, "r1m": (c / c.shift(21) - 1) * 100, "r3m": r3, "ytd": (c / ybase - 1) * 100,
+                         "rs3m": r3 - sp3, "gap": (s50 / s200 - 1) * 100})
+
+
+def snap(F, d, short):
+    """그날 지표 + 칩. 칩 판정은 refresh_stocks.flags() 그대로."""
+    if F is None or d not in F.index: return None
+    s = {k: v for k, v in F.loc[d].to_dict().items() if v == v}
+    if "d200" not in s: return None
+    s.update({k: v for k, v in short.items() if v is not None})
+    m = {k: r1(s.get(k), 2 if k == "rvol" else 1) for k in ("r1w", "r1m", "r3m", "ytd", "rvol", "d50", "d200", "gap", "bbw", "dtc")}
+    m.update(rsi=r1(s.get("rsi"), 0), hi52=r1(s["pos52"] - 100) if "pos52" in s else None, rs3=r1(s.get("rs3m")))
+    return m, chip_flags(s)
+
+
+def rank(rows, k):
+    oc, od, _ = ORD[k]
+    q = [r for r in rows if k in r["flags"]]
+    return sorted([r for r in q if r.get(oc) is not None], key=lambda r: (abs(r[oc]) if od == 0 else -od * r[oc], -(r.get("r3m") or 0))) + [r for r in q if r.get(oc) is None]
 
 
 def build_json():
     S = json.load(io.open(P("data", "stocks.json"), encoding="utf-8")); dates = S["pxd_dates"]; AS = S["as_of"]
-    ytd_i = max(i for i, d in enumerate(dates) if d < AS[:4])
-    B = json.load(io.open(P("data", "bench_px.json"), encoding="utf-8")); bd = B["dates"]; bs = B["series"]["spx"]["px"]
-    bs = bs[:bd.index(AS) + 1] if AS in bd else bs
-    b0 = next(bs[i] for i in range(max(j for j, d in enumerate(bd[:len(bs)]) if d < AS[:4]), -1, -1) if bs[i] is not None)
-    spx = {"r1w": r1(ret(bs, 5)), "r1m": r1(ret(bs, 21)), "r3m": r1(ret(bs, 63)), "ytd": r1(([x for x in bs if x is not None][-1] / b0 - 1) * 100)}
-    SH = {r["t"]: r.get("dtc") for r in json.load(io.open(P("data", "short.json"), encoding="utf-8"))["rows"]}
-    rows = {}
+    B = json.load(io.open(P("data", "bench_px.json"), encoding="utf-8"))
+    spx = pd.Series(B["series"]["spx"]["px"], index=B["dates"], dtype=float).dropna()
+    D0, D1 = dates[-1 - LAG], dates[-1]
+    SH = {r["t"]: {"dtc": r.get("dtc"), "sipct": r.get("sip")} for r in json.load(io.open(P("data", "short.json"), encoding="utf-8"))["rows"]}
+    now, prev, PX, agree = [], [], {}, [0, 0]
     for s in S["stocks"]:
         f = P("data", "sd", s["t"] + ".json")
         if not os.path.exists(f): continue
-        sd = json.load(io.open(f, encoding="utf-8")); m = metrics(sd.get("pxd") or [], sd.get("vd") or [], dates, ytd_i, spx["r3m"])
+        F = frame(json.load(io.open(f, encoding="utf-8")), dates, spx)
         mc = (s.get("fund") or {}).get("mc")
-        rows[s["t"]] = dict(t=s["t"], name=str(s.get("name") or "").title(), sec=KS.get(s.get("sector"), s.get("sector") or ""), idx=s.get("idx") or [],
-                            mc=round(mc / 10, 1) if mc else None, dtc=SH.get(s["t"]), flags=s.get("flags") or [], **(m or {}))
+        base = dict(t=s["t"], name=str(s.get("name") or "").title(), sec=KS.get(s.get("sector"), s.get("sector") or ""), idx=s.get("idx") or [],
+                    mc=round(mc / 10, 1) if mc else None)
+        a, b = snap(F, D1, SH.get(s["t"], {})), snap(F, D0, SH.get(s["t"], {}))
+        # 오늘 칩은 stocks.json 판정 그대로(화면과 같게). 다시 계산한 것과 맞는지 센다.
+        now.append(dict(base, **(a[0] if a else {}), flags=s.get("flags") or []))
+        if a: agree[0] += set(a[1]) == set(s.get("flags") or []); agree[1] += 1
+        if b: prev.append(dict(base, **b[0], flags=b[1]))
+        if F is not None: PX[s["t"]] = F["c"]
+    cols = ("t", "name", "sec", "idx", "mc", "r1w", "r1m", "r3m", "ytd")
+    sp = spx.loc[:D1]; sp21 = sp.iloc[-22:]
     out = []
     for k, desc, rule, mn, col, fm in CH:
-        oc, od, otx = ORD[k]
-        q = [r for r in rows.values() if k in r["flags"]]
-        q = sorted([r for r in q if r.get(oc) is not None], key=lambda r: (abs(r[oc]) if od == 0 else -od * r[oc], -(r.get("r3m") or 0))) + [r for r in q if r.get(oc) is None]
-        top = [{x: r.get(x) for x in ("t", "name", "sec", "idx", "mc", "r1w", "r1m", "r3m", "ytd")} | {"v": r.get(col)} for r in q[:10]]
+        qn, qp = rank(now, k), rank(prev, k)
+        tn, tp = qn[:10], qp[:10]; sn, spv = {r["t"] for r in tn}, {r["t"] for r in tp}
+        top = [{x: r.get(x) for x in cols} | {"v": r.get(col), "st": "유지" if r["t"] in spv else "편입"} for r in tn]
+        cur = {r["t"]: r for r in now}
+        drop = [{x: cur.get(r["t"], r).get(x) for x in cols} | {"v": cur.get(r["t"], {}).get(col)} for r in tp if r["t"] not in sn]
         avg = {x: r1(np.mean([r[x] for r in top if r.get(x) is not None])) if any(r.get(x) is not None for r in top) else None for x in ("r1w", "r1m", "r3m", "ytd")}
-        out.append({"k": k, "desc": desc, "rule": rule, "mname": mn, "fmt": fm, "n": len(q), "ord": otx, "top": top, "avg": avg})
-    J = {"as_of": AS, "n_stocks": S["n_stocks"], "spx": spx, "lists": out,
-         "note": "칩 판정은 stocks.json 그대로, 수익률과 지표 값은 Yahoo 일별 종가(data/sd)로 계산. 시가총액 십억 달러."}
+        # 1개월 차트: 오늘 상위 10, 1주 전 상위 10 각각 동일가중(21거래일 전 = 100), S&P 500
+        def ew(ts):
+            m = pd.DataFrame({t: PX[t] for t in ts if t in PX}).reindex(sp21.index).ffill()
+            if m.empty: return None
+            m = m / m.iloc[0]; return [r1(x * 100, 2) for x in m.mean(axis=1)]
+        out.append({"k": k, "desc": desc, "rule": rule, "mname": mn, "fmt": fm, "n": len(qn), "n_prev": len(qp), "ord": ORD[k][2], "top": top, "drop": drop, "avg": avg,
+                    "ch": {"now": ew(sn), "prev": ew(spv), "spx": [r1(x / sp21.iloc[0] * 100, 2) for x in sp21]}})
+    J = {"as_of": AS, "prev_as_of": D0, "n_stocks": S["n_stocks"], "dates21": list(sp21.index),
+         "spx": {"r1w": r1((sp.iloc[-1] / sp.iloc[-6] - 1) * 100), "r1m": r1((sp.iloc[-1] / sp.iloc[-22] - 1) * 100), "r3m": r1((sp.iloc[-1] / sp.iloc[-64] - 1) * 100),
+                 "ytd": r1((sp.iloc[-1] / sp[sp.index < AS[:4]].iloc[-1] - 1) * 100)}, "lists": out,
+         "note": "오늘 칩은 stocks.json 판정, 1주 전 칩은 같은 함수(refresh_stocks.flags)로 5거래일 전 종가까지 다시 판정. 가격 Yahoo(data/sd)."}
     json.dump(J, io.open(P("data", "chip_lists.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("칩 재판정 일치 %d/%d" % tuple(agree))
     return J
 
 
@@ -115,7 +148,16 @@ STYLE = """<style>
   .sec h2{font-size:1.1rem;margin:0 0 6px;padding-left:9px;border-left:4px solid var(--accent)} .sec h2 span{font-size:.9rem;color:var(--ink-2);font-weight:400;margin-left:8px}
   .rule{border:1px solid var(--line);background:var(--panel);padding:5px 10px;font-size:.86rem;margin:0 0 6px;display:flex;gap:10px}
   .rule em{margin-left:auto;color:var(--muted);font-style:normal}
-  .foot{color:var(--muted);font-size:.8rem;margin-top:10px;line-height:1.7}
+  .two{display:grid;grid-template-columns:minmax(260px,1fr) 2.6fr;gap:14px;align-items:start}
+  .chbox{border:1px solid var(--line);background:var(--panel);padding:8px 10px}
+  .chbox .ct{font-size:.8rem;font-weight:700;color:var(--ink-2);margin-bottom:4px}
+  .chbox svg{width:100%;height:auto;display:block}
+  .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.74rem;color:var(--muted);margin-top:4px}
+  .lg i{display:inline-block;width:14px;height:0;border-top:2px solid;vertical-align:middle;margin-right:4px}
+  .lg span b{color:var(--ink)}
+  .bg{display:inline-block;font-size:.7rem;font-weight:700;padding:0 6px;border-radius:2px;border:1px solid}
+  .bg.in{color:#1a8f4c;border-color:#1a8f4c55;background:#1a8f4c14} .bg.keep{color:var(--muted);border-color:var(--line)} .bg.out{color:#d0453f;border-color:#d0453f55;background:#d0453f12}
+  .cl tr.out td{color:var(--muted)} .cl tr.out td b{color:var(--muted)} .cl tr.sep td{background:var(--panel-2);font-size:.76rem;color:var(--muted);font-weight:700;text-align:left}
   @media print{
     @page{size:A4 landscape;margin:10mm 11mm}
     .topnav,.skiplink,.pbtn,footer,.site-foot{display:none!important}
@@ -124,7 +166,7 @@ STYLE = """<style>
     .tw{border:0;overflow:visible} table.cl{min-width:0;font-size:8.4pt} .cl th,.cl td{padding:2.6px 5px}
     .cl th{background:#FFF7DC!important;color:#646B74!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .rule,.cl tr.avg td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .sec{margin-bottom:14px} #lists .pp{break-after:page} #lists .pp:last-child{break-after:auto} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.8} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px} #summary{break-after:page} table.cl{font-size:9pt}
+    .sec{margin-bottom:14px} #lists .sec{break-after:page} #lists .sec:last-child{break-after:auto} .two{grid-template-columns:1fr 2.7fr} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.8} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px} #summary{break-after:page} table.cl{font-size:9pt}
   }
 </style>"""
 
@@ -136,9 +178,6 @@ MAIN = """<main id="main">
   </header>
   <section id="summary"></section>
   <div id="lists"></div>
-  <p class="foot">조건은 <a href="stocks.html">종목 탐색</a> 페이지의 칩과 같은 정의입니다. 조건마다 해당 종목 중 조건이 가장 세게 나타난 순서(조건별 세기 순서 참고)로 10개를 보여 줍니다.
-  수익률은 기준일까지의 과거 가격 수익률(배당 제외)이며 앞으로의 성과를 뜻하지 않습니다. 1주 = 5거래일, 1개월 = 21거래일, 3개월 = 63거래일.
-  한 종목이 여러 조건에 동시에 해당할 수 있습니다. 시가총액 단위는 십억 달러. 자료: Yahoo Finance.</p>
 </div>
 </main>
 <script>
@@ -148,23 +187,41 @@ MAIN = """<main id="main">
   function pc(x){ if(x==null) return '<td class="num">-</td>'; return '<td class="num '+(x>0?'g':x<0?'r':'')+'">'+(x>0?'+':'')+x.toFixed(1)+'%</td>'; }
   function fv(v,f){ if(v==null) return '-'; if(f==='x') return v.toFixed(1)+'배'; if(f==='n') return v.toFixed(0); if(f==='pp') return (v>0?'+':'')+v.toFixed(1)+'%p'; if(f==='d') return v.toFixed(1)+'일'; if(f==='p0') return v.toFixed(1)+'%'; return (v>0?'+':'')+v.toFixed(1)+'%'; }
   function ix(a){ return (a||[]).slice().sort(function(x,y){return x==='SPX'?-1:y==='SPX'?1:0;}).map(function(x){ return x==='SPX'?'S&amp;P 500':x==='NDX'?'나스닥 100':esc(x); }).join(', '); }
+  function chart(c,dates){
+    var W=300,H=190,L=34,R=8,T=8,B=20,ser=[[c.now,'var(--accent)',''],[c.prev,'#5b7fb5','4 3'],[c.spx,'#98a1ab','']];
+    var all=[]; ser.forEach(function(s){ (s[0]||[]).forEach(function(v){ if(v!=null) all.push(v-100); }); });
+    var m=Math.max(1,Math.max.apply(null,all.map(Math.abs)))*1.08, st=[1,2,2.5,5,10,20,25,50].find(function(x){return 2*x>=m;})||100, lo=-2*st, hi=2*st;
+    var n=(c.spx||[]).length, X=function(i){return L+(W-L-R)*i/(n-1);}, Y=function(v){return T+(H-T-B)*(hi-(v-100))/(hi-lo);};
+    var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="1개월 누적 수익률">';
+    for(var k=-2;k<=2;k++){ var y=Y(100+k*st); g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-width="'+(k?0.6:1.2)+'"/><text x="'+(L-4)+'" y="'+(y+3)+'" font-size="9" text-anchor="end" fill="var(--muted)">'+(k>0?'+':'')+(k*st)+'%</text>'; }
+    g+='<text x="'+L+'" y="'+(H-5)+'" font-size="9" fill="var(--muted)">'+esc(dates[0].slice(5))+'</text><text x="'+(W-R)+'" y="'+(H-5)+'" font-size="9" text-anchor="end" fill="var(--muted)">'+esc(dates[n-1].slice(5))+'</text>';
+    var i5=n-1-5; g+='<line x1="'+X(i5)+'" x2="'+X(i5)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--muted)" stroke-dasharray="2 3" stroke-width="0.8"/><text x="'+X(i5)+'" y="'+(T+8)+'" font-size="8.5" text-anchor="middle" fill="var(--muted)">1주 전</text>';
+    ser.forEach(function(s){ if(!s[0]) return; var pts=s[0].map(function(v,i){ return v==null?null:X(i).toFixed(1)+','+Y(v).toFixed(1); }).filter(Boolean);
+      g+='<polyline fill="none" stroke="'+s[1]+'" stroke-width="'+(s[1]==='var(--accent)'?2:1.5)+'"'+(s[2]?' stroke-dasharray="'+s[2]+'"':'')+' points="'+pts.join(' ')+'"/>'; });
+    var last=function(a){ return a&&a[a.length-1]!=null?a[a.length-1]-100:null; }, lv=function(v){ return v==null?'-':(v>0?'+':'')+v.toFixed(1)+'%'; };
+    return g+'</svg><div class="lg"><span><i style="border-color:var(--accent)"></i>오늘 상위 10 <b>'+lv(last(c.now))+'</b></span><span><i style="border-color:#5b7fb5;border-top-style:dashed"></i>1주 전 상위 10 <b>'+lv(last(c.prev))+'</b></span><span><i style="border-color:#98a1ab"></i>S&amp;P 500 <b>'+lv(last(c.spx))+'</b></span></div>';
+  }
   $('pbtn').onclick=function(){ var r=document.documentElement, th=r.getAttribute('data-theme'), tt=document.title;
     r.setAttribute('data-theme','light'); document.title='여두_조건별_종목리스트_'+(window._asof||'');
     setTimeout(function(){ window.print(); document.title=tt; if(th) r.setAttribute('data-theme',th); else r.removeAttribute('data-theme'); },50); };
   fetch('data/chip_lists.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
     var s=d.spx; window._asof=d.as_of;
-    $('sub').innerHTML='기준일 '+esc(d.as_of)+' 장 마감, 대상 S&amp;P 500, 나스닥 100 구성종목 '+d.n_stocks+'개, 조건별 세기 상위 10종목';
+    $('sub').innerHTML='기준일 '+esc(d.as_of)+' 장 마감, 대상 S&amp;P 500, 나스닥 100 구성종목 '+d.n_stocks+'개, 조건별 세기 상위 10종목, 1주 전 = '+esc(d.prev_as_of);
     var h='<div class="tw"><table class="cl"><thead><tr><th class="l">조건</th><th class="l">쉬운 설명</th><th class="l">판정 기준</th><th>해당 종목</th><th class="l">세기 순서</th><th class="l">상위 5</th></tr></thead><tbody>';
     d.lists.forEach(function(L){ h+='<tr><td class="l"><a href="#c-'+esc(L.k)+'"><b>'+esc(L.k)+'</b></a></td><td class="l">'+esc(L.desc)+'</td><td class="l">'+esc(L.rule)+'</td><td class="num">'+L.n+'</td><td class="l">'+esc(L.ord)+'</td><td class="l">'+L.top.slice(0,5).map(function(r){return esc(r.t);}).join(', ')+'</td></tr>'; });
     h+='</tbody></table></div><div class="rule"><b>같은 기간 S&amp;P 500</b>&nbsp; 1주 '+fv(s.r1w)+', 1개월 '+fv(s.r1m)+', 3개월 '+fv(s.r3m)+', 연초 이후 '+fv(s.ytd)+'</div>';
     $('summary').innerHTML=h;
     $('lists').innerHTML=d.lists.map(function(L){
-      var t='<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>해당 '+L.n+'종목 중 '+esc(L.ord)+' 상위 '+L.top.length+'</em></div>'+
-        '<div class="tw"><table class="cl"><thead><tr><th class="c">순위</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th class="c">지수</th><th>시가총액</th><th>'+esc(L.mname)+'</th><th>1주</th><th>1개월</th><th>3개월</th><th>연초 이후</th></tr></thead><tbody>';
-      L.top.forEach(function(r,i){ t+='<tr><td class="c">'+(i+1)+'</td><td class="l"><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a></td><td class="l nm">'+esc(r.name)+'</td><td class="c">'+esc(r.sec)+'</td><td class="c">'+ix(r.idx)+'</td>'+
-        '<td class="num">'+(r.mc==null?'-':Math.round(r.mc).toLocaleString())+'</td><td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.r1w)+pc(r.r1m)+pc(r.r3m)+pc(r.ytd)+'</tr>'; });
-      var a=L.avg; t+='<tr class="avg"><td class="c" colspan="7">상위 '+L.top.length+'종목 단순 평균</td>'+pc(a.r1w)+pc(a.r1m)+pc(a.r3m)+pc(a.ytd)+'</tr></tbody></table></div></section>';
-      return t; }).reduce(function(acc,t,i,a){ return i%2?acc:acc+'<div class="pp">'+t+(a[i+1]||'')+'</div>'; },'');
+      var nin=L.top.filter(function(r){return r.st==='편입';}).length;
+      var t='<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>'+esc(L.ord)+' 상위 10, 해당 '+L.n_prev+' → '+L.n+'종목, 편입 '+nin+' 편출 '+L.drop.length+'</em></div>'+
+        '<div class="two"><div class="chbox"><div class="ct">1개월 누적 수익률 (동일가중)</div>'+chart(L.ch,d.dates21)+'</div>'+
+        '<div class="tw"><table class="cl"><thead><tr><th class="c">순위</th><th class="c">구분</th><th class="l">티커</th><th class="l">종목명</th><th class="c">섹터</th><th>시가총액</th><th>'+esc(L.mname)+'</th><th>1주</th><th>1개월</th><th>3개월</th><th>연초 이후</th></tr></thead><tbody>';
+      function row(r,i,cls,bd){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td class="c">'+i+'</td><td class="c">'+bd+'</td><td class="l"><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a></td><td class="l nm">'+esc(r.name)+'</td><td class="c">'+esc(r.sec)+'</td>'+
+        '<td class="num">'+(r.mc==null?'-':Math.round(r.mc).toLocaleString())+'</td><td class="num"><b>'+fv(r.v,L.fmt)+'</b></td>'+pc(r.r1w)+pc(r.r1m)+pc(r.r3m)+pc(r.ytd)+'</tr>'; }
+      L.top.forEach(function(r,i){ t+=row(r,i+1,'',r.st==='편입'?'<span class="bg in">편입</span>':'<span class="bg keep">유지</span>'); });
+      var a=L.avg; t+='<tr class="avg"><td class="c" colspan="7">오늘 상위 '+L.top.length+'종목 단순 평균</td>'+pc(a.r1w)+pc(a.r1m)+pc(a.r3m)+pc(a.ytd)+'</tr>';
+      if(L.drop.length){ t+='<tr class="sep"><td colspan="11">1주 전('+esc(d.prev_as_of)+') 상위 10 에서 빠진 종목</td></tr>'; L.drop.forEach(function(r){ t+=row(r,'-','out','<span class="bg out">편출</span>'); }); }
+      return t+'</tbody></table></div></div></section>'; }).join('');
   }).catch(function(e){ $('sub').textContent='자료를 불러오지 못했습니다 ('+(e&&e.message)+')'; });
 })();
 </script>
