@@ -255,6 +255,16 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .fwt td.sub{color:var(--muted);font-size:11px}
 .fwt td.up{color:var(--hot)} .fwt td.dn{color:var(--deploy)}
 .fwt tbody tr:hover td{outline:1px solid var(--line)}
+  #dkpi.ks{display:grid;grid-template-columns:repeat(2,1fr);margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
+  #dkpi.ks .kc{padding:11px 16px 12px;border-left:1px solid var(--line);min-width:0}
+  #dkpi.ks .kc:first-child{border-left:0}
+  #dkpi.ks .kl{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin-bottom:5px}
+  #dkpi.ks .kv{display:block;font-size:24px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink)}
+  #dkpi.ks .kv small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+  #dkpi.ks .ke{display:block;font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+  #dkpi.ks .ke b{font-weight:600;color:var(--ink-2,var(--ink))}
+  #dkpi.ks .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:2px}
+  #kpi.ks .ke b.kg,#dkpi.ks .ke b.kg{color:#1a8f4c} #kpi.ks .ke b.kr,#dkpi.ks .ke b.kr{color:#d0453f}
 </style>
 <!-- NAVCSS:BEGIN -->
 <style>
@@ -1122,7 +1132,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       var t=el('text',{x:p.x+W/2,y:y,'text-anchor':'middle','class':'b'},g); t.textContent=nd.t;
       lines.forEach(function(s,k){ var tt=el('text',{x:p.x+W/2,y:y+16+k*14,'text-anchor':'middle','class':'s'},g); tt.textContent=s; }); }); });
     box.innerHTML=''; box.appendChild(svg);
-    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과('+(/rrot/.test(location.pathname)?'2020-09 이후':'최근 10년')+', 전략 100%, 지수 대비)'; box.appendChild(k);
+    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과('+(/rrot|sbc/.test(location.pathname)?'2020-09 이후':'최근 10년')+', 전략 100%, 지수 대비)'; box.appendChild(k);
   }
   // ---- 여러 전략 결합: 나무 숲
   function drawForest(root){
@@ -1184,7 +1194,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       <tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일의 <span class="ixn"></span> 구성 종목(시점정합). GOOG, FOX, NWS 처럼 한 회사의 두 번째 종류주는 뺌</td></tr>
       <tr><td class="k">2. 가치 점수</td><td><div><b>다섯 재료 z 평균</b></div><div>• 장부가 ÷ 시가총액 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">BP</span>: 최근 분기 보통주 자본 ÷ 월말 시가총액</div><div>• 주당이익 ÷ 주가 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">EP, FwdEPC</span>: (최근 4분기 희석 EPS + 올해 예상 EPS) ÷ 2 ÷ 주가</div><div>• 매출 ÷ 시가총액 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">SP</span>: 최근 4분기 매출 ÷ 평균 시가총액</div><div>• 잉여현금흐름 ÷ 시가총액 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">FCFP</span>: 최근 4분기 (영업현금 − 설비투자 − 배당) ÷ 평균 시가총액, 금융 부동산 제외</div><div>• 매출총이익 ÷ 자산 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">GrPftToAst</span>: 최근 4분기 매출총이익 ÷ 총자산</div><div class="sub" style="margin:4px 0 0;opacity:.75">z = 지수 안 표준화(상하위 10% 에서 자름). 재료는 모두 S&amp;P 스타일 팩터</div></td></tr>
       <tr><td class="k">3. 성장 점수</td><td><div><b>세 재료 z 평균</b></div><div>• 3년 매출 성장률 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">3YAvgAnnSalesGrw</span>: 최근 3년 각 1년 매출 성장률의 평균</div><div>• 3년 EPS 변화 ÷ 주가 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">PAdjChg3YEPS</span>: (최근 4분기 EPS − 3년 전 값) ÷ 주가, 특별손익 제외</div><div>• 12개월 주가 수익률, 최근 1개월 제외 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">PM12M1M</span>: 1개월 전 주가 ÷ 13개월 전 주가 − 1</div><div class="sub" style="margin:4px 0 0;opacity:.75">z = 지수 안 표준화(상하위 10% 에서 자름). 재료는 모두 S&amp;P 스타일 팩터</div></td></tr>
-      <tr><td class="k">4. 바구니</td><td><div>• 점수 상위 30종목, 시가총액 가중</div><div>• 한 종목 10% 상한</div><div>• 비중 1% 미만 종목은 빼고 다시 나눔</div></td></tr>
+      <tr><td class="k">4. 바구니</td><td><div>• 점수 상위 30종목, 시가총액 가중</div><div>• 한 종목 10% 상한</div><div>• 30종목 전부 매매</div></td></tr>
       <tr><td class="k">5. 국면</td><td><div>• <b>실질금리</b>(FRED DFII10) 3개월 변화: +0.20%p 이상 → 가치 100%, −0.20%p 이하 → 성장 100%, 그 사이 → 지수</div><div class="sub" style="margin:0 0 6px 12px;opacity:.75">이유: 실질금리가 오르면 먼 미래 이익의 현재 가치가 크게 깎여 성장주가 더 빠진다</div><div>• <b>신용 스프레드</b>(FRED BAA10Y) 3개월 변화 +0.20%p 이상이면 가치 쉬고 지수</div><div class="sub" style="margin:0 0 0 12px;opacity:.75">이유: 기업 신용이 나빠질 때 은행, 정유 같은 경기 민감 가치주가 더 크게 빠진다</div></td></tr>
       <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 첫 거래일 아침 확인 → 그날 종가 체결(첫날 하루는 지난 달 보유). 거래비용 8bp</td></tr>
       <tr><td class="k">7. 수익 계산</td><td>전략 = 종목 총수익(종가 + 배당 재투자, 분할 조정). 지수 = 지수 총수익(TR).</td></tr>
