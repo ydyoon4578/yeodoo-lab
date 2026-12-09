@@ -132,6 +132,20 @@ def main(u="ndx"):
            "book": book, "thr": inp.get("thr"), "n_trade": inp.get("n_trade"), "exits": sorted(t for t, f in (inp.get("trade") or {}).items() if f == "매도"),
            "trade_counts": {f: sum(1 for x in (inp.get("trade") or {}).values() if x == f) for f in ("신규", "늘림", "줄임", "매도")}}
     from sleeve100 import to_strategy; to_strategy(out)   # 2026-12-01 100% 전략 기준
+    # 2026-12-09 사용자 «따로 계산한 지수 수익으로 통일, ETF 가격 쓰지 말고»: 월 기록 지수 = 사내 DB TR 표(bench_tr_monthly.json), 초과 고정.
+    #   CI 재생성(ci_push REBAKE)이 bench_tr.py 없이 이 파일만 돌려도 QQQ 로 돌아가지 않게 여기서도 바로 씀(bench_tr.py 와 같은 구간 고르기).
+    tp = os.path.join(DATA, "bench_tr_monthly.json")
+    if os.path.exists(tp):
+        TT = load(tp)[{"ndx": "NDX", "spx": "SPX"}[u]]
+        for r in out["monthly"]:
+            old = r.get("bench")
+            if old is None: continue
+            cand = {w: TT[w].get(r["m"]) for w in ("cal", "fd", "live") if TT.get(w, {}).get(r["m"]) is not None}
+            if not cand: continue
+            w = min(cand, key=lambda k: abs(cand[k] - old)); w = w if abs(cand[w] - old) <= 0.5 or "cal" not in cand else "cal"
+            xr = r["ex"] if r.get("ex") is not None else r["fund"] - old; r["bench"] = round(cand[w], 4); r["fund"] = round(cand[w] + xr, 4); r["ex"] = round(xr, 4)
+            if r.get("fund90") is not None: r["fund90"] = round(r["bench"] + 0.1 * xr, 4)
+        ml = out["monthly"]; out["bt_sum"] = {"y10": summ(ml[-120:]), "y3": summ(ml[-36:])}; out["bench_src"] = "사내 DB 지수 TR(SPXT Index, XNDX Index, 블룸버그)"
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{out['as_of']} · 체결 {ex} {'이후 초과 %+.2f%%p' % ((f - b) * 100) if series else '대기'} · 보유 {len(px)}종 · 없음 {miss}")
 
