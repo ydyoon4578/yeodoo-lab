@@ -1403,7 +1403,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
 
   <details class="fold"><summary>종목별 주식 보상 발행 <span class="sub" id="g-sub"></span></summary><div>
-    <p class="lblnote">주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (마지막 회계연도 초 주식 수 × 최근 4개 회계연도 말 종가 평균, 시점은 회사마다 회계연도에 따라 다름). 순위 1 = 가장 많이 발행. 백분위는 신호 있는 종목 안 순위, 전략 비중 = 이번 달 실제 보유 비중. 원천 SEC 10-K(판단일 전날까지 제출된 첫 값), Yahoo 종가.</p>
+    <p class="lblnote">주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (마지막 회계연도 초 주식 수 × 최근 4개 회계연도 말 종가 평균). 회계연도 초 = 앞 회계연도 말. 주식 수 출처: 재무제표 = 그날 발행 주식 수, 10-K 표지 = 그날 뒤 처음 나온 10-K 표지 값, 10-K 표지 종류별 합 = 종류주 회사, 기준일은 그 10-K 제출일, 가중평균 = 앞 회계연도 가중평균(마지막 수단). 순위 1 = 가장 많이 발행. 백분위는 신호 있는 종목 안 순위, 전략 비중 = 이번 달 실제 보유 비중. 원천 SEC 10-K(판단일 전날까지 제출된 첫 값), Yahoo 종가.</p>
     <div class="pbtn"><input id="gq" type="search" placeholder="티커, 종목명 검색" style="font:inherit;font-size:12.5px;padding:5px 9px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--ink)"> <label class="mu" style="font-size:12.5px"><input type="checkbox" id="gh"> 보유 종목만</label></div>
     <div class="tblwrap"><table class="gt" id="sigt"></table></div>
     <button class="more" id="gbtn">전체 보기</button>
@@ -1555,10 +1555,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function drawG(){if(!G)return; var q=el('gq').value.trim().toUpperCase(), ho=el('gh').checked;
     var R=G.rows.filter(function(r){return (!ho||HW[r.t]>0)&&(!q||r.t.toUpperCase().indexOf(q)>=0||String(r.name||'').toUpperCase().indexOf(q)>=0);});
     var rows=(gAll||q)?R:R.slice(0,30);
-    el('sigt').innerHTML='<thead><tr><th class="r">순위</th><th>종목</th><th>업종</th><th>회계연도 말</th><th class="r">주식 보상 비용<br>($백만)</th><th class="r">회계연도 초 주식 수<br>(백만 주)</th><th class="r">4개 회계연도 말<br>평균 주가($)</th><th class="r">주식 보상 발행</th><th class="r">백분위</th><th class="r">전략 비중</th></tr></thead><tbody>'+
+    el('sigt').innerHTML='<thead><tr><th class="r">순위</th><th>종목</th><th>업종</th><th>회계연도 말</th><th class="r">주식 보상 비용<br>($백만)</th><th class="r">회계연도 초 주식 수<br>(백만 주)</th><th>주식 수 기준일</th><th>주식 수 출처</th><th class="r">4개 회계연도 말<br>평균 주가($)</th><th class="r">주식 보상 발행</th><th class="r">백분위</th><th class="r">전략 비중</th></tr></thead><tbody>'+
       rows.map(function(r){return '<tr><td class="r">'+(r.rank||'—')+'</td><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sec)+'</td>'+
-        (r.o!=null?'<td>'+esc(r.fy)+' <span class="mu">(제출 '+esc(r.filed)+')</span></td><td class="r">'+f2(r.sbc,1)+'</td><td class="r">'+f2(r.n,1)+'</td><td class="r">'+f2(r.pbar,2)+'</td><td class="r"><b>'+r.o.toFixed(2)+'%</b></td><td class="r">'+(r.p*100).toFixed(0)+'</td>'
-                   :'<td colspan="5" class="mu">신호 없음, '+esc(r.why||'')+'</td><td></td>')+
+        (r.o!=null?'<td>'+esc(r.fy)+' <span class="mu">(제출 '+esc(r.filed)+')</span></td><td class="r">'+f2(r.sbc,1)+'</td><td class="r">'+f2(r.n,1)+'</td><td>'+esc(r.ndate||'—')+'</td><td class="mu">'+esc(r.nsrc||'—')+'</td><td class="r">'+f2(r.pbar,2)+'</td><td class="r"><b>'+r.o.toFixed(2)+'%</b></td><td class="r">'+(r.p*100).toFixed(0)+'</td>'
+                   :'<td colspan="7" class="mu">신호 없음, '+esc(r.why||'')+'</td><td></td>')+
         '<td class="r">'+(HW[r.t]>0?(HW[r.t]*100).toFixed(2)+'%':'—')+'</td></tr>';}).join('')+'</tbody>';
     el('gbtn').hidden=q||R.length<=30; el('gbtn').textContent=gAll?'상위 30만 보기':'전체 '+R.length+'종 보기';}
   el('gbtn').onclick=function(){gAll=!gAll;drawG();}; el('gq').oninput=drawG; el('gh').onchange=drawG;
