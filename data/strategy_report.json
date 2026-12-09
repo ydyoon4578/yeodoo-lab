@@ -9102,7 +9102,7 @@
    "incr": {
     "one": {
      "vs": "금리 국면 스타일 로테이션 — CRSP 대형 (VTV·VUG)",
-     "corr": 0.811,
+     "corr": 0.812,
      "alpha": 0.33,
      "t": 0.89,
      "beta": 0.672
@@ -9276,7 +9276,7 @@
      "vs": "통화조건 섹터 로테이션 (Conover 2008)",
      "corr": 0.171,
      "alpha": 4.0,
-     "t": 3.76,
+     "t": 3.77,
      "beta": 0.058
     },
     "five": {
@@ -9454,7 +9454,7 @@
      "beta": 0.836
     },
     "five": {
-     "alpha": -0.41,
+     "alpha": -0.42,
      "t": -1.33,
      "n": 505,
      "vs": [
@@ -9795,7 +9795,7 @@
      "beta": 0.583
     },
     "five": {
-     "alpha": 4.22,
+     "alpha": 4.21,
      "t": 1.14,
      "n": 505,
      "vs": [
@@ -10138,7 +10138,7 @@
      "beta": 0.413
     },
     "five": {
-     "alpha": 3.29,
+     "alpha": 3.3,
      "t": 1.15,
      "n": 377,
      "vs": [
@@ -11337,7 +11337,7 @@
      "beta": 0.605
     },
     "five": {
-     "alpha": -0.38,
+     "alpha": -0.39,
      "t": -0.18,
      "n": 505,
      "vs": [
@@ -15229,13 +15229,13 @@
     "one": {
      "vs": "테일 리스크 헤지 (SPY 95% + VIXY 5%)",
      "corr": 0.936,
-     "alpha": -6.21,
-     "t": -1.11,
-     "beta": 10.372
+     "alpha": -6.19,
+     "t": -1.1,
+     "beta": 10.373
     },
     "five": {
-     "alpha": -3.72,
-     "t": -0.84,
+     "alpha": -3.7,
+     "t": -0.83,
      "n": 377,
      "vs": [
       "테일 리스크 헤지 (SPY 95% + VIXY 5%)",
@@ -19202,7 +19202,7 @@
     },
     "five": {
      "alpha": -1.03,
-     "t": -0.38,
+     "t": -0.37,
      "n": 377,
      "vs": [
       "크로스에셋 RP 12자산 — 변동성 추정창 90일",
@@ -36983,7 +36983,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,
@@ -59001,28 +59001,28 @@
     "as_of": "2026-11-30",
     "n": 10,
     "tickers": [
+     "ADSK",
      "AWK",
      "CNP",
      "CTSH",
      "DDOG",
      "EXPD",
-     "FTNT",
      "HUM",
-     "PTC",
      "TGT",
-     "TMUS"
+     "TMUS",
+     "TTWO"
     ],
     "names": {
+     "ADSK": "AUTODESK INC",
      "AWK": "AMERICAN WATER WORKS CO INC",
      "CNP": "CENTERPOINT ENERGY INC",
      "CTSH": "COGNIZANT TECH SOLUTIONS-A",
      "DDOG": "DATADOG INC - CLASS A",
      "EXPD": "EXPEDITORS INTL WASH INC",
-     "FTNT": "FORTINET INC",
      "HUM": "HUMANA INC",
-     "PTC": "PTC INC",
      "TGT": "TARGET CORP",
-     "TMUS": "T-MOBILE US INC"
+     "TMUS": "T-MOBILE US INC",
+     "TTWO": "TAKE-TWO INTERACTIVE SOFTWRE"
     },
     "weights": null,
     "exposure_now": null,
@@ -59664,12 +59664,12 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 86.0,
+    "exposure_now": 86.4,
     "note": "노출 86%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
@@ -60238,13 +60238,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 55.2,
-    "note": "노출 55%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 60.6,
+    "note": "노출 61%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -60424,7 +60424,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,
@@ -60603,7 +60603,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,
@@ -62477,7 +62477,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,
@@ -64534,7 +64534,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,
@@ -65148,7 +65148,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,
@@ -65334,7 +65334,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,
@@ -65513,7 +65513,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,
@@ -65699,12 +65699,12 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 58.8,
+    "exposure_now": 58.7,
     "note": "노출 59%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
@@ -65878,7 +65878,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "n": null,
     "tickers": null,
     "names": null,

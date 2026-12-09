@@ -78,8 +78,8 @@
  "persistence": {
   "top5_carry_pct": 12.561983471074381,
   "random_pct": 5.810630596304058,
-  "rank_rho_median": -0.003539854179141277,
-  "rank_rho_mean": -0.004727969347344563
+  "rank_rho_median": -0.018328445747800588,
+  "rank_rho_mean": -0.005021830378342358
  },
  "kinds": [
   {
@@ -9206,12 +9206,12 @@
     {
      "sid": "a-curve-factorsw",
      "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
-     "ex": 2.08
+     "ex": 2.07
     },
     {
      "sid": "a-fx-factorsw-mom",
      "name": "달러 축 팩터 전환 (모멘텀 ↔ 저변동)",
-     "ex": 2.08
+     "ex": 2.07
     },
     {
      "sid": "t-x-revdrift-n25",
@@ -9228,7 +9228,7 @@
     {
      "sid": "a-crypto-sat",
      "name": "디지털자산 변동성 타깃 위성",
-     "ex": -0.98
+     "ex": -0.97
     },
     {
      "sid": "a-overnight-ndx",
