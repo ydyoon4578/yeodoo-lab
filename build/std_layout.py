@@ -35,6 +35,7 @@ BLOCK = r"""<style>
   @media screen and (max-width:760px){#skpi.ks,#kpi.tally{grid-template-columns:1fr 1fr} #skpi .kc,#kpi .ty{border-left:0;border-top:1px solid var(--line)}}
   .ty em i{font-style:normal;font-weight:700}
   .ty em i.up{color:var(--deploy)} .ty em i.dn{color:var(--hot)}
+  .tblwrap .up{color:var(--deploy)} .tblwrap .dn{color:var(--hot)}   /* 2026-12-09 rrot 처럼 표 안 증감 색(span 포함) */
   #sbt .gL{border-left:1px solid var(--line-soft)}
   .epiw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px} .epih{font-size:14px;margin:4px 0 2px} .episvg{max-height:96px;display:block;margin:4px 0}
   @media screen{section:has(> #c-h) > .tally:not([hidden]){margin:8px 0 10px} @media (max-width:760px){section:has(> #c-h){display:block}}}
