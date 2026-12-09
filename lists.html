@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="여두 전략 랩 — 기술적 조건(거래급증, 과매수, 과매도, 52주돌파 등)별 S&amp;P 500, 나스닥 100 세기 상위 10종목 리스트와 1주, 1개월, 3개월 수익률.">
+<meta name="description" content="여두 전략 랩 — 기술적 조건(거래급증, 과매수, 과매도, 52주 고점, 모멘텀 등, 근거 논문 기준)별 S&amp;P 500, 나스닥 100 세기 상위 10종목 리스트와 1주, 1개월, 3개월 수익률.">
 <script>try{var s=localStorage.getItem('yeouido-theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 <title>여두 · 조건별 종목 리스트</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232A2621'/%3E%3Cpath d='M6 22 L13 15 L18 19 L26 8' fill='none' stroke='%23FFBC00' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='8' r='2.4' fill='%23FFBC00'/%3E%3C/svg%3E">
@@ -13,10 +13,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="여두 전략 랩">
 <meta property="og:title" content="여두 · 조건별 종목 리스트">
-<meta property="og:description" content="여두 전략 랩 — 기술적 조건(거래급증, 과매수, 과매도, 52주돌파 등)별 S&amp;P 500, 나스닥 100 세기 상위 10종목 리스트와 1주, 1개월, 3개월 수익률.">
+<meta property="og:description" content="여두 전략 랩 — 기술적 조건(거래급증, 과매수, 과매도, 52주 고점, 모멘텀 등, 근거 논문 기준)별 S&amp;P 500, 나스닥 100 세기 상위 10종목 리스트와 1주, 1개월, 3개월 수익률.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="여두 · 조건별 종목 리스트">
-<meta name="twitter:description" content="여두 전략 랩 — 기술적 조건(거래급증, 과매수, 과매도, 52주돌파 등)별 S&amp;P 500, 나스닥 100 세기 상위 10종목 리스트와 1주, 1개월, 3개월 수익률.">
+<meta name="twitter:description" content="여두 전략 랩 — 기술적 조건(거래급증, 과매수, 과매도, 52주 고점, 모멘텀 등, 근거 논문 기준)별 S&amp;P 500, 나스닥 100 세기 상위 10종목 리스트와 1주, 1개월, 3개월 수익률.">
 <!-- SHELLFONT:BEGIN --><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><!-- SHELLFONT:END -->
 <style>
   :root{
@@ -341,9 +341,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .tt{font-size:.84rem;font-weight:700;margin:8px 0 3px}
   .utab{display:flex;gap:6px;margin:0 0 12px} .utab button{font:inherit;font-size:.88rem;padding:6px 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer}
   .utab button.on{border-color:var(--accent);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
-  .cl tr.ixr td{color:var(--muted);font-size:.78rem} .cl td.ixc{font-size:.76rem;color:var(--ink-2)}
-  .chw{display:grid;grid-template-columns:1fr 300px;gap:12px;align-items:center}
-  .lg2 table{border-collapse:collapse;width:100%;font-size:.78rem} .lg2 th,.lg2 td{padding:2.5px 5px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line-soft)}
+  .cl tr.ixr td{color:var(--muted);font-size:.78rem}
+  .src{font-size:.78rem;color:var(--muted);margin:-2px 0 6px 2px} .cl td.srcs{font-size:.76rem;color:var(--ink-2);white-space:normal} .skp{font-size:.8rem;color:var(--muted);margin:6px 2px} .cl td.ixc{font-size:.76rem;color:var(--ink-2)}
+  .chw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+  .lg2 table{border-collapse:collapse;font-size:.74rem} .lg2 th,.lg2 td{padding:2.5px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line-soft)}
   .lg2 th{color:var(--muted);font-weight:700;font-size:.72rem} .lg2 .l{text-align:left} .lg2 tr.ixl td{font-weight:700}
   .lg2 i{display:inline-block;width:14px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
   .mv{font-family:var(--mono);font-size:.78rem}
@@ -545,16 +546,19 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function fv(v,f){ if(v==null) return '-'; if(f==='x') return v.toFixed(1)+'배'; if(f==='n') return v.toFixed(0); if(f==='pp') return (v>0?'+':'')+v.toFixed(1)+'%p'; if(f==='d') return v.toFixed(1)+'일'; if(f==='p0') return v.toFixed(1)+'%'; return (v>0?'+':'')+v.toFixed(1)+'%'; }
   var PAL=['#1f5fa8','#d0453f','#1a8f4c','#8e44ad','#e67e22','#16a2b8','#b5179e','#6b8e23','#795548','#c9a227','#2c3e50','#ff6f91','#00897b'];
   function chart(U,dates){
-    var W=1180,H=340,L=46,R=10,T=26,B=22,GAP=26, ls=U.lists.map(function(x,i){ return {k:x.k,w0:x.w0,w1:x.w1,c:PAL[i%PAL.length]}; });
+    var W=1180,H=560,L=46,R=10,T=26,B=22,GAP=26, ls=U.lists.map(function(x,i){ return {k:x.k,w0:x.w0,w1:x.w1,c:PAL[i%PAL.length]}; });
     var IXC={'S&P 500':'var(--ink)','나스닥 100':'#8a6d00'}; Object.keys(U.ix).forEach(function(k){ ls.push({k:k,w0:U.ix[k].w0,w1:U.ix[k].w1,c:IXC[k]||'#666',ix:1}); });
     var all=[]; ls.forEach(function(s){ (s.w0||[]).concat(s.w1||[]).forEach(function(v){ if(v!=null) all.push(Math.abs(v)); }); });
-    var m=Math.max(.5,Math.max.apply(null,all))*1.06, st=[.5,1,2,2.5,5,10,20,25,50].find(function(x){return 2*x>=m;})||100;
-    var pw=(W-L-R-GAP)/2, X0=function(i){return L+pw*i/5;}, X1=function(i){return L+pw+GAP+pw*i/5;}, Y=function(v){return T+(H-T-B)*(2*st-v)/(4*st);};
+    // 축: 위아래를 자료 범위에 맞춰 따로 잡는다(0 은 항상 포함, 눈금 간격 일정, 6칸 안쪽)
+    var vs=[]; ls.forEach(function(s){ (s.w0||[]).concat(s.w1||[]).forEach(function(v){ if(v!=null) vs.push(v); }); });
+    var vmax=Math.max(0,Math.max.apply(null,vs)), vmin=Math.min(0,Math.min.apply(null,vs));
+    var st=[.5,1,2,2.5,5,10,20,25,50].find(function(x){ return Math.ceil(vmax/x)+Math.ceil(-vmin/x)<=6; })||100, KH=Math.max(1,Math.ceil(vmax/st)), KL=Math.max(1,Math.ceil(-vmin/st));
+    var pw=(W-L-R-GAP)/2, X0=function(i){return L+pw*i/5;}, X1=function(i){return L+pw+GAP+pw*i/5;}, Y=function(v){return T+(H-T-B)*(KH*st-v)/((KH+KL)*st);};
     var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="2주 누적 수익률">';
     [[L,L+pw,'앞 주: 전주 상위 10 ('+dates[0].slice(5)+' → '+dates[5].slice(5)+')'],[L+pw+GAP,W-R,'뒤 주: 이번 주 상위 10 ('+dates[5].slice(5)+' → '+dates[10].slice(5)+')']].forEach(function(p){
       g+='<text x="'+p[0]+'" y="14" font-size="12" font-weight="700" fill="var(--ink-2)">'+esc(p[2])+'</text>';
-      for(var k=-2;k<=2;k++){ var y=Y(k*st); g+='<line x1="'+p[0]+'" x2="'+p[1]+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-width="'+(k?0.6:1.3)+'"/>'; } });
-    for(var k=-2;k<=2;k++) g+='<text x="'+(L-5)+'" y="'+(Y(k*st)+3.5)+'" font-size="11" text-anchor="end" fill="var(--muted)">'+(k>0?'+':'')+(k*st)+'%</text>';
+      for(var k=-KL;k<=KH;k++){ var y=Y(k*st); g+='<line x1="'+p[0]+'" x2="'+p[1]+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-width="'+(k?0.6:1.3)+'"/>'; } });
+    for(var k=-KL;k<=KH;k++) g+='<text x="'+(L-5)+'" y="'+(Y(k*st)+3.5)+'" font-size="11" text-anchor="end" fill="var(--muted)">'+(k>0?'+':'')+(k*st)+'%</text>';
     for(var i=0;i<6;i++){ g+='<text x="'+X0(i)+'" y="'+(H-5)+'" font-size="10" text-anchor="middle" fill="var(--muted)">'+esc(dates[i].slice(5))+'</text>'+(i?'<text x="'+X1(i)+'" y="'+(H-5)+'" font-size="10" text-anchor="middle" fill="var(--muted)">'+esc(dates[5+i].slice(5))+'</text>':''); }
     function pl(a,X,c,w,da){ if(!a) return ''; var pts=a.map(function(v,i){ return v==null?null:X(i).toFixed(1)+','+Y(v).toFixed(1); }).filter(Boolean); return '<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(da?' stroke-dasharray="'+da+'"':'')+' points="'+pts.join(' ')+'"/>'; }
     ls.forEach(function(s){ var w=s.ix?2.2:1.6, da=s.ix?'6 4':''; g+=pl(s.w0,X0,s.c,w,da)+pl(s.w1,X1,s.c,w,da); });
@@ -580,12 +584,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var U=D.U;
     $('sub').innerHTML='기준일 '+esc(D.as_of)+' 장 마감, 전주 '+esc(D.prev_as_of)+', S&amp;P 500, 나스닥 100 구성종목 '+U.n+'개, 조건별 세기 상위 10종목, 수익률은 S&amp;P 500 대비 %p';
     var h='<div class="chbox"><div class="ct">조건별 상위 10 (동일가중) 주간 수익률, 주마다 0% 에서 시작</div>'+chart(U,D.dates)+'</div>';
-    h+='<div class="tw" style="margin-top:10px"><table class="cl"><thead><tr><th class="l">조건</th><th class="l">쉬운 설명</th><th class="l">판정 기준</th><th>해당 종목</th><th class="l">세기 순서</th><th>상위 10 1주</th><th>상위 10 1개월</th></tr></thead><tbody>';
-    U.lists.forEach(function(L){ h+='<tr><td class="l"><a href="#c-'+esc(L.k)+'"><b>'+esc(L.k)+'</b></a></td><td class="l">'+esc(L.desc)+'</td><td class="l">'+esc(L.rule)+'</td><td class="num">'+L.n_prev+' → '+L.n+'</td><td class="l">'+esc(L.ord)+'</td>'+pp(L.avg.r1w)+pp(L.avg.r1m)+'</tr>'; });
-    $('top1').innerHTML=h+'</tbody></table></div>';
+    h+='<div class="tw" style="margin-top:10px"><table class="cl"><thead><tr><th class="l">조건</th><th class="l">쉬운 설명</th><th class="l">판정 기준</th><th class="l">근거</th><th>해당 종목</th><th>상위 10 1주</th><th>상위 10 1개월</th></tr></thead><tbody>';
+    U.lists.forEach(function(L){ h+='<tr><td class="l"><a href="#c-'+esc(L.k)+'"><b>'+esc(L.k)+'</b></a></td><td class="l">'+esc(L.desc)+'</td><td class="l">'+esc(L.rule)+'</td><td class="l srcs">'+esc(L.src.replace(/[)] *,.*$/,')'))+'</td><td class="num">'+L.n_prev+' → '+L.n+'</td>'+pp(L.avg.r1w)+pp(L.avg.r1m)+'</tr>'; });
+    if(U.skipped&&U.skipped.length) h+='</tbody></table></div><p class="skp">해당 종목이 10개가 안 돼 뺀 조건: '+U.skipped.map(function(x){return esc(x.k)+' ('+x.n_prev+' → '+x.n+')';}).join(', ')+'</p>'; else h+='</tbody></table></div>';
+    $('top1').innerHTML=h;
     $('lists').innerHTML=U.lists.map(function(L){
       var nin=L.top.filter(function(r){return !r.pr;}).length;
-      return '<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>'+esc(L.ord)+', 해당 '+L.n_prev+' → '+L.n+'종목, 편입 '+nin+'</em></div>'+
+      return '<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>'+esc(L.ord)+', 해당 '+L.n_prev+' → '+L.n+'종목, 편입 '+nin+'</em></div><div class="src">근거: '+esc(L.src)+'</div>'+
         table(L,L.top,L.avg,'이번 주 상위 10 ('+esc(D.as_of)+')',U.ret,false)+table(L,L.prev,L.pavg,'전주 상위 10 ('+esc(D.prev_as_of)+')',U.ret_prev,true)+'</section>'; }).join('');
   }
   $('pbtn').onclick=function(){ var r=document.documentElement, th=r.getAttribute('data-theme'), tt=document.title;
