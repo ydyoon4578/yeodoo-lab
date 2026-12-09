@@ -1275,6 +1275,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     <h2 class="lbl" id="m-h">신호 <span class="sub" id="m-sub"></span></h2>
     <div id="mix"></div>
     <div class="tblwrap"><table class="gt" id="sig"></table></div>
+    <p class="lblnote">보유 종목, 매매 종목은 새 규칙(회사당 지수 대비 ±1%p, 나스닥 100 신호 상위 50, S&amp;P 500 신호 상위 20) 백테스트 값입니다. 신호 밖이라도 지수 비중이 1% 넘는 회사는 지수 비중 − 1%p 만큼 들고 가서 보유가 선정 수보다 많습니다. 보유 종목은 목표와 1% 넘게 벌어질 때만 매매합니다. 새 규칙은 2026-12-31 판단부터, (추적) 달은 옛 규칙 실제 보유입니다.</p>
   </section>
 
   <section aria-labelledby="c-h">
@@ -1346,9 +1347,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     el('m-sub').textContent='기준일 '+j.decision_date;
     el('m-sub').textContent='최근 12개월';
     var ML=(j.monthly||[]).slice(-12).reverse(), pc=function(v){return v==null?'—':(v>=0?'+':'')+v.toFixed(1)+'%';};
-    el('sig').innerHTML='<thead><tr><th>보유 달</th><th>판단 월말</th><th>매매 종목</th><th>회전율(편도)</th><th>전략</th><th>'+esc(IX)+' TR</th><th>초과</th></tr></thead><tbody>'+
+    el('sig').innerHTML='<thead><tr><th>보유 달</th><th>판단 월말</th><th>보유 종목</th><th>매매 종목</th><th>회전율(편도)</th><th>전략</th><th>'+esc(IX)+' TR</th><th>초과</th></tr></thead><tbody>'+
       ML.map(function(r){var dm=(function(m){var y=+m.slice(0,4),k=+m.slice(5,7)-1;if(k<1){k=12;y--;}return y+'-'+(k<10?'0':'')+k;})(r.m);
-        return '<tr><td>'+esc(r.m)+(r.end?' <span class="mu">(추적)</span>':'')+'</td><td>'+dm+'</td><td>'+(r.ntrade==null?'—':r.ntrade)+'</td><td>'+(r.turn==null?'—':r.turn.toFixed(1)+'%')+'</td><td>'+pc(r.fund)+'</td><td>'+pc(r.bench)+'</td><td>'+(r.fund-r.bench>=0?'+':'')+(r.fund-r.bench).toFixed(2)+'%p</td></tr>';}).join('')+'</tbody>';
+        return '<tr><td>'+esc(r.m)+(r.end?' <span class="mu">(추적)</span>':'')+'</td><td>'+dm+'</td><td>'+(r.nhold==null?'—':r.nhold)+'</td><td>'+(r.ntrade==null?'—':r.ntrade)+'</td><td>'+(r.turn==null?'—':r.turn.toFixed(1)+'%')+'</td><td>'+pc(r.fund)+'</td><td>'+pc(r.bench)+'</td><td>'+(r.fund-r.bench>=0?'+':'')+(r.fund-r.bench).toFixed(2)+'%p</td></tr>';}).join('')+'</tbody>';
 
     // ── 차트 ──
     var s=j.series||[], n=s.length;
