@@ -149,13 +149,13 @@ def build_json():
         mc = (s.get("fund") or {}).get("mc"); FR[s["t"]] = F
         BASE[s["t"]] = dict(t=s["t"], name=str(s.get("name") or "").title(), sec=KS.get(s.get("sector"), s.get("sector") or ""), idx=s.get("idx") or [],
                             mc=round(mc / 10, 1) if mc else None)
-    ROWS, JJ = [], []
+    ROWS = []
     for d in SNAP:
         rows = []
         for t, F in FR.items():
             a = snap(F, d, dtc_at(t, d))
             if a: rows.append(dict(BASE[t], **a))
-        ROWS.append({r["t"]: r for r in rows}); JJ.append(judge(rows))
+        ROWS.append({r["t"]: r for r in rows})
     spx = pd.Series(B["series"]["spx"]["px"], index=B["dates"], dtype=float).dropna()
     ndx = pd.Series(B["series"]["ndx"]["px"], index=B["dates"], dtype=float).dropna()
     IXS = {"SPX": spx, "NDX": ndx}
@@ -171,47 +171,58 @@ def build_json():
     def ytd_ix(x, d): x = x.loc[:d]; return float((x.iloc[-1] / x[x.index < d[:4]].iloc[-1] - 1) * 100)
     RET = {u: {"r1w": r1(iret(x, SNAP[1], D1)), "r1m": r1((x.iloc[-1] / x.loc[:D1].iloc[-22] - 1) * 100), "ytd": r1(ytd_ix(x, D1))} for u, x in IXS.items()}
     RK = ("r1w", "r1m", "ytd"); cols = ("t", "name", "sec", "idx", "mc")
-    lists, summ = [], []
-    for k, desc, rule, src, mn, col, fm, od, otx, _ in CH:
-        L = [{r["t"] for r in JJ[i][k]} for i in range(NW)]
-        ns = [len(x) for x in L]
-        new, out = L[0] - L[1], L[1] - L[0]
-        def streak(t):
-            n = 0
-            while n < NW and t in L[n]: n += 1
-            return n
-        st = "state" if k in STATE else "event"
-        o = {"k": k, "kind": st, "desc": desc, "rule": rule, "src": src, "fx": FX[k], "mname": mn, "fmt": fm, "ord": otx,
-             "n": ns, "new": len(new), "out": len(out), "keep4": sum(1 for t in L[0] if streak(t) >= 5),
-             "ew1": ewr(sorted(L[1]), SNAP[1]), "ew4": ewr(sorted(L[4]), SNAP[4])}
-        if st == "state":
-            mem = [dict({x: ROWS[0][t].get(x) for x in cols}, v=r1(ROWS[0][t].get(col), 2 if fm == "x" else 1), wk=streak(t), w4=int(t in L[4]),
-                        **{x: r1(ROWS[0][t].get(x)) for x in RK}) for t in L[0]]
-            mem.sort(key=lambda r: (-r["wk"], -(r["mc"] or 0)))
-            o["rows"] = mem[:15]
-            o["newl"] = [{"t": r["t"], "mc": r["mc"], "v": r["v"]} for r in sorted([m for m in mem if m["wk"] == 1], key=lambda r: -(r["mc"] or 0))[:12]]
-            o["outl"] = [{"t": t, "mc": BASE[t]["mc"], "v": r1((ROWS[0].get(t) or {}).get(col), 2 if fm == "x" else 1), "wk": sum(1 for i in range(1, NW) if t in L[i])}
-                         for t in sorted(out, key=lambda t: -(BASE[t]["mc"] or 0))[:12]]
-        else:
-            wk = []
-            for i in range(4):   # 0 = 이번 주, 1 = 1주 전 …
-                ts = sorted(L[i], key=lambda t: -(BASE[t]["mc"] or 0))
-                again = {t for t in ts if any(t in L[j] for j in range(i + 1, min(i + 5, NW)))}
-                wk.append({"d": SNAP[i], "n": len(ts), "ew": ewr(ts, SNAP[i]) if i else None, "ix": ixr(SNAP[i]) if i else None,
-                           "names": [{"t": t, "mc": BASE[t]["mc"], "r": r1(ret(t, SNAP[i], D1)) if i else None, "rp": int(t in again)} for t in ts[:14]]})
-            o["weeks"] = wk
-        lists.append(o)
-    # 이번 주 크게 들고 난 종목(상태 조건, 시가총액 큰 순)
-    big_in, big_out = {}, {}
-    for o in lists:
-        if o["kind"] != "state": continue
-        for r in o["newl"]: big_in.setdefault(r["t"], []).append(o["k"])
-        for r in o["outl"]: big_out.setdefault(r["t"], []).append(o["k"])
-    bi = [{"t": t, "name": BASE[t]["name"], "mc": BASE[t]["mc"], "ks": v} for t, v in sorted(big_in.items(), key=lambda x: -(BASE[x[0]]["mc"] or 0))[:10]]
-    bo = [{"t": t, "name": BASE[t]["name"], "mc": BASE[t]["mc"], "ks": v} for t, v in sorted(big_out.items(), key=lambda x: -(BASE[x[0]]["mc"] or 0))[:10]]
-    U = {"n": len(ROWS[0]), "ret": RET, "ix1": ixr(SNAP[1]), "ix4": ixr(SNAP[4]), "lists": lists, "big_in": bi, "big_out": bo}
-    J = {"as_of": AS, "snap": SNAP, "U": U,
-         "note": "판정 기준은 원 논문 또는 지표 창안자가 제시한 값. 비율 기준(상위 10%, 30%)은 그날 S&P 500, 나스닥 100 전체 종목 안에서. 주간 사진 = 기준일과 7일 간격 같은 요일의 마지막 거래일, 지난 사진도 지금 규칙으로 다시 판정. 구성 종목은 현재 명단. 가격 Yahoo(data/sd), 잔고 일수 FINRA(data/short.json, 결제일 + 10일 지난 값)."}
+    def one(u):
+        lists = []
+        JJ = [judge([r for r in ROWS[i].values() if u in (r.get("idx") or [])]) for i in range(NW)]
+        for k, desc, rule, src, mn, col, fm, od, otx, _ in CH:
+            L = [{r["t"] for r in JJ[i][k]} for i in range(NW)]
+            ns = [len(x) for x in L]
+            new, out = L[0] - L[1], L[1] - L[0]
+            def streak(t):
+                n = 0
+                while n < NW and t in L[n]: n += 1
+                return n
+            st = "state" if k in STATE else "event"
+            o = {"k": k, "kind": st, "desc": desc, "rule": rule, "src": src, "fx": FX[k], "mname": mn, "fmt": fm, "ord": otx,
+                 "n": ns, "new": len(new), "out": len(out), "keep4": sum(1 for t in L[0] if streak(t) >= 5),
+                 "ew1": ewr(sorted(L[1]), SNAP[1]), "ew4": ewr(sorted(L[4]), SNAP[4])}
+            if st == "state":
+                mem = [dict({x: ROWS[0][t].get(x) for x in cols}, v=r1(ROWS[0][t].get(col), 2 if fm == "x" else 1), wk=streak(t), w4=int(t in L[4]),
+                            **{x: r1(ROWS[0][t].get(x)) for x in RK}) for t in L[0]]
+                mem.sort(key=lambda r: (-r["wk"], -(r["mc"] or 0)))
+                o["rows"] = mem[:15]
+                o["newl"] = [{"t": r["t"], "mc": r["mc"], "v": r["v"]} for r in sorted([m for m in mem if m["wk"] == 1], key=lambda r: -(r["mc"] or 0))[:12]]
+                o["outl"] = [{"t": t, "mc": BASE[t]["mc"], "v": r1((ROWS[0].get(t) or {}).get(col), 2 if fm == "x" else 1), "wk": sum(1 for i in range(1, NW) if t in L[i])}
+                             for t in sorted(out, key=lambda t: -(BASE[t]["mc"] or 0))[:12]]
+            else:
+                wk = []
+                for i in range(4):   # 0 = 이번 주, 1 = 1주 전 …
+                    ts = sorted(L[i], key=lambda t: -(BASE[t]["mc"] or 0))
+                    again = {t for t in ts if any(t in L[j] for j in range(i + 1, min(i + 5, NW)))}
+                    wk.append({"d": SNAP[i], "n": len(ts), "ew": ewr(ts, SNAP[i]) if i else None, "ix": ixr(SNAP[i]) if i else None,
+                               "names": [{"t": t, "mc": BASE[t]["mc"], "r": r1(ret(t, SNAP[i], D1)) if i else None, "rp": int(t in again)} for t in ts[:14]]})
+                o["weeks"] = wk
+            def stk(t, i):
+                n = 0
+                while i + n < NW and t in L[i + n]: n += 1
+                return n
+            o["top"] = {}
+            for i in (0, 1, 4):   # 회의표: 이번 주, 1주 전, 4주 전 상위 10(상태 = 머문 주 수 → 시가총액, 사건 = 시가총액)
+                ts = sorted(L[i], key=lambda t: ((-stk(t, i)) if st == "state" else 0, -(BASE[t]["mc"] or 0)))[:10]
+                o["top"][str(i)] = [{"t": t, "name": BASE[t]["name"], "wk": stk(t, i), "v": r1(ROWS[i][t].get(col), 2 if fm == "x" else 1),
+                                     "r": r1(ret(t, SNAP[i], D1)) if i else None} for t in ts]
+            lists.append(o)
+        # 이번 주 크게 들고 난 종목(상태 조건, 시가총액 큰 순)
+        big_in, big_out = {}, {}
+        for o in lists:
+            if o["kind"] != "state": continue
+            for r in o["newl"]: big_in.setdefault(r["t"], []).append(o["k"])
+            for r in o["outl"]: big_out.setdefault(r["t"], []).append(o["k"])
+        bi = [{"t": t, "name": BASE[t]["name"], "mc": BASE[t]["mc"], "ks": v} for t, v in sorted(big_in.items(), key=lambda x: -(BASE[x[0]]["mc"] or 0))[:10]]
+        bo = [{"t": t, "name": BASE[t]["name"], "mc": BASE[t]["mc"], "ks": v} for t, v in sorted(big_out.items(), key=lambda x: -(BASE[x[0]]["mc"] or 0))[:10]]
+        return {"n": sum(1 for r in ROWS[0].values() if u in (r.get("idx") or [])), "ret": RET[u], "ix1": ixr(SNAP[1])[u], "ix4": ixr(SNAP[4])[u], "lists": lists, "big_in": bi, "big_out": bo}
+    J = {"as_of": AS, "snap": SNAP, "U": {u: one(u) for u in ("SPX", "NDX")},
+         "note": "판정 기준은 원 논문 또는 지표 창안자가 제시한 값. 비율 기준(상위 10%, 30%)은 그날 그 지수(S&P 500 또는 나스닥 100) 구성 종목 안에서. 주간 사진 = 기준일과 7일 간격 같은 요일의 마지막 거래일, 지난 사진도 지금 규칙으로 다시 판정. 구성 종목은 현재 명단. 상위 10 = 상태 조건은 머문 주 수, 같으면 시가총액 순, 사건 조건은 시가총액 순. 가격 Yahoo(data/sd), 잔고 일수 FINRA(data/short.json, 결제일 + 10일 지난 값)."}
     json.dump(J, io.open(P("data", "chip_lists.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     return J
 
@@ -262,6 +273,19 @@ STYLE = """<style>
   .io.big{margin-top:10px} .cl td.grp{background:var(--panel-2);vertical-align:top;white-space:normal;width:150px}
   table.sm td.nm{white-space:normal;max-width:320px} table.ev td.chips{white-space:normal;line-height:1.9} table.ev td{vertical-align:top}
   .sec h2 .kd{float:right;font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:1px 8px}
+  .ptab{display:flex;gap:6px;margin:-4px 0 10px} .ptab button{font:inherit;font-size:.84rem;padding:5px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer}
+  .ptab button.on{border-color:var(--accent);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+  .mhd{font-size:.84rem;color:var(--ink-2);margin:0 0 6px;line-height:1.5} .mhd b{color:var(--ink);font-size:1rem;margin-right:8px}
+  table.mt{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.82rem;border:1px solid var(--line);background:var(--panel)}
+  .mt th{font-size:.74rem;color:var(--muted);font-weight:700;background:#FFF7DC;border-bottom:1px solid var(--line);padding:5px 7px;text-align:right}
+  :root[data-theme="dark"] .mt th{background:#2A2620}
+  .mt td{padding:4px 7px;border-bottom:1px solid var(--line-soft);vertical-align:top;text-align:right} .mt .l{text-align:left} .mt td.num{font-family:var(--mono);vertical-align:middle}
+  .mt tr.gh td{background:var(--panel-2);font-size:.78rem;padding:4px 7px;text-align:left} .mt tr.gh span{color:var(--muted);margin-left:6px}
+  .mt .ru{font-size:.7rem;color:var(--muted);line-height:1.3}
+  .mc{display:inline-block;min-width:17.5%;margin:1px 0;padding:1px 4px;font-size:.78rem;white-space:nowrap;border:1px solid transparent} .mc .g,.mc .r{font-family:var(--mono);font-size:.74rem}
+  .mc.nw{border-color:#1a8f4c66;background:#1a8f4c14}
+  .mft{font-size:.72rem;color:var(--muted);margin:5px 0 0} .pgb{height:10px}
+  h2.dh{font-size:1.05rem;margin:26px 0 10px} h2.dh span{font-size:.8rem;color:var(--muted);font-weight:400}
   @media print{
     @page{size:A4 landscape;margin:8mm 9mm}
     .topnav,.skiplink,.pbtn,footer,.site-foot{display:none!important}
@@ -270,7 +294,7 @@ STYLE = """<style>
     .tw{border:0;overflow:visible} table.cl{min-width:0;font-size:8.4pt} .cl th,.cl td{padding:2.6px 5px}
     .cl th{background:#FFF7DC!important;color:#646B74!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .rule,.cl tr.avg td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .sec{margin-bottom:14px} #top1{break-after:page} #lists .sec.state{break-before:page} #lists .sec.event{break-inside:avoid!important} #lists .sec.event:first-of-type,#lists .state+.event{break-before:page} .utab{display:none} .tw{margin-bottom:4px} table.cl{font-size:8.6pt} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.8} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px}  table.cl{font-size:9pt}
+    .sec{margin-bottom:14px} #top1,#lists,h2.dh,.ptab,.pghead{display:none!important} .mt{font-size:8.2pt} .mt td{padding:2.2px 5px} .mt tr{break-inside:avoid} .pgb{break-before:page;height:0} .mc{font-size:7.9pt} .mt th,.mt tr.gh td,.mc.nw{-webkit-print-color-adjust:exact;print-color-adjust:exact} #lists .sec.state{break-before:page} #lists .sec.event{break-inside:avoid!important} #lists .sec.event:first-of-type,#lists .state+.event{break-before:page} .utab{display:none} .tw{margin-bottom:4px} table.cl{font-size:8.6pt} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.8} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px}  table.cl{font-size:9pt}
   }
 </style>"""
 
@@ -281,6 +305,9 @@ MAIN = """<main id="main">
     <button class="pbtn" id="pbtn">PDF로 저장</button>
   </header>
   <div class="utab" id="utab"><button data-u="SPX">S&amp;P 500</button><button data-u="NDX">나스닥 100</button></div>
+  <div class="ptab" id="ptab"><button data-p="1">주간 회의 (1주 전 대비)</button><button data-p="4">월간 회의 (4주 전 대비)</button></div>
+  <section id="meet"></section>
+  <h2 class="dh">자세히 보기 <span>(화면 전용, PDF 에는 위 회의표만 나온다)</span></h2>
   <section id="top1"></section>
   <div id="lists"></div>
 </div>
@@ -295,7 +322,7 @@ MAIN = """<main id="main">
   function ix(a){ return (a||[]).slice().sort(function(x,y){return x==='SPX'?-1:y==='SPX'?1:0;}).map(function(x){ return x==='SPX'?'S&amp;P':x==='NDX'?'나스닥':esc(x); }).join(', '); }
   function fv(v,f){ if(v==null) return '-'; if(f==='x') return v.toFixed(1)+'배'; if(f==='n') return v.toFixed(0); if(f==='d') return v.toFixed(1)+'일'; if(f==='p0') return v.toFixed(1)+'%'; return (v>0?'+':'')+v.toFixed(1)+'%'; }
   function md(d){ return d.slice(5).replace('-','/'); }
-  var D=null, cu='SPX', IXN={SPX:'S&P 500',NDX:'나스닥 100'};
+  var D=null, cp=1, cu='SPX', IXN={SPX:'S&P 500',NDX:'나스닥 100'};
   function dp(a,b){ return a==null||b==null?null:a-b; }
   function wk(r){ if(r.wk===1) return '<span class="bg in">신규</span>'; return '<span class="bg keep">'+(r.wk>=13?'13주+':r.wk+'주째')+'</span>'; }
   function chips(a,f,withR,ixr){ if(!a||!a.length) return '<span class="nm">없음</span>'; return a.map(function(x){
@@ -316,11 +343,28 @@ MAIN = """<main id="main">
       t+='<tr><td class="l">'+(i?i+'주 전':'이번 주')+' <span class="nm">'+md(w.d)+'</span></td><td class="num">'+w.n+'</td><td class="num '+cls(e)+'">'+(i?sg(e,'%p'):'-')+'</td><td class="l chips">'+chips(w.names,null,true,ixr)+'</td></tr>'; });
     return t+'</tbody></table></div>';
   }
+  function meet(){
+    var U=D.U[cu], S=D.snap, P=cp, d0=S[P], ixr=P===1?U.ix1:U.ix4;
+    function cp_(a,prev){ var ps={}; (prev||[]).forEach(function(x){ ps[x.t]=1; });
+      return a.map(function(x){ var nw=prev&&!ps[x.t]; return '<span class="mc'+(nw?' nw':'')+'"><b>'+esc(x.t)+'</b>'+(x.r!=null?' <span class="'+cls(x.r-ixr)+'">'+sg(x.r-ixr)+'</span>':'')+'</span>'; }).join(''); }
+    var h='<div class="mhd"><b>'+esc(IXN[cu])+' 조건별 상위 10</b> 기준일 '+esc(D.as_of)+', 지난번 = '+esc(d0)+' ('+P+'주 전). 지난번 상위 10 옆 숫자 = 그날부터 기준일까지 '+esc(IXN[cu])+' 대비 %p (같은 구간 지수 '+sg(ixr,'%')+'). 이번 상위 10 의 초록 칸 = 지난번 상위 10 에 없던 새 종목.</div>';
+    var TH='<table class="mt"><colgroup><col style="width:13%"><col style="width:39%"><col style="width:7%"><col style="width:41%"></colgroup><thead><tr><th class="l">조건</th><th class="l">지난번 상위 10 ('+md(d0)+') 그 뒤 성과</th><th>평균</th><th class="l">이번 상위 10 ('+md(S[0])+')</th></tr></thead><tbody>';
+    [['state','상태 조건','상위 10 = 그 상태에 오래 머문 순, 같으면 시가총액 순'],['event','사건 조건','며칠짜리 신호. 상위 10 = 시가총액 순']].forEach(function(g){
+      h+=(g[0]==='event'?'<div class="pgb"></div>':'')+TH+'<tr class="gh"><td colspan="4"><b>'+g[1]+'</b> <span>'+g[2]+'</span></td></tr>';
+      U.lists.filter(function(L){ return L.kind===g[0]; }).forEach(function(L){
+        var pv=L.top[String(P)], nw=L.top['0'], v=pv.filter(function(x){return x.r!=null;}).map(function(x){return x.r;}), av=v.length?v.reduce(function(a,b){return a+b;},0)/v.length-ixr:null;
+        h+='<tr><td class="l"><b>'+esc(L.k)+'</b><div class="ru">'+esc(L.rule)+'</div><div class="ru">해당 '+L.n[P]+' → '+L.n[0]+'종목</div></td><td class="l">'+(pv.length?cp_(pv,null):'<span class="nm">없음</span>')+'</td><td class="num '+cls(av)+'"><b>'+sg(av,'%p')+'</b></td><td class="l">'+(nw.length?cp_(nw,pv):'<span class="nm">없음</span>')+'</td></tr>'; });
+      h+='</tbody></table>'; });
+    h+='<p class="mft">판정 기준은 원 논문 또는 지표 창안자 값(조건별 근거는 화면 아래 자세히 보기). 비율 기준은 '+esc(IXN[cu])+' 구성 종목 안에서. 평균 = 지난번 상위 10 동일가중. 리스트는 매매 신호가 아니다(칩 조건 검정에서 다음 달 지수를 못 이김). 여두 전략 랩 lists.html</p>';
+    $('meet').innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('#ptab button'),function(b){ b.classList.toggle('on',+b.getAttribute('data-p')===cp); });
+  }
   function draw(){
-    var U=D.U, S=D.snap, ib=U.ret[cu];
+    meet();
+    var U=D.U[cu], S=D.snap, ib=U.ret;
     Array.prototype.forEach.call(document.querySelectorAll('#utab button'),function(b){ b.classList.toggle('on',b.getAttribute('data-u')===cu); });
     $('sub').innerHTML='기준일 '+esc(D.as_of)+' 장 마감, 비교 1주 전 '+esc(S[1])+', 4주 전 '+esc(S[4])+'. S&amp;P 500, 나스닥 100 구성종목 '+U.n+'개, 수익률은 '+esc(IXN[cu])+' 대비 %p';
-    var i1=U.ix1[cu], i4=U.ix4[cu];
+    var i1=U.ix1, i4=U.ix4;
     var h='<div class="tw"><table class="cl sm"><thead><tr><th class="l">묶음</th><th class="l">조건</th><th class="l">판정 기준</th><th>4주 전</th><th>1주 전</th><th>이번 주</th><th>신규</th><th>빠짐</th><th>4주 이상 유지</th><th>1주 전 목록<br>그 뒤 1주</th><th>4주 전 목록<br>그 뒤 4주</th></tr></thead><tbody>';
     [['state','상태 조건','지금 그 상태인 종목. 몇 주째인지 본다'],['event','사건 조건','며칠짜리 신호. 주마다 발생 기록과 그 뒤 수익을 본다']].forEach(function(g){
       var ls=U.lists.filter(function(L){return L.kind===g[0];});
@@ -335,13 +379,15 @@ MAIN = """<main id="main">
         (L.kind==='state'?stateSec(L,ib):eventSec(L))+'</section>'; }).join('');
   }
   $('pbtn').onclick=function(){ var r=document.documentElement, th=r.getAttribute('data-theme'), tt=document.title;
-    r.setAttribute('data-theme','light'); document.title='여두_조건별_종목리스트_'+IXN[cu].replace(/ /g,'')+'_'+(D?D.as_of:'');
+    r.setAttribute('data-theme','light'); document.title='여두_조건별_상위10_'+IXN[cu].replace(/ /g,'')+'_'+(cp===4?'월간':'주간')+'_'+(D?D.as_of:'');
     setTimeout(function(){ window.print(); document.title=tt; if(th) r.setAttribute('data-theme',th); else r.removeAttribute('data-theme'); },50); };
-  function fromHash(){ var m=/u=(spx|ndx)/i.exec(location.hash); if(m) cu=m[1].toUpperCase(); }
+  function fromHash(){ var m=/u=(spx|ndx)/i.exec(location.hash); if(m) cu=m[1].toUpperCase(); var q=/p=(1|4)/.exec(location.hash); cp=q?+q[1]:1; }
+  function setHash(){ location.hash='u='+cu.toLowerCase()+(cp===4?'&p=4':''); }
   // 조건 이름을 누르면 주소의 #u= 는 그대로 두고 그 칸으로만 내려간다
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#c-"]'); if(!a) return; var el=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); } });
-  Array.prototype.forEach.call(document.querySelectorAll('#utab button'),function(b){ b.onclick=function(){ location.hash='u='+b.getAttribute('data-u').toLowerCase(); }; });
-  window.addEventListener('hashchange',function(){ var o=cu; fromHash(); if(D&&o!==cu) draw(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#utab button'),function(b){ b.onclick=function(){ cu=b.getAttribute('data-u'); setHash(); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('#ptab button'),function(b){ b.onclick=function(){ cp=+b.getAttribute('data-p'); setHash(); }; });
+  window.addEventListener('hashchange',function(){ var o=cu+cp; fromHash(); if(D&&o!==cu+cp) draw(); });
   fromHash();
   fetch('data/chip_lists.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){ D=d; draw(); })
     .catch(function(e){ $('sub').textContent='자료를 불러오지 못했습니다 ('+(e&&e.message)+')'; });
@@ -365,4 +411,4 @@ def build_html():
 if __name__ == "__main__":
     J = build_json()
     if "--html" in sys.argv or not os.path.exists(P("lists.html")): build_html()
-    print("chip_lists", J["as_of"], [(L["k"], L["n"]) for L in J["U"]["lists"]])
+    print("chip_lists", J["as_of"], {u: [(L["k"], L["n"][0]) for L in J["U"][u]["lists"]] for u in J["U"]})
