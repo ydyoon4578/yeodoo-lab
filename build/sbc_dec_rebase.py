@@ -17,7 +17,7 @@ for u, f in (("ndx", "inputs.json"), ("spx", "inputs_spx.json")):
     iw = inp.get("idxw") or {}
     if "prev_old_rule" not in inp: inp["prev_old_rule"] = inp["hold_nav"]
     rows = sorted([r for r in sg["rows"] if r.get("rank") and iw.get(r["t"])], key=lambda r: r["rank"])[:50]
-    raw = {r["t"]: iw[r["t"]] * max(0.0, 2 * r["p"]) for r in rows}; s = sum(raw.values())
+    raw = {r["t"]: iw[r["t"]] * (1.0 if u == "ndx" else max(0.0, 2 * r["p"])) for r in rows}; s = sum(raw.values())   # 2026-12-09 나스닥 100 = 시가총액(지수) 비중 그대로
     w = recap({t: v / s for t, v in raw.items()}, 0.10)
     old = inp["prev_old_rule"]
     inp["prev"] = {t: v for t, v in (inp.get("prev") or {}).items()} or old
@@ -26,7 +26,7 @@ for u, f in (("ndx", "inputs.json"), ("spx", "inputs_spx.json")):
     inp["trade"] = {t: ("신규" if pv.get(t, 0) <= 0 else ("늘림" if w.get(t, 0) > pv[t] else "줄임")) for t in set(w) | set(pv) if abs(w.get(t, 0) - pv.get(t, 0)) > 1e-9}
     for t in pv:
         if t not in w and pv[t] > 0: inp["trade"][t] = "매도"
-    inp["n_trade"] = len(inp["trade"]); inp["k"] = 1; inp["rule"] = "50only"
+    inp["n_trade"] = len(inp["trade"]); inp["k"] = 1; inp["rule"] = "50capw" if u == "ndx" else "50only"
     names = inp.setdefault("names", {})
     for r in rows: names.setdefault(r["t"], {"name": r.get("name"), "sector": r.get("sec")})
     json.dump(inp, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
