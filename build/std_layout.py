@@ -62,7 +62,7 @@ BLOCK = r"""<style>
       cost:'매매 비용 없음 기준입니다.'},
     'dtck.html':{tabs:'id',ids:['spx_dtck','ndx_dtck'],src:function(){return ['data/strat_track.json','data/tilt_bt.json'];},
       rows:tiltRows,ix:function(u){return /^ndx/.test(u)?'나스닥 100 TR':'S&P 500 TR';},tile:tiltTile,band:null,grp:null,costRow:1,
-      cost:'기록은 매매 비용 0, 최근 10년 성과 표의 «거래비용 반영» 줄은 사고팔 때 한쪽 0.10%(비용 = 그달 비중 변화 합 × 0.10%, 첫 달 매수 비용 뺌)입니다. 월말 판단, 다음 거래일 체결.'},
+      cost:'기록은 매매 비용 0, 성과 표의 «거래비용 반영» 줄은 사고팔 때 한쪽 0.10%(비용 = 그달 비중 변화 합 × 0.10%, 첫 달 매수 비용 뺌)입니다. 월말 판단, 다음 거래일 체결.'},
     'rd.html':{tabs:'id',ids:['spx_rd'],src:function(){return ['data/strat_track.json','data/tilt_bt.json'];},
       rows:tiltRows,ix:function(){return 'S&P 500 TR';},tile:tiltTile,band:null,grp:null,
       cost:'비용 편도 0.10% 반영된 기록입니다(월말 판단, 다음 거래일 체결).'}
@@ -149,7 +149,7 @@ BLOCK = r"""<style>
   function get(u){return CACHE[u]||(CACHE[u]=fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}));}
   function render(){var u=cur(); U=u;
     Promise.all(C.src(u).map(get)).then(function(a){if(!a[0])return; if(U!==u)return;
-      var ALL=C.rows(a,u).filter(function(r){return r.fund!=null&&r.bench!=null;}), R=ALL.slice(-120), IX=C.ix(u); if(R.length<13)return;
+      var ALL=C.rows(a,u).filter(function(r){return r.fund!=null&&r.bench!=null;}), R=(/sbc/.test(location.pathname)?ALL.filter(function(r){return r.m>='2020-09';}):ALL.slice(-120)), IX=C.ix(u); if(R.length<13)return;   // 2026-12-09 사용자: sbc 기간 2020-09~(rrot BT0 과 같음)
       var LB=R.length<120?'전체':'최근 10년', S=st(R), H=st(R.slice(-36)), T=C.tile(a,u), nc=function(x){return x.map(function(r){return {m:r.m,bench:r.bench,fund:r.fund-(r.tc||0)};});};   // 2026-12-07 사용자: 비용은 최근 10년 성과 표에만(rrot 처럼)
       function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
       var kc=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';}, gd=function(v,d,u){return '<b class="'+cls(v)+'">'+sn(v,d)+u+'</b>';};   // 2026-12-08 사용자: rrot 와 같은 4칸, 차이 초록/빨강
@@ -168,7 +168,7 @@ BLOCK = r"""<style>
           var an=k>12, fa=an?(Math.pow(1+f,12/k)-1)*100:null, ba=an?(Math.pow(1+b,12/k)-1)*100:null;
           return '<tr><td>'+x[0]+(x[0]==='10년'||x[0]==='전체'||x[0]==='올해'?' <span class="mu">('+k+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r '+(an?cls(fa):'')+'">'+(an?p1(fa):'—')+'</td><td class="r '+(an?cls(ba):'')+'">'+(an?p1(ba):'—')+'</td><td class="r '+(an?cls(fa-ba):'')+'">'+(an?pp(fa-ba):'—')+'</td><td class="r">'+wr(sub)+'</td></tr>';}).join('')+'</tbody>';
       // 누적 성과: 기간 버튼 + 시작/끝 달(rrot drawCum 과 같음)
-      var PB=[['1년',12],['3년',36],['5년',60],['10년',0]], CR=window._SCR&&window._SCR.u===u&&window._SCR.n===R.length?window._SCR:(window._SCR={u:u,a:0,b:R.length-1,n:R.length,k:'10년'});
+      var LA=R.length<120?'전체':'10년', PB=[['1년',12],['3년',36],['5년',60],[LA,0]], CR=window._SCR&&window._SCR.u===u&&window._SCR.n===R.length?window._SCR:(window._SCR={u:u,a:0,b:R.length-1,n:R.length,k:LA});
       el('sp-sub').textContent=C.legend||'';
       function drawCum(){var A0=CR.a,B0=CR.b,RR=R.slice(A0,B0+1);
         var W=1300,Hh=300,pad=40,lf=1,lb=1,F=[1],Bb=[1];RR.forEach(function(r){lf*=1+r.fund/100;lb*=1+r.bench/100;F.push(lf);Bb.push(lb);});
