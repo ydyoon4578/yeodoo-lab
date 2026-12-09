@@ -86,7 +86,7 @@ def one(X, ETF, pdates, A):
 def main():
     R = load(os.path.join(DATA, "rrot.json")); pdates = load(os.path.join(DATA, "stocks.json"))["pxd_dates"]
     A = load(os.path.join(DATA, "assets.json"))
-    from _sptr import sp_tr_into; sp_tr_into(A)   # 2026-12-07 S&P 500 = ^SP500TR
+    from _dbtr import db_tr_into; db_tr_into(A)   # 2026-12-09 일간 지수 = 사내 DB TR(SPXT, XNDX), ETF 안 씀
     out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     for ix, etf in (("SPX", "SPY"), ("NDX", "QQQ")):
         o = one(R.get(ix) or {}, etf, pdates, A); out[ix] = o

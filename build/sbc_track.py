@@ -58,7 +58,7 @@ def main(u="ndx"):
         inp["states"] = {"R": {k: sd["R"][k] for k in ("value", "base", "change", "on", "value_date", "base_date")}, "T": {"gap_pct": sd["TR"]["gap_pct"], "on": sd["TR"]["on"]}}
     stk = load(os.path.join(DATA, "stocks.json")); pdates = stk["pxd_dates"]; meta = {x["t"]: x for x in stk["stocks"]}
     ast = load(os.path.join(DATA, "assets.json"))
-    from _sptr import sp_tr_into; sp_tr_into(ast)   # 2026-12-07 S&P 500 = ^SP500TR
+    from _dbtr import db_tr_into; db_tr_into(ast)   # 2026-12-09 일간 지수 = 사내 DB TR(SPXT, XNDX), ETF 안 씀
     Q = dict(zip(ast["dates"], ast["px"][PX_]))
     ex = inp["exec_date"]; started = ex in pdates and ex in Q
     i0 = pdates.index(ex) if started else len(pdates) - 1

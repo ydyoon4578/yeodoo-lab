@@ -12,7 +12,7 @@
   strat_track.json hist, data/strat/inputs.json hist                   체결 → 다음 체결(첫 달 2026-10 은 판단일 9-30 부터)   초과 고정
   fund90 = 지수 + 0.1 × 초과 (펀드 NAV 10% 운용 기준)
 sgc_track.json(S&P 500 성장 전환)은 원래 ^SP500TR 이라 건드리지 않는다.
-  python build/bench_tr.py --export   이 PC: DB → data/bench_tr_monthly.json 만들고 덮어쓰기
+  python build/bench_tr.py --export   이 PC: DB → data/bench_tr_monthly.json, bench_tr_daily.json 만들고 덮어쓰기(--export-only 면 표만)
   python build/bench_tr.py            어디서나(클라우드 포함): 표로 덮어쓰기만. 추적 스크립트 뒤에 돌린다
   --check = 쓰지 않고 바뀔 양만
 """
@@ -77,6 +77,13 @@ if "--export" in sys.argv:   # 이 PC(사내 DB)에서만: 월 구간별 지수 
         T[ix] = {w: {m: round(float(v), 4) for m in ms for v in [globals()[w](ix, m)] if v is not None} for w in WINS}
     json.dump(T, open(TAB, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("표 저장", TAB, "기준일", T["as_of"])
+    # 2026-12-09 사용자 «일간도 바꿔»: 이번 달 일간 차트 지수도 DB TR. 최근 400 거래일만(사이트 가볍게)
+    dq = q[q.index >= q.index[-400]]
+    json.dump({"source": "사내 DB public.price_index SPXT Index, XNDX Index(블룸버그 PX_LAST) 일간 종가", "as_of": str(LAST.date()),
+               "dates": [d.strftime("%Y-%m-%d") for d in dq.index], "SPX": [round(float(v), 4) for v in dq["SPX"]], "NDX": [round(float(v), 4) for v in dq["NDX"]]},
+              open(os.path.join(DATA, "bench_tr_daily.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("일간 저장 bench_tr_daily.json", len(dq), "일")
+    if "--export-only" in sys.argv: sys.exit(0)
 T = json.load(open(TAB, encoding="utf-8"))
 def W(name): return lambda ix, m: T[ix][name].get(m)
 cal, fd, live = W("cal"), W("fd"), W("live")
