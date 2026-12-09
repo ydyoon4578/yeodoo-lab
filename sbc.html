@@ -1283,6 +1283,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     <h2 class="lbl" id="c-h">이번 달 일간 누적 성과 <span class="sub" id="c-sub"></span></h2>
     <p class="lblnote">판단 월말 종가 = 0%, 첫 거래일 종가까지 지난 달 보유. 실선 전략, 점선 공식 총수익 지수(나스닥 100 TR 또는 S&amp;P 500 TR, 배당 재투자), 아래 막대는 날마다 누적 초과(%p).</p>
     <div class="chartbox" id="chart"></div>
+    <h3 id="h-h">종목별 <span class="sub" id="h-sub"></span></h3>
+    <div class="tblwrap"><table class="gt" id="hold"></table></div>
   </section>
 
   <section aria-labelledby="bk-h" id="basket">
@@ -1318,13 +1320,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     window.addEventListener('hashchange',run); document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#utab button'))setTimeout(run,0);}); run();})();
   </script>
 
-  <section aria-labelledby="h-h">
-    <h2 class="lbl" id="h-h">비중과 매매 <span class="sub" id="h-sub"></span></h2>
-    <div class="pbtn" id="basis"><label class="mu" style="font-size:12.5px;margin-left:8px"><input type="checkbox" id="onlytrd"> 매매 종목만</label></div>
-    <p class="lblnote" id="tradeline"></p>
-    <div class="tblwrap"><table class="gt" id="hold"></table></div>
-    <button class="more" id="morebtn" hidden>전체 보기</button>
-  </section>
 
   <details class="fold"><summary>종목별 주식 보상 발행 <span class="sub" id="g-sub"></span></summary><div>
     <p class="lblnote">주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (마지막 회계연도 초 주식 수 × 최근 4개 회계연도 말 종가 평균, 시점은 회사마다 회계연도에 따라 다름). 순위 1 = 가장 많이 발행. 백분위는 신호 있는 종목 안 순위, 배수 = max(0, 1 + 세기 × (2 × 백분위 − 1)). 원천 SEC 10-K(판단일 전날까지 제출된 첫 값), Yahoo 종가.</p>
@@ -1412,27 +1407,20 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var BK=(j.book||[]).map(function(r){var h=RT[r.t]||{};r.ret=h.ret;r.r1=h.ret_1d;r.c1=(h.ret_1d!=null&&B1!=null&&WY)?h._wy/WY*(h.ret_1d-B1):null;r.cx=(h.ret!=null&&BC!=null)?(h.w0||0)*(h.ret-BC):null;return r;}), showAll=false, SC=1, SK='abs', SD=-1;
     function pw(v){return v==null||Math.abs(v)<5e-7?'<span class="mu">—</span>':(v*SC*100).toFixed(SC<1?3:2)+'%';}
     function pd(v){return v==null||Math.abs(v)<5e-7?'<span class="mu">—</span>':'<b class="'+cls(v)+'">'+(v>0?'+':'')+(v*SC*100).toFixed(SC<1?3:2)+'%p</b>';}
-    var COLS=[['t','종목'],['sector','섹터'],['idx','지수 비중'],['tgt','목표 비중'],['prev','지난 보유'],['w','실행 비중'],['abs','필요 매매'],['flag','구분'],['r1','전일 %'],['c1','전일 초과 기여'],['ret','누적 % (체결 이후)'],['cx','누적 초과 기여']];
-    function sumrow(R){var t={idx:0,tgt:0,prev:0,w:0,trade:0,c1:0,cx:0},nt=0;R.forEach(function(r){['idx','tgt','prev','w','trade','c1','cx'].forEach(function(k){t[k]+=r[k]||0;});if(r.flag)nt++;});
-      return '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">('+R.length+'종)</span></td><td></td><td class="r">'+pw(t.idx)+'</td><td class="r">'+pw(t.tgt)+'</td><td class="r">'+pw(t.prev)+'</td><td class="r">'+pw(t.w)+'</td><td class="r">'+pd(Math.abs(t.trade)<5e-5?0:t.trade)+'</td><td>'+nt+'종 매매</td><td></td><td class="r '+cls(t.c1)+'">'+pp(t.c1,2)+'</td><td></td><td class="r '+cls(t.cx)+'">'+pp(t.cx,2)+'</td></tr>';}
-    function idxrow(){return '<tr><td><b>'+esc(UI[u]?UI[u].nm:'지수')+'</b> <span class="mu">지수 · 초과 = 전략 − 지수</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="r '+cls(B1)+'">'+pct(B1)+'</td><td class="r">—</td><td class="r '+cls(BC)+'">'+pct(BC)+'</td><td class="r">—</td></tr>';}
+    var COLS=[['t','종목'],['sector','섹터'],['w','비중'],['idx','지수 내 비중'],['r1','전일 %'],['c1','전일 초과 기여'],['ret','누적 %'],['cx','누적 초과 기여']]; SK='w';
+    function sumrow(R){var t={idx:0,w:0,c1:0,cx:0};R.forEach(function(r){['idx','w','c1','cx'].forEach(function(k){t[k]+=r[k]||0;});});
+      return '<tr style="font-weight:700;border-bottom:2px solid var(--line)"><td>합계 <span class="mu">('+R.length+'종)</span></td><td></td><td class="r">'+pw(t.w)+'</td><td class="r">'+pw(t.idx)+'</td><td></td><td class="r '+cls(t.c1)+'">'+pp(t.c1,2)+'</td><td></td><td class="r '+cls(t.cx)+'">'+pp(t.cx,2)+'</td></tr>';}
+    function idxrow(){return '<tr><td><b>'+esc(UI[u]?UI[u].nm:'지수')+' TR</b> <span class="mu">초과 = 전략 − 지수</span></td><td></td><td></td><td></td><td class="r '+cls(B1)+'">'+pct(B1)+'</td><td class="r">—</td><td class="r '+cls(BC)+'">'+pct(BC)+'</td><td class="r">—</td></tr>';}
     function drawHold(){
-      var R=BK.filter(function(r){return !el('onlytrd').checked||r.flag;});
-      R.sort(function(a,b){var x=SK==='abs'?Math.abs(a.trade):a[SK],y=SK==='abs'?Math.abs(b.trade):b[SK];if(x==null)return 1;if(y==null)return -1;return (x<y?-1:x>y?1:0)*SD;});
-      var rows=showAll?R:R.slice(0,30);
-      el('hold').innerHTML='<thead><tr>'+COLS.map(function(c){return '<th class="'+(c[0]==='t'||c[0]==='sector'||c[0]==='flag'?'':'r')+'" data-k="'+c[0]+'" style="cursor:pointer">'+c[1]+(c[0]===SK?(SD<0?' ▼':' ▲'):'')+'</th>';}).join('')+'</tr></thead><tbody>'+idxrow()+sumrow(R)+
-        rows.map(function(r){return '<tr'+(r.flag?' class="trd"':'')+'><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sector)+'</td>'+
-          '<td class="r">'+pw(r.idx)+'</td><td class="r">'+pw(r.tgt)+'</td><td class="r">'+pw(r.prev)+'</td><td class="r">'+pw(r.w)+'</td><td class="r">'+pd(r.trade)+'</td>'+
-          '<td>'+(r.flag?'<span class="tdb t'+({'신규':'n','늘림':'u','줄임':'d','매도':'d'}[r.flag]||'n')+'">'+esc(r.flag)+'</span>':'<span class="mu">유지</span>')+'</td><td class="r '+cls(r.r1)+'">'+pct(r.r1)+'</td><td class="r '+cls(r.c1)+'">'+pp(r.c1,3)+'</td><td class="r '+cls(r.ret)+'">'+pct(r.ret)+'</td><td class="r '+cls(r.cx)+'">'+pp(r.cx,3)+'</td></tr>';}).join('')+'</tbody>';
-      [].forEach.call(el('hold').querySelectorAll('th'),function(th){th.onclick=function(){var k=th.getAttribute('data-k');if(k===SK)SD=-SD;else{SK=k;SD=(k==='t'||k==='sector'||k==='flag')?1:-1;}drawHold();};});
-      el('morebtn').hidden=R.length<=30; el('morebtn').textContent=showAll?'상위 30만 보기':'전체 '+R.length+'종 보기';
+      var R=BK.filter(function(r){return (r.w||0)>5e-7;});
+      R.sort(function(a,b){var x=a[SK],y=b[SK];if(x==null)return 1;if(y==null)return -1;return (x<y?-1:x>y?1:0)*SD;});
+      el('hold').innerHTML='<thead><tr>'+COLS.map(function(c){return '<th class="'+(c[0]==='t'||c[0]==='sector'?'':'r')+'" data-k="'+c[0]+'" style="cursor:pointer">'+c[1]+(c[0]===SK?(SD<0?' ▼':' ▲'):'')+'</th>';}).join('')+'</tr></thead><tbody>'+idxrow()+sumrow(R)+
+        R.map(function(r){return '<tr><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sector)+'</td>'+
+          '<td class="r">'+pw(r.w)+'</td><td class="r">'+pw(r.idx)+'</td><td class="r '+cls(r.r1)+'">'+pct(r.r1)+'</td><td class="r '+cls(r.c1)+'">'+pp(r.c1,3)+'</td><td class="r '+cls(r.ret)+'">'+pct(r.ret)+'</td><td class="r '+cls(r.cx)+'">'+pp(r.cx,3)+'</td></tr>';}).join('')+'</tbody>';
+      [].forEach.call(el('hold').querySelectorAll('th'),function(th){th.onclick=function(){var k=th.getAttribute('data-k');if(k===SK)SD=-SD;else{SK=k;SD=(k==='t'||k==='sector')?1:-1;}drawHold();};});
     }
-    el('morebtn').onclick=function(){showAll=!showAll;drawHold();}; el('onlytrd').onchange=drawHold;
-    [].forEach.call(el('basis').querySelectorAll('button'),function(b){b.onclick=function(){SC=+b.getAttribute('data-b');[].forEach.call(el('basis').querySelectorAll('button'),function(x){x.className=x===b?'on':'';});drawHold();};});
     drawHold();
-    el('h-sub').textContent='기준일 '+j.decision_date+' · '+(j.n_hold||0)+'종 보유 · '+(j.k===0?'지수 전 종목':(u==='spx'&&(j.n_hold||0)>100?'신호 상위 250':'신호 상위 50'))+' · 회사 상한 '+(u==='ndx'?'10%':'20%');
-    var TC=j.trade_counts||{}; el('tradeline').innerHTML=j.n_trade!=null?('<b>기준일 '+esc(j.decision_date)+' (체결 '+esc(j.exec_date)+') 매매 '+j.n_trade+'종목</b> — 신규 '+(TC['신규']||0)+' · 늘림 '+(TC['늘림']||0)+' · 줄임 '+(TC['줄임']||0)+' · 매도 '+(TC['매도']||0)+
-      '. 계속 보유 종목은 목표와 차이가 전략 안 1% 이상일 때만 매매하고, 나머지는 비중을 그대로 둡니다.'+((j.exits||[]).length?' 매도: '+j.exits.map(esc).join(', ')+'.':'')+(Hd.every(function(r){return r.trade==='신규';})?' 이 규칙의 첫 판단이라 전부 신규입니다.':'')):'';
+    el('h-sub').textContent=(j.n_hold||0)+'종목, '+esc(j.exec_date)+' 체결';
 
     // ── rrot 꼴 성과 블록 ──
     var R=(j.monthly||[]).slice(-120);
