@@ -46,7 +46,7 @@ BLOCK = r"""<style>
   // 페이지별 자료와 첫 칸(이번 달 상태)
   var CFG={
     'sgc.html':{tabs:'u',src:function(u){return [u==='ndx'?'data/sgc_track_ndx.json':'data/sgc_track.json'];},
-      rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,g:r.shares?(r.shares.V>=.99?'V':r.shares.V>0?'H':'E'):null};});},
+      rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,turn:r.turn,g:r.shares?(r.shares.V>=.99?'V':r.shares.V>0?'H':'E'):null};});},
       ix:function(u){return u==='ndx'?'나스닥 100 TR':'S&P 500 TR';},
       tile:function(a){var s=a[0].shares||{};return {edge:s.V>0?'vcol':'gcol',v:'E '+Math.round((s.E||0)*100)+' / V '+Math.round((s.V||0)*100),l:(a[0].exec_date||'').slice(0,7)+' 구성',e:'기대성장 / 가치주 (%)'};},
       band:function(r){return r.g==='V'?['var(--vcol)',.22]:r.g==='H'?['var(--vcol)',.10]:r.g==='E'?['var(--gcol)',.10]:null;},
@@ -54,9 +54,9 @@ BLOCK = r"""<style>
       grp:{t:'구성',keys:[['E','기대성장 100%'],['H','반반'],['V','가치주 100%']]},
       cost:'비용 편도 0.10% 반영된 기록입니다(월말 판단, 다음 거래일 체결).'},
     'sbc.html':{tabs:'u',src:function(u){return [u==='ndx'?'data/sbc_track.json':'data/sbc_track_spx.json'];},
-      rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,g:r.k==null?null:String(Math.round(r.k))};});},
+      rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,turn:r.turn,g:r.k==null?null:String(Math.round(r.k))};});},
       ix:function(u){return u==='ndx'?'나스닥 100 TR':'S&P 500 TR';},
-      tile:function(a,u){var j=a[0];return {edge:'accent',v:'50종목',l:(j.exec_date||'').slice(0,7)+' 보유',e:(u==='ndx'?'한 회사 10% 상한':'한 회사 20% 상한')+', 매달 50종목 맞춤'};},
+      tile:function(a,u){var j=a[0];return {edge:'accent',v:'50종목',l:(j.exec_date||'').slice(0,7)+' 보유',e:'한 회사 10% 상한'+', 매달 50종목 맞춤'};},
       band:null,legend:'',grp:null,
       cost:'매매 비용 없음 기준입니다.'},
     'dtck.html':{tabs:'id',ids:['spx_dtck','ndx_dtck'],src:function(){return ['data/strat_track.json','data/tilt_bt.json'];},
@@ -118,7 +118,8 @@ BLOCK = r"""<style>
     var sd=function(x){var m=mean(x);return Math.sqrt(x.reduce(function(a,v){return a+(v-m)*(v-m);},0)/(x.length-1));};
     var mdd=function(x){var l=1,p=1,m=0;x.forEach(function(v){l*=1+v;p=Math.max(p,l);m=Math.min(m,l/p-1);});return m*100;};
     var a=e.filter(function(v){return Math.abs(v)>1e-12;});
-    return {n:n,cagr:cg(f),bcagr:cg(b),vol:sd(f)*Math.sqrt(12)*100,bvol:sd(b)*Math.sqrt(12)*100,sh:mean(f)/sd(f)*Math.sqrt(12),bsh:mean(b)/sd(b)*Math.sqrt(12),
+    var tv=rows.filter(function(r){return r.turn!=null;}), turn=tv.length?tv.reduce(function(q,r){return q+r.turn;},0)/tv.length*12:null;   // 2026-12-09 rrot 처럼 연 회전율(편도)
+    return {turn:turn,n:n,cagr:cg(f),bcagr:cg(b),vol:sd(f)*Math.sqrt(12)*100,bvol:sd(b)*Math.sqrt(12)*100,sh:mean(f)/sd(f)*Math.sqrt(12),bsh:mean(b)/sd(b)*Math.sqrt(12),
       mdd:mdd(f),bmdd:mdd(b),ex:mean(e)*1200,te:sd(e)*Math.sqrt(12)*100,ir:mean(e)/sd(e)*Math.sqrt(12),t:mean(e)/sd(e)*Math.sqrt(n),win:a.length?a.filter(function(v){return v>0;}).length/a.length*100:null};}
   var SEC='<section aria-labelledby="sb-h" id="std-bt"><h2 class="lbl" id="sb-h">최근 10년 성과 <span class="sub" id="sb-sub"></span></h2><p class="lblnote" id="sb-note"></p><div class="tblwrap"><table class="gt" id="sbt"></table></div></section>'+
     '<section class="half" aria-labelledby="sq-h" id="std-per"><h2 class="lbl" id="sq-h">기간별 성과 <span class="sub" id="sq-sub"></span></h2><div class="tblwrap"><table class="gt" id="sper"></table></div></section>'+
@@ -157,8 +158,8 @@ BLOCK = r"""<style>
       el('sb-h').firstChild.textContent=(R.length<120?R[0].m+' 이후 성과 ':'최근 10년 성과 ');
       el('sb-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
       el('sb-note').textContent=C.cost+' 비교 기준 '+IX+'.';
-      el('sbt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">추적오차</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률</th><th class="r gL">샤프<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">최대 낙폭<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">변동성 (지수)</th></tr></thead><tbody>'+
-        (C.costRow?[[LB,S],[LB+', 거래비용 반영',st(nc(R)),1],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H],['최근 3년, 거래비용 반영',st(nc(R.slice(-36))),1]]:[[LB,S],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H]]).map(function(x){var s=x[1];return '<tr'+(x[2]?' class="cst"':'')+'><td>'+(x[2]?'&nbsp;&nbsp;└ ':'')+x[0]+'</td><td class="r">'+p1(s.cagr)+'</td><td class="r">'+p1(s.bcagr)+'</td><td class="r '+cls(s.ex)+'">'+pp(s.ex)+'</td><td class="r">'+s.te.toFixed(1)+'%</td><td class="r">'+s.ir.toFixed(2)+'</td><td class="r">'+s.t.toFixed(2)+'</td><td class="r">'+(s.win==null?'—':s.win.toFixed(0)+'%')+'</td><td class="r gL"><b>'+s.sh.toFixed(2)+'</b></td><td class="r mu">'+s.bsh.toFixed(2)+'</td><td class="r '+cls(s.sh-s.bsh)+'">'+sn(s.sh-s.bsh)+'</td><td class="r gL"><b>'+s.mdd.toFixed(1)+'%</b></td><td class="r mu">'+s.bmdd.toFixed(1)+'%</td><td class="r '+cls(s.mdd-s.bmdd)+'">'+sn(s.mdd-s.bmdd,1)+'%p</td><td class="r gL">'+s.vol.toFixed(1)+'% ('+s.bvol.toFixed(1)+'%)</td></tr>';}).join('')+'</tbody>';
+      el('sbt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률</th><th class="r gL">샤프<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">최대 낙폭<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">변동성 (지수)</th><th class="r">연 회전율<br><span class="mu">편도</span></th></tr></thead><tbody>'+
+        (C.costRow?[[LB,S],[LB+', 거래비용 반영',st(nc(R)),1],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H],['최근 3년, 거래비용 반영',st(nc(R.slice(-36))),1]]:[[LB,S],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H]]).map(function(x){var s=x[1];return '<tr'+(x[2]?' class="cst"':'')+'><td>'+(x[2]?'&nbsp;&nbsp;└ ':'')+x[0]+'</td><td class="r">'+p1(s.cagr)+'</td><td class="r">'+p1(s.bcagr)+'</td><td class="r '+cls(s.ex)+'">'+pp(s.ex)+'</td><td class="r">'+s.ir.toFixed(2)+'</td><td class="r">'+s.t.toFixed(2)+'</td><td class="r">'+(s.win==null?'—':s.win.toFixed(0)+'%')+'</td><td class="r gL"><b>'+s.sh.toFixed(2)+'</b></td><td class="r mu">'+s.bsh.toFixed(2)+'</td><td class="r '+cls(s.sh-s.bsh)+'">'+sn(s.sh-s.bsh)+'</td><td class="r gL"><b>'+s.mdd.toFixed(1)+'%</b></td><td class="r mu">'+s.bmdd.toFixed(1)+'%</td><td class="r '+cls(s.mdd-s.bmdd)+'">'+sn(s.mdd-s.bmdd,1)+'%p</td><td class="r gL">'+s.vol.toFixed(1)+'% ('+s.bvol.toFixed(1)+'%)</td><td class="r">'+(s.turn==null?'—':s.turn.toFixed(0)+'%')+'</td></tr>';}).join('')+'</tbody>';
       var last=R[R.length-1].m, PER=[['1개월',1],['3개월',3],['6개월',6],['올해',+last.slice(5)],['1년',12],['3년',36],['5년',60],[R.length<120?'전체':'10년',R.length]];
       el('sq-sub').textContent=last+' 말까지';
       el('sper').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th><th class="r">전략 연율</th><th class="r">'+esc(IX)+' 연율</th><th class="r">연율 초과</th><th class="r">월 승률</th></tr></thead><tbody>'+

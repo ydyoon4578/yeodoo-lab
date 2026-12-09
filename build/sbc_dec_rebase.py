@@ -1,0 +1,33 @@
+"""2026-12-09 사용자 «수익률 차트 아래 전략에 들어가는 종목만»: 2026-12 보유 달을 새 규칙(11-30 판단, 신호 상위 50, 비중 = 지수 비중 x 2p, 한 회사 10% 상한)으로 다시 세운다.
+옛 12월 보유(나스닥 지수 그대로 100, S&P 옛 250)는 prev 로 남고, 첫 거래일 종가까지는 그 보유(rrot 관례)."""
+import json, os, sys
+sys.stdout.reconfigure(encoding="utf-8")
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+def recap(w, cap):
+    for _ in range(100):
+        over = sum(v - cap for v in w.values() if v > cap)
+        if over < 1e-12: break
+        free = sum(v for v in w.values() if v < cap)
+        w = {t: (cap if v >= cap else v + over * v / free) for t, v in w.items()}
+    return w
+for u, f in (("ndx", "inputs.json"), ("spx", "inputs_spx.json")):
+    p = os.path.join(D, "sbc", f); inp = json.load(open(p, encoding="utf-8"))
+    sg = json.load(open(os.path.join(D, "sbc", "sig_%s.json" % u), encoding="utf-8"))
+    assert sg["decision_date"] == inp["decision_date"], (sg["decision_date"], inp["decision_date"])
+    iw = inp.get("idxw") or {}
+    if "prev_old_rule" not in inp: inp["prev_old_rule"] = inp["hold_nav"]
+    rows = sorted([r for r in sg["rows"] if r.get("rank") and iw.get(r["t"])], key=lambda r: r["rank"])[:50]
+    raw = {r["t"]: iw[r["t"]] * max(0.0, 2 * r["p"]) for r in rows}; s = sum(raw.values())
+    w = recap({t: v / s for t, v in raw.items()}, 0.10)
+    old = inp["prev_old_rule"]
+    inp["prev"] = {t: v for t, v in (inp.get("prev") or {}).items()} or old
+    inp["hold_nav"] = {t: round(v, 8) for t, v in w.items()}; inp["tgt"] = dict(inp["hold_nav"])
+    pv = inp["prev"]
+    inp["trade"] = {t: ("신규" if pv.get(t, 0) <= 0 else ("늘림" if w.get(t, 0) > pv[t] else "줄임")) for t in set(w) | set(pv) if abs(w.get(t, 0) - pv.get(t, 0)) > 1e-9}
+    for t in pv:
+        if t not in w and pv[t] > 0: inp["trade"][t] = "매도"
+    inp["n_trade"] = len(inp["trade"]); inp["k"] = 1; inp["rule"] = "50only"
+    names = inp.setdefault("names", {})
+    for r in rows: names.setdefault(r["t"], {"name": r.get("name"), "sector": r.get("sec")})
+    json.dump(inp, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(u, len(w), "최대 %.3f" % max(w.values()), "합 %.4f" % sum(w.values()), "매매", inp["n_trade"])
