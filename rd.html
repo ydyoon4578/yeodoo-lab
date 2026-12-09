@@ -570,7 +570,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       cost:'비용 편도 0.10% 반영된 기록입니다(월말 판단, 다음 거래일 체결).'},
     'sbc.html':{tabs:'u',src:function(u){return [u==='ndx'?'data/sbc_track.json':'data/sbc_track_spx.json'];},
       rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,g:r.k==null?null:String(Math.round(r.k))};});},
-      ix:function(u){return u==='ndx'?'나스닥 100 TR(XNDX)':'S&P 500 TR(SPXT)';},
+      ix:function(u){return u==='ndx'?'나스닥 100 TR':'S&P 500 TR';},
       tile:function(a,u){var j=a[0];return {edge:'accent',v:(u==='ndx'?'50':'250')+'종목',l:(j.exec_date||'').slice(0,7)+' 보유',e:'한 회사 '+(u==='ndx'?'10':'20')+'% 상한'};},
       band:null,legend:'',grp:null,
       cost:'매매 비용 없음 기준입니다(월말 판단, 다음 거래일 체결).'},
@@ -1266,7 +1266,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
   <section aria-labelledby="c-h">
     <h2 class="lbl" id="c-h">체결일 이후 성과 <span class="sub" id="c-sub"></span></h2>
-    <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 지수 TR(S&amp;P 500 은 ^SP500TR, 나스닥 100 은 월중 QQQ 수정 종가로 잇고 월말 XNDX), 아래 막대는 날마다 누적 초과(%p).</p>
+    <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 지수 TR(S&amp;P 500 은 ^SP500TR, 나스닥 100 은 월중 QQQ 수정 종가로 잇고 월말 나스닥 100 TR), 아래 막대는 날마다 누적 초과(%p).</p>
     <div class="chartbox" id="chart"></div>
   </section>
 
@@ -1304,7 +1304,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var s=strat(cur); if(!s){el('hd').innerHTML='자료 없음';return;}
     [].forEach.call(el('utab').querySelectorAll('button'),function(b){b.className=b.getAttribute('data-id')===cur?'on':'';});
     var UNm=UN[s.univ]||s.univ, ser=s.series||[], L=ser.length?ser[ser.length-1]:null;
-    el('hd').innerHTML='기준일 <b>'+esc(T.decision_date)+'</b> 종가로 판단, <b>'+esc(T.exec_date)+'</b> 종가에 체결'+(T.started&&L?', 성과는 '+esc(T.as_of)+' 종가까지':'')+'. 비교 '+esc(UNm)+' TR ('+esc(s.bench_proxy==='QQQ'?'월중 QQQ 수정 종가로 잇고 월말 XNDX':s.bench_proxy)+').';
+    el('hd').innerHTML='기준일 <b>'+esc(T.decision_date)+'</b> 종가로 판단, <b>'+esc(T.exec_date)+'</b> 종가에 체결'+(T.started&&L?', 성과는 '+esc(T.as_of)+' 종가까지':'')+'. 비교 '+esc(UNm)+' TR ('+esc(s.bench_proxy==='QQQ'?'월중 QQQ 수정 종가로 잇고 월말 나스닥 100 TR':s.bench_proxy)+').';
     var ex=L?L.ex/100:null, b=L&&L.bench!=null?L.bench/100:null;
     var P0=ser.length>1?ser[ser.length-2]:null, D1=null; if(L&&P0&&L.bench!=null&&P0.bench!=null){var bb=(1+L.bench/100)/(1+P0.bench/100)-1, ff=(1+(L.bench+L.ex)/100)/(1+(P0.bench+P0.ex)/100)-1; D1={f:ff,b:bb};}
     el('kpi').innerHTML=[

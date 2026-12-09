@@ -4411,6 +4411,22 @@ try:
 except Exception as _e:
     errors.append("'%%' 누출 검사가 예외로 죽었다 — %s" % _e)
 
+# ── 2026-12-09 사용자 규칙: 지수 이름은 'S&P 500 TR', '나스닥 100 TR' 로만 쓴다(SPXT, XNDX 같은 티커 금지) ──
+#   주식 보상 페이지가 rrot 처럼 고쳐 달라는 말을 듣고도 SPXT, XNDX 를 계속 찍었다. 페이지 HTML(스크립트 문자열 포함)에서 막는다.
+try:
+    _tk = []
+    for _fn in sorted(os.listdir(ROOT)):
+        if _fn.endswith(".html"):
+            for _m in re.finditer(r"\b(SPXT|XNDX)\b", rd(_fn)):
+                _tk.append("%s:%s" % (_fn, _m.group(1)))
+    if _tk:
+        errors.append("화면에 지수 티커 SPXT, XNDX 가 남았다 %d곳 — %s. 'S&P 500 TR', '나스닥 100 TR' 로 쓸 것(2026-12-09 사용자 규칙)"
+                      % (len(_tk), ", ".join(_tk[:6])))
+    else:
+        print("  ~ 지수 티커 표기 검사 통과(SPXT, XNDX 없음)")
+except Exception as _e:
+    errors.append("지수 티커 표기 검사가 예외로 죽었다 — %s" % _e)
+
 # ── 가격 격자에 구멍이 있는가 ─────────────────────────────────────────
 # 🚨 2026-08-14 실측. data/sd/*.json 의 pxd 에서 세 날이 통째로 비어 있었다 —
 #   2026-07-21·22 각 192종 / 2026-07-31 113종 (전체 518종 중). 17.6년 격자에서 그 셋뿐이고
