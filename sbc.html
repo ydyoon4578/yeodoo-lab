@@ -1280,8 +1280,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   </section>
 
   <section aria-labelledby="c-h">
-    <h2 class="lbl" id="c-h">체결일 이후 성과 <span class="sub" id="c-sub"></span></h2>
-    <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 공식 총수익 지수(나스닥 100 TR 또는 S&amp;P 500 TR, 배당 재투자), 아래 막대는 날마다 누적 초과(%p).</p>
+    <h2 class="lbl" id="c-h">이번 달 일간 누적 성과 <span class="sub" id="c-sub"></span></h2>
+    <p class="lblnote">판단 월말 종가 = 0%, 첫 거래일 종가까지 지난 달 보유. 실선 전략, 점선 공식 총수익 지수(나스닥 100 TR 또는 S&amp;P 500 TR, 배당 재투자), 아래 막대는 날마다 누적 초과(%p).</p>
     <div class="chartbox" id="chart"></div>
   </section>
 
@@ -1400,7 +1400,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       var L=s[n-1],yf=Y(L.fund-1),yb=Y(L.bench-1),up=L.fund>=L.bench;if(Math.abs(yf-yb)<20){var mm=(yf+yb)/2;yf=up?mm-10:mm+10;yb=up?mm+10:mm-10;}
       g+='<text x="'+(X(n-1)-6)+'" y="'+(up?yf-8:yf+16)+'" class="lab" text-anchor="end" style="fill:var(--accent)">전략 '+pct(L.fund-1)+'</text><text x="'+(X(n-1)-6)+'" y="'+(up?yb+16:yb-8)+'" class="lab" text-anchor="end" style="fill:var(--ink-2)">'+UI[U].nm+' TR '+pct(L.bench-1)+'</text>';
       el('chart').innerHTML='<svg class="ch" viewBox="0 0 '+W+' '+(H+ex)+'" role="img">'+g+'</svg>';
-      el('c-sub').textContent=j.exec_date+' ~ '+j.as_of+' · '+(n-1)+'거래일';
+      el('c-sub').textContent=((j.series&&j.series[0])?j.series[0].d:j.exec_date)+' ~ '+j.as_of+' · '+(n-1)+'거래일';
     }
 
     // ── 이번 달 매매 표 ──

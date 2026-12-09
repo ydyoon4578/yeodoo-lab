@@ -78,6 +78,25 @@ def main(u="ndx"):
             v = s[i] if s[i] is not None else last.get(t, s[i0]); last[t] = v
             nav += hold[t] * v / s[i0] if s[i0] else hold[t] * b
         series.append({"d": d, "fund": round(nav, 6), "bench": round(b, 6)})
+    # 2026-12-09 사용자: rrot 와 같은 기준 — 판단 월말(d0) 종가 = 0%, 첫 거래일(체결일) 종가까지는 지난 보유(inp["prev"]), 그 뒤 새 보유.
+    pre = [d for d in pdates if d <= inp["decision_date"] and d in Q and Q[d]]
+    if started and pre and pre[-1] < ex:
+        d0 = pre[-1]; j0 = pdates.index(d0); pw = {t: v for t, v in (inp.get("prev") or {}).items() if v > 0}; sw = sum(pw.values())
+        def leg1(d):
+            j = pdates.index(d); f = 0.0
+            for t, w in pw.items():
+                pp = next((os.path.join(DATA, "sd", n + ".json") for n in (t, t.replace(".", "-"), t.replace("-", ".")) if os.path.exists(os.path.join(DATA, "sd", n + ".json"))), None)
+                z = load(pp)["pxd"] if pp else None
+                if z: z = [None] * (len(pdates) - len(z)) + z
+                f += w / sw * (z[j] / z[j0] if z and z[j] and z[j0] else Q[d] / Q[d0])
+            return f if sw > 0 else Q[d] / Q[d0]
+        ws = 1 - w_idx; S1 = leg1(ex); new = [{"d": d0, "fund": 1.0, "bench": 1.0}]
+        for d in [d for d in pdates if d0 < d < ex and d in Q]:
+            B = Q[d] / Q[d0]; new.append({"d": d, "fund": round(w_idx * B + ws * leg1(d), 6), "bench": round(B, 6)})
+        for q_ in series:
+            B = Q[q_["d"]] / Q[d0]; S2 = (q_["fund"] - w_idx * q_["bench"]) / ws if ws > 0 else q_["bench"]
+            new.append({"d": q_["d"], "fund": round(w_idx * B + ws * S1 * S2, 6), "bench": round(B, 6)})
+        series = new
     di = pdates.index(days[-1]) if days else i0
     rows = []
     for t, w in sorted(hold.items(), key=lambda kv: -kv[1]):
