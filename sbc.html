@@ -1447,6 +1447,9 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         for(var it=0;it<100;it++){var over=0,free=0;W.forEach(function(v){if(v>CP)over+=v-CP;else free+=v;}); if(over<1e-12)break; W=W.map(function(v){return v>=CP?CP:v+over*v/free;});}
         R.forEach(function(r,q){r.bw=W[q];}); R.sort(function(x,y){return y.bw-x.bw||x.rank-y.rank;});
         var nh=(tr.book||[]).filter(function(r){return r.w>0;}).length, IXN=u==='ndx'?'나스닥 100':'S&P 500', six=R.reduce(function(a,r){return a+r.wi;},0);
+        var ETF=(tr.book||[]).filter(function(r){return r.t==='QQQM'&&r.w>0;})[0];   // 2026-12-10 하락 방어 달 = QQQM 한 줄
+        if(ETF){E('bk-sub').textContent=''; E('bk-h3').innerHTML='나스닥 100 ETF <span class="mu" style="font-weight:400">— '+esc0(tr.exec_date).slice(0,7)+' 보유, 200일 이동평균선 아래라 종목 대신 QQQM</span>';
+          E('bkt').innerHTML='<thead><tr><th class="r">#</th><th>종목</th><th>섹터</th><th class="r">점수</th><th class="r">바구니 비중</th><th class="r">지수 내 비중</th></tr></thead><tbody><tr><td class="r">1</td><td><b>QQQM</b> <span class="mu">INVESCO NASDAQ 100 ETF</span></td><td class="mu">ETF</td><td class="r">—</td><td class="r">100.0%</td><td class="r mu">—</td></tr></tbody>'; return;}
         E('bk-sub').textContent=''; E('bk-h3').innerHTML='주식 보상 '+N+'종목 <span class="mu" style="font-weight:400">— '+esc0(tr.exec_date).slice(0,7)+' 보유</span>';
         E('bkt').innerHTML='<thead><tr><th class="r">#</th><th>종목</th><th>섹터</th><th class="r">점수</th><th class="r">바구니 비중</th><th class="r">지수 내 비중</th></tr></thead><tbody>'+
           R.map(function(r,q){return '<tr><td class="r">'+(q+1)+'</td><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+es(r.t)+'</b></a> <span class="mu">'+es(r.name)+'</span></td><td class="mu">'+es((BW[r.t]&&BW[r.t].sector)||r.sec)+'</td><td class="r">'+r.p.toFixed(2)+'</td><td class="r">'+(r.bw*100).toFixed(1)+'%</td><td class="r mu">'+pw(r.wi)+'</td></tr>';}).join('')+'</tbody>';
