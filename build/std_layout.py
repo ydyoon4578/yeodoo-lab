@@ -56,7 +56,7 @@ BLOCK = r"""<style>
     'sbc.html':{tabs:'u',src:function(u){return [u==='ndx'?'data/sbc_track.json':'data/sbc_track_spx.json'];},
       rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,g:r.k==null?null:String(Math.round(r.k))};});},
       ix:function(u){return u==='ndx'?'나스닥 100 TR':'S&P 500 TR';},
-      tile:function(a,u){var j=a[0];return {edge:'accent',v:(u==='ndx'?'50':'20')+'종목',l:(j.exec_date||'').slice(0,7)+' 보유',e:(u==='ndx'?'한 회사 10% 상한, 지수 대비 ±1%p':'한 회사 20% 상한, 지수 대비 ±1%p')};},
+      tile:function(a,u){var j=a[0];return {edge:'accent',v:(u==='ndx'?'50':'20')+'종목',l:(j.exec_date||'').slice(0,7)+' 보유',e:(u==='ndx'?'한 회사 10% 상한, 50종목만 보유':'한 회사 20% 상한, 지수 대비 ±1%p')};},
       band:null,legend:'',grp:null,
       cost:'매매 비용 없음 기준입니다(월말 판단, 다음 거래일 체결).'},
     'dtck.html':{tabs:'id',ids:['spx_dtck','ndx_dtck'],src:function(){return ['data/strat_track.json','data/tilt_bt.json'];},
