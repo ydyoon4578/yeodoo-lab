@@ -173,5 +173,4 @@ def main(u="ndx"):
 
 if __name__ == "__main__":
     main("ndx")
-    if os.path.exists(os.path.join(DATA, "sbc", "inputs_spx.json")):
-        main("spx")
+    # 2026-12-10 사용자 «주식 보상 전략에서 S&P500 빼버리자»: S&P 500 판 추적 중단

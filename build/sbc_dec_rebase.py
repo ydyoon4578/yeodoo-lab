@@ -11,7 +11,7 @@ def recap(w, cap):
         free = sum(v for v in w.values() if v < cap)
         w = {t: (cap if v >= cap else v + over * v / free) for t, v in w.items()}
     return w
-for u, f in (("ndx", "inputs.json"), ("spx", "inputs_spx.json")):
+for u, f in (("ndx", "inputs.json"),):   # 2026-12-10 S&P 500 판 뺌
     p = os.path.join(D, "sbc", f); inp = json.load(open(p, encoding="utf-8"))
     sg = json.load(open(os.path.join(D, "sbc", "sig_%s.json" % u), encoding="utf-8"))
     assert sg["decision_date"] == inp["decision_date"], (sg["decision_date"], inp["decision_date"])
