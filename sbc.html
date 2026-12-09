@@ -1302,14 +1302,15 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         R.forEach(function(r){var bk=BW[r.t]; r.wi=bk&&bk.idx!=null?bk.idx:(r.w_idx!=null?r.w_idx:0); r.mk=Math.max(0,2*r.p);});   // 세기 1 고정(12-31 판단부터): 배수 = 2 × 백분위
         var W=R.map(function(r){return r.wi*r.mk;}), sm=W.reduce(function(a,v){return a+v;},0); W=W.map(function(v){return v/sm;});
         for(var it=0;it<50;it++){var over=0,free=0;W.forEach(function(v){if(v>CP)over+=v-CP;else free+=v;}); if(over<1e-12)break; W=W.map(function(v){return v>=CP?CP:v+over*v/free;});}
+        R.forEach(function(r,q){r.bw=W[q];}); R.sort(function(x,y){return y.bw-x.bw||x.rank-y.rank;}); W=R.map(function(r){return r.bw;});   // 2026-12-09 사용자: rrot 처럼 바구니 비중 순
         var nh=(tr.book||[]).filter(function(r){return r.w>0;}).length, IXN=u==='ndx'?'나스닥 100':'S&P 500', six=R.reduce(function(a,r){return a+r.wi;},0);
         E('bk-sub').textContent='신호 '+esc0(sg.decision_date)+' 기준 상위 '+N+'종목';
         E('bk-note').textContent='바구니 = 신호(주식 보상 발행) 상위 '+N+'종목. 바구니 비중 = 지수 내 비중 × 신호 배수(1등 2배, 중간 1배)를 합 100% 로 다시 나눈 값, 한 회사 '+Math.round(CP*100)+'% 상한. 이 '+N+'종목은 '+IXN+' 안에서 '+(six*100).toFixed(1)+'% 입니다. '+
           (u==='ndx'?'나스닥 100 은 이 50종목만 들고, 성과는 이 바구니 대 나스닥 100 TR 입니다. 이 바구니는 2026-12-31 판단부터 담고, 12월 보유는 바뀌기 전 규칙(이번 달 세기 0 = 지수 그대로)입니다.':
            'S&P 500 은 이 20종목에 더해 회사마다 지수 비중 ± 1%p 안으로 묶어(2026-12-31 판단부터) 실제 비중은 아래 «비중과 매매» 와 다릅니다. 12월 보유는 옛 규칙(신호 상위 250, '+nh+'종목)입니다.');
-        E('bkt').innerHTML='<thead><tr><th class="r">#</th><th>종목</th><th>섹터</th><th class="r">신호 백분위</th><th class="r">신호 배수</th><th class="r">지수 내 비중</th><th class="r">바구니 비중</th></tr></thead><tbody>'+
-          R.map(function(r,q){return '<tr><td class="r">'+r.rank+'</td><td><b>'+es(r.t)+'</b> <span class="mu">'+es(r.name)+'</span></td><td>'+es(r.sec)+'</td><td class="r">'+(r.p*100).toFixed(1)+'</td><td class="r">'+r.mk.toFixed(2)+'배'+'</td><td class="r">'+pw(r.wi)+'</td><td class="r"><b>'+pw(W[q])+'</b></td></tr>';}).join('')+
-          '<tr><td></td><td><b>합계</b></td><td></td><td></td><td></td><td class="r">'+pw(six)+'</td><td class="r"><b>100.00%</b></td></tr></tbody>';
+        E('bkt').innerHTML='<thead><tr><th class="r">#</th><th>종목</th><th>섹터</th><th class="r">신호 순위</th><th class="r">신호 백분위</th><th class="r">신호 배수</th><th class="r">지수 내 비중</th><th class="r">바구니 비중</th></tr></thead><tbody>'+
+          R.map(function(r,q){return '<tr><td class="r">'+(q+1)+'</td><td><b>'+es(r.t)+'</b> <span class="mu">'+es(r.name)+'</span></td><td>'+es(r.sec)+'</td><td class="r">'+r.rank+'</td><td class="r">'+(r.p*100).toFixed(1)+'</td><td class="r">'+r.mk.toFixed(2)+'배'+'</td><td class="r">'+pw(r.wi)+'</td><td class="r"><b>'+pw(W[q])+'</b></td></tr>';}).join('')+
+          '<tr><td></td><td><b>합계</b></td><td></td><td></td><td></td><td></td><td class="r">'+pw(six)+'</td><td class="r"><b>100.00%</b></td></tr></tbody>';
       });}
     function esc0(x){return x==null?'':String(x);}
     window.addEventListener('hashchange',run); document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#utab button'))setTimeout(run,0);}); run();})();
