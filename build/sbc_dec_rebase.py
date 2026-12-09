@@ -26,7 +26,8 @@ for u, f in (("ndx", "inputs.json"), ("spx", "inputs_spx.json")):
         q = q.dropna(); q = q[pd.to_datetime(q.dt).dt.dayofweek < 5]; px = float(q.px_last.iloc[-1]); ma = float(q.px_last.iloc[-200:].mean())
         inp["trend200"] = {"date": str(q.dt.iloc[-1]), "close": round(px, 2), "ma200": round(ma, 2), "on": px < ma}
         if px < ma:
-            sw = sum(iw.values()); w = recap({t: v / sw for t, v in iw.items()}, 0.10)
+            w = {"QQQM": 1.0}   # 2026-12-10 사용자 «종목 다 사는 게 아니라 ETF(QQQM)로»: 보유 = QQQM 한 줄
+            inp.setdefault("names", {})["QQQM"] = {"name": "INVESCO NASDAQ 100 ETF (QQQM)", "sector": "ETF"}
         print("200일", inp["trend200"])
     old = inp["prev_old_rule"]
     inp["prev"] = {t: v for t, v in (inp.get("prev") or {}).items()} or old

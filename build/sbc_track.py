@@ -65,6 +65,8 @@ def main(u="ndx"):
     days = [d for d in pdates[i0:] if d in Q] if started else []
     hold = inp["hold_nav"]; px, miss = {}, []
     for t in hold:
+        if t == "QQQM":   # 2026-12-10 하락 방어 달 = 나스닥 100 ETF 한 줄. 가격 = 같은 비교 지수(사내 DB 나스닥 100 TR)
+            px[t] = [Q.get(d) for d in pdates]; continue
         p = next((os.path.join(DATA, "sd", n + ".json") for n in (t, t.replace(".", "-"), t.replace("-", "."))
                   if os.path.exists(os.path.join(DATA, "sd", n + ".json"))), None)
         if not p:
