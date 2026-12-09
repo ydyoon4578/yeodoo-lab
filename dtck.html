@@ -573,7 +573,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       ix:function(u){return u==='ndx'?'나스닥 100 TR':'S&P 500 TR';},
       tile:function(a,u){var j=a[0];return {edge:'accent',v:'50종목',l:(j.exec_date||'').slice(0,7)+' 보유',e:(u==='ndx'?'한 회사 10% 상한':'한 회사 20% 상한')+', 매달 50종목 맞춤'};},
       band:null,legend:'',grp:null,
-      cost:'매매 비용 없음 기준입니다(월말 판단, 다음 거래일 체결).'},
+      cost:'매매 비용 없음 기준입니다.'},
     'dtck.html':{tabs:'id',ids:['spx_dtck','ndx_dtck'],src:function(){return ['data/strat_track.json','data/tilt_bt.json'];},
       rows:tiltRows,ix:function(u){return /^ndx/.test(u)?'나스닥 100 TR':'S&P 500 TR';},tile:tiltTile,band:null,grp:null,costRow:1,
       cost:'기록은 매매 비용 0, 최근 10년 성과 표의 «거래비용 반영» 줄은 사고팔 때 한쪽 0.10%(비용 = 그달 비중 변화 합 × 0.10%, 첫 달 매수 비용 뺌)입니다. 월말 판단, 다음 거래일 체결.'},
@@ -596,12 +596,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     ['dn','2018년 2월 변동성 급락','2018-02','2018-03'],['dn','2018년 4분기 긴축 우려','2018-10','2018-12'],['dn','2019년 5월 무역 분쟁','2019-05','2019-05'],
     ['dn','코로나19 폭락','2020-02','2020-03'],['dn','2022년 긴축 약세장','2022-01','2022-09'],['dn','2025년 관세 충격','2025-02','2025-04']];
   function epiHTML(R,IX){
+    var EP=EPI.filter(function(e){return e[2]>=R[0].m;});   // 2026-12-09 기록 시작 전 구간은 빼고(sbc 2020-09~)
     var M={}; R.forEach(function(r){M[r.m]=r;});
     var nm=function(a,b){return (+b.slice(0,4)*12+ +b.slice(5))-(+a.slice(0,4)*12+ +a.slice(5))+1;};
     var c=function(v){return v>0?'up':(v<0?'dn':'');}, f1=function(v,u){return (v>0?'+':'')+v.toFixed(2)+u;};
     var e_=function(x){return String(x).replace(/[&<>"]/g,function(q){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[q];});};
     function one(k,ttl){
-      var rows=EPI.filter(function(e){return e[0]===k;}).map(function(e){
+      var rows=EP.filter(function(e){return e[0]===k;}).map(function(e){
         var ms=Object.keys(M).filter(function(m){return m>=e[2]&&m<=e[3];});
         if(ms.length<nm(e[2],e[3]))return {e:e,v:null};
         var f=1,b=1; ms.forEach(function(m){f*=1+M[m].fund/100;b*=1+M[m].bench/100;});
@@ -619,7 +620,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         rows.map(function(r){var p=r.e[2].slice(2).replace('-','.')+(r.e[3]!==r.e[2]?' ~ '+r.e[3].slice(2).replace('-','.'):'');
           return '<tr><td>'+e_(r.e[1])+'</td><td class="mu">'+p+'</td>'+(r.v?'<td class="r '+c(r.v.b)+'">'+f1(r.v.b,'%')+'</td><td class="r '+c(r.v.f)+'">'+f1(r.v.f,'%')+'</td><td class="r '+c(r.v.x)+'">'+f1(r.v.x,'%p')+'</td>':'<td class="r mu">—</td><td class="r mu">—</td><td class="r mu">—</td>')+'</tr>';}).join('')+
         (n?'<tr><td><b>평균</b></td><td></td><td class="r"><b>'+f1(av('b'),'%')+'</b></td><td class="r"><b>'+f1(av('f'),'%')+'</b></td><td class="r '+c(av('x'))+'"><b>'+f1(av('x'),'%p')+'</b></td></tr>':'')+'</tbody></table></div></div>';}
-    return '<div class="epiw">'+one('up','급등 구간 '+EPI.filter(function(e){return e[0]==='up';}).length+'개')+one('dn','급락 구간 '+EPI.filter(function(e){return e[0]==='dn';}).length+'개')+'</div>';}
+    return '<div class="epiw">'+one('up','급등 구간 '+EP.filter(function(e){return e[0]==='up';}).length+'개')+one('dn','급락 구간 '+EP.filter(function(e){return e[0]==='dn';}).length+'개')+'</div>';}
   function esc(x){return (x==null?'':String(x)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function p1(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%';}
   function pp(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%p';}
@@ -1200,7 +1201,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       var t=el('text',{x:p.x+W/2,y:y,'text-anchor':'middle','class':'b'},g); t.textContent=nd.t;
       lines.forEach(function(s,k){ var tt=el('text',{x:p.x+W/2,y:y+16+k*14,'text-anchor':'middle','class':'s'},g); tt.textContent=s; }); }); });
     box.innerHTML=''; box.appendChild(svg);
-    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과('+(/rrot/.test(location.pathname)?'2020-09 이후':'최근 10년')+', 전략 100%, 지수 대비)'; box.appendChild(k);
+    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과('+(/rrot|sbc/.test(location.pathname)?'2020-09 이후':'최근 10년')+', 전략 100%, 지수 대비)'; box.appendChild(k);
   }
   // ---- 여러 전략 결합: 나무 숲
   function drawForest(root){

@@ -55,7 +55,7 @@
       var t=el('text',{x:p.x+W/2,y:y,'text-anchor':'middle','class':'b'},g); t.textContent=nd.t;
       lines.forEach(function(s,k){ var tt=el('text',{x:p.x+W/2,y:y+16+k*14,'text-anchor':'middle','class':'s'},g); tt.textContent=s; }); }); });
     box.innerHTML=''; box.appendChild(svg);
-    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과('+(/rrot/.test(location.pathname)?'2020-09 이후':'최근 10년')+', 전략 100%, 지수 대비)'; box.appendChild(k);
+    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과('+(/rrot|sbc/.test(location.pathname)?'2020-09 이후':'최근 10년')+', 전략 100%, 지수 대비)'; box.appendChild(k);
   }
   // ---- 여러 전략 결합: 나무 숲
   function drawForest(root){
