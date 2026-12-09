@@ -101,7 +101,8 @@ data/strategy_tree.json|build/strategy_tree.py
 data/strat_track.json|build/strat_track.py
 data/sbc_track.json|build/sbc_track.py
 data/sbc_track_spx.json|build/sbc_track.py
-data/rrot_track.json|build/rrot_track.py"
+data/rrot_track.json|build/rrot_track.py
+data/chip_lists.json|build/chip_lists.py"
 
 # 경로 → 생성명령 (없으면 빈 문자열). bash 3.2(macOS)에도 도는 방식으로 연관배열을 피한다.
 # ⚠ 파이프라인(`printf | while`)으로 쓰면 안 된다 — 마지막 read 가 EOF 에서 1을 내고
