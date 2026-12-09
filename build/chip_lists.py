@@ -15,6 +15,8 @@ LAG = 5   # 전주 = 5거래일 전 판정(리스트를 주마다 보므로 그 
 
 # (이름, 쉬운 설명, 판정 기준, 근거, 표 지표 이름, 지표 열, 형식, 세기 정렬 1=큰 값 먼저/-1=작은 값 먼저, 세기 순서 문구)
 #   판정은 kind 로: ("abs", 함수) = 종목 하나만 보고 / ("top", 열, 비율) = 전체 종목 중 위쪽 비율 / ("bot", 열, 비율) = 아래쪽 비율
+FX = {'거래급증': '평소보다 거래량이 크게 늘었던 종목은 그 뒤 1개월에서 100일 동안 수익률이 높았다(거래량 프리미엄). 관심이 몰리면서 새 매수자가 들어오는 효과로 설명한다.', '과매수': 'RSI 70 이상은 너무 많이 오른 상태로 보고, 오름세가 쉬거나 되돌릴 수 있다는 신호로 쓰라고 제안했다. 책이 정한 기준이다. 수익률을 검증한 연구는 아니다.', '과매도': 'RSI 30 이하는 너무 많이 내린 상태로 보고, 반등할 수 있다는 신호로 쓰라고 제안했다. 책이 정한 기준이다. 수익률을 검증한 연구는 아니다.', '52주 고점 근접': '주가가 52주 고점에 가까운 종목은 그 뒤 6개월에서 12개월 수익률이 높았다. 고점 근처에서는 투자자가 새 소식을 늦게 반영해 오름세가 이어진다고 설명한다. 이 효과는 나중에 되돌려지지 않았다.', '모멘텀': '지난 3개월에서 12개월 동안 많이 오른 종목은 그 뒤 3개월에서 12개월에도 덜 오른 종목보다 월 1% 안팎 더 올랐다. 2년에서 3년 뒤에는 일부 되돌려졌다.', '단기 낙폭': '지난 1개월 수익률이 가장 낮았던 종목은 다음 달 수익률이 높았고, 가장 높았던 종목은 낮았다(1개월 반전). 짧은 기간의 과잉 반응이 되돌려진다고 설명한다.', '강한 상승추세': 'ADX 25 이상이면 추세가 강하다고 보고, +DI 가 −DI 보다 크면 그 추세를 오름세로 읽으라고 제안했다. 책이 정한 기준이다. 수익률을 검증한 연구는 아니다.', '강한 하락추세': 'ADX 25 이상이면 추세가 강하다고 보고, −DI 가 +DI 보다 크면 그 추세를 내림세로 읽으라고 제안했다. 책이 정한 기준이다. 수익률을 검증한 연구는 아니다.', '200일선 아래': '다우지수 90년 자료에서 주가가 200일 이동평균 아래에 있을 때는 위에 있을 때보다 그 뒤 수익률이 낮고 변동성이 컸다.', '골든크로스': '50일선이 200일선을 위로 뚫으면 중장기 오름세가 시작되는 신호로 본다. 책이 정한 기준이다. 수익률을 검증한 연구는 아니다.', '데드크로스': '50일선이 200일선을 아래로 뚫으면 중장기 내림세가 시작되는 신호로 본다. 책이 정한 기준이다. 수익률을 검증한 연구는 아니다.', '밴드 수축': '밴드 폭이 6개월 중 가장 좁아지면(스퀴즈) 곧 크게 움직일 수 있다는 신호로 본다. 방향은 알려주지 않는다. 책이 정한 기준이다. 수익률을 검증한 연구는 아니다.', '공매도 과밀': '공매도 잔고를 하루 거래량으로 나눈 값(잔고 일수)이 높은 종목은 그 뒤 수익률이 낮았다. 상위와 하위의 차이는 월 1% 남짓이었고, 공매도 비율 자체보다 잘 맞았다.'}
+
 CH = [
   ("거래급증", "평소보다 거래가 크게 늘어난 종목", "이번 주 거래량이 직전 49주를 더한 50주 가운데 상위 10%(5위 안)",
    "Gervais, Kaniel, Mingelgrin (2001), The High-Volume Return Premium, Journal of Finance 56(3)",
@@ -173,7 +175,7 @@ def build_json():
         rp = {r["t"]: i + 1 for i, r in enumerate(tp)}; rn = {r["t"]: i + 1 for i, r in enumerate(tn)}
         top = [{x: r.get(x) for x in cols} | {"v": r1(r.get(col), 2 if fm == "x" else 1), "pr": rp.get(r["t"])} | raw(r) for r in tn]
         pv = [{x: r.get(x) for x in cols} | {"v": r1(r.get(col), 2 if fm == "x" else 1), "nr": rn.get(r["t"])} | raw(r) for r in tp]
-        out.append({"k": k, "desc": desc, "rule": rule, "src": src, "mname": mn, "fmt": fm, "n": len(qn), "n_prev": len(qp), "ord": otx,
+        out.append({"k": k, "desc": desc, "rule": rule, "src": src, "fx": FX[k], "mname": mn, "fmt": fm, "n": len(qn), "n_prev": len(qp), "ord": otx,
                     "top": top, "prev": pv, "avg": avg(top), "pavg": avg(pv),
                     "w0": ew([r["t"] for r in tp], W0), "w1": ew([r["t"] for r in tn], W1)})
     U = {"n": len(now), "ret": RET, "ret_prev": RET0, "lists": out,
@@ -212,7 +214,7 @@ STYLE = """<style>
   .utab{display:flex;gap:6px;margin:0 0 12px} .utab button{font:inherit;font-size:.88rem;padding:6px 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer}
   .utab button.on{border-color:var(--accent);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
   .cl tr.ixr td{color:var(--muted);font-size:.78rem}
-  .src{font-size:.78rem;color:var(--muted);margin:-2px 0 6px 2px} .cl td.srcs{font-size:.76rem;color:var(--ink-2);white-space:normal} .skp{font-size:.8rem;color:var(--muted);margin:6px 2px} .cl td.ixc{font-size:.76rem;color:var(--ink-2)}
+  .src{font-size:.8rem;color:var(--ink-2);margin:-2px 0 8px 2px;line-height:1.5} .cl tr.fxr td{border-top:0;padding-top:0} .cl tr.fxr td.srcs{color:var(--muted)} .cl td.srcs{font-size:.76rem;color:var(--ink-2);white-space:normal} .skp{font-size:.8rem;color:var(--muted);margin:6px 2px} .cl td.ixc{font-size:.76rem;color:var(--ink-2)}
   .chw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
   .lg2 table{border-collapse:collapse;font-size:.74rem} .lg2 th,.lg2 td{padding:2.5px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line-soft)}
   .lg2 th{color:var(--muted);font-weight:700;font-size:.72rem} .lg2 .l{text-align:left} .lg2 tr.ixl td{font-weight:700}
@@ -300,13 +302,13 @@ MAIN = """<main id="main">
     Array.prototype.forEach.call(document.querySelectorAll('#utab button'),function(b){ b.classList.toggle('on',b.getAttribute('data-u')===cu); });
     $('sub').innerHTML='기준일 '+esc(D.as_of)+' 장 마감, 전주 '+esc(D.prev_as_of)+', S&amp;P 500, 나스닥 100 구성종목 '+U.n+'개, 조건별 세기 상위 10종목, 수익률은 '+esc(IXN[cu])+' 대비 %p';
     var h='<div class="chbox"><div class="ct">조건별 상위 10 (동일가중) 주간 수익률과 '+esc(IXN[cu])+', 주마다 0% 에서 시작</div>'+chart(U,D.dates)+'</div>';
-    h+='<div class="tw" style="margin-top:10px"><table class="cl"><thead><tr><th class="l">조건</th><th class="l">쉬운 설명</th><th class="l">판정 기준</th><th class="l">근거</th><th>해당 종목</th><th>상위 10 1주</th><th>상위 10 1개월</th></tr></thead><tbody>';
-    U.lists.forEach(function(L){ h+='<tr><td class="l"><a href="#c-'+esc(L.k)+'"><b>'+esc(L.k)+'</b></a></td><td class="l">'+esc(L.desc)+'</td><td class="l">'+esc(L.rule)+'</td><td class="l srcs">'+esc(L.src.replace(/[)] *,.*$/,')'))+'</td><td class="num">'+L.n_prev+' → '+L.n+'</td>'+pp(dp(L.avg.r1w,R1.r1w))+pp(dp(L.avg.r1m,R1.r1m))+'</tr>'; });
+    h+='<div class="tw" style="margin-top:10px"><table class="cl"><thead><tr><th class="l">조건</th><th class="l">쉬운 설명</th><th class="l">판정 기준</th><th>해당 종목</th><th>상위 10 1주</th><th>상위 10 1개월</th></tr></thead><tbody>';
+    U.lists.forEach(function(L){ h+='<tr><td class="l"><a href="#c-'+esc(L.k)+'"><b>'+esc(L.k)+'</b></a></td><td class="l">'+esc(L.desc)+'</td><td class="l">'+esc(L.rule)+'</td><td class="num">'+L.n_prev+' → '+L.n+'</td>'+pp(dp(L.avg.r1w,R1.r1w))+pp(dp(L.avg.r1m,R1.r1m))+'</tr><tr class="fxr"><td></td><td class="l srcs" colspan="6"><b>근거</b> '+esc(L.src)+'<br>'+esc(L.fx)+'</td></tr>'; });
     if(U.skipped&&U.skipped.length) h+='</tbody></table></div><p class="skp">해당 종목이 10개가 안 돼 뺀 조건: '+U.skipped.map(function(x){return esc(x.k)+' ('+x.n_prev+' → '+x.n+')';}).join(', ')+'</p>'; else h+='</tbody></table></div>';
     $('top1').innerHTML=h;
     $('lists').innerHTML=U.lists.map(function(L){
       var nin=L.top.filter(function(r){return !r.pr;}).length;
-      return '<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>'+esc(L.ord)+', 해당 '+L.n_prev+' → '+L.n+'종목, 편입 '+nin+'</em></div><div class="src">근거: '+esc(L.src)+'</div>'+
+      return '<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>'+esc(L.ord)+', 해당 '+L.n_prev+' → '+L.n+'종목, 편입 '+nin+'</em></div><div class="src"><b>근거</b> '+esc(L.src)+'<br>'+esc(L.fx)+'</div>'+
         table(L,L.top,L.avg,'이번 주 상위 10 ('+esc(D.as_of)+')',U.ret[cu],false)+table(L,L.prev,L.pavg,'전주 상위 10 ('+esc(D.prev_as_of)+')',U.ret_prev[cu],true)+'</section>'; }).join('');
   }
   $('pbtn').onclick=function(){ var r=document.documentElement, th=r.getAttribute('data-theme'), tt=document.title;

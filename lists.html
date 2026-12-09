@@ -342,7 +342,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .utab{display:flex;gap:6px;margin:0 0 12px} .utab button{font:inherit;font-size:.88rem;padding:6px 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer}
   .utab button.on{border-color:var(--accent);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
   .cl tr.ixr td{color:var(--muted);font-size:.78rem}
-  .src{font-size:.78rem;color:var(--muted);margin:-2px 0 6px 2px} .cl td.srcs{font-size:.76rem;color:var(--ink-2);white-space:normal} .skp{font-size:.8rem;color:var(--muted);margin:6px 2px} .cl td.ixc{font-size:.76rem;color:var(--ink-2)}
+  .src{font-size:.8rem;color:var(--ink-2);margin:-2px 0 8px 2px;line-height:1.5} .cl tr.fxr td{border-top:0;padding-top:0} .cl tr.fxr td.srcs{color:var(--muted)} .cl td.srcs{font-size:.76rem;color:var(--ink-2);white-space:normal} .skp{font-size:.8rem;color:var(--muted);margin:6px 2px} .cl td.ixc{font-size:.76rem;color:var(--ink-2)}
   .chw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
   .lg2 table{border-collapse:collapse;font-size:.74rem} .lg2 th,.lg2 td{padding:2.5px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line-soft)}
   .lg2 th{color:var(--muted);font-weight:700;font-size:.72rem} .lg2 .l{text-align:left} .lg2 tr.ixl td{font-weight:700}
@@ -587,13 +587,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     Array.prototype.forEach.call(document.querySelectorAll('#utab button'),function(b){ b.classList.toggle('on',b.getAttribute('data-u')===cu); });
     $('sub').innerHTML='기준일 '+esc(D.as_of)+' 장 마감, 전주 '+esc(D.prev_as_of)+', S&amp;P 500, 나스닥 100 구성종목 '+U.n+'개, 조건별 세기 상위 10종목, 수익률은 '+esc(IXN[cu])+' 대비 %p';
     var h='<div class="chbox"><div class="ct">조건별 상위 10 (동일가중) 주간 수익률과 '+esc(IXN[cu])+', 주마다 0% 에서 시작</div>'+chart(U,D.dates)+'</div>';
-    h+='<div class="tw" style="margin-top:10px"><table class="cl"><thead><tr><th class="l">조건</th><th class="l">쉬운 설명</th><th class="l">판정 기준</th><th class="l">근거</th><th>해당 종목</th><th>상위 10 1주</th><th>상위 10 1개월</th></tr></thead><tbody>';
-    U.lists.forEach(function(L){ h+='<tr><td class="l"><a href="#c-'+esc(L.k)+'"><b>'+esc(L.k)+'</b></a></td><td class="l">'+esc(L.desc)+'</td><td class="l">'+esc(L.rule)+'</td><td class="l srcs">'+esc(L.src.replace(/[)] *,.*$/,')'))+'</td><td class="num">'+L.n_prev+' → '+L.n+'</td>'+pp(dp(L.avg.r1w,R1.r1w))+pp(dp(L.avg.r1m,R1.r1m))+'</tr>'; });
+    h+='<div class="tw" style="margin-top:10px"><table class="cl"><thead><tr><th class="l">조건</th><th class="l">쉬운 설명</th><th class="l">판정 기준</th><th>해당 종목</th><th>상위 10 1주</th><th>상위 10 1개월</th></tr></thead><tbody>';
+    U.lists.forEach(function(L){ h+='<tr><td class="l"><a href="#c-'+esc(L.k)+'"><b>'+esc(L.k)+'</b></a></td><td class="l">'+esc(L.desc)+'</td><td class="l">'+esc(L.rule)+'</td><td class="num">'+L.n_prev+' → '+L.n+'</td>'+pp(dp(L.avg.r1w,R1.r1w))+pp(dp(L.avg.r1m,R1.r1m))+'</tr><tr class="fxr"><td></td><td class="l srcs" colspan="6"><b>근거</b> '+esc(L.src)+'<br>'+esc(L.fx)+'</td></tr>'; });
     if(U.skipped&&U.skipped.length) h+='</tbody></table></div><p class="skp">해당 종목이 10개가 안 돼 뺀 조건: '+U.skipped.map(function(x){return esc(x.k)+' ('+x.n_prev+' → '+x.n+')';}).join(', ')+'</p>'; else h+='</tbody></table></div>';
     $('top1').innerHTML=h;
     $('lists').innerHTML=U.lists.map(function(L){
       var nin=L.top.filter(function(r){return !r.pr;}).length;
-      return '<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>'+esc(L.ord)+', 해당 '+L.n_prev+' → '+L.n+'종목, 편입 '+nin+'</em></div><div class="src">근거: '+esc(L.src)+'</div>'+
+      return '<section class="sec" id="c-'+esc(L.k)+'"><h2>'+esc(L.k)+'<span>'+esc(L.desc)+'</span></h2><div class="rule"><span><b>판정 기준</b>&nbsp; '+esc(L.rule)+'</span><em>'+esc(L.ord)+', 해당 '+L.n_prev+' → '+L.n+'종목, 편입 '+nin+'</em></div><div class="src"><b>근거</b> '+esc(L.src)+'<br>'+esc(L.fx)+'</div>'+
         table(L,L.top,L.avg,'이번 주 상위 10 ('+esc(D.as_of)+')',U.ret[cu],false)+table(L,L.prev,L.pavg,'전주 상위 10 ('+esc(D.prev_as_of)+')',U.ret_prev[cu],true)+'</section>'; }).join('');
   }
   $('pbtn').onclick=function(){ var r=document.documentElement, th=r.getAttribute('data-theme'), tt=document.title;
