@@ -265,6 +265,36 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   #dkpi.ks .ke b{font-weight:600;color:var(--ink-2,var(--ink))}
   #dkpi.ks .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:2px}
   #kpi.ks .ke b.kg,#dkpi.ks .ke b.kg{color:#1a8f4c} #kpi.ks .ke b.kr,#dkpi.ks .ke b.kr{color:#d0453f}
+  /* 2026-12-08 사용자: 매수 비용 계산기 — 전략 칸 오른쪽, 인쇄(PDF)에는 안 나옴 */
+  #cat-info:has(> .rcalc){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 20px;align-items:start}
+  #cat-info:has(> .rcalc) > .cath{grid-column:1/-1}
+  #cat-info > .rcalc{grid-column:2;grid-row:2;position:sticky;top:64px}
+  .rcalc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card,transparent);font-size:13px}
+  .rcalc h3{margin:0 0 8px;font-size:14px}
+  .rcalc label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
+  .rcalc input{width:110px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+  .rcalc table{width:100%;border-collapse:collapse;margin-top:8px}
+  .rcalc td{padding:3px 0;border-top:1px solid var(--line)}
+  .rcalc td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .rcalc .be{font-size:15px}
+  .rcalc .note{color:var(--muted);font-size:11.5px;margin:8px 0 0;line-height:1.45}
+  @media (max-width:900px){#cat-info:has(> .rcalc){display:block} #cat-info > .rcalc{position:static;margin-top:14px}}
+  @media print{.rcalc{display:none!important} #cat-info:has(> .rcalc){display:block!important}}
+  /* 2026-12-08 사용자: 매수 비용 계산기 — 전략 칸 오른쪽, 인쇄(PDF)에는 안 나옴 */
+  #cat-info:has(> .rcalc){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 20px;align-items:start}
+  #cat-info:has(> .rcalc) > .cath{grid-column:1/-1}
+  #cat-info > .rcalc{grid-column:2;grid-row:2;position:sticky;top:64px}
+  .rcalc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card,transparent);font-size:13px}
+  .rcalc h3{margin:0 0 8px;font-size:14px}
+  .rcalc label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
+  .rcalc input{width:110px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+  .rcalc table{width:100%;border-collapse:collapse;margin-top:8px}
+  .rcalc td{padding:3px 0;border-top:1px solid var(--line)}
+  .rcalc td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .rcalc .be{font-size:15px}
+  .rcalc .note{color:var(--muted);font-size:11.5px;margin:8px 0 0;line-height:1.45}
+  @media (max-width:900px){#cat-info:has(> .rcalc){display:block} #cat-info > .rcalc{position:static;margin-top:14px}}
+  @media print{.rcalc{display:none!important} #cat-info:has(> .rcalc){display:block!important}}
 </style>
 <!-- NAVCSS:BEGIN -->
 <style>
@@ -1154,6 +1184,44 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     <div class="tblwrap"><table class="gt" id="yr"></table></div><table id="rg" hidden></table>
   </section>
 
+  <div class="rcalc" data-cat="info" role="complementary" aria-label="매수 비용 계산기">
+    <h3>매수 비용 계산기 <span class="mu" id="rc-ix"></span></h3>
+    <label>펀드 NAV (억원)<input id="rc-nav" type="number" value="10000" min="0" step="100"></label>
+    <label>환율 (원/달러)<input id="rc-fx" type="number" value="1450" min="0" step="1"></label>
+    <label>매수 비중 (NAV 대비 %)<input id="rc-pct" type="number" value="100" min="0" max="100" step="1"></label>
+    <label>매도 비중 (NAV 대비 %)<input id="rc-spct" type="number" value="100" min="0" max="100" step="1"></label>
+    <label>거래비용 (bp)<input id="rc-bp" type="number" value="8" min="0" step="0.5"></label>
+    <label>수탁비용 ($ / 종목)<input id="rc-fee" type="number" value="5" min="0" step="1"></label>
+    <label>매수 종목 수<input id="rc-n" type="number" value="50" min="0" step="1"></label>
+    <label>매도 종목 수<input id="rc-sn" type="number" value="1" min="0" step="1"></label>
+    <table><tbody id="rc-out"></tbody></table>
+  </div>
+<script>
+// 2026-12-09 사용자: rrot 와 같은 매수 비용 계산기. 종목 수 = 이번 달 보유 중 새로 산 종목 / 판 종목(data/sbc_track*.json book)
+(function(){var el=function(i){return document.getElementById(i);}, D={}, LAST=null;
+  function U(){return (location.hash.match(/u=(ndx|spx)/)||[])[1]||'spx';}
+  function calc(){var u=U(), j=D[u]; if(!j||!el('rc-out'))return;
+    var bk=j.book||[], cur=bk.filter(function(x){return (x.w||0)>5e-7;}).map(function(x){return x.t;}), prv=bk.filter(function(x){return (x.prev||0)>5e-7;}).map(function(x){return x.t;});
+    if(LAST!==u){LAST=u; el('rc-fee').value=u==='ndx'?7:5;
+      el('rc-n').value=cur.filter(function(t){return prv.indexOf(t)<0;}).length;
+      el('rc-sn').value=prv.filter(function(t){return cur.indexOf(t)<0;}).length;
+      var hm=(j.exec_date||'').slice(0,7), pm=(function(m){var y=+m.slice(0,4),k=+m.slice(5,7)-1;if(k<1){k=12;y--;}return y+'-'+(k<10?'0':'')+k;})(hm);
+      el('rc-ix').textContent=(u==='ndx'?'나스닥 100':'S&P 500')+', '+pm+' → '+hm;}
+    var v=function(i){var x=parseFloat(el(i).value);return isFinite(x)?x:0;};
+    var nav=v('rc-nav')*1e8, fx=v('rc-fx'), ba=nav*v('rc-pct')/100, sa=nav*v('rc-spct')/100, bp=v('rc-bp')/1e4,
+        tcb=ba*bp, tcs=sa*bp, cub=v('rc-n')*v('rc-fee')*fx, cus=v('rc-sn')*v('rc-fee')*fx, tc=tcb+tcs, cu=cub+cus, tot=tc+cu;
+    var won=function(x){return x>=1e8?(x/1e8).toFixed(2)+'억원':Math.round(x).toLocaleString()+'원';};
+    var pp=function(x,d){return nav>0?(x/nav*100).toFixed(d)+'%p':'—';};
+    var R=[['매수 금액',won(ba)+' ($'+(fx>0?(ba/fx/1e6).toFixed(1):'—')+'M)'],['매도 금액',won(sa)],
+      ['거래비용 매수',won(tcb)+', '+pp(tcb,4)],['거래비용 매도',won(tcs)+', '+pp(tcs,4)],
+      ['수탁비용 매수',won(cub)+', '+pp(cub,4)],['수탁비용 매도',won(cus)+', '+pp(cus,4)],
+      ['거래비용 합계',won(tc)+', '+pp(tc,4)],['수탁비용 합계',won(cu)+', '+pp(cu,4)],
+      ['<b>본전 초과 (NAV 기준)</b>','<b class="be">'+pp(tot,4)+(nav>0?', '+(tot/nav*1e4).toFixed(2)+'bp':'')+'</b>']];
+    el('rc-out').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="r">'+r[1]+'</td></tr>';}).join('');}
+  function load(){var u=U(); if(D[u])return calc(); fetch(u==='spx'?'data/sbc_track_spx.json':'data/sbc_track.json',{cache:'no-cache'}).then(function(x){return x.json();}).then(function(j){D[u]=j;calc();}).catch(function(){});}
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.rcalc'))calc();});
+  window.addEventListener('hashchange',load); document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#utab button'))setTimeout(load,0);}); load();})();
+</script>
   <!-- GUIDE:BEGIN -->
 <style>
   .gd{border:1px solid var(--line);background:var(--panel);margin:0 0 22px}
