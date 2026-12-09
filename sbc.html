@@ -591,10 +591,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     return {edge:'accent',v:s.active_share==null?'—':(s.active_share*100).toFixed(1)+'%',l:(a[0].exec_date||'').slice(0,7)+' 액티브 비중',e:(s.n_hold||0)+'종 보유, 지수 대비 비중 차이 합 ÷ 2'};}
   var el=function(i){return document.getElementById(i);};
   // 2026-12-07 사용자: 급등, 급락 구간별 성과(이름난 구간만, S&P 500 과 나스닥 100 같은 구간, 급등 급락 6개씩). 월말 기준.
-  var EPI=[['up','2018년 4분기 급락 뒤 반등','2019-01','2019-04'],['up','코로나 뒤 반등','2020-04','2020-08'],['up','백신과 실적 회복','2020-11','2021-12'],
-    ['up','생성형 AI 상승','2023-01','2023-07'],['up','연준 금리 인하 기대','2023-11','2024-03'],['up','관세 유예 뒤 반등','2025-05','2025-10'],
-    ['dn','2018년 2월 변동성 급락','2018-02','2018-03'],['dn','2018년 4분기 긴축 우려','2018-10','2018-12'],['dn','2019년 5월 무역 분쟁','2019-05','2019-05'],
-    ['dn','코로나19 폭락','2020-02','2020-03'],['dn','2022년 긴축 약세장','2022-01','2022-09'],['dn','2025년 관세 충격','2025-02','2025-04']];
+  var EPI=[['up','백신과 실적 회복','2020-11','2021-12'],['up','2022년 4분기 물가 둔화 반등','2022-10','2022-11'],['up','생성형 AI 상승','2023-01','2023-07'],
+    ['up','연준 금리 인하 기대','2023-11','2024-03'],['up','관세 유예 뒤 반등','2025-05','2025-10'],['up','2026년 4~5월 반등','2026-04','2026-05'],
+    ['dn','2020년 9~10월 기술주 조정','2020-09','2020-10'],['dn','2022년 긴축 약세장','2022-01','2022-09'],['dn','2023년 가을 금리 급등','2023-08','2023-10'],
+    ['dn','2025년 관세 충격','2025-02','2025-04'],['dn','2026년 2~3월 조정','2026-02','2026-03'],['dn','2026년 10~11월 조정','2026-10','2026-11']];
   function epiHTML(R,IX){
     var EP=EPI.filter(function(e){return e[2]>=R[0].m;});   // 2026-12-09 기록 시작 전 구간은 빼고(sbc 2020-09~)
     var M={}; R.forEach(function(r){M[r.m]=r;});
@@ -1400,7 +1400,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
     // ── 이번 달 매매 표 ──
     var Hd=j.holdings||[], RT={}; Hd.forEach(function(r){RT[r.t]=r;});
-    (function(HH,IXK,IXN){var SWc={};HH.forEach(function(r){var v=(r.w_now!=null?r.w_now:r.w0)||0;if(v>0)SWc[r.sector||'기타']=(SWc[r.sector||'기타']||0)+v;});el('hold').setAttribute('data-sw',JSON.stringify(SWc));el('hold').setAttribute('data-bmix',IXK);el('hold').setAttribute('data-bmnm',IXN);})(Hd,u.toUpperCase(),UI[u].nm);
+    (function(HH,IXK,IXN){var SWc={};HH.forEach(function(r){var v=(r.w_now!=null?r.w_now:r.w0)||0;if(v>0)SWc[r.sector||'기타']=(SWc[r.sector||'기타']||0)+v;});el('bkt').setAttribute('data-sw',JSON.stringify(SWc));el('bkt').setAttribute('data-bmix',IXK);el('bkt').setAttribute('data-bmnm',IXN);})(Hd,u.toUpperCase(),UI[u].nm);
     // 초과 기여 = 비중 × (종목 수익 − 지수 수익). 전일은 어제 종가 비중, 누적은 체결 비중. 합치면 전략 초과(2026-12-03)
     var SS=j.series||[], nS=SS.length, B1=nS>1?SS[nS-1].bench/SS[nS-2].bench-1:null, BC=nS?SS[nS-1].bench/SS[0].bench-1:null, WY=0;
     Hd.forEach(function(h){var v=(h.w_now!=null?h.w_now:h.w0)||0;h._wy=h.ret_1d!=null?v/(1+h.ret_1d):v;WY+=h._wy;});
