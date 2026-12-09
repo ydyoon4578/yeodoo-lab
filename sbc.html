@@ -662,22 +662,23 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function render(){var u=cur(); U=u;
     Promise.all(C.src(u).map(get)).then(function(a){if(!a[0])return; if(U!==u)return;
       var ALL=C.rows(a,u).filter(function(r){return r.fund!=null&&r.bench!=null;}), R=ALL.slice(-120), IX=C.ix(u); if(R.length<13)return;
-      var S=st(R), H=st(R.slice(-36)), T=C.tile(a,u), nc=function(x){return x.map(function(r){return {m:r.m,bench:r.bench,fund:r.fund-(r.tc||0)};});};   // 2026-12-07 사용자: 비용은 최근 10년 성과 표에만(rrot 처럼)
+      var LB=R.length<120?'전체':'최근 10년', S=st(R), H=st(R.slice(-36)), T=C.tile(a,u), nc=function(x){return x.map(function(r){return {m:r.m,bench:r.bench,fund:r.fund-(r.tc||0)};});};   // 2026-12-07 사용자: 비용은 최근 10년 성과 표에만(rrot 처럼)
       function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
       var kc=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';}, gd=function(v,d,u){return '<b class="'+cls(v)+'">'+sn(v,d)+u+'</b>';};   // 2026-12-08 사용자: rrot 와 같은 4칸, 차이 초록/빨강
       document.getElementById('skpi').innerHTML=kc(T.l,T.v,T.e)+kc('연수익률',S.cagr.toFixed(1)+'%','지수 '+S.bcagr.toFixed(1)+'%, 차이 '+gd(S.ex,1,'%p')+', IR <b>'+S.ir.toFixed(2)+'</b>, t '+S.t.toFixed(2))+
         kc('샤프 지수',S.sh.toFixed(2),'지수 '+S.bsh.toFixed(2)+', 차이 '+gd(S.sh-S.bsh,2,''))+kc('최대 낙폭',S.mdd.toFixed(1)+'%','지수 '+S.bmdd.toFixed(1)+'%, 차이 '+gd(S.mdd-S.bmdd,1,'%p'));
         ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2)+' · <i class="'+cls(S.sh-S.bsh)+'">'+sn(S.sh-S.bsh)+'</i>')+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'% · <i class="'+cls(S.mdd-S.bmdd)+'">'+sn(S.mdd-S.bmdd,1)+'%p</i>');
+      el('sb-h').firstChild.textContent=(R.length<120?R[0].m+' 이후 성과 ':'최근 10년 성과 ');
       el('sb-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
       el('sb-note').textContent=C.cost+' 비교 기준 '+IX+'.';
       el('sbt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">추적오차</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률</th><th class="r gL">샤프<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">최대 낙폭<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">변동성 (지수)</th></tr></thead><tbody>'+
-        (C.costRow?[['최근 10년',S],['최근 10년, 거래비용 반영',st(nc(R)),1],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H],['최근 3년, 거래비용 반영',st(nc(R.slice(-36))),1]]:[['최근 10년',S],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H]]).map(function(x){var s=x[1];return '<tr'+(x[2]?' class="cst"':'')+'><td>'+(x[2]?'&nbsp;&nbsp;└ ':'')+x[0]+'</td><td class="r">'+p1(s.cagr)+'</td><td class="r">'+p1(s.bcagr)+'</td><td class="r '+cls(s.ex)+'">'+pp(s.ex)+'</td><td class="r">'+s.te.toFixed(1)+'%</td><td class="r">'+s.ir.toFixed(2)+'</td><td class="r">'+s.t.toFixed(2)+'</td><td class="r">'+(s.win==null?'—':s.win.toFixed(0)+'%')+'</td><td class="r gL"><b>'+s.sh.toFixed(2)+'</b></td><td class="r mu">'+s.bsh.toFixed(2)+'</td><td class="r '+cls(s.sh-s.bsh)+'">'+sn(s.sh-s.bsh)+'</td><td class="r gL"><b>'+s.mdd.toFixed(1)+'%</b></td><td class="r mu">'+s.bmdd.toFixed(1)+'%</td><td class="r '+cls(s.mdd-s.bmdd)+'">'+sn(s.mdd-s.bmdd,1)+'%p</td><td class="r gL">'+s.vol.toFixed(1)+'% ('+s.bvol.toFixed(1)+'%)</td></tr>';}).join('')+'</tbody>';
-      var last=R[R.length-1].m, PER=[['1개월',1],['3개월',3],['6개월',6],['올해',+last.slice(5)],['1년',12],['3년',36],['5년',60],['10년',R.length]];
+        (C.costRow?[[LB,S],[LB+', 거래비용 반영',st(nc(R)),1],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H],['최근 3년, 거래비용 반영',st(nc(R.slice(-36))),1]]:[[LB,S],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H]]).map(function(x){var s=x[1];return '<tr'+(x[2]?' class="cst"':'')+'><td>'+(x[2]?'&nbsp;&nbsp;└ ':'')+x[0]+'</td><td class="r">'+p1(s.cagr)+'</td><td class="r">'+p1(s.bcagr)+'</td><td class="r '+cls(s.ex)+'">'+pp(s.ex)+'</td><td class="r">'+s.te.toFixed(1)+'%</td><td class="r">'+s.ir.toFixed(2)+'</td><td class="r">'+s.t.toFixed(2)+'</td><td class="r">'+(s.win==null?'—':s.win.toFixed(0)+'%')+'</td><td class="r gL"><b>'+s.sh.toFixed(2)+'</b></td><td class="r mu">'+s.bsh.toFixed(2)+'</td><td class="r '+cls(s.sh-s.bsh)+'">'+sn(s.sh-s.bsh)+'</td><td class="r gL"><b>'+s.mdd.toFixed(1)+'%</b></td><td class="r mu">'+s.bmdd.toFixed(1)+'%</td><td class="r '+cls(s.mdd-s.bmdd)+'">'+sn(s.mdd-s.bmdd,1)+'%p</td><td class="r gL">'+s.vol.toFixed(1)+'% ('+s.bvol.toFixed(1)+'%)</td></tr>';}).join('')+'</tbody>';
+      var last=R[R.length-1].m, PER=[['1개월',1],['3개월',3],['6개월',6],['올해',+last.slice(5)],['1년',12],['3년',36],['5년',60],[R.length<120?'전체':'10년',R.length]];
       el('sq-sub').textContent=last+' 말까지';
       el('sper').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th><th class="r">전략 연율</th><th class="r">'+esc(IX)+' 연율</th><th class="r">연율 초과</th><th class="r">월 승률</th></tr></thead><tbody>'+
         PER.map(function(x){var k=Math.min(x[1],R.length), sub=R.slice(-k), f=sub.reduce(function(q,r){return q*(1+r.fund/100);},1)-1, b=sub.reduce(function(q,r){return q*(1+r.bench/100);},1)-1;
           var an=k>12, fa=an?(Math.pow(1+f,12/k)-1)*100:null, ba=an?(Math.pow(1+b,12/k)-1)*100:null;
-          return '<tr><td>'+x[0]+(x[0]==='10년'||x[0]==='올해'?' <span class="mu">('+k+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r '+(an?cls(fa):'')+'">'+(an?p1(fa):'—')+'</td><td class="r '+(an?cls(ba):'')+'">'+(an?p1(ba):'—')+'</td><td class="r '+(an?cls(fa-ba):'')+'">'+(an?pp(fa-ba):'—')+'</td><td class="r">'+wr(sub)+'</td></tr>';}).join('')+'</tbody>';
+          return '<tr><td>'+x[0]+(x[0]==='10년'||x[0]==='전체'||x[0]==='올해'?' <span class="mu">('+k+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r '+(an?cls(fa):'')+'">'+(an?p1(fa):'—')+'</td><td class="r '+(an?cls(ba):'')+'">'+(an?p1(ba):'—')+'</td><td class="r '+(an?cls(fa-ba):'')+'">'+(an?pp(fa-ba):'—')+'</td><td class="r">'+wr(sub)+'</td></tr>';}).join('')+'</tbody>';
       // 누적 성과: 기간 버튼 + 시작/끝 달(rrot drawCum 과 같음)
       var PB=[['1년',12],['3년',36],['5년',60],['10년',0]], CR=window._SCR&&window._SCR.u===u&&window._SCR.n===R.length?window._SCR:(window._SCR={u:u,a:0,b:R.length-1,n:R.length,k:'10년'});
       el('sp-sub').textContent=C.legend||'';
@@ -792,13 +793,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var x=h2t(el);
     if(/전략설명서/.test(x)) return 'info';
     if(/신호/.test(x)) return 'point';
-    if(/월별기록|일간|체결일이후|10년|기간별|누적|해마다|월별초과|국면마다|급등급락/.test(x)) return 'ret';
+    if(/월별기록|일간|체결일이후|10년|이후성과|기간별|누적|해마다|월별초과|국면마다|급등급락/.test(x)) return 'ret';
     if(/바구니|선별종목|비중/.test(x)) return 'hold';
     return null;
   }
   function rank(el){var x=h2t(el);
     if(el.matches('p.lede')) return 0; if(el.id==='hd') return 1;
-    var o=[/일간|체결일이후/,/10년/,/기간별/,/누적/,/해마다/,/월별초과/,/국면마다/,/급등급락/,/월별기록/,/신호재료/];   // 2026-12-08 rrot: 신호 | 누적 성과 나란히, 그 아래 신호 재료 월말 수준
+    var o=[/일간|체결일이후/,/10년|이후성과/,/기간별/,/누적/,/해마다/,/월별초과/,/국면마다/,/급등급락/,/월별기록/,/신호재료/];   // 2026-12-08 rrot: 신호 | 누적 성과 나란히, 그 아래 신호 재료 월말 수준
     for(var i=0;i<o.length;i++) if(o[i].test(x)) return 10+i; return 5;}
   function sectors(box){   // 보유 표에서 업종별 비중(섹터 열과 비중 열이 있는 표)
     var acc={}, tot=0, mb=document.getElementById('morebtn'), be=box.querySelector('[data-bm],[data-bmix]'), neu=be&&be.getAttribute('data-neutral')==='1';
@@ -1283,6 +1284,30 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     <p class="lblnote">체결일 종가 = 0%. 실선 전략, 점선 공식 총수익 지수(나스닥 100 TR 또는 S&amp;P 500 TR, 배당 재투자), 아래 막대는 날마다 누적 초과(%p).</p>
     <div class="chartbox" id="chart"></div>
   </section>
+
+  <section aria-labelledby="bk-h" id="basket">
+    <h2 class="lbl" id="bk-h">이번 달 바구니 <span class="sub" id="bk-sub"></span></h2>
+    <p class="lblnote" id="bk-note"></p>
+    <div class="tblwrap"><table class="gt" id="bkt"></table></div>
+  </section>
+  <script>
+  // 2026-12-09 사용자: rrot 처럼 «이번 달 바구니» — 신호 상위 종목과 이번 달 보유 비중
+  (function(){var E=function(i){return document.getElementById(i);}, es=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+    var pw=function(v){return v==null?'—':(v*100).toFixed(2)+'%';}, pd=function(v){return (v>=0?'+':'')+(v*100).toFixed(2);};
+    function run(){var u=(location.hash.match(/u=(ndx|spx)/)||[])[1]||'spx', N=u==='ndx'?50:20;
+      Promise.all(['data/sbc/sig_'+u+'.json',u==='spx'?'data/sbc_track_spx.json':'data/sbc_track.json'].map(function(f){return fetch(f,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;});})).then(function(a){
+        var sg=a[0], tr=a[1]; if(!sg||!tr)return; var BW={}; (tr.book||[]).forEach(function(r){BW[r.t]=r;});
+        var R=(sg.rows||[]).filter(function(r){return r.rank!=null;}).sort(function(x,y){return x.rank-y.rank;}).slice(0,N);
+        var nh=(tr.book||[]).filter(function(r){return r.w>0;}).length, old=nh>100;
+        E('bk-sub').textContent=(tr.exec_date||'').slice(0,7)+' 보유 · 신호 '+esc0(sg.decision_date)+' 기준 상위 '+N+'종목';
+        E('bk-note').textContent='신호 = 주식 보상 발행 백분위(높을수록 위). 바구니 = 신호 상위 '+N+'종목, 지수 비중에 더 얹어 담고(종목당 지수 대비 최대 +1%p) 나머지는 지수 비중 이하로 줄입니다.'+(old?' 이번 달 보유는 바뀌기 전 규칙(신호 상위 250, '+nh+'종목 보유)이라 보유 비중이 아래 표와 다릅니다. 20종목 규칙은 2026-12-31 판단부터 적용됩니다.':'');
+        E('bkt').innerHTML='<thead><tr><th class="r">#</th><th>종목</th><th>섹터</th><th class="r">신호 백분위</th><th class="r">지수 내 비중</th><th class="r">이번 달 보유 비중</th><th class="r">차이 %p</th></tr></thead><tbody>'+
+          R.map(function(r){var b=BW[r.t]||{}, w=b.w, ix=b.idx!=null?b.idx:r.w_idx;
+            return '<tr><td class="r">'+r.rank+'</td><td><b>'+es(r.t)+'</b> <span class="mu">'+es(r.name)+'</span></td><td>'+es(r.sec)+'</td><td class="r">'+(r.p*100).toFixed(1)+'</td><td class="r">'+pw(ix)+'</td><td class="r">'+pw(w)+'</td><td class="r">'+(w!=null&&ix!=null?pd(w-ix):'—')+'</td></tr>';}).join('')+'</tbody>';
+      });}
+    function esc0(x){return x==null?'':String(x);}
+    window.addEventListener('hashchange',run); document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#utab button'))setTimeout(run,0);}); run();})();
+  </script>
 
   <section aria-labelledby="h-h">
     <h2 class="lbl" id="h-h">비중과 매매 <span class="sub" id="h-sub"></span></h2>

@@ -115,7 +115,7 @@ def main(u="ndx"):
     mons = {x["m"]: x for x in inp.get("bt_monthly", [])}
     for x in inp.get("hist", []):
         mons[x["m"]] = x
-    ml = [mons[k] for k in sorted(mons)]
+    ml = [mons[k] for k in sorted(mons) if k >= "2020-09"]   # 2026-12-09 사용자: rrot 처럼 2020-09 부터
     f, b = (series[-1]["fund"], series[-1]["bench"]) if series else (1.0, 1.0)
     out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "as_of": days[-1] if days else pdates[-1], "started": started,
            "decision_date": inp["decision_date"], "exec_date": ex, "next_decision_month": inp.get("next_decision_month"),
