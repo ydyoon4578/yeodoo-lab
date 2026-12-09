@@ -1402,6 +1402,13 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
 
 
+  <details class="fold"><summary>종목별 주식 보상 발행 <span class="sub" id="g-sub"></span></summary><div>
+    <p class="lblnote">주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ (마지막 회계연도 초 주식 수 × 최근 4개 회계연도 말 종가 평균, 시점은 회사마다 회계연도에 따라 다름). 순위 1 = 가장 많이 발행. 백분위는 신호 있는 종목 안 순위, 전략 비중 = 이번 달 실제 보유 비중. 원천 SEC 10-K(판단일 전날까지 제출된 첫 값), Yahoo 종가.</p>
+    <div class="pbtn"><input id="gq" type="search" placeholder="티커, 종목명 검색" style="font:inherit;font-size:12.5px;padding:5px 9px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--ink)"> <label class="mu" style="font-size:12.5px"><input type="checkbox" id="gh"> 보유 종목만</label></div>
+    <div class="tblwrap"><table class="gt" id="sigt"></table></div>
+    <button class="more" id="gbtn">전체 보기</button>
+  </div></details>
+
   <section aria-labelledby="r-h">
     <h2 class="lbl" id="r-h">월별 기록 <span class="sub" id="r-sub"></span></h2>
     <div class="tblwrap"><table class="gt" id="mon"></table></div>
@@ -1435,9 +1442,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     [].forEach.call(document.querySelectorAll('.ixn'),function(x){x.textContent=UI[u].nm;}); [].forEach.call(document.querySelectorAll('.gu'),function(x){x.hidden=x.getAttribute('data-gu')!==u;}); load(u);}
   [].forEach.call(document.querySelectorAll('#utab button'),function(b){b.onclick=function(){go(b.getAttribute('data-u'));};});
   function load(u){var IX=UI[u].nm, TRC=UI[u].tr;
-  fetch('data/sbc/sig_'+u+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){});
+  fetch('data/sbc/sig_'+u+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(drawSig).catch(function(){el('sigt').innerHTML='';});
   fetch(u==='spx'?'data/sbc_track_spx.json':'data/sbc_track.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
     if(!j){el('hd').innerHTML='<b>불러오지 못했습니다</b>';return;}
+    HW={}; (j.book||[]).forEach(function(r){if((r.w||0)>5e-7)HW[r.t]=r.w;}); drawG();
     var S=j.since, KN={0:UI[u].k0,1:'1 (약하게)',2:'2 (강하게)'};
     el('hd').innerHTML='기준일 <b>'+esc(j.decision_date)+'</b> 종가로 판단, <b>'+esc(j.exec_date)+'</b> 종가에 체결'+(j.started?', 성과는 '+esc(j.as_of)+' 종가까지':'')+'.'+(j.next_decision_month?' 다음 판단 '+esc(j.next_decision_month)+' 월말.':'');
     el('warns').innerHTML=(j.warn||[]).map(function(x){return '<div class="note warn">⚠ '+esc(x)+'</div>';}).join('');
@@ -1538,6 +1546,22 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   // ── 종목별 주식 보상 발행 ──
   function f2(v,d){return v==null?'—':Number(v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
 
+
+  // ── 종목별 주식 보상 발행 (2026-12-09 사용자 «맨 아래 다시 살려줘») ──
+  var G=null, gAll=false, HW={};
+  function f2(v,d){return v==null||!isFinite(v)?'—':(+v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function drawSig(g){G=g; if(!g){el('sigt').innerHTML='';return;}
+    el('g-sub').textContent=g.decision_date+' 판단, '+g.n+'종목 중 신호 '+g.n_sig; drawG();}
+  function drawG(){if(!G)return; var q=el('gq').value.trim().toUpperCase(), ho=el('gh').checked;
+    var R=G.rows.filter(function(r){return (!ho||HW[r.t]>0)&&(!q||r.t.toUpperCase().indexOf(q)>=0||String(r.name||'').toUpperCase().indexOf(q)>=0);});
+    var rows=(gAll||q)?R:R.slice(0,30);
+    el('sigt').innerHTML='<thead><tr><th class="r">순위</th><th>종목</th><th>업종</th><th>회계연도 말</th><th class="r">주식 보상 비용<br>($백만)</th><th class="r">회계연도 초 주식 수<br>(백만 주)</th><th class="r">4개 회계연도 말<br>평균 주가($)</th><th class="r">주식 보상 발행</th><th class="r">백분위</th><th class="r">전략 비중</th></tr></thead><tbody>'+
+      rows.map(function(r){return '<tr><td class="r">'+(r.rank||'—')+'</td><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sec)+'</td>'+
+        (r.o!=null?'<td>'+esc(r.fy)+' <span class="mu">(제출 '+esc(r.filed)+')</span></td><td class="r">'+f2(r.sbc,1)+'</td><td class="r">'+f2(r.n,1)+'</td><td class="r">'+f2(r.pbar,2)+'</td><td class="r"><b>'+r.o.toFixed(2)+'%</b></td><td class="r">'+(r.p*100).toFixed(0)+'</td>'
+                   :'<td colspan="5" class="mu">신호 없음, '+esc(r.why||'')+'</td><td></td>')+
+        '<td class="r">'+(HW[r.t]>0?(HW[r.t]*100).toFixed(2)+'%':'—')+'</td></tr>';}).join('')+'</tbody>';
+    el('gbtn').hidden=q||R.length<=30; el('gbtn').textContent=gAll?'상위 30만 보기':'전체 '+R.length+'종 보기';}
+  el('gbtn').onclick=function(){gAll=!gAll;drawG();}; el('gq').oninput=drawG; el('gh').onchange=drawG;
   go(U);
 })();
 </script>
