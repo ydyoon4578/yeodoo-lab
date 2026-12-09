@@ -1467,19 +1467,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   }).catch(function(e){el('hd').innerHTML='<b>오류</b> — '+esc(e);});
   }
   // ── 종목별 주식 보상 발행 ──
-  var G=null, gAll=false;
   function f2(v,d){return v==null?'—':Number(v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
-  function drawSig(g){G=g; if(!g){el('sigt').innerHTML='';return;}
-    el('g-sub').textContent=g.decision_date+' 판단 · '+g.n+'종목 중 신호 '+g.n_sig; drawG();}
-  function drawG(){if(!G)return; var q=el('gq').value.trim().toUpperCase(), ho=el('gh').checked;
-    var R=G.rows.filter(function(r){return (!ho||r.w>0)&&(!q||r.t.toUpperCase().indexOf(q)>=0||String(r.name||'').toUpperCase().indexOf(q)>=0);});
-    var rows=(gAll||q)?R:R.slice(0,30);
-    el('sigt').innerHTML='<thead><tr><th class="r">순위</th><th>종목</th><th>업종</th><th>회계연도 말</th><th class="r">주식 보상 비용<br>($백만)</th><th class="r">회계연도 초 주식 수<br>(백만 주)</th><th class="r">4개 회계연도 말<br>평균 주가($)</th><th class="r">주식 보상 발행</th><th class="r">백분위</th><th class="r">배수</th><th class="r">전략 비중</th></tr></thead><tbody>'+
-      rows.map(function(r){return '<tr><td class="r">'+(r.rank||'—')+'</td><td><a href="stocks.html#t='+encodeURIComponent(r.t)+'"><b>'+esc(r.t)+'</b></a> <span class="mu">'+esc(r.name)+'</span></td><td class="mu">'+esc(r.sec)+'</td>'+
-        (r.o!=null?'<td>'+esc(r.fy)+' <span class="mu">(제출 '+esc(r.filed)+')</span></td><td class="r">'+f2(r.sbc,1)+'</td><td class="r">'+f2(r.n,1)+'</td><td class="r">'+f2(r.pbar,2)+'</td><td class="r"><b>'+r.o.toFixed(2)+'%</b></td><td class="r">'+(r.p*100).toFixed(0)+'</td>'
-                   :'<td colspan="6" class="mu">신호 없음 — '+esc(r.why||'')+' (배수 1)</td>')+
-        '<td class="r">'+(r.mult!=null?r.mult.toFixed(2):'—')+'</td><td class="r">'+(r.w?w(r.w):'—')+'</td></tr>';}).join('')+'</tbody>';
-    el('gbtn').hidden=q||R.length<=30; el('gbtn').textContent=gAll?'상위 30만 보기':'전체 '+R.length+'종 보기';}
 
   go(U);
 })();
