@@ -74,7 +74,11 @@ MAX_TRIES="${MAX_TRIES:-5}"
 #   _restate16 은 guru_overlap.json(정적)·pairs_strategies.json(stocks 잡 전용, 경합 없음)만
 #   읽어 strategy_index 보다 **앞**이다. _month_map 은 strategy_diag(시장 상태)를 읽어
 #   그 **뒤**다. _flags 는 bench_px·assets 만 읽어 독립적이라 순서에 안 걸린다.
+# ⚠ 2026-12-09 사람이 손으로 미는 파생물 10개 추가(chip_lists 포함). 그날 refresh-stocks 가
+#   chip_lists.json 충돌로 abort 했다. 누락 가드는 "잡 2개 이상"만 보므로, 사람과 잡 하나가 겹치는 경우는 못 잡는다.
+#   순서: guru_clone 은 asset_backtest 앞, signal_lab 은 home_flow 앞, riskonoff → regime_grid → monitor.
 REBAKE_TABLE="\
+data/guru_clone.json|build/guru_clone.py
 data/asset_strategies.json|build/asset_backtest.py
 data/verdicts.json|build/verdicts_gen.py
 data/_restate16.json|build/restate_16.py
@@ -87,6 +91,7 @@ data/strategy_report.json|build/strategy_report.py
 data/market_board.json|build/market_board.py
 data/style_perf.json|build/style_top_pdf.py --json
 data/style_trails.json|build/style_top_pdf.py --json
+data/signal_lab.json|build/signal_lab.py
 data/home_flow.json|build/home_flow.py
 data/style_top.json|build/style_top.py
 data/home_market.json|build/home_market.py
@@ -102,7 +107,15 @@ data/strat_track.json|build/strat_track.py
 data/sbc_track.json|build/sbc_track.py
 data/sbc_track_spx.json|build/sbc_track.py
 data/rrot_track.json|build/rrot_track.py
-data/chip_lists.json|build/chip_lists.py"
+data/chip_lists.json|build/chip_lists.py
+data/_riskonoff.json|build/riskonoff.py
+data/_riskonoff_daily.json|build/riskonoff.py
+data/_regime_grid.json|build/regime_grid.py
+data/_monitor.json|build/monitor.py
+data/_ta_signals.json|build/ta_signals.py
+data/guru_qperf.json|build/guru_quarter_perf.py
+data/home_insider.json|build/home_insider.py
+data/rrg_board.json|build/rrg_board.py"
 
 # 경로 → 생성명령 (없으면 빈 문자열). bash 3.2(macOS)에도 도는 방식으로 연관배열을 피한다.
 # ⚠ 파이프라인(`printf | while`)으로 쓰면 안 된다 — 마지막 read 가 EOF 에서 1을 내고
