@@ -99,6 +99,23 @@ def main(u="ndx"):
             B = Q[q_["d"]] / Q[d0]; S2 = (q_["fund"] - w_idx * q_["bench"]) / ws if ws > 0 else q_["bench"]
             new.append({"d": q_["d"], "fund": round(w_idx * B + ws * S1 * S2, 6), "bench": round(B, 6)})
         series = new
+    # 2026-12-10 사용자 «만약 포트 50종목을 담았으면»: 하락 방어 달이면 같은 구간에 50종목 바구니(alt_w) 를 들었을 때 선(rrot 의 반대 바구니 선과 같은 취지)
+    AW = inp.get("alt_w") or {}
+    if AW and series and started:
+        apx = {}
+        for t in AW:
+            p_ = next((os.path.join(DATA, "sd", n + ".json") for n in (t, t.replace(".", "-"), t.replace("-", ".")) if os.path.exists(os.path.join(DATA, "sd", n + ".json"))), None)
+            if p_: z = load(p_)["pxd"]; apx[t] = [None] * (len(pdates) - len(z)) + z
+        sa = sum(AW[t] for t in apx) or 1.0; lastA = {}
+        def anav(d):
+            i = pdates.index(d); v_ = 0.0
+            for t, z in apx.items():
+                x = z[i] if z[i] is not None else lastA.get(t, z[i0]); lastA[t] = x
+                v_ += AW[t] / sa * (x / z[i0] if z[i0] and x else Q[d] / Q[ex])
+            return v_
+        bm = {q_["d"]: q_ for q_ in series}; S1a = (series[[q_["d"] for q_ in series].index(ex)]["fund"] / 1.0) if ex in bm else 1.0
+        for q_ in series:
+            q_["alt"] = round(S1a * anav(q_["d"]), 6) if q_["d"] > ex else q_["fund"]
     di = pdates.index(days[-1]) if days else i0
     rows = []
     for t, w in sorted(hold.items(), key=lambda kv: -kv[1]):

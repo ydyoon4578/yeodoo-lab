@@ -1525,21 +1525,24 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     (function(HH,IXK,IXN){var SWc={};HH.forEach(function(r){var v=(r.w_now!=null?r.w_now:r.w0)||0;if(v>0)SWc[r.sector||'기타']=(SWc[r.sector||'기타']||0)+v;});el('bkt').setAttribute('data-sw',JSON.stringify(SWc));el('bkt').setAttribute('data-bmix',IXK);el('bkt').setAttribute('data-bmnm',IXN);})(Hd,u.toUpperCase(),UI[u].nm);
     if(n<2){el('chart').innerHTML='<p class="lblnote" style="padding:30px;text-align:center">체결 후 거래일이 쌓이면 그려집니다.</p>';el('c-sub').textContent='';el('dkpi').innerHTML='';el('hold').innerHTML='';}
     else{
-      var S=s.map(function(r){return {d:r.d,fund:(r.fund-1)*100,bench:(r.bench-1)*100};}), L=S[n-1], P=S[n-2], ex=L.fund-L.bench, IXT=UI[u].nm+' TR';
+      var S=s.map(function(r){return {d:r.d,fund:(r.fund-1)*100,bench:(r.bench-1)*100,alt:r.alt==null?null:(r.alt-1)*100};}), L=S[n-1], P=S[n-2], ex=L.fund-L.bench, IXT=UI[u].nm+' TR';
       var p2=function(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(2)+'%';}, pp2=function(v){return (v>0?'+':'')+v.toFixed(2)+'%p';};
       var d1=((1+L.fund/100)/(1+P.fund/100)-1)*100, b1=((1+L.bench/100)/(1+P.bench/100)-1)*100;
       var kc2=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';}, gd2=function(v){return '<b class="'+(v>0?'kg':v<0?'kr':'')+'">'+pp2(v)+'</b>';};
       el('dkpi').className='ks'; el('dkpi').innerHTML=kc2('이번 달 수익률',p2(L.fund),'지수 '+p2(L.bench)+', 차이 '+gd2(ex))+kc2('마지막 하루 수익률',p2(d1),'지수 '+p2(b1)+', 차이 '+gd2(d1-b1));
       el('c-sub').textContent=j.exec_date.slice(0,7)+' 보유 · '+S[0].d+' 종가 = 0%, 첫 거래일 종가 리밸런싱 · '+L.d+' 까지';
-      var W=900,Hh=260,pl=48,pr=12,pt=14,pb=26, all=[].concat(S.map(function(r){return r.fund;}),S.map(function(r){return r.bench;}),[0]);
+      var W=900,Hh=260,pl=48,pr=12,pt=14,pb=26, all=[].concat(S.map(function(r){return r.fund;}),S.map(function(r){return r.bench;}),S.map(function(r){return r.alt==null?0:r.alt;}),[0]), hasA=L.alt!=null;
       var M0=Math.max(Math.abs(Math.min.apply(null,all)),Math.abs(Math.max.apply(null,all)),.05)*1.05, st=[.05,.1,.2,.25,.5,1,2,2.5,5,10,20,25,50].find(function(x){return 2*x>=M0;})||100, lo=-2*st, hi=2*st;
       var X=function(i){return pl+(W-pl-pr)*i/Math.max(1,n-1);}, Y=function(v){return pt+(Hh-pt-pb)*(hi-v)/(hi-lo);}, g='';
       for(var k=-2;k<=2;k++){var v=st*k; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line-soft)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+(v>0?'+':'')+v.toFixed(st<.1?2:1)+'%</text>';}
       g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--muted)" stroke-width="1"/>';
       var sp=Math.max(1,Math.ceil(n/10)); S.forEach(function(r,i){if(i%sp===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(Hh-8)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+r.d.slice(5)+'</text>';});
       var path=function(f){return S.map(function(r,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(f(r)).toFixed(1);}).join('');};
+      if(hasA) g+='<path d="'+path(function(r){return r.alt;})+'" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-opacity=".3"/>';   // 2026-12-10 하락 방어 달: 50종목 담았다면
       g+='<path d="'+path(function(r){return r.bench;})+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="'+path(function(r){return r.fund;})+'" fill="none" stroke="var(--accent)" stroke-width="2.4"/>';
-      g+='<text x="'+(X(n-1)-4)+'" y="'+(Y(L.fund)+(L.fund>=L.bench?-8:16))+'" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">전략 '+p2(L.fund)+'</text><text x="'+(X(n-1)-4)+'" y="'+(Y(L.bench)+(L.fund>=L.bench?16:-8))+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IXT)+' '+p2(L.bench)+'</text>';
+      g+='<text x="'+(X(n-1)-4)+'" y="'+(Y(L.fund)+(L.fund>=L.bench?-8:16))+'" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">전략'+(hasA?'(QQQM)':'')+' '+p2(L.fund)+'</text><text x="'+(X(n-1)-4)+'" y="'+(Y(L.bench)+(L.fund>=L.bench?16:-8))+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IXT)+' '+p2(L.bench)+'</text>';
+      if(hasA){var ya=Y(L.alt), yf=Y(L.fund), yb=Y(L.bench); if(Math.abs(ya-yf)<12) ya=yf+(ya>=yf?13:-13); if(Math.abs(ya-yb)<12) ya=yb+(ya>=yb?13:-13);
+        g+='<text x="'+(X(n-1)-4)+'" y="'+(ya+4)+'" text-anchor="end" font-size="10" fill="var(--accent)" fill-opacity=".6">50종목 담았다면 '+p2(L.alt)+'</text>';}
       el('chart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="이번 달 일간 누적 성과">'+g+'</svg>';
       // 종목별: 전략에 들어간 종목만(새 바구니), rrot 열 그대로
       var c2=function(v){return v==null||isNaN(v)?'—':'<span class="'+cls(v)+'">'+(v>0?'+':'')+v.toFixed(2)+'</span>';};
