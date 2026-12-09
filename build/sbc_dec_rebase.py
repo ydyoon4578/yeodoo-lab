@@ -19,6 +19,14 @@ for u, f in (("ndx", "inputs.json"), ("spx", "inputs_spx.json")):
     rows = sorted([r for r in sg["rows"] if r.get("rank") and iw.get(r["t"])], key=lambda r: r["rank"])[:50]
     raw = {r["t"]: iw[r["t"]] * (1.0 if u == "ndx" else max(0.0, 2 * r["p"])) for r in rows}; s = sum(raw.values())   # 2026-12-09 나스닥 100 = 시가총액(지수) 비중 그대로
     w = recap({t: v / s for t, v in raw.items()}, 0.10)
+    if u == "ndx":   # 2026-12-10 사용자 «200일 이동평균선, 적용해»: 판단일 나스닥 100 TR 종가 < 200거래일 평균이면 그달 지수 그대로
+        sys.path.insert(0, r"C:\Projects\Yeouido\strategy"); from _common import conn; import pandas as pd
+        q = pd.read_sql("select dt, px_last from public.price_index where bb_ticker='XNDX INDEX' and dt <= %(d)s order by dt", conn(), params={"d": inp["decision_date"]})
+        q = q.dropna(); q = q[pd.to_datetime(q.dt).dt.dayofweek < 5]; px = float(q.px_last.iloc[-1]); ma = float(q.px_last.iloc[-200:].mean())
+        inp["trend200"] = {"date": str(q.dt.iloc[-1]), "close": round(px, 2), "ma200": round(ma, 2), "on": px < ma}
+        if px < ma:
+            sw = sum(iw.values()); w = recap({t: v / sw for t, v in iw.items()}, 0.10)
+        print("200일", inp["trend200"])
     old = inp["prev_old_rule"]
     inp["prev"] = {t: v for t, v in (inp.get("prev") or {}).items()} or old
     inp["hold_nav"] = {t: round(v, 8) for t, v in w.items()}; inp["tgt"] = dict(inp["hold_nav"])
