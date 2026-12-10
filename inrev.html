@@ -1106,7 +1106,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     <h3>규칙</h3>
     <table>
       <tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일의 S&amp;P 500 구성 종목</td></tr>
-      <tr><td class="k">2. 묶음</td><td><div>• GICS 산업그룹(24개 안팎)</div><div>• 점수 있는 종목이 5개 이상인 그룹만 순위를 매김</div></td></tr>
+      <tr><td class="k">2. 묶음</td><td><div>• GICS 산업그룹(24개 안팎)</div><div>• 점수 있는 종목이 있는 그룹은 모두 순위를 매김</div></td></tr>
       <tr><td class="k">3. 점수</td><td><div><b>FY1 EPS 전망 3개월 변화 ÷ 주가</b> <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">Rev3MFY1C</span></div><div>• (올해 EPS 컨센서스 평균 − 3개월 전 값) ÷ 현재 주가, S&amp;P Global 팩터</div><div class="sub" style="margin:4px 0 0;opacity:.75">월마다 상하위 1% 에서 자름</div></td></tr>
       <tr><td class="k">4. 산업 고르기</td><td><div>• 그룹 점수 = 그룹 안 종목 점수의 시가총액 가중 평균</div><div>• 그룹 점수 상위 <b>10개 산업그룹</b></div><div>• 그룹 비중 = 10개 그룹 <b>각 10%</b></div></td></tr>
       <tr><td class="k">5. 종목 고르기</td><td><div>• 그룹마다 점수 상위 <b>3종목</b>, 그룹 안에서는 시가총액 비중</div></td></tr>
@@ -1320,7 +1320,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     function row(g,on){var k=GK[g.grp]||[SKO[g.sec]||g.sec, '기타 (산업그룹 못 정한 종목)'], c=C[g.grp], st;
       if(on) st=H.filter(function(h){return h.grp===g.grp;}).sort(function(a,b){return b.w-a.w;}).map(function(h){return '<span class="gs"><a href="stocks.html#t='+encodeURIComponent(h.t)+'"><b>'+esc(h.t)+'</b></a> <span class="mu">'+(h.w*100).toFixed(1)+'%</span></span>';});
       else st=(g.top||[]).slice().sort(function(a,b){return b[1]-a[1];}).map(function(x){return '<span class="gs"><a href="stocks.html#t='+encodeURIComponent(x[0])+'">'+esc(x[0])+'</a></span>';});
-      return '<tr'+(on?'':' class="goff"'+(GOPEN?'':' hidden'))+'><td class="r">'+(g.rank||'—')+'</td><td>'+esc(k[0])+'</td><td class="r mu">'+nz(SZ[g.sec])+'</td><td>'+(on?'<b>'+esc(k[1])+'</b>':esc(k[1]))+'<div class="mu" style="font-size:11px">'+esc(g.grp)+'</div></td><td class="r">'+(g.z==null?'<span class="mu" title="점수 있는 종목 5개 미만">순위 밖</span>':nz(g.z))+'</td>'+
+      return '<tr'+(on?'':' class="goff"'+(GOPEN?'':' hidden'))+'><td class="r">'+(g.rank||'—')+'</td><td>'+esc(k[0])+'</td><td class="r mu">'+nz(SZ[g.sec])+'</td><td>'+(on?'<b>'+esc(k[1])+'</b>':esc(k[1]))+'<div class="mu" style="font-size:11px">'+esc(g.grp)+'</div></td><td class="r">'+(g.z==null?'<span class="mu" title="점수 있는 종목 없음">순위 밖</span>':nz(g.z))+'</td>'+
         '<td class="r">'+(on?'<b>'+(100/A.filter(function(x){return x.pick;}).length).toFixed(0)+'%</b>':'—')+'</td><td class="r mu">'+(g.iw*100).toFixed(1)+'%</td><td class="r mu">'+g.n+'</td><td class="gst">'+(st.join(' ')||'—')+'</td><td class="r">'+pc(c)+'</td><td class="r">'+(c==null||B==null?'—':pp(c-B))+'</td></tr>';}
     var P=A.filter(function(g){return g.pick;}), O=A.filter(function(g){return !g.pick;});
     var hc=P.reduce(function(a,g){var c=C[g.grp];return c==null?a:{s:a.s+c/P.length,n:a.n+1};},{s:0,n:0});
