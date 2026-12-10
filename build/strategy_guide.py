@@ -279,6 +279,9 @@ HUB_MAIN = """
         state:(TXR[d.pick]||'—')+' · 실질금리 3개월 '+f(d.d3)+'%p ('+esc(d.hold_month||'')+' 보유)',
         live:L.length?f((lc-lb)*100)+'%p <small>'+L.length+'개월</small>':'시작 전',
         ex:f((Math.pow(F,12/n)-Math.pow(B,12/n))*100)+'%p', ir:sd?(mu/sd*Math.sqrt(12)).toFixed(2):'—'})); });
+    // 2026-12-10 사용자: 추적 메뉴와 같은 순서(실질금리 전환 → 주식 보상 → 성장 전환 → 잔고 일수 → R&D), 같은 전략 안에서는 넣은 순서
+    var ORD=['rrot.html','sbc.html','sgc.html','dtck.html','rd.html'], rk=function(h){var m=h.match(/href="([a-z0-9_]+[.]html)/);var i=m?ORD.indexOf(m[1]):-1;return i<0?99:i;};
+    out=out.map(function(h,i){return [rk(h),i,h];}).sort(function(x,y){return x[0]-y[0]||x[1]-y[1];}).map(function(z){return z[2];});
     $('cards').innerHTML=out.join('')||'<p>자료를 불러오지 못했습니다.</p>';
   });
 })();
