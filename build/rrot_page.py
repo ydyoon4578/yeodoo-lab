@@ -11,6 +11,7 @@ i = next(k for k, l in enumerate(src) if l.startswith('<main class="wrap wide"')
 head = "\n".join(src[:i])
 # 2026-12-07: sbc.html 머리의 공통 성과 구역(std_layout.py STD:BEGIN ~ END)은 sbc 자료를 그려 rrot 성과 표를 숨기므로 뺀다
 head = re.sub(r"<!-- STD:BEGIN -->.*?<!-- STD:END -->\n?", "", head, flags=re.S)
+head = re.sub(r"<script>/\* 2026-12-10 S&P 500 판 뺌[^\n]*?</script>\n?", "", head)   # sbc 머리에서 따라온 «늘 나스닥 100» 넘김 빼기(rrot 는 두 지수 다, 2026-12-10)
 D = "실질금리 성장/가치 전환 전략 — 10년 실질금리 3개월 변화로 가치 30, 성장 30 바구니를 갈아타는 S&amp;P 500, 나스닥 100 후보 전략"
 head = head.replace("sbc.html", "rrot.html").replace("여두 · 주식 보상 전략", "여두 · 실질금리 성장/가치 전환")
 head = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"', lambda m: m.group(1) + D + '"', head)

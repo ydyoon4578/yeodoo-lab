@@ -1336,11 +1336,11 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
            (최근만 좋은 것과 계속 좋은 것을 한눈에 가르게).
          ⚠ 자료는 strategy_index.json 의 trails 다 — build/strategy_index.py 가
            얇게 만들기 전 원해상도에서 잰다. 화면은 계산하지 않는다. -->
+    <!-- 2026-12-10 사용자 «메인 페이지 전략별 성과 = 완성 전략만, 지금은 셋(지수 구분해서 4줄)». 예전 상위 10 표(strategy_index.json)는 걷음 -->
     <section class="card" id="top-sec">
-      <h2 class="lbl" id="tp-h">전략별 성과 <span class="sub" id="tp-sub">· 불러오는 중…</span><a class="more2" href="explorer.html">전략 랩 전체 →</a></h2>
-      <div class="tpbar" id="tp-bar"></div>
-      <div class="stwrap"><table class="sttbl" id="tptbl"><tbody><tr><td class="skel2">불러오는 중…</td></tr></tbody></table></div>
-      <p class="stnote" id="tpnote"></p>
+      <h2 class="lbl">완성 전략 성과 <span class="sub" id="fin-sub">· 불러오는 중…</span><a class="more2" href="strategies.html">전략 추적 전체 →</a></h2>
+      <div class="stwrap"><table class="sttbl" id="fintbl"><tbody><tr><td class="skel2">불러오는 중…</td></tr></tbody></table></div>
+      <p class="stnote" id="finnote"></p>
     </section>
       </div>
       </div>
@@ -3843,8 +3843,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     // ⚠ tech_strategies.json 은 더 이상 안 받는다. 여기서 쓰던 것은 surv_proxy 하나였고,
     //   그 값이 '규칙별 생존편향 상한'으로 오독되던 자리라 pit_dist(실측 분포)로 갈았다.
     //   각주 한 줄 때문에 4MB 파일을 받고 있었다.
-    getj('strategy_index.json')
-      .then(function(ix){
+    (el2('tptbl')?getj('strategy_index.json'):Promise.resolve(null))   // 2026-12-10 표를 걷어 받지 않음
+      .then(function(ix){if(!el2('tptbl'))return;
         if(!ix||!ix.items){var tb=el2('tptbl'); if(tb)tb.innerHTML=
           '<tbody><tr><td class="skel2">전략 목록을 받지 못했습니다.</td></tr></tbody>'; return;}
         // 회전율 각주 수치 — 데이터에서 계산(2026-08-20, 손숫자 낡음 교정)
@@ -3862,6 +3862,37 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       });
   })();
 
+})();
+</script>
+
+<script>
+/* 2026-12-10 완성 전략 성과(메인): 실질금리 전환 S&P 500, 산업 집중 S&P 500, 실질금리 전환 나스닥 100, 주식 보상 나스닥 100.
+   월 기록 = 각 전략 페이지와 같은 자료, 2020-09 부터, 거래비용 반영 전. 이번 달 = 일간 추적(월초 체결 뒤 누적). */
+(function(){
+  var L=[{nm:'실질금리 성장/가치 전환',ix:'S&P 500',href:'rrot.html#u=spx',m:['data/rrot.json',function(j){return j.SPX.rows;}],d:['data/rrot_track.json',function(j){var s=j.SPX.series;return s[s.length-1];}]},
+         {nm:'이익 전망 상향 산업 집중',ix:'S&P 500',href:'inrev.html',m:['data/inrev.json',function(j){return j.SPX.rows;}],d:['data/inrev_track.json',function(j){var s=j.SPX.series;return s[s.length-1];}]},
+         {nm:'실질금리 성장/가치 전환',ix:'나스닥 100',href:'rrot.html#u=ndx',m:['data/rrot.json',function(j){return j.NDX.rows;}],d:['data/rrot_track.json',function(j){var s=j.NDX.series;return s[s.length-1];}]},
+         {nm:'주식 보상',ix:'나스닥 100',href:'sbc.html#u=ndx',m:['data/sbc_track.json',function(j){return j.monthly;}],d:['data/sbc_track.json',function(j){var s=j.series[j.series.length-1];return {d:s.d,fund:(s.fund-1)*100,bench:(s.bench-1)*100};}]}];
+  var C={}; function get(u){if(!C[u])C[u]=fetch(u+'?v='+Date.now()).then(function(r){return r.json();});return C[u];}
+  function st(R){var f=R.map(function(r){return r.fund/100;}),b=R.map(function(r){return r.bench/100;}),e=f.map(function(v,i){return v-b[i];}),n=f.length;
+    var cg=function(x){return (Math.pow(x.reduce(function(a,v){return a*(1+v);},1),12/x.length)-1)*100;},mn=function(x){return x.reduce(function(a,v){return a+v;},0)/x.length;},
+        sd=function(x){var m=mn(x);return Math.sqrt(x.reduce(function(a,v){return a+(v-m)*(v-m);},0)/(x.length-1));},
+        dd=function(x){var l=1,p=1,m=0;x.forEach(function(v){l*=1+v;p=Math.max(p,l);m=Math.min(m,l/p-1);});return m*100;};
+    return {n:n,c:cg(f),bc:cg(b),ir:mn(e)/sd(e)*Math.sqrt(12),t:mn(e)/sd(e)*Math.sqrt(n),dd:dd(f),bdd:dd(b),s:R[0].m,e:R[n-1].m};}
+  var p=function(v,u){return (v>0?'+':'')+v.toFixed(1)+(u||'%');}, cl=function(v){return v>0?'up':(v<0?'dn':'');};
+  Promise.all(L.map(function(x){return Promise.all([get(x.m[0]),get(x.d[0])]).then(function(a){return {x:x,R:x.m[1](a[0]).filter(function(r){return r.m>='2020-09'&&r.fund!=null&&r.bench!=null;}),D:x.d[1](a[1])};});}))
+  .then(function(A){
+    var h='<thead><tr><th>지수</th><th>전략</th><th class="r">이번 달<em class="trix">전략 / 지수</em></th><th class="r">연 수익<em class="trix">지수</em></th><th class="r">연 초과</th><th class="r">IR (t)</th><th class="r">최대 낙폭<em class="trix">지수</em></th></tr></thead><tbody>';
+    var S0=null,E0=null,D0=null;
+    A.forEach(function(o,i){var S=st(o.R),D=o.D||{}; S0=S0||S.s; E0=S.e; D0=D.d||D0;
+      h+='<tr'+(i===2?' style="border-top:2px solid var(--line)"':'')+'><td>'+(i%2===0?'<b>'+o.x.ix+'</b>':'')+'</td><td><a href="'+o.x.href+'">'+o.x.nm+'</a></td>'+
+        '<td class="tri r '+cl(D.fund-D.bench)+'"><b>'+(D.fund==null?'—':p(D.fund))+'</b><em class="trix">'+(D.bench==null?'—':p(D.bench))+'</em></td>'+
+        '<td class="tri r"><b>'+p(S.c)+'</b><em class="trix">'+p(S.bc)+'</em></td><td class="r '+cl(S.c-S.bc)+'"><b>'+p(S.c-S.bc,'%p')+'</b></td>'+
+        '<td class="r">'+S.ir.toFixed(2)+' ('+S.t.toFixed(2)+')</td><td class="tri r"><b>'+S.dd.toFixed(1)+'%</b><em class="trix">'+S.bdd.toFixed(1)+'%</em></td></tr>';});
+    document.getElementById('fintbl').innerHTML=h+'</tbody>';
+    document.getElementById('fin-sub').textContent='· 성과 '+S0+' ~ '+E0+' 월말, 거래비용 반영 전 · 이번 달 = '+(D0?(+D0.slice(5,7))+'월 체결 뒤 '+D0+' 까지':'');
+    document.getElementById('finnote').textContent='2026-11 까지는 규칙을 과거에 적용한 백테스트, 2026-12 부터 실제 추적입니다. 전략 이름을 누르면 자세한 페이지로 갑니다.';
+  }).catch(function(e){document.getElementById('fintbl').innerHTML='<tbody><tr><td class="skel2">자료를 받지 못했습니다.</td></tr></tbody>';if(window.console)console.warn('[fin]',e);});
 })();
 </script>
 </body>
