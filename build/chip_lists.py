@@ -332,7 +332,7 @@ STYLE = """<style>
   table.sm td.nm{white-space:normal;max-width:320px} table.ev td.chips{white-space:normal;line-height:1.9} table.ev td{vertical-align:top}
   .sec h2 .kd{float:right;font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:1px 8px}
   svg.spk{display:block;width:100%;max-width:70px;height:12px;margin-top:1px;overflow:visible} svg.spk polyline{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke} svg.spk line{vector-effect:non-scaling-stroke} svg.spk polyline.u{stroke:#1a8f4c} svg.spk polyline.d{stroke:#d0453f} svg.spk line.z{stroke:var(--line);stroke-width:.8;stroke-dasharray:2 2} svg.spk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .tb{font-size:.74rem;margin-top:3px;color:var(--ink-2);font-weight:400} .tb b{font-weight:700}
+  .tb{white-space:normal;font-size:.74rem;margin-top:3px;color:var(--ink-2);font-weight:400} .tb b{font-weight:700}
   .ixl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:-2px 0 12px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);font-size:.92rem} .ixl span{color:var(--ink-2)} .ixl em{font-style:normal;color:var(--ink-3,var(--ink-2));font-size:.82rem;margin-left:auto}
   .ptab{display:flex;gap:6px;margin:-4px 0 10px} .ptab button{font:inherit;font-size:.84rem;padding:5px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer}
   .ptab button.on{border-color:var(--accent);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
