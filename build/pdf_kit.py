@@ -12,7 +12,7 @@ import io, os, re, sys
 try: sys.stdout.reconfigure(encoding="utf-8")
 except Exception: pass
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FILES = ["sgc.html", "sbc.html", "dtck.html", "rd.html", "rrot.html", "strategies.html"]
+FILES = ["sgc.html", "sbc.html", "dtck.html", "rd.html", "rrot.html"]
 B, E = "<!-- PDF:BEGIN -->", "<!-- PDF:END -->"
 
 BLOCK = r"""<style>

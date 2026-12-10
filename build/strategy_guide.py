@@ -329,7 +329,7 @@ if __name__ == "__main__":
     for g in GUIDES:
         if not g.get("noinject"): byf.setdefault(g["file"], []).append(g)   # rrot.html 은 페이지 안에 자기 설명서가 있음
     for f, gs in byf.items(): inject(gs[0], gs)
-    hub()
+    # hub()  2026-12-10 사용자: 완성 전략 한눈에 페이지 삭제
     import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "build", "sync_nav.py")], check=True, capture_output=True)   # 허브는 short.html 셸을 복사하므로 메뉴를 정본으로 다시 맞춘다
     import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "build", "pdf_kit.py")], check=True, capture_output=True)   # PDF 버튼(머리 구간)
-    print("strategies.html + 설명서 %d곳 갱신" % len(GUIDES))
+    print("설명서 %d곳 갱신" % len(GUIDES))

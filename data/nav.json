@@ -1,6 +1,6 @@
 {
  "note": "메뉴 정본(build/nav_items.json)에서 생성. 직접 고치지 말 것.",
- "generated_from": "d2e40aa8f474ae8c",
+ "generated_from": "302703e9bd94c995",
  "categories": [
   {
    "name": "시장",
@@ -142,16 +142,6 @@
    "slug": "track",
    "short": "추적",
    "tools": [
-    {
-     "name": "완성 전략 한눈에",
-     "file": "strategies.html",
-     "status": "existing",
-     "desc": "들고 가는 완성 전략 4개 — 이번 달 판단 · 규칙 · 근거 논문 · 표본 밖 추적 · 약점을 같은 틀로",
-     "verdict": "na",
-     "src": "model",
-     "effort": "S",
-     "live": true
-    },
     {
      "name": "실질금리 성장/가치 전환 전략",
      "file": "rrot.html",
