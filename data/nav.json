@@ -183,7 +183,7 @@
      "name": "후보 전략",
      "file": "strat.html",
      "status": "existing",
-     "desc": "나스닥 100 · S&P 500 완성 전략 8개의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 기여 종목",
+     "desc": "나스닥 100 · S&P 500 완성 전략 9개의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 기여 종목",
      "verdict": "unverified",
      "src": "model",
      "effort": "S",
