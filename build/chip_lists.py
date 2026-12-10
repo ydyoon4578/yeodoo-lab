@@ -434,7 +434,7 @@ MAIN = """<main id="main">
   function spk(t){ var v=D.spk&&D.spk[t]; if(!v||v.length<2) return ''; var lo=Math.min.apply(null,v.concat([0])), hi=Math.max.apply(null,v.concat([0])), r=hi-lo||1, W=46, H=14;
     var p=v.map(function(y,i){ return (i*W/(v.length-1)).toFixed(1)+','+(H-1-(y-lo)/r*(H-2)).toFixed(1); }).join(' '), z=(H-1-(0-lo)/r*(H-2)).toFixed(1), e=v[v.length-1];
     return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-label="'+esc(t)+' 1개월 '+sg(e,'%')+'"><line x1="0" x2="'+W+'" y1="'+z+'" y2="'+z+'" class="z"/><polyline points="'+p+'" class="'+(e>=0?'u':'d')+'"/></svg>'; }
-  var T10=null, HZ={'52주 위치':'3개월','12개월 모멘텀':'3개월','200일 이동평균':'3개월','수급':'3개월','1주 반전':'1주','이동평균 크로스':'1개월','1개월 반전':'1개월'};
+  var T10=null, HZ={'52주 신고가/신저가':'3개월','12개월 모멘텀':'3개월','200일 이동평균':'3개월','거래량':'1개월','1주 반전':'1주','RSI':'1주','이동평균 크로스':'1개월'};
   function tcl(t){ return t==null?'':Math.abs(t)>=2?(t>0?'g':'r'):'nm'; }
   function tk(k,hz){ var o=T10&&T10.U[cu]&&T10.U[cu].k[k]; o=o&&o[hz]; if(!o) return ''; return '<div class="tb">10년 검정 그 뒤 '+hz+' <b class="'+cls(o.m)+'">'+sg(o.m,'%p')+'</b> <span class="'+tcl(o.t)+'">t '+o.t.toFixed(1)+'</span></div>'; }
   function tset(nm){ var hz=HZ[nm], o=T10&&T10.U[cu]&&T10.U[cu].sets[nm]; o=o&&o[hz]; if(!o) return ''; var ok=Math.abs(o.t)>=2;
@@ -452,7 +452,7 @@ MAIN = """<main id="main">
       h+='</tr><tr>';
       st.forEach(function(x){ [BY[x.up],BY[x.dn]].forEach(function(L){ h+='<th colspan="2" class="ck">'+arr(L.exp)+' <b>'+esc(L.k)+'</b><div class="ru">'+esc(L.rule)+'</div><div class="br">'+esc(L.brief)+' <span>'+esc(L.cite)+'</span></div>'+tk(L.k,HZ[x.t])+'</th>'; }); });
       h+='</tr><tr class="dtr">';
-      st.forEach(function(){ for(var q=0;q<2;q++) h+='<th class="l pv">'+md(d0)+' 목록 <span class="nm">그 뒤</span></th><th class="l">'+md(S[0])+' 목록</th>'; });
+      st.forEach(function(){ for(var q=0;q<2;q++) h+='<th class="l pv">'+md(d0)+'</th><th class="l">'+md(S[0])+'</th>'; });
       h+='</tr></thead><tbody>';
       var ls=[]; st.forEach(function(x){ ls.push(BY[x.up],BY[x.dn]); });
       for(var i=0;i<10;i++){ h+='<tr>';
