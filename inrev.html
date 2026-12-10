@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="업종 안 이익 전망 리비전 전략 — S&amp;P 500 산업그룹 비중은 지수와 같게, 그룹 안 이익 전망 상향 상위 1/3 종목을 담는 추적 전략">
+<title>여두 · 업종 안 이익 전망 리비전</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232A2621'/%3E%3Cpath d='M6 22 L13 15 L18 19 L26 8' fill='none' stroke='%23FFBC00' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='8' r='2.4' fill='%23FFBC00'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://ydyoon4578.github.io/yeodoo-lab/inrev.html">
+<meta property="og:url" content="https://ydyoon4578.github.io/yeodoo-lab/inrev.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="여두 전략 랩">
+<meta property="og:title" content="여두 · 업종 안 이익 전망 리비전">
+<meta property="og:description" content="업종 안 이익 전망 리비전 전략 — S&amp;P 500 산업그룹 비중은 지수와 같게, 그룹 안 이익 전망 상향 상위 1/3 종목을 담는 추적 전략">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="여두 · 업종 안 이익 전망 리비전">
+<meta name="twitter:description" content="업종 안 이익 전망 리비전 전략 — S&amp;P 500 산업그룹 비중은 지수와 같게, 그룹 안 이익 전망 상향 상위 1/3 종목을 담는 추적 전략">
+<script>try{var s=localStorage.getItem('yeouido-theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
+<!-- SHELLFONT:BEGIN --><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><!-- SHELLFONT:END -->
+<style>
+  :root{
+    --ground:#F5F7FA;--panel:#FFFFFF;--panel-2:#EEF2F6;--line:#DCE3EA;--line-soft:#E9EEF3;
+    --ink:#1B2733;--ink-2:#42505E;--muted:#646B74;--accent:#816400;
+    --deploy:#0C7A4A;--marg:#A35510;--champ:#2C6E8F;--rp:#7A5AA6;--hot:#A64B3B;
+    --shadow:0 1px 2px rgba(23,39,51,.05),0 10px 30px -16px rgba(23,39,51,.18);
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --ground:#0F141A;--panel:#181E26;--panel-2:#20272F;--line:#2E3742;--line-soft:#242C34;
+    --ink:#EAEEF2;--ink-2:#C4CDD6;--muted:#8A97A3;--accent:#FFBC00;
+    --deploy:#38D083;--marg:#F0863C;--champ:#6BB0D6;--rp:#B79AE0;--hot:#E5806A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.6);
+  }}
+  :root[data-theme="light"]{--ground:#F5F7FA;--panel:#FFFFFF;--panel-2:#EEF2F6;--line:#DCE3EA;--line-soft:#E9EEF3;--ink:#1B2733;--ink-2:#42505E;--muted:#646B74;--accent:#816400;--deploy:#0C7A4A;--marg:#A35510;--champ:#2C6E8F;--rp:#7A5AA6;--hot:#A64B3B;--shadow:0 1px 2px rgba(23,39,51,.05),0 10px 30px -16px rgba(23,39,51,.18);}
+  :root[data-theme="dark"]{--ground:#0F141A;--panel:#181E26;--panel-2:#20272F;--line:#2E3742;--line-soft:#242C34;--ink:#EAEEF2;--ink-2:#C4CDD6;--muted:#8A97A3;--accent:#FFBC00;--deploy:#38D083;--marg:#F0863C;--champ:#6BB0D6;--rp:#B79AE0;--hot:#E5806A;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.6);}
+  /* 폭 토큰은 셸이 보장한다(build/sync_shell.py) — 페이지 사본은 2026-08-10 에 걷어냈다.
+     사본이 1440 으로 남아 있었는데 셸은 1680 이었다. 지금은 셸이 뒤에 와서 셸이 이기지만,
+     CSS 순서가 바뀌면 조용히 뒤집힌다. 같은 값을 두 곳에 두지 않는다. */
+  :root{--mono:ui-monospace,"SF Mono","JetBrains Mono","Roboto Mono",Menlo,Consolas,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",monospace;--sans:"Malgun Gothic","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,sans-serif}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+  a{color:inherit}
+  .tnum{font-variant-numeric:tabular-nums}
+  .wrap{max-width:var(--w-base);margin:0 auto;padding:0 22px 80px}
+  @media(max-width:640px){.wrap{padding:0 14px 60px}}
+
+  header.mast{padding:40px 0 22px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:12px}
+  .eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+  h1.title{font-family:var(--mono);font-weight:600;font-size:clamp(25px,4.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
+  .lede{margin:14px 0 0;max-width:none;font-size:15px;color:var(--ink-2)}
+  .lede b{color:var(--ink)}
+
+  .tally{margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:11px}
+  .ty{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--edge,var(--line));border-radius:2px;padding:13px 15px;box-shadow:var(--shadow)}
+  .ty b{display:block;font-family:var(--mono);font-size:26px;font-weight:800;color:var(--edge,var(--ink));line-height:1}
+  .ty span{display:block;margin-top:5px;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .ty em{display:block;margin-top:6px;font-style:normal;font-size:11.5px;color:var(--ink-2);line-height:1.5}
+
+  .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:700;margin:40px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lbl::before{content:"";width:3px;height:14px;background:var(--accent);border-radius:2px;flex:none}
+  .lblnote{margin:0 0 14px;font-size:12.5px;color:var(--muted);line-height:1.65}
+
+  .note{background:var(--panel-2);border:1px solid var(--line-soft);border-left:3px solid var(--marg);border-radius:2px;padding:12px 16px;margin:16px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.7}
+  /* details.more — 이 파일이 class="more" 를 쓰는데 규칙이 없어 요약 화살표·여백이 안 붙었다.
+     index.html 482~489 행의 정본을 그대로 옮긴다(2026-08-03). */
+  details.more{margin-top:7px}
+  details.more>summary{cursor:pointer;color:var(--ink-2);list-style:none;display:inline-flex;align-items:center;gap:5px}
+  details.more>summary::-webkit-details-marker{display:none}
+  details.more>summary::before{content:'\25B8';font-size:11px}
+  details.more[open]>summary::before{content:'\25BE'}
+  details.more>summary:hover{color:var(--accent)}
+  details.more .mbody{margin-top:7px}
+  details.more .mbody p{margin:0 0 6px} details.more .mbody p:last-child{margin-bottom:0}
+  .note b{color:var(--ink)}
+  .note.hard{border-left-color:var(--hot)}
+  .skel{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding:20px 0}
+
+  /* ── 필터 ── */
+  .filters{background:var(--panel);border:1px solid var(--line);border-radius:2px;box-shadow:var(--shadow);padding:14px 16px;margin:0 0 16px}
+  .frow{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .frow+.frow{margin-top:11px;padding-top:11px;border-top:1px solid var(--line-soft)}
+  .frow>.fl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;flex:none;width:64px}
+  input[type=search]{font-family:var(--mono);font-size:12.5px;padding:7px 11px;border:1px solid var(--line);border-radius:2px;background:var(--ground);color:var(--ink);min-width:190px}
+  input[type=search]:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .chip{font-family:var(--mono);font-size:11px;font-weight:700;padding:5px 10px;border:1px solid var(--line);border-radius:2px;background:var(--ground);color:var(--ink-2);cursor:pointer;line-height:1.4}
+  .chip:hover{border-color:var(--accent);color:var(--ink)}
+  /* 선택 칩은 accent 배경 위에 글자를 올린다. 다크에서 --panel은 밝지 않아 대비가 죽으므로
+     양쪽 테마 모두에서 어두운 글자로 고정한다(accent가 라이트=황토, 다크=노랑이라 둘 다 밝은 편). */
+  .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+  @media (prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#131820}}
+  :root[data-theme="light"] .chip[aria-pressed=true]{color:#FFFFFF}
+  :root[data-theme="dark"] .chip[aria-pressed=true]{color:#131820}
+  .chip .cn{font-weight:500;opacity:.75;margin-left:4px}
+
+  /* ── 피드 ── */
+  .feed{display:flex;flex-direction:column;gap:1px}
+  .fil{display:grid;grid-template-columns:96px 92px 1fr auto;gap:3px 13px;align-items:baseline;padding:11px 2px;border-top:1px solid var(--line-soft)}
+  .fil:first-child{border-top:0}
+  .fil .fd{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .fil .ft{font-family:var(--mono);font-size:13px;font-weight:800;letter-spacing:-.01em}
+  .fil .ft a{text-decoration:none} .fil .ft a:hover{color:var(--accent)}
+  .fil .fi{display:flex;gap:6px;flex-wrap:wrap}
+  .fil .fo{font-family:var(--mono);font-size:11px;white-space:nowrap}
+  .fil .fo a{color:var(--accent);text-decoration:none} .fil .fo a:hover{text-decoration:underline}
+  .fil .fn{grid-column:2/-1;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .it{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:2px;background:var(--panel-2);border:1px solid var(--line-soft);color:var(--ink-2);white-space:nowrap}
+  .it.maj{border-color:var(--hot);color:var(--hot);background:transparent}
+  .it .ic{opacity:.65;font-weight:500;margin-right:5px}
+  @media(max-width:720px){
+    .fil{grid-template-columns:1fr auto}
+    .fil .fd{grid-column:1} .fil .ft{grid-column:1} .fil .fi{grid-column:1/-1} .fil .fn{grid-column:1/-1}
+  }
+
+  .more{display:block;width:100%;margin:16px 0 0;padding:11px;font-family:var(--mono);font-size:12px;font-weight:700;background:var(--panel);border:1px solid var(--line);border-radius:2px;color:var(--ink-2);cursor:pointer}
+  .more:hover{border-color:var(--accent);color:var(--ink)}
+
+  .leg{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:1px 18px}
+  .leg div{font-size:12px;padding:5px 0;border-top:1px solid var(--line-soft);color:var(--ink-2)}
+  .leg code{font-family:var(--mono);font-size:11px;color:var(--ink);font-weight:700;margin-right:7px}
+  .leg .mj code{color:var(--hot)}
+
+  footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11.5px;line-height:1.8}
+  footer a{color:var(--accent);text-decoration:none} footer a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+
+  /* ── sgc.html 고유 ── */
+  .crumb{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:26px 0 8px} .crumb a{color:var(--accent);text-decoration:none}
+  .sub{font-weight:500;color:var(--muted);letter-spacing:0;text-transform:none;margin-left:6px}
+  .ty b.up,td.up{color:var(--deploy)} .ty b.dn,td.dn{color:var(--hot)}
+  .chartbox{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:8px;box-shadow:var(--shadow)}
+  #chart{width:100%;height:auto;display:block}
+  #chart .gl{stroke:var(--line-soft)} #chart .zl{stroke:var(--line)} #chart .ax{fill:var(--muted);font-size:11px;font-family:var(--mono)}
+  #chart .lf{fill:none;stroke:var(--accent);stroke-width:2.4} #chart .lb{fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:5 4}
+  #chart .bu{fill:var(--deploy)} #chart .bd{fill:var(--hot)} #chart .df{fill:var(--accent)}
+  #chart .lab{fill:var(--ink);font-size:12px;font-weight:700;font-family:var(--mono)} #chart .lab.mu{fill:var(--muted);font-weight:500}
+  .tblwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:2px}
+  table.gt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+  table.gt th,table.gt td{padding:7px 10px;border-bottom:1px solid var(--line-soft);text-align:left;white-space:nowrap}
+  table.gt th{font-size:11.5px;color:var(--muted);font-weight:700;background:var(--panel-2)}
+  table.gt .r{text-align:right} table.gt .mu{color:var(--muted)} table.gt td.nm{white-space:normal;min-width:140px}
+  table.gt a{text-decoration:none;color:var(--accent)} table.gt tr.sum td{background:var(--panel-2);font-weight:600}
+  #sig td{white-space:normal}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:2px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+  .pill.on{border-color:var(--hot);color:var(--hot)}
+  .bk{font-size:11px;padding:1px 6px;border-radius:2px;border:1px solid var(--line)} .bkE{color:var(--champ);border-color:var(--champ)} .bkV{color:var(--marg);border-color:var(--marg)}
+/* SHELL:BEGIN */
+/* ── 공통 셸 v1 — build/sync_shell.py 생성. 이 블록은 직접 고치지 말 것 ──────────────
+   23장이 각자 스타일 블록을 들고 있어 공통 양식을 넣을 자리가 첫 블록 맨 끝밖에 없다.
+   같은 특이도면 뒤가 이기므로 페이지 셸 규칙만 덮어쓰고 고유 컴포넌트는 건드리지 않는다.
+   ⚠ 이 블록 안에 스타일 종료 태그를 글자 그대로 쓰면 안 된다 — HTML 파서는 주석 안이든
+      아니든 그 지점에서 style 요소를 끝내버린다(실제로 한 번 밟았다). */
+
+/* ① 글꼴 — Pretendard.
+   기존 스택 첫 후보는 "Malgun Gothic"이었다. 윈도 기본 한글 글꼴이라 굵기가 사실상 400/700
+   두 단계뿐이고 맥에서는 Apple SD Gothic Neo로 떨어져, 같은 화면이 OS마다 다른 글꼴로 보였다.
+   Pretendard는 100~900 가변에 라틴·숫자가 Inter 계열이라 한글과 숫자가 한 글꼴로 붙는다.
+   --mono의 한글 후보도 Pretendard로 바꾼다 — 고정폭이 필요한 건 숫자뿐인데, 한글까지 고정폭
+   스택으로 떨어뜨리면 본문과 다른 글꼴이 한 줄 안에서 섞인다. */
+:root{
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Roboto Mono",Menlo,Consolas,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",monospace;
+  /* 폭 토큰 — 페이지를 옮겨 다닐 때 본문 폭이 튀지 않게 하는 값이다. 21장은 각자 갖고 있었지만
+     stocks.html은 max-width:var(--w-wide)를 쓰면서 정의를 안 갖고 있어 폭 제한 없이 퍼져 있었다.
+     이런 건 페이지마다 챙길 것이 아니라 셸이 보장할 것이다.
+     🚨 2026-08-10 — --w-wide 를 1440 → 1680 으로 올렸다(사용자 요청 '화면을 최대한 넓게').
+       홈은 자료 화면이다. 종목 히트맵이 518칸을 그리는데 폭이 곧 읽히는 종목 수다 —
+       1200px 에서는 가장 작은 칸이 7×10px 라 글자가 안 들어갔다.
+       ⚠ 내비(.topnav .nvin)도 이 토큰을 쓴다. 본문만 넓히면 내비보다 본문이 넓어져
+         화면이 어긋나 보인다 — 그래서 페이지가 아니라 여기서 바꾼다.
+       ⚠ --w-read 는 글이 주인 화면이다. 한 줄이 길어지면 읽기 나빠지므로 가장 덜 늘린다 —
+         넓게 쓰는 것과 아무 데나 늘리는 것은 다르다.
+     🚨 2026-08-19 — **고정 px 를 걷고 화면에 맞춘다**(사용자 지적 "사이트 전체에서 빈공간이
+       절반이야, 내 화면 기준"). 종전에는 상한이 1680/1200/980 고정이라 2560px 화면에서
+       본문이 각각 66%/47%/38% 만 썼다. 남는 절반은 배경이었다.
+       → min(뷰포트 비율, 상한) 으로 바꾼다. 좁은 화면에서는 vw 가 이겨 종전과 같고,
+         넓은 화면에서만 상한까지 늘어난다. 세 층 구조는 그대로 둔다 —
+         층을 없애면 «글 화면» 이 표 화면만큼 넓어져 읽기가 나빠진다.
+       ⚠ 상한을 무한히 두지 않는 이유: 표·차트는 넓을수록 낫지만 글줄은 아니고,
+         내비(.topnav .nvin)도 같은 토큰을 쓰기 때문에 통째로 늘어난다. */
+  --w-wide:min(96vw,2240px);--w-base:min(94vw,1600px);--w-read:min(92vw,1120px);
+}
+/* 넓은 층 한 벌 — 종전에는 intraday·rates 가 **각자** 이 한 줄을 갖고 있었다.
+   그래서 다른 페이지를 넓은 층으로 올리려면 CSS 를 또 복사해야 했고, 실제로 guru 를
+   올렸더니 class 만 붙고 아무 일도 안 일어났다(2026-08-19 실측). 셸이 보장한다.
+   ⚠ 대체값(fallback)을 두지 않는다 — 토큰은 바로 위에서 셸이 반드시 정의한다. */
+.wrap.wide{max-width:var(--w-wide)}
+
+/* ② 중립색 — 라이트는 중립 회색, 다크는 터미널 계열. 의미색(accent·deploy·국면·심리 계열)은
+   손대지 않는다. 대비는 sync_shell.py의 check_contrast()가 배포 전에 검사한다.
+   ⚠ 주석에 별표와 빗금이 붙은 토큰명을 그대로 쓰면 거기서 주석이 닫힌다(밟았다). */
+:root{--ground:#FBFAF7;--panel:#FBFAF7;--panel-2:#F2F0EB;--line:#D8D6D0;--line-soft:#EDEBE6;--ink:#111418;--ink-2:#3E444B;--muted:#5F656D;--shadow:none;--hot:#A3352A;--marg:#7E5200;--deploy:#0A7040;--accent:#0A5697;}
+@media(prefers-color-scheme:dark){:root{--ground:#0C0E11;--panel:#0C0E11;--panel-2:#161A1F;--line:#252A30;--line-soft:#1A1E23;--ink:#DEE3E8;--ink-2:#AEB6BE;--muted:#949DA6;--shadow:none;--hot:#E8887A;--marg:#DFAE55;--deploy:#4BD08D;--accent:#6FB6EA;}}
+:root[data-theme="light"]{--ground:#FBFAF7;--panel:#FBFAF7;--panel-2:#F2F0EB;--line:#D8D6D0;--line-soft:#EDEBE6;--ink:#111418;--ink-2:#3E444B;--muted:#5F656D;--shadow:none;--hot:#A3352A;--marg:#7E5200;--deploy:#0A7040;--accent:#0A5697;}
+:root[data-theme="dark"]{--ground:#0C0E11;--panel:#0C0E11;--panel-2:#161A1F;--line:#252A30;--line-soft:#1A1E23;--ink:#DEE3E8;--ink-2:#AEB6BE;--muted:#949DA6;--shadow:none;--hot:#E8887A;--marg:#DFAE55;--deploy:#4BD08D;--accent:#6FB6EA;}
+
+/* ③ 타이포 — 한글에 고정폭·대문자변환·자간을 걸던 것을 되돌린다.
+   한글은 대소문자가 없어 text-transform:uppercase가 무의미하고(라틴만 바뀐다), 자간 .1~.2em은
+   음절을 벌려 읽기를 방해한다. 실제로 이 규칙 때문에 통계량 |t|가 화면에서 |T|로 찍힌 적이 있다. */
+body{font-family:var(--sans);letter-spacing:-.003em}
+h1,h2,h3,h4{letter-spacing:-.02em}
+h1.title{font-family:var(--sans);font-weight:800;letter-spacing:-.032em;line-height:1.14}
+/* 큰 제목은 본문 글꼴로. 고정폭 스택에서 한글은 Pretendard로, 라틴·숫자는 SF Mono로 떨어져
+   한 제목 안에 두 글꼴이 섞인다("… RP 통합 (Multi-Sleeve Core)"가 그렇게 보였다).
+   작은 머리글(h4 등)은 라틴 약어가 대부분이라 그대로 둔다.
+   :not(._)은 특이도를 페이지 규칙(.dtop h2 같은 것)과 맞추려고 붙였다 — 요소 선택자만으로는
+   페이지 쪽이 이긴다. !important를 쓰지 않으려는 최소 장치다. */
+:is(h1,h2):not(._){font-family:var(--sans);letter-spacing:-.025em}
+.eyebrow{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.06em}
+.lbl{font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:-.012em;text-transform:none;color:var(--ink)}
+.lbl::before{height:16px}
+.lbl .sub{font-size:12.5px;font-weight:500}
+.card .ch{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none}
+.chip{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:-.006em;border-radius:2px}
+
+/* ④ 숫자 — 자릿수가 흔들리면 세로로 비교할 수 없다. 표·지표값은 전부 고정폭 숫자로. */
+.tnum,.num,.cv,.stat,table,code,kbd{font-variant-numeric:tabular-nums}
+
+/* ⑤ 표 — 머리글은 한글이라 고정폭을 벗기고, 행에 hover를 준다(어느 줄을 읽는지 잃지 않게). */
+.tbl{font-variant-numeric:tabular-nums}
+.tbl thead th{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
+.tbl tbody th{font-family:var(--sans);font-weight:700;letter-spacing:-.01em}
+.tbl tbody tr:hover>*{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+
+/* ⑥ 잔손질 — 키보드 초점 링(전엔 브라우저 기본에 맡겨 다크에서 안 보였다), 선택색, 얇은 스크롤바 */
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+
+/* ⑦ 장식 걷기 (2026-08-09) — 사용자 지적 "클로드 특유의 인터페이스 구성방식".
+   그 인상의 정체는 색만이 아니다. **떠 있는 둥근 카드**와 **알약 배지**가 나머지 몫이다.
+   팔레트는 위에서 바꿨고 여기서 형태를 걷는다.
+
+   🚨 범위를 좁게 잡는다. 페이지마다 컴포넌트가 다르고, 전부에 border-radius:0 을 걸면
+     입력창·버튼까지 각져 오히려 쓰기 나빠진다. **떠 보이게 하는 것**만 끈다:
+       · box-shadow — 토큰(--shadow:none)으로 이미 죽지만, 값을 손으로 박은 자리가 남아 있다
+       · 큰 모서리(2px 이상) — 카드가 카드처럼 보이는 반경. 작은 반경(칩·입력)은 둔다
+   ⚠ :where() 로 감싸 특이도 0 으로 둔다 — 페이지가 의도적으로 다르게 준 곳은 그대로 이긴다.
+     셸이 페이지를 이겨서는 안 된다(이 블록의 원칙이다). */
+:where(.card,.scard,.rep,.panel,.box,.tile,.sec,details,.toc,table,.tbl,.search,.controls,
+       .asoftbl,.asofrow,.calgrid,.calcell,.chiprow,.statline){box-shadow:none}
+:where(.card,.scard,.rep,.panel,.box,.tile,.asoftbl,.calgrid,details.toc){border-radius:3px}
+/* SHELL:END */
+/* ── FedWatch 표 ──────────────────────────────────────────────────────── */
+.fwt{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;
+  font-variant-numeric:tabular-nums}
+.fwt th,.fwt td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--line-soft);
+  white-space:nowrap}
+.fwt th{font-size:11px;font-weight:700;color:var(--muted);border-bottom-color:var(--line)}
+.fwt th.cur{color:var(--accent)}
+.fwt th.l,.fwt td.l{text-align:left}
+.fwt td.z{background:none;color:var(--line)}
+.fwt td.sub{color:var(--muted);font-size:11px}
+.fwt td.up{color:var(--hot)} .fwt td.dn{color:var(--deploy)}
+.fwt tbody tr:hover td{outline:1px solid var(--line)}
+  #dkpi.ks{display:grid;grid-template-columns:repeat(2,1fr);margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
+  #dkpi.ks .kc{padding:11px 16px 12px;border-left:1px solid var(--line);min-width:0}
+  #dkpi.ks .kc:first-child{border-left:0}
+  #dkpi.ks .kl{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin-bottom:5px}
+  #dkpi.ks .kv{display:block;font-size:24px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink)}
+  #dkpi.ks .kv small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+  #dkpi.ks .ke{display:block;font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+  #dkpi.ks .ke b{font-weight:600;color:var(--ink-2,var(--ink))}
+  #dkpi.ks .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:2px}
+  #kpi.ks .ke b.kg,#dkpi.ks .ke b.kg{color:#1a8f4c} #kpi.ks .ke b.kr,#dkpi.ks .ke b.kr{color:#d0453f}
+  /* 2026-12-08 사용자: 매수 비용 계산기 — 전략 칸 오른쪽, 인쇄(PDF)에는 안 나옴 */
+  #cat-info:has(> .rcalc){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 20px;align-items:start}
+  #cat-info:has(> .rcalc) > .cath{grid-column:1/-1}
+  #cat-info > .rcalc{grid-column:2;grid-row:2;position:sticky;top:64px}
+  .rcalc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card,transparent);font-size:13px}
+  .rcalc h3{margin:0 0 8px;font-size:14px}
+  .rcalc label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
+  .rcalc input{width:110px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+  .rcalc table{width:100%;border-collapse:collapse;margin-top:8px}
+  .rcalc td{padding:3px 0;border-top:1px solid var(--line)}
+  .rcalc td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .rcalc .be{font-size:15px}
+  .rcalc .note{color:var(--muted);font-size:11.5px;margin:8px 0 0;line-height:1.45}
+  @media (max-width:900px){#cat-info:has(> .rcalc){display:block} #cat-info > .rcalc{position:static;margin-top:14px}}
+  @media print{.rcalc{display:none!important} #cat-info:has(> .rcalc){display:block!important}}
+  /* 2026-12-08 사용자: 매수 비용 계산기 — 전략 칸 오른쪽, 인쇄(PDF)에는 안 나옴 */
+  #cat-info:has(> .rcalc){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 20px;align-items:start}
+  #cat-info:has(> .rcalc) > .cath{grid-column:1/-1}
+  #cat-info > .rcalc{grid-column:2;grid-row:2;position:sticky;top:64px}
+  .rcalc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card,transparent);font-size:13px}
+  .rcalc h3{margin:0 0 8px;font-size:14px}
+  .rcalc label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
+  .rcalc input{width:110px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+  .rcalc table{width:100%;border-collapse:collapse;margin-top:8px}
+  .rcalc td{padding:3px 0;border-top:1px solid var(--line)}
+  .rcalc td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .rcalc .be{font-size:15px}
+  .rcalc .note{color:var(--muted);font-size:11.5px;margin:8px 0 0;line-height:1.45}
+  @media (max-width:900px){#cat-info:has(> .rcalc){display:block} #cat-info > .rcalc{position:static;margin-top:14px}}
+  @media print{.rcalc{display:none!important} #cat-info:has(> .rcalc){display:block!important}}
+</style>
+<!-- NAVCSS:BEGIN -->
+<style>
+  /* ── 메가메뉴(build/sync_nav.py 생성 — 직접 고치지 말 것) ────────────────
+     카테고리 × 슬롯 구조(개수는 nav_items.json 이 정한다). 데스크톱은 카테고리 버튼 → 패널, 모바일은 드로어 + 아코디언.
+     현재 위치 강조는 <body data-tool>을 JS가 읽는다(블록을 전 페이지 바이트 동일하게 유지). */
+
+  /* 배지 색은 자체 토큰으로 들고 간다 — 페이지마다 --deploy/--marg/--champ 보유가 달라
+     (잠금 래퍼 4장엔 없다) 페이지 팔레트에 기대면 22장에서 다르게 보인다. */
+  :root{--nv-pass:#0E8A54;--nv-marg:#B25E12;--nv-unv:#66757F;--nv-rej:#A64B3B;--nv-soon:#2C6E8F}
+  @media(prefers-color-scheme:dark){:root{--nv-pass:#38D083;--nv-marg:#F0863C;--nv-unv:#8A97A3;--nv-rej:#E5806A;--nv-soon:#6BB0D6}}
+  :root[data-theme="light"]{--nv-pass:#0E8A54;--nv-marg:#B25E12;--nv-unv:#66757F;--nv-rej:#A64B3B;--nv-soon:#2C6E8F}
+  :root[data-theme="dark"]{--nv-pass:#38D083;--nv-marg:#F0863C;--nv-unv:#8A97A3;--nv-rej:#E5806A;--nv-soon:#6BB0D6}
+  .skiplink{position:absolute;left:-9999px;top:0;z-index:100;background:var(--panel);color:var(--ink);
+            padding:10px 16px;border:1px solid var(--accent);border-radius:0 0 2px 0;font-family:var(--mono);font-size:13px}
+  .skiplink:focus{left:0}
+  .topnav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--panel) 92%,transparent);
+          backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+          border-bottom:1px solid var(--line)}
+  .topnav .nvin{max-width:var(--w-wide,1440px);margin:0 auto;padding:0 20px;height:52px;
+                display:flex;align-items:center;gap:10px}
+  .topnav .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:800;
+                 font-size:15px;color:var(--ink);text-decoration:none;letter-spacing:-.01em;flex:none}
+  .topnav .brand svg{width:22px;height:22px;flex:none}
+  .navsp{flex:1}
+
+  .navcats{display:flex;align-items:center;gap:1px;margin:0 0 0 6px;padding:0;list-style:none}
+  .navcat{position:relative}
+  .navcat>button{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink-2);
+                 background:none;border:0;cursor:pointer;padding:7px 9px;border-radius:2px;white-space:nowrap;
+                 display:inline-flex;align-items:center;gap:3px}
+  .navcat>button:hover{background:var(--panel-2);color:var(--accent)}
+  .navcat>button[aria-expanded="true"]{background:var(--panel-2);color:var(--accent)}
+  .navcat.on>button{color:var(--accent)}
+  .navcat.on>button::after{content:"";position:absolute;left:9px;right:9px;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
+  .navcat .cv{font-size:11px;opacity:.55;transition:transform .12s}
+  .navcat>button[aria-expanded="true"] .cv{transform:rotate(180deg)}
+
+  .mmpanel{position:absolute;top:calc(100% + 5px);left:0;min-width:320px;max-width:min(560px,92vw);
+           background:var(--panel);border:1px solid var(--line);border-radius:2px;box-shadow:var(--shadow);
+           padding:7px;z-index:70}
+  .mmpanel[hidden]{display:none}
+  /* 🚨 네 카테고리 모두 버튼 왼쪽 끝에서 **오른쪽으로** 편다. 전에는 마지막 둘만
+     `:last-child,:nth-last-child(2){left:auto;right:0}` 로 뒤집었다 — 그 규칙은 틀렸던 게
+     아니라 **자기 레이아웃보다 오래 살아남았다**. 메가메뉴는 10칸으로 출발했고(2026-07-25)
+     그때 마지막 두 칸은 바 오른쪽 끝에 있어서 오른쪽 정렬이 실제로 넘침을 막고 있었다.
+     이후 10→6(2026-07-25)→5(e1049992 공시 탭)→4(39564631 가치 탭, 2026-08-12)로 줄면서
+     버튼이 왼쪽으로 밀려왔는데 규칙은 따라오지 않았다. 위치 선택자가 집는 대상은 그대로인데
+     그 대상이 서 있는 자리가 바뀐 것이다.
+     실측(뷰포트 1442px · 버튼 한 칸 55px): 5칸일 때 전략 패널은 x=38 에서 시작해 멀쩡했다.
+     가치 탭이 빠져 4칸이 되자 딱 한 칸만큼 왼쪽으로 밀려 38−55 = x=−17 — 뷰포트 밖에서 잘렸다.
+     사용자가 "왼쪽이 살짝 잘린다"고 한 그 17px 이고, 오늘 생긴 회귀다.
+     왼쪽 정렬은 안전하다. 패널 실폭은 min-width 320px 로 고정이고(내용이 그 안에 들어가
+     max-width 560px 까지 가지 않는다) 가장 오른쪽 패널의 오른쪽 끝은 x=624 로 **뷰포트 폭이
+     변해도 그대로다** — nvin 이 max-width:1440 중앙정렬이라 폭이 줄면 여백만 사라지고 내용
+     시작점은 padding 20px 에 남기 때문이다. 데스크톱 하한 1101px 에서도 여유 477px
+     (1101·1200·1366·1440 네 폭 실측 넘침 0). 1100px 이하는 드로어라 이 규칙과 무관하다.
+     ⚠ 칸을 다시 늘리면 이 계산이 깨진다. 그때도 위치 선택자로 되돌리지 마라 — 칸 수가 바뀌면
+     또 조용히 엉뚱한 자리를 집는다. 넘치는 그 패널을 지목해서 다뤄야 한다. */
+  /* 설명 줄을 걷어내 한 줄짜리가 됐다 — 세로 여백을 줄여 목록이 촘촘히 읽히게 한다. */
+  .mmi{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:baseline;
+       padding:7px 10px;border-radius:2px;text-decoration:none;color:inherit}
+  a.mmi:hover{background:var(--panel-2)}
+  a.mmi:hover .mmn{color:var(--accent)}
+  .mmi .mmn{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink);line-height:1.35;letter-spacing:-.012em}
+  .mmi[aria-current="page"]{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .mmi[aria-current="page"] .mmn{color:var(--accent)}
+  span.mmi{cursor:default}
+  span.mmi .mmn{color:var(--muted);font-weight:600}
+  .mmb{font-family:var(--sans);font-size:11px;font-weight:700;border-radius:2px;padding:2px 6px;white-space:nowrap;
+       border:1px solid color-mix(in srgb,var(--mmc,var(--muted)) 40%,transparent);
+       background:color-mix(in srgb,var(--mmc,var(--muted)) 12%,transparent);color:var(--mmc,var(--muted))}
+  .mmb.vpass{--mmc:var(--nv-pass)} .mmb.vmarg{--mmc:var(--nv-marg)}
+  .mmb.vunv{--mmc:var(--nv-unv)}   .mmb.vrej{--mmc:var(--nv-rej)}
+  .mmb.soon{--mmc:var(--nv-soon)}  .mmb.wont{--mmc:var(--nv-unv)}
+  .mmlk{font-size:11px;opacity:.6;margin-left:3px;vertical-align:1px}
+
+  .asofchip{display:none;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;
+            color:var(--ink-2);text-decoration:none;border:1px solid var(--line);border-radius:2px;
+            padding:4px 9px;white-space:nowrap;flex:none}
+  .asofchip:hover{border-color:var(--accent);color:var(--accent)}
+  .asofchip .ac1{color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .asofchip.stale{border-color:var(--hot);color:var(--hot)}
+  .asofchip.ready{display:inline-flex}
+  .themebtn{width:32px;height:32px;border-radius:2px;border:1px solid var(--line);background:var(--panel);
+            color:var(--ink-2);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;
+            justify-content:center;flex:none}
+  .themebtn:hover{border-color:var(--accent)}
+  .navtoggle{display:none;width:34px;height:32px;border-radius:2px;border:1px solid var(--line);
+             background:var(--panel);color:var(--ink-2);cursor:pointer;font-size:15px;align-items:center;
+             justify-content:center;flex:none}
+
+  /* ── 모바일: 카테고리 줄을 드로어로 접는다 ───────────────────────────── */
+  @media(max-width:1100px){
+    /* ⚠ backdrop-filter를 반드시 끈다 — 장식이 아니라 **레이아웃 버그의 원인**이다.
+       filter·backdrop-filter·transform이 걸린 요소는 자손 position:fixed의 컨테이닝 블록이
+       된다(뷰포트가 아니라). 아래 .navcats는 fixed 드로어인데 .topnav(높이 52px)가 기준이 되면
+       top:52px·bottom:0이 52px짜리 상자 안에서 계산돼 **드로어 높이가 0이 된다**.
+       실측(2026-07-25): 필터 있음 0px · 제거 859px. 화면에는 첫 카테고리만 삐져나와
+       "모바일에서 시장밖에 안 보인다"로 나타났다.
+       블러를 끄는 대신 배경을 불투명하게 만들어 스티키 바 가독성을 지킨다. */
+    .topnav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--panel)}
+    .topnav .nvin{gap:8px;padding:0 14px}
+    .navtoggle{display:inline-flex}
+    .navcats{position:fixed;top:52px;left:0;right:0;bottom:0;display:block;margin:0;padding:8px 14px 40px;
+             background:var(--ground);border-top:1px solid var(--line);overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .navcats[hidden]{display:none}
+    .navcat{position:static;border-bottom:1px solid var(--line-soft)}
+    .navcat>button{width:100%;justify-content:space-between;padding:13px 4px;font-size:13.5px}
+    .navcat.on>button::after{display:none}
+    .mmpanel{position:static;min-width:0;max-width:none;border:0;box-shadow:none;background:none;
+             padding:0 0 8px 4px;border-radius:0}
+    .mmi{padding:9px 8px}
+  }
+  @media(min-width:1101px){ .navcats[hidden]{display:flex} }
+  @media(prefers-reduced-motion:reduce){.navcat .cv{transition:none}}
+</style>
+<!-- NAVCSS:END -->
+<!-- PDF:BEGIN -->
+<style>
+  .pdfbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 12px;border:1px solid var(--line,#ccd);
+    border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
+  .pdfbtn:hover{border-color:currentColor}
+  @media print{
+    @page{size:A4 portrait;margin:8mm 8mm}
+    @page rrland{size:A4 landscape;margin:8mm 8mm}   /* 2026-12-04 사용자: rrot 는 가로로 뽑음 */
+    /* 2026-12-04 사용자: rrot 는 A4 가로 5쪽 = 1 전략 설명 / 2 투자포인트(신호 | 누적 차트) / 3 이번 달 일간(차트 | 종목) / 4 10년 성과(표 + 기간, 해마다, 국면) / 5 자산구성(업종 + 두 바구니 나란히) */
+    /* 2026-12-07 사용자: sgc sbc dtck rd 도 rrot 처럼 A4 가로 */
+    html.pzstd body{page:rrland;zoom:.78}
+    html.pzstd #cat-point, html.pzstd #cat-ret, html.pzstd #cat-hold{break-before:page;page-break-before:always}
+    html.pzstd #cat-info{zoom:.62}
+    html.pzstd:has(#utab [data-id="ndx_dtck"]) #cat-info{zoom:.57}   /* 잔고 일수: 설명서가 길어 1쪽에 맞춤 */
+    html.pzstd #cat-ret{zoom:.86}
+    html.pzstd #spc .pctl{display:none!important}
+    html.pzstd #cat-ret{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+    html.pzstd #cat-ret > *{grid-column:1 / -1}
+    html.pzstd #cat-ret > #std-per{grid-column:1}
+    html.pzstd #cat-ret > #std-yr{grid-column:2}
+    html.pzstd #spc svg{max-height:300px}
+    html.pzstd #cat-ret > #std-rg{grid-column:1 / -1;order:1}
+    html.pzstd #cat-ret > #std-mx{grid-column:1 / -1;order:2;break-before:page;page-break-before:always}
+    html.pzstd #cat-ret > #std-mx ~ *:not(#std-rg):not(#std-epi){order:4}
+    html.pzstd #cat-ret > #std-epi{grid-column:1 / -1;order:3;break-before:page;page-break-before:always}
+    html.pzstd #sxbar svg, html.pz57 #xbar svg{max-height:170px}
+    html.pzstd .epiw, html.pz57 .epiw{grid-template-columns:1fr!important;gap:6px}
+    html.pzstd .episvg, html.pz57 .episvg{max-height:96px}
+    html.pzstd .epiw .gt td, html.pzstd .epiw .gt th, html.pz57 .epiw .gt td, html.pz57 .epiw .gt th{padding-top:5px!important;padding-bottom:5px!important;font-size:14px!important}
+    html.pzstd .epiw .lblnote, html.pz57 .epiw .lblnote{font-size:14px!important}
+    html.pzstd .epih, html.pz57 .epih{font-size:17px!important}
+    html.pzstd #cat-ret > #std-rg{zoom:.9}
+    html.pzlong #cat-info{zoom:.52}
+    html.pzlong #cat-hold{zoom:.94}
+    html.pzlong #cat-ret > #std-rg{zoom:.6}
+    html.pzstd #cat-ret > #std-rg{margin-bottom:0!important;padding-bottom:0!important}
+    html.pzstd #cat-ret > #std-rg ~ *{margin-top:0!important}
+    html.pzlong #cat-ret > #std-bt, html.pzlong #cat-ret > #std-per, html.pzlong #cat-ret > #std-yr{zoom:.92}
+    html.pzstd #sxbar svg, html.pz57 #xbar svg{max-height:200px!important}
+    html.pzstd #smx td, html.pzstd #smx th{padding-top:7px!important;padding-bottom:7px!important;font-size:14px!important}
+    html.pzstd section:has(#c-h):has(> .tally:not([hidden])){display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+    html.pzstd section:has(#c-h) > :not(.tally):not(.chartbox){grid-column:1 / -1}
+    html.pzstd section:has(#c-h) > .tally{grid-column:1;grid-row:3;grid-template-columns:1fr 1fr!important}
+    html.pzstd section:has(#c-h) > .chartbox{grid-column:2;grid-row:3}
+    html.pzstd #chart svg{max-height:190px}
+    html.pzstd section:has(#r-h){display:none!important}
+    html.pzstd .gt td, html.pzstd .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
+    html.pz57 body{page:rrland;zoom:.78}
+    html.pz57 #cat-point, html.pz57 #cat-ret, html.pz57 #cat-hold{break-before:page;page-break-before:always}   /* 2026-12-08 사용자 «1페이지 빈칸 너무 많아»: 성과 표 앞 쪽나눔 뺌 → 1쪽 = 핵심 지표 + 성과 표 + 흐름 그림 + 근거 논문 */
+    html.pz57 #kpi.ks .kv{font-size:22px} html.pz57 #kcap{margin-bottom:6px}
+    html.pz57 #kpi.ks{grid-template-columns:1.15fr repeat(4,1fr)!important} html.pz57 #kpi.ks .kc{padding:8px 14px 9px}
+    html.pz57 #cat-info .ptree svg{max-height:235px!important}   /* 1쪽 안에 흐름 그림 + 근거 논문 */
+    html.pz57 #cat-info .gb > table:nth-of-type(2){zoom:1!important}
+    html.pz57 #cat-info .gb > table:nth-of-type(2) td{padding-top:3px!important;padding-bottom:3px!important}
+    html.pz57 #cat-info{zoom:1.0}   /* 2026-12-07 사용자 «첫페이지 글자 너무 작음, 2배는 키워야»: 한 쪽에 맞추던 .53 → 1, 설명서가 2~3쪽으로 넘어감 */
+    html.pz57 .ptree svg{max-height:310px;width:auto}   /* 흐름 그림 글자 5pt → 키움 */
+    /* 2026-12-07 «이게 제일 깔끔해?»: 1쪽 = 핵심 숫자 + 흐름 그림 + 근거 논문, 2쪽 = 규칙 전체(규칙이 두 쪽에 걸쳐 2쪽이 거의 비던 것 없앰) */
+    html.pz57 #cat-info .gb{display:flex!important;flex-direction:column}
+    html.pz57 #cat-info .gb > .ptree{order:1}
+    html.pz57 #cat-info .gb > h3:nth-of-type(2){order:2}
+    html.pz57 #cat-info .gb > table:nth-of-type(2){order:3;zoom:1.2}
+    html.pz57 #cat-info .gb > h3:nth-of-type(1){order:4;break-before:page;page-break-before:always}
+    html.pz57 #cat-info .gb > table:nth-of-type(1){order:5;zoom:1.38} html.pz57 #cat-info, html.pz57 #cat-info .gd, html.pz57 #cat-info .gb{padding-bottom:0!important;margin-bottom:0!important}   /* 규칙 쪽을 꽉 채워 글자 키움 */
+    html.pz57 #cat-info tr, html.pz57 #cat-hold tr, html.pz57 #dsec tr{break-inside:avoid}
+    /* 2026-12-04 사용자: 2~4쪽 빈 곳 줄이기 — 2쪽은 누적 차트(가로로 넓음)를 위, 신호 표를 아래로 */
+    html.pz57 section:has(#b-h){zoom:1.15}
+    html.pz57 section:has(#q-h), html.pz57 section:has(#y-h){zoom:1.34}
+    html.pz57 #cat-ret > section:has(#q-h), html.pz57 #cat-ret > section:has(#y-h){break-before:page;page-break-before:always}   /* 2026-12-08 나스닥 100 은 종목 표가 짧아 기간별 머리가 종목 쪽 끝에 걸치던 것 */
+    html.pz57 #cat-point{display:grid!important;grid-template-columns:1.5fr 1fr;grid-auto-flow:row dense;gap:0 16px;align-items:start}   /* 2026-12-08 월말 금리 차트 추가 뒤 한 쪽: 왼쪽 = 누적 차트 + 신호 표, 오른쪽 = 금리 차트 둘 */
+    html.pz57 #cat-point > *{grid-column:1 / -1}
+    html.pz57 #cat-point > section:has(#p-h){order:1;grid-column:1}
+    html.pz57 #cat-point > section:has(#lv-h){order:1;grid-column:2;grid-row:span 2}
+    html.pz57 #cat-point > section:has(#m-h){order:2;grid-column:1}
+    html.pz57 .lvw{grid-template-columns:1fr!important;gap:6px} html.pz57 .lvf{padding:6px 10px 4px} html.pz57 .lvf svg{max-height:none;width:100%} html.pz57 #lv-sub{display:none}
+    html.pz57 #pchart svg{max-height:300px;width:100%}   /* 2026-12-07 사용자 «2페이지 차트 더 키워» */
+    html.pz57 #pchart .pctl{display:none!important}
+    html.pz57 #pchart svg text{font-size:17px!important}   /* 2026-12-07 사용자: 누적 차트 축 글자 4.4pt → 키움 */
+    html.pz57 #m-sub{display:none!important}
+    html.pz57 #sig td, html.pz57 #sig th{white-space:nowrap}   /* 날짜 한 줄 */
+    html.pz57 #sig tbody tr:nth-child(n+11){display:none!important}   /* 인쇄 신호 표 = 최근 12개월 + 이번 달 */
+    html.pz57 #cat-ret{display:grid!important;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+    html.pz57 #cat-ret > h2, html.pz57 #cat-ret > section:has(#b-h){grid-column:1 / -1}
+    html.pz57 #cat-ret > section:has(#x-h){grid-column:1 / -1;break-before:page;page-break-before:always}
+    html.pz57 section:has(#x-h){zoom:1}
+    html.pz57 #mx td, html.pz57 #mx th{padding-top:9px!important;padding-bottom:9px!important;font-size:15px!important}
+    html.pz57 #mx th{font-size:13px!important}
+    html.pz57 #cat-ret > section:has(#g-h){grid-column:1 / -1;order:1;zoom:1.45}   /* 4쪽 아래: 국면 */
+    html.pz57 #cat-ret > section:has(#x-h){order:2}
+    html.pz57 #cat-ret > section:has(#e-h){grid-column:1 / -1;order:3;break-before:page;page-break-before:always}
+    html.pz57 #rg{width:100%}
+    html.pz57 #dsec{grid-column:1 / -1;display:grid!important;grid-template-columns:1fr;gap:6px 16px;align-items:end}   /* 2026-12-07 사용자 «3페이지 차트랑 아래 표 글자 더 키워»: 차트 칸 2배, 표 .74 → 1.05(다음 쪽으로 넘어감) */   /* 3쪽: 위 = 카드 | 일간 차트, 아래 = 종목 표 전체 폭 */
+    html.pz57 #dsec > h2, html.pz57 #dsec > h3, html.pz57 #dsec > .tblwrap{grid-column:1 / -1}
+    html.pz57 #dsec > .tally{grid-column:1;grid-row:2;align-self:start;display:flex!important;gap:10px}
+    html.pz57 #dsec > .tally > *{flex:1}
+    html.pz57 #dsec > .tally{zoom:1.45}
+    html.pz57 #dsec > #dkpi.ks{display:grid!important;grid-template-columns:repeat(3,1fr)!important;grid-column:1 / -1;zoom:1.2}
+    html.pz57 #dsec > .chartbox{grid-column:1;grid-row:3}
+    html.pz57 #dsec > h3{break-before:page;page-break-before:always}   /* 종목 표는 따로 한 쪽(끝 몇 줄만 다음 쪽으로 넘어가던 것 없앰) */
+    html.pz57 #dsec > .tblwrap{zoom:1.22}
+    html.pz57 #dsec > .chartbox svg{max-height:560px;width:100%}   /* 일간 쪽 = 카드 한 줄 + 차트 전체 폭 */
+    html.pz57 section:has(#r-h){display:none!important}   /* 월별 기록은 화면 전용(신호 표에 최근 달 있음) */
+    html.pz57 .gt td, html.pz57 .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
+    html.pz57 #hold{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px}
+    html.pz57 #cat-hold{zoom:1.12}   /* 2026-12-07 사용자 «7페이지 글자 더 키워»: .92 → 1.12, 업종 막대 .72 → 1 */
+    html.pz57 #cat-hold .secw{zoom:1.6}
+    html.pz57 #cat-hold > section:has(#h-h){break-before:page;page-break-before:always}   /* 업종 막대 한 쪽, 바구니 표 한 쪽 */
+    html.pz57 #hold{zoom:1.55}
+    html,body{background:#fff!important;color:#111!important}
+    body{zoom:.62}   /* A4 세로, 글자 전체를 줄여 쪽수를 줄인다 */
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .topnav,.skiplink,.pdfbtn,.themebtn,.navtoggle,#monbtn,button.more{display:none!important}
+    .crumb,footer,#h-sub{display:none!important}   /* 잠정 주석 · 위아래 안내 빼기 */
+    .gd > summary, .gd td:first-child > span{display:none!important}   /* 설명서 제목줄 · 논문 학술지 줄 빼기(설명 본문은 남김) */
+    .wrap,main{max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
+    tr,.card,.kpi,.tile,canvas,svg,figure,.tally{break-inside:avoid;page-break-inside:avoid}
+    /* 쪽수를 줄이려 항목은 쪽 경계에서 이어지게 둔다(행 · 그림 · 카드만 안 자름) */
+    #main > section, #main > details, #main > .gu{margin:0 0 8px!important}
+    h1,h2,h3{break-after:avoid;page-break-after:avoid}
+    .tblwrap{overflow:visible!important;max-height:none!important}
+    a{color:inherit!important;text-decoration:none!important}
+    canvas{max-width:100%!important;height:auto!important}
+  }
+</style>
+<script>
+(function(){
+  if(/rrot\.html$/.test(location.pathname)) document.documentElement.classList.add('pz57');
+  if(/(sgc|sbc|dtck|rd)\.html$/.test(location.pathname)) document.documentElement.classList.add('pzstd');
+  if(/(sgc|sbc)\.html$/.test(location.pathname)) document.documentElement.classList.add('pzlong');   // 설명서와 표가 길어 몇 곳만 줄임
+  function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
+  ready(function(){
+    var main=document.getElementById('main')||document.body, h=main.querySelector('h1');
+    var b=document.createElement('button'); b.type='button'; b.className='pdfbtn'; b.textContent='⤓ PDF 로 저장';
+    b.title='인쇄 창에서 대상을 \'PDF 로 저장\' 으로 고르세요';
+    if(h&&h.parentNode) h.parentNode.insertBefore(b,h.nextSibling); else main.insertBefore(b,main.firstChild);
+    var saved=null;
+    function before(){
+      var de=document.documentElement, t=document.title, opened=[];
+      document.querySelectorAll('details:not([open])').forEach(function(d){ d.setAttribute('open',''); opened.push(d); });
+      var tab=document.querySelector('button[data-u].on, [role=tab][aria-selected=true], .tab.on, .tabs .on'), nm=(h?h.textContent:t).trim();
+      var d=new Date(), ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+      saved={theme:de.getAttribute('data-theme'), title:t, opened:opened};
+      de.setAttribute('data-theme','light');
+      document.title=('여두_'+nm+(tab?'_'+tab.textContent.trim():'')+'_'+ds).replace(/[\\\/:*?"<>|\s]+/g,'_');
+      window.dispatchEvent(new Event('resize'));
+    }
+    function after(){
+      if(!saved) return; var de=document.documentElement;
+      if(saved.theme==null) de.removeAttribute('data-theme'); else de.setAttribute('data-theme',saved.theme);
+      document.title=saved.title; saved.opened.forEach(function(d){ d.removeAttribute('open'); }); saved=null;
+      window.dispatchEvent(new Event('resize'));
+    }
+    window.addEventListener('afterprint',after);
+    b.addEventListener('click',function(){ before(); setTimeout(function(){ window.print(); setTimeout(after,500); },300); });
+  });
+})();
+</script>
+<!-- PDF:END -->
+<!-- LAYOUT:BEGIN -->
+<style>
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .tagrow span{padding:3px 9px;border-radius:6px;background:var(--panel-2,rgba(128,128,128,.12));font-size:.76rem;color:var(--ink-2,inherit)}
+  .tagrow span.hot{background:var(--accent);color:#fff}
+  .tabbar{position:sticky;z-index:20;display:flex;align-items:center;gap:6px;margin:18px 0;padding:7px 10px;border:1px solid var(--line);
+    border-radius:14px;background:var(--panel);box-shadow:0 2px 10px rgba(0,0,0,.06);overflow-x:auto}
+  .tabbar .nm{font-weight:800;font-size:.9rem;margin-right:auto;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+  .tabbar a{padding:6px 14px;border-radius:999px;font-size:.84rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .tabbar a:hover{color:inherit}
+  .tabbar a.on{background:var(--panel-2,rgba(128,128,128,.14));color:inherit;font-weight:700}
+  .cat{margin:0 0 20px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);scroll-margin-top:120px}
+  .cat > h2.cath{margin:0 0 16px!important;padding:0!important;border:0!important;font-size:1.35rem!important;font-weight:800}
+  .cat > section, .cat > details, .cat > div, .cat > p{margin:0 0 22px}
+  .cat > :last-child{margin-bottom:0}
+  .cat section > h2, .cat .sh2{font-size:1.02rem!important}
+  .cat > p.lede{margin-top:0!important}
+  .secbars{display:grid;grid-template-columns:minmax(110px,max-content) 1fr 52px;gap:6px 10px;align-items:center;font-size:.82rem}
+  .secbars.bm{grid-template-columns:minmax(110px,max-content) 1fr 56px 56px 64px}
+  .secbars > b{font-size:.74rem;color:var(--muted);font-weight:600}
+  .secbars .bars{display:flex;flex-direction:column;gap:3px}
+  .secbars i{display:block;height:9px;border-radius:5px;background:var(--accent);opacity:.9}
+  .secbars i.b{background:var(--muted);opacity:.45}
+  .secw .lg{float:right;font-weight:400;font-size:.76rem;color:var(--muted)}
+  .secw .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px;background:var(--accent)}
+  .secw .sw.b{background:var(--muted);opacity:.45}
+  .secbars .r{text-align:right}
+  @media(min-width:1100px){
+    .cat.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:22px}
+    .cat.grid > *{grid-column:1/-1}
+    .cat.grid > .half{grid-column:auto}
+    .cat.grid > .half.solo{grid-column:1/-1}
+  }
+  @media(max-width:640px){ .cat{padding:16px 14px} .tabbar .nm{display:none} }
+  @media print{
+    .tabbar{display:none!important}
+    .cat{margin:0 0 12px;padding:12px 14px;border-radius:8px;box-shadow:none}
+    .cat > h2.cath{break-after:avoid;page-break-after:avoid;margin-bottom:8px!important}
+    .cat.grid{display:block}
+  }
+</style>
+<script>
+(function(){
+  var CATS=[{k:'info',t:'전략'},{k:'point',t:'투자포인트'},{k:'ret',t:'수익률'},{k:'hold',t:'자산구성현황'}];
+  var TAGS={   // 바뀌지 않는 성격만(수치는 타일에)
+    'rrot.html':['국면 전환','실질금리 신호','가치/성장 30종목','시가총액 가중','월간 리밸런싱'],
+    'sgc.html':['성장 전환','실질금리/추세 신호','40종목','월간 리밸런싱'],
+    'sbc.html':['지수 기울임','주식 보상','월간 리밸런싱'],
+    'inrev.html':['업종 중립','이익 전망 리비전','산업그룹 안 상위 1/3','3개월 겹쳐 보유','월간 리밸런싱'],
+    'dtck.html':['지수 기울임','잔고 일수','무형자산 헤지','섹터 중립','월간 리밸런싱'],
+    'rd.html':['지수 기울임','R&D 자본','섹터 중립','월간 리밸런싱']};
+  function h2t(el){var h=el.querySelector('h2,h3,summary');return h?h.textContent.replace(/\s+/g,''):'';}
+  function cat(el){
+    if(el.dataset&&el.dataset.cat) return el.dataset.cat;   // 2026-12-07 std_layout 구역이 직접 묶음 지정
+    if(el.matches('.gd,.gu')) return 'info';
+    if(el.matches('details.fold')) return 'hold';
+    if(el.matches('p.lede')||el.id==='hd') return 'point';
+    var x=h2t(el);
+    if(/전략설명서/.test(x)) return 'info';
+    if(/신호/.test(x)) return 'point';
+    if(/월별기록|일간|체결일이후|10년|이후성과|기간별|누적|해마다|월별초과|국면마다|급등급락/.test(x)) return 'ret';
+    if(/바구니|선별종목|비중/.test(x)) return 'hold';
+    return null;
+  }
+  function rank(el){var x=h2t(el);
+    if(el.matches('p.lede')) return 0; if(el.id==='hd') return 1;
+    var o=[/일간|체결일이후/,/10년|이후성과/,/기간별/,/누적/,/해마다/,/월별초과/,/국면마다/,/급등급락/,/월별기록/,/신호재료/];   // 2026-12-08 rrot: 신호 | 누적 성과 나란히, 그 아래 신호 재료 월말 수준
+    for(var i=0;i<o.length;i++) if(o[i].test(x)) return 10+i; return 5;}
+  function sectors(box){   // 보유 표에서 업종별 비중(섹터 열과 비중 열이 있는 표)
+    var acc={}, tot=0, mb=document.getElementById('morebtn'), be=box.querySelector('[data-bm],[data-bmix]'), neu=be&&be.getAttribute('data-neutral')==='1';
+    var bm=null; try{bm=be&&be.getAttribute('data-bm')?JSON.parse(be.getAttribute('data-bm')):null;}catch(e){bm=null;}
+    if(!bm&&be&&be.getAttribute('data-bmix')){var ix=be.getAttribute('data-bmix');   // 지수 업종 비중 = rrot.json idx_sec(월말 구성 파일)
+      if(IDXSEC===null){IDXSEC='wait';fetch('data/rrot.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){IDXSEC=j;REDO.forEach(function(f){f();});}).catch(function(){IDXSEC={};});}
+      bm=(IDXSEC&&IDXSEC!=='wait'&&IDXSEC[ix])?IDXSEC[ix].idx_sec:null; if(!bm) return null;}
+    if(neu&&bm){Object.keys(bm).forEach(function(x){acc[x]=bm[x];tot+=bm[x];});}
+    else if(be&&be.getAttribute('data-sw')){try{var sw=JSON.parse(be.getAttribute('data-sw'));Object.keys(sw).forEach(function(x){var y=KO[x]||x;acc[y]=(acc[y]||0)+sw[x];tot+=sw[x];});}catch(e){}}
+    else{
+    if(mb&&!mb.hidden&&box.contains(mb)) return null;   // 표가 일부만 보이면(상위 N) 업종 합이 틀리므로 안 그림
+    [].forEach.call(box.querySelectorAll('table'),function(tb){
+      var hs=[].map.call(tb.querySelectorAll('thead th'),function(h){return h.textContent.replace(/\s+/g,'');});
+      var si=hs.indexOf('섹터'), wi=-1; ['실행비중','바구니비중','비중'].some(function(k){wi=hs.indexOf(k);return wi>=0;});
+      if(si<0||wi<0) return;
+      var wr=tb.closest('.tblwrap'), par=wr&&wr.parentNode;
+      if(par&&par.querySelector('.tblwrap.act')&&!wr.classList.contains('act')) return;   // rrot: 보유 중인 바구니만
+      [].forEach.call(tb.querySelectorAll('tbody tr'),function(tr){
+        if(tr.classList.contains('skip')) return; var c=tr.cells; if(!c[si]||!c[wi]) return;
+        var sec=c[si].textContent.trim(), v=parseFloat(c[wi].textContent.replace(/[^\d.\-]/g,''));
+        if(!sec||sec==='—'||isNaN(v)||/^합계/.test(c[0].textContent.trim())) return; acc[sec]=(acc[sec]||0)+v; tot+=v;});
+    });
+    }
+    if(Object.keys(acc).length<2||!tot) return null;
+    var bn=be?be.getAttribute('data-bmnm')||'지수':''; bm=bm||{};
+    var hasB=Object.keys(bm).length>0, ks={}; Object.keys(acc).concat(Object.keys(bm)).forEach(function(x){ks[x]=1;});
+    var k=Object.keys(ks), S=function(x){return (acc[x]||0)/tot*100;}, Bw=function(x){return (bm[x]||0)*100;};
+    k.sort(function(a,b){return hasB?(Bw(b)-Bw(a))||(S(b)-S(a)):S(b)-S(a);});
+    var mx=Math.max.apply(null,k.map(function(x){return Math.max(S(x),Bw(x));}));
+    var d=document.createElement('section'); d.className='secw';
+    var lg=hasB?'<span class="lg"><i class="sw s"></i>전략 <i class="sw b"></i>'+bn.replace(/&amp;/g,'&').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>':'';
+    d.innerHTML='<h2 class="sh2" style="margin:0 0 10px">업종별 투자 비중'+(hasB?' — '+bn.replace(/&amp;/g,'&').replace(/&/g,'&amp;').replace(/</g,'&lt;')+' 대비':'')+' <span class="mu" style="font-weight:400;font-size:.8rem">'+(neu?'섹터 중립 규칙이라 업종 비중은 지수와 같음(차이는 업종 안 종목에서)':(be&&be.getAttribute('data-sw')?'보유 전 종목 기준':'아래 보유 표 기준'))+'</span>'+lg+'</h2>'+
+      '<div class="secbars'+(hasB?' bm':'')+'">'+(hasB?'<b></b><b></b><b class="r">전략</b><b class="r">'+bn.replace(/&amp;/g,'&').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b><b class="r">차이</b>':'')+
+      k.map(function(x){var a=S(x),b=Bw(x),df=a-b;
+        return '<span>'+x.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span><span class="bars"><i style="width:'+(a/mx*100).toFixed(1)+'%"></i>'+(hasB?'<i class="b" style="width:'+(b/mx*100).toFixed(1)+'%"></i>':'')+'</span>'+
+          (hasB?'<span class="r">'+a.toFixed(1)+'%</span><span class="r mu">'+b.toFixed(1)+'%</span><span class="r '+(df>0.05?'up':df<-0.05?'dn':'mu')+'"><b>'+(df>=0.05?'+':'')+(Math.abs(df)<0.05?0:df).toFixed(1)+'%p</b></span>':'<span class="r">'+a.toFixed(1)+'%</span>');}).join('')+'</div>';
+    return d;
+  }
+  var IDXSEC=null, REDO=[];
+  var KO={'IT':'Information Technology','금융':'Financials','헬스케어':'Health Care','경기소비재':'Consumer Discretionary','산업재':'Industrials','커뮤니케이션':'Communication Services','필수소비재':'Consumer Staples','에너지':'Energy','소재':'Materials','부동산':'Real Estate','유틸리티':'Utilities'};   // sbc_track_spx 는 한글 섹터
+  function ready(f){ if(document.readyState!=='loading') f(); else document.addEventListener('DOMContentLoaded',f); }
+  ready(function(){
+    var main=document.getElementById('main'); if(!main||main.querySelector('.cat')) return;
+    var fn=(location.pathname.split('/').pop()||'').toLowerCase(), h1=main.querySelector('h1');
+    if(TAGS[fn]&&h1){var tg=document.createElement('div');tg.className='tagrow';
+      tg.innerHTML='<span class="hot">추적 중</span>'+TAGS[fn].map(function(x){return '<span>'+x.replace('&','&amp;')+'</span>';}).join('');
+      h1.parentNode.insertBefore(tg,h1.nextSibling);}
+    var box={}, foot=main.querySelector(':scope > footer');
+    [].slice.call(main.children).forEach(function(el){
+      if(!/^(SECTION|DETAILS|DIV|P)$/.test(el.tagName)) return;
+      var c=cat(el); if(!c) return; (box[c]=box[c]||[]).push(el);});
+    if(!Object.keys(box).length) return;
+    Object.keys(box).forEach(function(k){box[k].sort(function(a,b){return rank(a)-rank(b);});});
+    var bar=document.createElement('nav'); bar.className='tabbar'; bar.setAttribute('aria-label','항목 바로가기');
+    bar.innerHTML='<span class="nm"></span>'; bar.firstChild.textContent=h1?h1.textContent.trim():'';
+    var frag=document.createDocumentFragment(), cats=[];
+    CATS.forEach(function(C){
+      var L=box[C.k]; if(!L||!L.length) return;
+      var w=document.createElement('div'); w.className='cat'+(L.some(function(e){return e.classList.contains('half');})?' grid':''); w.id='cat-'+C.k;
+      w.innerHTML='<h2 class="cath">'+C.t+'</h2>';
+      L.forEach(function(e){ w.appendChild(e); });
+      var hs=L.filter(function(e){return e.classList.contains('half');}); if(hs.length%2) hs[hs.length-1].classList.add('solo');
+      frag.appendChild(w); cats.push(w);
+      var a=document.createElement('a'); a.href='#cat-'+C.k; a.textContent=C.t; a.setAttribute('data-c',C.k); bar.appendChild(a);
+    });
+    main.insertBefore(frag, foot||null);
+    var kpi=document.getElementById('kpi'); main.insertBefore(bar, kpi&&kpi.parentNode===main?kpi.nextSibling:cats[0]);
+    var tn=document.querySelector('.topnav'), tp=tn?getComputedStyle(tn).position:''; bar.style.top=((tp==='sticky'||tp==='fixed')?tn.offsetHeight+6:6)+'px';
+    // 업종별 비중: 보유 표는 데이터를 받은 뒤 그려지므로 표가 바뀔 때마다 다시 계산
+    var hb=document.getElementById('cat-hold');
+    if(hb){var tm=null; var redo=function(){var o=hb.querySelector('section.secw');var d=sectors(hb);if(o)o.remove();if(d)hb.insertBefore(d,hb.children[1]||null);};
+      new MutationObserver(function(m){if(m.some(function(r){return !(r.target.closest&&r.target.closest('.secw'))&&![].some.call(r.addedNodes,function(n){return n.className==='secw';})&&![].some.call(r.removedNodes,function(n){return n.className==='secw';});})){clearTimeout(tm);tm=setTimeout(redo,30);}}).observe(hb,{childList:true,subtree:true});
+      REDO.push(redo); redo();}
+    // 지금 보는 묶음 강조
+    var A=[].slice.call(bar.querySelectorAll('a'));
+    function mark(){var y=bar.getBoundingClientRect().bottom+20, on=cats[0];cats.forEach(function(c){if(c.getBoundingClientRect().top<=y)on=c;});
+      A.forEach(function(a){a.classList.toggle('on','cat-'+a.getAttribute('data-c')===on.id);});}
+    window.addEventListener('scroll',mark,{passive:true}); mark();
+    window.dispatchEvent(new Event('resize'));
+  });
+})();
+</script>
+<!-- LAYOUT:END -->
+<!-- KB:BEGIN -->
+<style>
+  /* 밝은 화면 = 직접 고른 라이트, 또는 고른 게 없고 기기 설정이 밝을 때. 기기 다크(고른 것 없음)는 사이트 다크 그대로(2026-12-04 다크 확인 때 바로잡음) */
+  html:root[data-theme="light"]{--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A;--s1:#C98A00;--s2:#A3352A;--s3:#6A9A2A;--s4:#6F695F;--s5:#9C6B8A;--s6:#1A8A9A;--s7:#4F6F96;--s8:#A0447A;--s9:#26221C;--s10:#8A5A2B;--s11:#A39D92;--dim:#BDB6A8;}
+  html:root[data-theme="light"] .gd>summary, html:root[data-theme="light"] .gd th{background:#FFF7DC}
+  html:root[data-theme="light"] main svg [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
+  html:root[data-theme="light"] main svg [fill="var(--accent)"]{fill:#9A6A00}
+  html:root[data-theme="light"] main svg [stroke="var(--muted)"]{stroke:#8F897E}
+  html:root[data-theme="light"] main svg path.ln{stroke:#C98A00;stroke-width:2.6px}
+  html:root[data-theme="light"] main svg path.l2{stroke:#8F897E}
+  html:root[data-theme="light"] main svg rect[fill="var(--champ)"]{fill:#E0B000}
+  html:root[data-theme="light"] main svg rect[fill="var(--rp)"]{fill:#8F897E}
+  html:root[data-theme="light"] main i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
+  html:root[data-theme="light"] main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
+  @media (prefers-color-scheme: light){
+    html:root:not([data-theme]){--ground:#FAF8F3;--panel:#FFFFFF;--panel-2:#FFF7DC;--line:#D9D4C8;--line-soft:#EEEAE1;--ink:#26221C;--ink-2:#4A453D;--muted:#6F695F;--accent:#60584C;--champ:#8A6A00;--rp:#7A746A;--deploy:#3F6B3A;--hot:#A3352A;--s1:#C98A00;--s2:#A3352A;--s3:#6A9A2A;--s4:#6F695F;--s5:#9C6B8A;--s6:#1A8A9A;--s7:#4F6F96;--s8:#A0447A;--s9:#26221C;--s10:#8A5A2B;--s11:#A39D92;--dim:#BDB6A8;}
+    html:root:not([data-theme]) .gd>summary, html:root:not([data-theme]) .gd th{background:#FFF7DC}
+    html:root:not([data-theme]) main svg [stroke="var(--accent)"]{stroke:#C98A00;stroke-width:2.8px}
+    html:root:not([data-theme]) main svg [fill="var(--accent)"]{fill:#9A6A00}
+    html:root:not([data-theme]) main svg [stroke="var(--muted)"]{stroke:#8F897E}
+    html:root:not([data-theme]) main svg path.ln{stroke:#C98A00;stroke-width:2.6px}
+    html:root:not([data-theme]) main svg path.l2{stroke:#8F897E}
+    html:root:not([data-theme]) main svg rect[fill="var(--champ)"]{fill:#E0B000}
+    html:root:not([data-theme]) main svg rect[fill="var(--rp)"]{fill:#8F897E}
+    html:root:not([data-theme]) main i.sw[style*="--champ"]{background:#F2C94C!important;opacity:.6!important}
+    html:root:not([data-theme]) main i.sw[style*="--rp"]{background:#A39D92!important;opacity:.5!important}
+  }
+  /* 2026-12-04 사용자: 다크도 KB(따뜻한 먹색 바탕 · KB 노랑 강조). 직접 고른 다크, 또는 고른 게 없고 기기 다크일 때 */
+  html:root[data-theme="dark"]{--ground:#171512;--panel:#1F1C18;--panel-2:#2A2620;--line:#3A352D;--line-soft:#2C2823;--ink:#EEE9E0;--ink-2:#CFC8BC;--muted:#A39D92;--accent:#FFBC00;--champ:#E0B000;--rp:#A39D92;--deploy:#86BD7E;--hot:#E8887A;--s1:#FFBC00;--s2:#E8887A;--s3:#86BD7E;--s4:#CFC8BC;--s5:#C79BB8;--s6:#5FB8A6;--s7:#8FB0D8;--s8:#D06AA8;--s9:#EEE9E0;--s10:#C49A6C;--s11:#8F897E;--dim:#5A544A;}
+  html:root[data-theme="dark"] .gd>summary, html:root[data-theme="dark"] .gd th{background:#2A2620}
+  html:root[data-theme="dark"] main svg [stroke="var(--accent)"]{stroke:#FFBC00;stroke-width:2.8px}
+  html:root[data-theme="dark"] main svg [fill="var(--accent)"]{fill:#FFBC00}
+  html:root[data-theme="dark"] main svg [stroke="var(--muted)"]{stroke:#9A9488}
+  html:root[data-theme="dark"] main svg path.ln{stroke:#FFBC00;stroke-width:2.6px}
+  html:root[data-theme="dark"] main svg path.l2{stroke:#9A9488}
+  html:root[data-theme="dark"] main svg rect[fill="var(--champ)"]{fill:#E0B000}
+  html:root[data-theme="dark"] main svg rect[fill="var(--rp)"]{fill:#8F897E}
+  @media (prefers-color-scheme: dark){
+    html:root:not([data-theme]){--ground:#171512;--panel:#1F1C18;--panel-2:#2A2620;--line:#3A352D;--line-soft:#2C2823;--ink:#EEE9E0;--ink-2:#CFC8BC;--muted:#A39D92;--accent:#FFBC00;--champ:#E0B000;--rp:#A39D92;--deploy:#86BD7E;--hot:#E8887A;--s1:#FFBC00;--s2:#E8887A;--s3:#86BD7E;--s4:#CFC8BC;--s5:#C79BB8;--s6:#5FB8A6;--s7:#8FB0D8;--s8:#D06AA8;--s9:#EEE9E0;--s10:#C49A6C;--s11:#8F897E;--dim:#5A544A;}
+    html:root:not([data-theme]) .gd>summary, html:root:not([data-theme]) .gd th{background:#2A2620}
+    html:root:not([data-theme]) main svg [stroke="var(--accent)"]{stroke:#FFBC00;stroke-width:2.8px}
+    html:root:not([data-theme]) main svg [fill="var(--accent)"]{fill:#FFBC00}
+    html:root:not([data-theme]) main svg [stroke="var(--muted)"]{stroke:#9A9488}
+    html:root:not([data-theme]) main svg path.ln{stroke:#FFBC00;stroke-width:2.6px}
+    html:root:not([data-theme]) main svg path.l2{stroke:#9A9488}
+    html:root:not([data-theme]) main svg rect[fill="var(--champ)"]{fill:#E0B000}
+    html:root:not([data-theme]) main svg rect[fill="var(--rp)"]{fill:#8F897E}
+  }
+  @media print{html:root{--ground:#FFFFFF;--panel:#FFFFFF}}
+</style>
+<!-- KB:END -->
+</head>
+<body data-tool="inrev.html">
+<!-- NAV:BEGIN -->
+<a class="skiplink" href="#main">본문 바로가기</a>
+<nav class="topnav" aria-label="주 메뉴">
+  <div class="nvin">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".12"/><path d="M6 22 L13 15 L18 19 L26 8" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="8" r="2.4" fill="var(--accent)"/></svg> 여두 전략 랩</a>
+    <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="navcats" aria-label="메뉴 열기">☰</button>
+    <ul class="navcats" id="navcats">
+      <li class="navcat" data-cat="market">
+        <button aria-expanded="false" aria-controls="mm-market">시장<span class="cv" aria-hidden="true">▼</span></button>
+        <div class="mmpanel" id="mm-market" hidden role="group" aria-label="시장">
+          <a class="mmi" href="filings.html" data-nav="filings.html"><span class="mmn">8-K 공시 피드</span></a>
+          <a class="mmi" href="regime.html" data-nav="regime.html"><span class="mmn">시장 국면</span></a>
+          <a class="mmi" href="forecast.html" data-nav="forecast.html"><span class="mmn">다음 주가 흐름</span></a>
+          <a class="mmi" href="macro.html" data-nav="macro.html"><span class="mmn">경제지표</span></a>
+          <a class="mmi" href="rates.html" data-nav="rates.html"><span class="mmn">금리 분석</span></a>
+          <a class="mmi" href="calendar.html#macro" data-nav="calendar.html#macro"><span class="mmn">발표 일정</span></a>
+        </div>
+      </li>
+      <li class="navcat" data-cat="stocks">
+        <button aria-expanded="false" aria-controls="mm-stocks">종목<span class="cv" aria-hidden="true">▼</span></button>
+        <div class="mmpanel" id="mm-stocks" hidden role="group" aria-label="종목">
+          <a class="mmi" href="stocks.html" data-nav="stocks.html"><span class="mmn">종목 신호</span></a>
+          <a class="mmi" href="lists.html" data-nav="lists.html"><span class="mmn">조건별 종목 리스트</span></a>
+          <a class="mmi" href="co.html" data-nav="co.html"><span class="mmn">종목 정보</span></a>
+          <a class="mmi" href="short.html" data-nav="short.html"><span class="mmn">공매도 현황</span></a>
+          <a class="mmi" href="signals.html" data-nav="signals.html"><span class="mmn">지표별 타이밍</span></a>
+          <a class="mmi" href="rrg.html" data-nav="rrg.html"><span class="mmn">종목 RRG 로테이션</span></a>
+        </div>
+      </li>
+      <li class="navcat" data-cat="track">
+        <button aria-expanded="false" aria-controls="mm-track">추적<span class="cv" aria-hidden="true">▼</span></button>
+        <div class="mmpanel" id="mm-track" hidden role="group" aria-label="전략">
+          <a class="mmi" href="rrot.html" data-nav="rrot.html"><span class="mmn">실질금리 성장/가치 전환 전략</span></a>
+          <a class="mmi" href="sbc.html" data-nav="sbc.html"><span class="mmn">주식 보상 전략</span></a>
+          <a class="mmi" href="inrev.html" data-nav="inrev.html"><span class="mmn">업종 안 이익 전망 리비전 전략</span></a>
+        </div>
+      </li>
+      <li class="navcat" data-cat="strategy">
+        <button aria-expanded="false" aria-controls="mm-strategy">연구실<span class="cv" aria-hidden="true">▼</span></button>
+        <div class="mmpanel" id="mm-strategy" hidden role="group" aria-label="연구실">
+          <a class="mmi" href="explorer.html" data-nav="explorer.html"><span class="mmn">전략 랩</span></a>
+          <a class="mmi" href="strat.html" data-nav="strat.html"><span class="mmn">후보 전략</span></a>
+          <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">성장 전환 전략</span></a>
+          <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 전략</span></a>
+          <a class="mmi" href="rd.html" data-nav="rd.html"><span class="mmn">S&amp;P 500 R&amp;D 자본 기울임 전략</span></a>
+          <a class="mmi" href="kpi.html" data-nav="kpi.html"><span class="mmn">모니터링 전략</span></a>
+          <a class="mmi" href="style.html" data-nav="style.html"><span class="mmn">스타일 전략</span></a>
+          <a class="mmi" href="guru.html" data-nav="guru.html"><span class="mmn">거장 포트폴리오·매매</span></a>
+          <a class="mmi" href="rotation.html" data-nav="rotation.html"><span class="mmn">전략 탐색 풀</span></a>
+        </div>
+      </li>
+      <li class="navcat" data-cat="ledger">
+        <button aria-expanded="false" aria-controls="mm-ledger">원장<span class="cv" aria-hidden="true">▼</span></button>
+        <div class="mmpanel" id="mm-ledger" hidden role="group" aria-label="랩 원장">
+          <a class="mmi" href="method.html" data-nav="method.html"><span class="mmn">등급·판정 규약</span></a>
+          <a class="mmi" href="constituents.html" data-nav="constituents.html"><span class="mmn">지수 편입 원장</span></a>
+          <a class="mmi" href="updates.html" data-nav="updates.html"><span class="mmn">갱신 기록</span></a>
+        </div>
+      </li>
+    </ul>
+    <span class="navsp"></span>
+    <a class="asofchip" id="navasof" href="updates.html"><span class="ac1">기준일</span><b id="navasofv">—</b></a>
+    <button class="themebtn" id="themebtn" aria-label="테마 전환" title="라이트/다크 전환">◐</button>
+  </div>
+</nav>
+<script>
+(function(){
+  var root=document.documentElement;
+  // ── 테마 ── (초기 적용은 <head> 인라인 스크립트가 이미 했다 — 여기서 다시 하면 이중 실행)
+  var tb=document.getElementById('themebtn');
+  if(tb)tb.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
+    try{localStorage.setItem('yeouido-theme',next);}catch(e){}
+  });
+
+  // ── 현재 위치: 마크업이 아니라 <body data-tool>에서 읽는다(메뉴 블록을 전 페이지 동일하게 유지) ──
+  var cur=(document.body.getAttribute('data-tool')||'').trim();
+  if(cur){
+    var a=document.querySelector('.mmi[data-nav="'+cur.replace(/"/g,'')+'"]');
+    if(a){a.setAttribute('aria-current','page');
+      var li=a.closest('.navcat'); if(li)li.classList.add('on');}
+  }
+
+  // ── 카테고리 패널 ──
+  var cats=[].slice.call(document.querySelectorAll('.navcat'));
+  var drawer=document.getElementById('navcats'), toggle=document.getElementById('navtoggle');
+  function mobile(){return matchMedia('(max-width:1100px)').matches;}
+  function closeAll(except){
+    cats.forEach(function(li){
+      var b=li.querySelector('button'), p=li.querySelector('.mmpanel');
+      if(li===except||!b||!p)return;
+      b.setAttribute('aria-expanded','false'); p.hidden=true;
+    });
+  }
+  cats.forEach(function(li){
+    var b=li.querySelector('button'), p=li.querySelector('.mmpanel');
+    if(!b||!p)return;
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=b.getAttribute('aria-expanded')==='true';
+      if(!mobile())closeAll(li);          // 데스크톱은 한 번에 하나만, 모바일 아코디언은 여러 개 허용
+      b.setAttribute('aria-expanded',open?'false':'true'); p.hidden=open;
+    });
+  });
+  // 드로어(모바일)
+  if(toggle&&drawer){
+    drawer.hidden=mobile();
+    toggle.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=toggle.getAttribute('aria-expanded')==='true';
+      toggle.setAttribute('aria-expanded',open?'false':'true');
+      drawer.hidden=open; toggle.textContent=open?'☰':'✕';
+      toggle.setAttribute('aria-label',open?'메뉴 열기':'메뉴 닫기');
+    });
+    // 폭이 바뀌면 드로어 상태를 그 폭의 기본값으로 되돌린다(데스크톱에서 hidden이 남으면 메뉴가 사라진다)
+    var mq=matchMedia('(max-width:1100px)');
+    (mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(function(){
+      drawer.hidden=mobile();
+      if(toggle){toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}
+      closeAll(null);
+    });
+  }
+  document.addEventListener('click',function(){ if(!mobile())closeAll(null); });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    closeAll(null);
+    if(toggle&&toggle.getAttribute('aria-expanded')==='true'){
+      toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';
+      if(drawer)drawer.hidden=true; toggle.focus();
+    }
+  });
+
+  // ── 기준일 칩: data/asof.json 정본 하나만 읽는다(페이지마다 다른 날짜를 적지 않는다) ──
+  function bdGap(d){
+    var p=String(d||'').split('-'); if(p.length!==3)return 0;
+    var x=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])), t=new Date(), n=0;
+    var end=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());
+    while(x.getTime()<end&&n<40){x.setUTCDate(x.getUTCDate()+1);var w=x.getUTCDay();if(w!==0&&w!==6)n++;}
+    return n;
+  }
+  fetch('data/asof.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(!j||!j.primary)return;
+    var el=document.getElementById('navasof'), v=document.getElementById('navasofv');
+    if(!el||!v)return;
+    v.textContent=j.primary; el.classList.add('ready');
+    var n=bdGap(j.primary);
+    if(n>=3){el.classList.add('stale');el.title='데이터가 '+n+'영업일 지연 — 자동갱신 확인 필요';}
+    else{el.title='데이터 기준일 '+j.primary+' · 축별 기준일은 출처 페이지 참조';}
+  }).catch(function(){});
+})();
+</script>
+<!-- 방문 통계(GoatCounter · 쿠키 없음 · ydyoon4578.goatcounter.com). 메뉴 블록에 있어 전 페이지에 같이 실린다. -->
+<script data-goatcounter="https://ydyoon4578.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- NAV:END -->
+
+<style>
+  .ch .ln{fill:none;stroke-width:2.2;stroke:var(--accent)} .ch .l2{fill:none;stroke-width:1.4;stroke-dasharray:5 4;stroke:var(--ink-2)} .ch .gl{stroke:var(--line-soft)} .ch .zl{stroke:var(--line)}
+  .ch .ax{font-size:11px;fill:var(--muted);font-family:var(--mono)} .ch .lab{font-size:11px;font-family:var(--sans);font-weight:700}
+  .ch .bu{fill:var(--deploy);opacity:.7} .ch .bd{fill:var(--hot);opacity:.7}
+  .mix{display:flex;height:26px;border-radius:2px;overflow:hidden;border:1px solid var(--line);margin:6px 0 4px;font-size:12px;font-weight:700}
+  .mix div{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap}
+  .mixE{background:var(--champ)} .mixV{background:var(--marg)} .mixI{background:var(--panel-2);color:var(--ink-2)!important}
+  .more{margin-top:8px;font-size:12.5px;background:none;border:1px solid var(--line);border-radius:2px;padding:5px 12px;color:var(--ink-2);cursor:pointer}
+  .more:hover{border-color:var(--accent);color:var(--accent)}
+  .warn{border-left-color:var(--hot)}
+  .pbtn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px} .pbtn button{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5px 11px;color:var(--ink-2);cursor:pointer}
+  .pbtn button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+  .gt tr.trd>td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+  .tdb{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:2px;border:1px solid}
+  .tdb.tn{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)} .tdb.tu{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 45%,transparent)} .tdb.td{color:var(--deploy);border-color:color-mix(in srgb,var(--deploy) 45%,transparent)}
+</style>
+<style>
+  /* 2026-12-08 사용자 «월말 기준 실질금리와 신용 스프레드 값도, 각각 차트로» */
+  .lvw{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .lvf{margin:0;border:1px solid var(--line);border-radius:6px;padding:10px 12px 6px}
+  .lvf figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin-bottom:2px}
+  .lvf figcaption b{font-weight:600}
+  .lvf figcaption span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+  .lvf .lvk{font-size:11.5px;color:var(--muted);margin:2px 0 0}
+  .lvf .lvk i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 10px;vertical-align:0}
+  .lvf .lvk i:first-child{margin-left:0}
+  @media screen and (max-width:760px){.lvw{grid-template-columns:1fr}}
+  /* 2026-12-08 사용자 «캡처한 부분 AI가 대충 만든 느낌»: 핵심 지표 = 팩트시트식 한 줄(색 테두리, 고정폭 글꼴 뺌) */
+  #kpi.ks{display:grid;grid-template-columns:1.3fr repeat(5,1fr);margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
+  #kpi.ks .kc{padding:11px 16px 12px;border-left:1px solid var(--line);min-width:0}
+  #kpi.ks .kc:first-child{border-left:0}
+  #kpi.ks .kl{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin-bottom:5px}
+  #kpi.ks .kv{display:block;font-size:24px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink)}
+  #kpi.ks .kv small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+  #kpi.ks .ke{display:block;font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+  #kpi.ks .ke b{font-weight:600;color:var(--ink-2,var(--ink))}
+  #kpi.ks .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:2px}
+  #dkpi.ks{display:grid;grid-template-columns:repeat(2,1fr);margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
+  #dkpi.ks .kc{padding:11px 16px 12px;border-left:1px solid var(--line);min-width:0}
+  #dkpi.ks .kc:first-child{border-left:0}
+  #dkpi.ks .kl{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin-bottom:5px}
+  #dkpi.ks .kv{display:block;font-size:24px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink)}
+  #dkpi.ks .kv small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+  #dkpi.ks .ke{display:block;font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+  #dkpi.ks .ke b{font-weight:600;color:var(--ink-2,var(--ink))}
+  #dkpi.ks .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:2px}
+  #kpi.ks .ke b.kg,#dkpi.ks .ke b.kg{color:#1a8f4c} #kpi.ks .ke b.kr,#dkpi.ks .ke b.kr{color:#d0453f}
+  .kcap{font-size:11.5px;color:var(--muted);margin:6px 2px 0}
+  @media screen and (max-width:760px){#kpi.ks{grid-template-columns:1fr 1fr} #kpi.ks .kc{border-left:0;border-top:1px solid var(--line)} #kpi.ks .kc:first-child{grid-column:1/-1;border-top:0}}
+  /* 2026-12-08 사용자: 매수 비용 계산기 — 전략 칸 오른쪽, 인쇄(PDF)에는 안 나옴 */
+  #cat-info:has(> .rcalc){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 20px;align-items:start}
+  #cat-info:has(> .rcalc) > .cath{grid-column:1/-1}
+  #cat-info > .rcalc{grid-column:2;grid-row:2;position:sticky;top:64px}
+  .rcalc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card,transparent);font-size:13px}
+  .rcalc h3{margin:0 0 8px;font-size:14px}
+  .rcalc label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
+  .rcalc input{width:110px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+  .rcalc table{width:100%;border-collapse:collapse;margin-top:8px}
+  .rcalc td{padding:3px 0;border-top:1px solid var(--line)}
+  .rcalc td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .rcalc .be{font-size:15px}
+  .rcalc .note{color:var(--muted);font-size:11.5px;margin:8px 0 0;line-height:1.45}
+  @media (max-width:900px){#cat-info:has(> .rcalc){display:block} #cat-info > .rcalc{position:static;margin-top:14px}}
+  @media print{.rcalc{display:none!important} #cat-info:has(> .rcalc){display:block!important}}
+/* 2026-12-04 사용자 요청: 가치 = 파랑, 성장 = 보라로 페이지 전체 통일(배경 띠, 범례, 표 표시, 이번 달 차트) */
+html:root{--vcol:#4F86D0;--gcol:#8A5CC2}
+html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
+@media (prefers-color-scheme: dark){html:root:not([data-theme]){--vcol:#8FB4E8;--gcol:#B99BE6}}
+  /* KB 서식(연노랑 · 회색)은 build/pdf_kit.py 의 KB 블록이 전략 페이지 공통으로 넣는다(2026-12-04) */
+  #p-h i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
+  .pbtn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px} .pbtn button{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5px 11px;color:var(--ink-2);cursor:pointer}
+  .pbtn button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+  .tblwrap{overflow-x:auto} .up{color:var(--deploy)} .dn{color:var(--hot)}
+  @media(min-width:1100px){ #main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start} #main>*{grid-column:1/-1;min-width:0} #main>section.half{grid-column:auto} }
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  #hold tr.skip td,#dhold tr.skip td{background:var(--line-soft,rgba(128,128,128,.12));color:var(--muted)} #hold tr.skip a,#dhold tr.skip a{color:var(--muted)}
+  .two h3{font-size:13px;margin:0 0 6px} .two .act h3{color:var(--accent)}
+  @media print{ #hold{gap:10px} #hold table{font-size:8.5px;line-height:1.2} #hold td,#hold th{padding:1.5px 4px!important} #hold .mu{font-size:8px} }
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:2px;border:1px solid var(--line);color:var(--ink-2)}
+  .pill.v{color:var(--vcol);border-color:var(--vcol)} .pill.g{color:var(--gcol);border-color:var(--gcol)}
+  .gd{border:1px solid var(--line);background:var(--panel);margin:22px 0}
+  .gd>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}
+  .gd>summary::-webkit-details-marker{display:none}
+  .gd .gb{padding:0 16px 14px}
+  .gd h3{font-size:.86rem;margin:14px 0 6px}
+  .gd table{border-collapse:collapse;width:100%;font-size:.86rem}
+  .gd td,.gd th{border-top:1px solid var(--line-soft);padding:7px 8px;text-align:left;vertical-align:top;line-height:1.6}
+  .gd th{color:var(--muted);font-weight:600;font-size:.78rem;white-space:nowrap} .gd td.k{white-space:nowrap;font-weight:600;width:6.5em}
+  .gd ul{margin:4px 0 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
+  #bt .gL{border-left:1px solid var(--line-soft)} #bt tr.cst td{color:var(--muted);font-size:.92em}
+  footer{margin-top:40px;font-size:12.5px;color:var(--muted)}
+  /* 2026-12-07 사용자: 카드가 너무 큼 → 작게 */
+  #kpi.tally,#dsec .tally{margin-top:12px;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  #kpi .ty,#dsec .ty{padding:7px 11px}
+  #kpi .ty b,#dsec .ty b{font-size:18px}
+  #kpi .ty span,#dsec .ty span{margin-top:3px;font-size:10.5px}
+  #kpi .ty em,#dsec .ty em{margin-top:2px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ty em i{font-style:normal;font-weight:700}
+  .epiw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px} .epih{font-size:14px;margin:4px 0 2px} .episvg{max-height:96px;display:block;margin:4px 0}
+  @media screen{#dsec{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:16px;align-items:start} #dsec > *{grid-column:1 / -1} #dsec > .tally{grid-column:1;grid-row:2;grid-template-columns:1fr!important;margin-top:8px} #dsec > .chartbox{grid-column:2;grid-row:2;margin-top:8px} @media (max-width:760px){#dsec{display:block}}}
+  .ty em i.up{color:var(--deploy)} .ty em i.dn{color:var(--hot)}
+</style>
+<main class="wrap wide" id="main">
+  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 업종 안 이익 전망 리비전 전략</nav>
+  <h1>업종 안 이익 전망 리비전 전략</h1>
+  <p class="lede">S&amp;P 500 의 <b>산업그룹 비중은 지수와 똑같이</b> 두고, 같은 산업그룹 안에서 <b>애널리스트 이익 전망이 가장 많이 오른 1/3</b> 종목만 시가총액 비중으로 담습니다. 업종을 고르지 않고 업종 안 종목만 고릅니다. 월말에 판단하고, <b>최근 3번 판단을 1/3씩 겹쳐</b> 들고 갑니다.</p>
+  <div class="pbtn" id="utab" hidden><button data-u="spx">S&amp;P 500</button></div>
+  <div class="note" id="hd">불러오는 중…</div>
+  <div class="ks" id="kpi"></div>
+
+  <section aria-labelledby="d-h" id="dsec" hidden>
+    <h2 class="lbl" id="d-h">이번 달 일간 누적 성과 <span class="sub" id="d-sub"></span></h2>
+    <div class="tally" id="dkpi"></div>
+    <div class="chartbox" id="dchart"></div>
+    <h3 style="font-size:13px;margin:14px 0 6px">종목별 <span class="mu" style="font-weight:400">첫 거래일은 지난 달 보유, 그날 종가에 새 바구니로. 종목 누적은 리밸런싱 뒤부터. 초과 기여 = 비중 × (종목 수익 − 지수 수익), 합치면 전략 초과</span></h3>
+    <div class="tblwrap"><table class="gt" id="dhold"></table></div>
+  </section>
+
+  <section aria-labelledby="b-h">
+    <h2 class="lbl" id="b-h">2020-09 이후 성과 <span class="sub" id="b-sub"></span></h2>
+    <div class="tblwrap"><table class="gt" id="bt"></table></div>
+  </section>
+
+  <section class="half" aria-labelledby="q-h">
+    <h2 class="lbl" id="q-h">기간별 성과 <span class="sub" id="q-sub"></span></h2>
+    <div class="tblwrap"><table class="gt" id="per"></table></div>
+  </section>
+
+  <section class="half" aria-labelledby="p-h">
+    <h2 class="lbl" id="p-h">누적 성과 </h2>
+    <div class="chartbox" id="pchart"></div>
+  </section>
+
+  <section class="half" aria-labelledby="y-h">
+    <h2 class="lbl" id="y-h">해마다</h2>
+    <div class="tblwrap"><table class="gt" id="yr"></table></div>
+  </section>
+
+  <section aria-labelledby="x-h">
+    <h2 class="lbl" id="x-h">월별 초과 <span class="sub" id="x-sub"></span></h2>
+    <p class="lblnote">칸 = 그 달 전략 − 지수(%p). 연간 = 그 해 전략 누적 − 지수 누적. 평균 = 그 달 칸들의 평균.</p>
+    <div class="tblwrap"><table class="gt" id="mx"></table></div>
+    <div class="chartbox" id="xbar" style="margin-top:12px"></div>
+  </section>
+
+
+  <section aria-labelledby="e-h">
+    <h2 class="lbl" id="e-h">급등 급락 구간 <span class="sub">월 기준, 실질금리 전환 전략과 같은 구간</span></h2>
+    <div id="epi"></div>
+  </section>
+
+
+
+  <div class="rcalc" data-cat="info" role="complementary" aria-label="매수 비용 계산기">
+    <h3>매수 비용 계산기 <span class="mu" id="rc-ix"></span></h3>
+    <label>펀드 NAV (억원)<input id="rc-nav" type="number" value="10000" min="0" step="100"></label>
+    <label>환율 (원/달러)<input id="rc-fx" type="number" value="1450" min="0" step="1"></label>
+    <label>매수 비중 (NAV 대비 %)<input id="rc-pct" type="number" value="20" min="0" max="100" step="1"></label>
+    <label>매도 비중 (NAV 대비 %)<input id="rc-spct" type="number" value="20" min="0" max="100" step="1"></label>
+    <label>거래비용 (bp)<input id="rc-bp" type="number" value="8" min="0" step="0.5"></label>
+    <label>수탁비용 ($ / 종목)<input id="rc-fee" type="number" value="5" min="0" step="1"></label>
+    <label>매수 종목 수<input id="rc-n" type="number" value="100" min="0" step="1"></label>
+    <label>매도 종목 수<input id="rc-sn" type="number" value="1" min="0" step="1"></label>
+    <table><tbody id="rc-out"></tbody></table>
+  </div>
+  <details class="gd" open><summary>전략 설명서</summary><div class="gb">
+    <h3>규칙</h3>
+    <table>
+      <tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일의 S&amp;P 500 구성 종목(시점정합)</td></tr>
+      <tr><td class="k">2. 묶음</td><td><div>• GICS 산업그룹(24개 안팎)</div><div class="sub" style="margin:0 0 0 12px;opacity:.75">이유: 업종 고르기는 10년 동안 지수를 못 이겼다. 업종 비중을 지수에 묶어 업종 쏠림을 없애고, 같은 업종 안 종목 차이만 남긴다</div></td></tr>
+      <tr><td class="k">3. 점수</td><td><div><b>FY1 EPS 전망 3개월 변화 ÷ 주가</b> <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">Rev3MFY1C</span></div><div>• (올해 EPS 컨센서스 평균 − 3개월 전 값) ÷ 현재 주가, S&amp;P Global 팩터</div><div class="sub" style="margin:4px 0 0;opacity:.75">월마다 상하위 1% 에서 자름</div></td></tr>
+      <tr><td class="k">4. 바구니</td><td><div>• 산업그룹 비중 = 지수 안 비중</div><div>• 그룹 안 점수 상위 1/3(올림), 그룹 안에서는 시가총액 비중</div><div>• 그룹 안 점수 있는 종목이 3개 미만이면 그룹 전체를 지수 비중대로</div></td></tr>
+      <tr><td class="k">5. 겹쳐 보유</td><td><div>• 이번 달 말, 1달 전 말, 2달 전 말 판단의 목표 비중을 1/3씩 평균</div><div>• 지금 지수에 없는 종목은 빼고 다시 맞춤</div><div class="sub" style="margin:0 0 0 12px;opacity:.75">이유: 이익 전망 상향 뒤 초과수익은 6~12개월 이어진다. 지난 판단의 남은 몫을 함께 들고 가고, 매매도 줄어든다</div></td></tr>
+      <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 첫 거래일 종가 체결(첫날 하루는 지난 달 보유). 거래비용 8bp</td></tr>
+      <tr><td class="k">7. 수익 계산</td><td>전략 = 종목 총수익(배당 재투자, 분할 조정), 첫 거래일 종가 → 다음 달 첫 거래일 종가. 지수 = S&amp;P 500 총수익(TR) 같은 구간.</td></tr>
+    </table>
+    <h3>근거 논문</h3>
+    <table>
+      <tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr>
+      <tr><td>Chan, Jegadeesh, Lakonishok (1996)<br><span class="mu" style="font-size:.78rem">Journal of Finance 51(5)</span></td><td>애널리스트 이익 전망 상향(REV)이 큰 종목이 다음 6~12개월 수익이 높다. 시장이 이익 뉴스를 천천히 반영한다</td><td>점수 = 전망 변화 ÷ 주가(REV 정의), 겹쳐 보유</td></tr>
+      <tr><td>Asness, Porter, Stevens (2000)<br><span class="mu" style="font-size:.78rem">working paper</span></td><td>종목 특성은 같은 산업 안 상대값으로 볼 때 예측력이 더 크다. 산업 전체 값은 약하거나 반대</td><td>산업그룹 안에서 순위를 매김</td></tr>
+      <tr><td>Moskowitz, Grinblatt (1999)<br><span class="mu" style="font-size:.78rem">Journal of Finance 54(4)</span></td><td>산업 고르기와 산업 안 종목 고르기를 나눠 본다</td><td>산업 축은 지수와 같게, 종목 축만 씀</td></tr>
+      <tr><td>Jegadeesh, Titman (1993)<br><span class="mu" style="font-size:.78rem">Journal of Finance 48(1)</span></td><td>여러 달의 판단을 겹쳐 들고 가는 포트폴리오로 모멘텀 수익을 잰다</td><td>최근 3번 판단 1/3씩</td></tr>
+    </table>
+    <h3>약점</h3>
+    <ul><li>2016-12 ~ 2020-08 은 초과가 0 근처였다. 초과는 거의 2020-09 이후에서 나왔다</li><li>기술 하드웨어, 반도체 그룹 안 종목 차이에 성과가 몰린다(MU, 저장장치)</li><li>점수는 월초 S&amp;P 팩터 적재가 끝나야 확정된다. 적재 중에는 잠정 바구니</li></ul>
+  </div></details>
+
+  <section aria-labelledby="h-h">
+    <h2 class="lbl" id="h-h">이번 달 바구니 <span class="sub" id="h-sub"></span></h2>
+    <div class="two" id="hold"></div>
+  </section>
+
+  <section aria-labelledby="r-h">
+    <h2 class="lbl" id="r-h">월별 기록 <span class="sub">최신순</span></h2>
+    <div class="tblwrap"><table class="gt" id="mon"></table></div>
+    <button class="more" id="monbtn">전체 보기</button>
+  </section>
+
+  <footer><a href="index.html">← 전략 랩 홈</a> · 데이터 <a href="data/inrev.json">inrev.json</a></footer>
+</main>
+
+<script>
+(function(){
+  var el=function(i){return document.getElementById(i);};
+  function esc(x){return (x==null?'':String(x)).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function p1(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%';}
+  function pp(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(1)+'%p';}
+  function cls(v){return v>0?'up':(v<0?'dn':'');}
+  function sn(v,d){return (v>0?'+':'')+v.toFixed(d==null?2:d);}
+  function sg(v){return (v>0?'+':'')+v.toFixed(2)+'%p';}
+  var NM={'가치':'<span class="pill v">가치</span>','성장':'<span class="pill g">성장</span>','가치+성장':'<span class="pill">지수</span>'};
+  var TX={'가치':'가치','성장':'성장','가치+성장':'지수'};
+  var UI={spx:{k:'SPX',nm:'S&P 500'}};
+  var U='spx', J=null, allM=false;
+  function st(rows,cst){var tu=rows.slice(1).filter(function(r){return r.turn!=null;}).map(function(r){return r.turn;}); var f=rows.map(function(r,i){return r.fund/100-(cst&&r.ft!=null&&r.m!==window._FM?r.ft/100*cst:0);}), b=rows.map(function(r){return r.bench/100;}), n=f.length;
+    var e=f.map(function(v,i){return v-b[i];});
+    var cg=function(x){return (Math.pow(x.reduce(function(a,v){return a*(1+v);},1),12/x.length)-1)*100;};
+    var mean=function(x){return x.reduce(function(a,v){return a+v;},0)/x.length;};
+    var sd=function(x){var m=mean(x);return Math.sqrt(x.reduce(function(a,v){return a+(v-m)*(v-m);},0)/(x.length-1));};
+    var mdd=function(x){var l=1,p=1,m=0;x.forEach(function(v){l*=1+v;p=Math.max(p,l);m=Math.min(m,l/p-1);});return m*100;};
+    return {n:n,cagr:cg(f),bcagr:cg(b),vol:sd(f)*Math.sqrt(12)*100,bvol:sd(b)*Math.sqrt(12)*100,sh:mean(f)/sd(f)*Math.sqrt(12),bsh:mean(b)/sd(b)*Math.sqrt(12),
+      mdd:mdd(f),bmdd:mdd(b),ex:cg(f)-cg(b),exm:mean(e)*1200,ir:mean(e)/sd(e)*Math.sqrt(12),t:mean(e)/sd(e)*Math.sqrt(n),win:(function(){var a=e.filter(function(v,i){return Math.abs(rows[i].fund-rows[i].bench)>1e-10;});return a.length?a.filter(function(v){return v>0;}).length/a.length*100:null;})(),turn:tu.length?tu.reduce(function(x,v){return x+v;},0)/tu.length*12:null};}
+  function go(u){U=u;
+    [].forEach.call(document.querySelectorAll('#utab button'),function(b){b.className=b.getAttribute('data-u')===u?'on':'';});
+    [].forEach.call(document.querySelectorAll('.ixn'),function(x){x.textContent=UI[u].nm;}); if(J)draw();drawDay();}
+  [].forEach.call(document.querySelectorAll('#utab button'),function(b){b.onclick=function(){go(b.getAttribute('data-u'));};});
+  // 2026-12-07 사용자: 급등, 급락 구간별 성과(S&P 500 과 나스닥 100 같은 구간, 급등 급락 6개씩). 월말 기준.
+  // 2026-12-08 사용자 «2020년 9월 이후껄로 찾아서 넣어야지»: 성과 기간(2020-09~)에 맞춰 구간을 다시 고름(월말 지수 총수익으로 확인).
+  var EPI=[['up','백신과 실적 회복','2020-11','2021-12'],['up','2022년 4분기 물가 둔화 반등','2022-10','2022-11'],['up','생성형 AI 상승','2023-01','2023-07'],
+    ['up','연준 금리 인하 기대','2023-11','2024-03'],['up','관세 유예 뒤 반등','2025-05','2025-10'],['up','2026년 4~5월 반등','2026-04','2026-05'],
+    ['dn','2020년 9~10월 기술주 조정','2020-09','2020-10'],['dn','2022년 긴축 약세장','2022-01','2022-09'],['dn','2023년 가을 금리 급등','2023-08','2023-10'],
+    ['dn','2025년 관세 충격','2025-02','2025-04'],['dn','2026년 2~3월 조정','2026-02','2026-03'],['dn','2026년 10~11월 조정','2026-10','2026-11']];
+  function epiHTML(R,IX){
+    var M={}; R.forEach(function(r){M[r.m]=r;});
+    var nm=function(a,b){return (+b.slice(0,4)*12+ +b.slice(5))-(+a.slice(0,4)*12+ +a.slice(5))+1;};
+    var c=function(v){return v>0?'up':(v<0?'dn':'');}, f1=function(v,u){return (v>0?'+':'')+v.toFixed(2)+u;};
+    var e_=function(x){return String(x).replace(/[&<>"]/g,function(q){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[q];});};
+    function one(k,ttl){
+      var rows=EPI.filter(function(e){return e[0]===k;}).map(function(e){
+        var ms=Object.keys(M).filter(function(m){return m>=e[2]&&m<=e[3];});
+        if(ms.length<nm(e[2],e[3]))return {e:e,v:null};
+        var f=1,b=1; ms.forEach(function(m){f*=1+M[m].fund/100;b*=1+M[m].bench/100;});
+        return {e:e,v:{f:(f-1)*100,b:(b-1)*100,x:(f-b)*100}};});
+      var ok=rows.filter(function(r){return r.v;}), n=ok.length, win=ok.filter(function(r){return r.v.x>0;}).length;
+      var av=function(k2){return n?ok.reduce(function(s,r){return s+r.v[k2];},0)/n:0;};
+      var W=900,H=78,pd=10,bw=(W-2*pd)/rows.length, mx=Math.max.apply(null,ok.map(function(r){return Math.abs(r.v.x);}).concat([0.01])), y0=H/2-4, hh=H/2-16;
+      var bars=rows.map(function(r,i){var x=pd+i*bw+bw*.25,w=bw*.5,lab=r.e[1].replace(/^20(\d\d)년 /,'$1 ');
+        if(!r.v)return '<text x="'+(x+w/2)+'" y="'+(y0+4)+'" text-anchor="middle" font-size="10" fill="var(--muted)">기록 없음</text><text x="'+(x+w/2)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9.5" fill="var(--muted)">'+e_(lab)+'</text>';
+        var v=r.v.x,h=Math.max(1,Math.abs(v)/mx*hh),yy=v>=0?y0-h:y0;
+        return '<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+h+'" fill="var(--'+(v>=0?'deploy':'hot')+')" opacity=".85"/><text x="'+(x+w/2)+'" y="'+(v>=0?yy-3:yy+h+10)+'" text-anchor="middle" font-size="10" fill="var(--ink-2)">'+(v>0?'+':'')+v.toFixed(2)+'</text><text x="'+(x+w/2)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9.5" fill="var(--muted)">'+e_(lab)+'</text>';}).join('');
+      return '<div class="epib"><h3 class="epih">'+ttl+'</h3><p class="lblnote">'+rows.length+'개 구간 중 기록 있는 '+n+'개, 전략이 앞선 구간 <b>'+win+'개</b>, 평균 초과 <b class="'+c(av('x'))+'">'+f1(av('x'),'%p')+'</b></p>'+
+        '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+ttl+'" class="episvg"><line x1="'+pd+'" x2="'+(W-pd)+'" y1="'+y0+'" y2="'+y0+'" stroke="var(--line)"/>'+bars+'</svg>'+
+        '<div class="tblwrap"><table class="gt"><thead><tr><th>구간</th><th>기간</th><th class="r">'+e_(IX)+'</th><th class="r">전략</th><th class="r">초과</th></tr></thead><tbody>'+
+        rows.map(function(r){var p=r.e[2].slice(2).replace('-','.')+(r.e[3]!==r.e[2]?' ~ '+r.e[3].slice(2).replace('-','.'):'');
+          return '<tr><td>'+e_(r.e[1])+'</td><td class="mu">'+p+'</td>'+(r.v?'<td class="r '+c(r.v.b)+'">'+f1(r.v.b,'%')+'</td><td class="r '+c(r.v.f)+'">'+f1(r.v.f,'%')+'</td><td class="r '+c(r.v.x)+'">'+f1(r.v.x,'%p')+'</td>':'<td class="r mu">—</td><td class="r mu">—</td><td class="r mu">—</td>')+'</tr>';}).join('')+
+        (n?'<tr><td><b>평균</b></td><td></td><td class="r"><b>'+f1(av('b'),'%')+'</b></td><td class="r"><b>'+f1(av('f'),'%')+'</b></td><td class="r '+c(av('x'))+'"><b>'+f1(av('x'),'%p')+'</b></td></tr>':'')+'</tbody></table></div></div>';}
+    return '<div class="epiw">'+one('up','급등 구간 '+EPI.filter(function(e){return e[0]==='up';}).length+'개')+one('dn','급락 구간 '+EPI.filter(function(e){return e[0]==='dn';}).length+'개')+'</div>';}
+  function wr(a){var w=a.filter(function(r){return Math.abs(r.fund-r.bench)>1e-9;});return w.length?Math.round(w.filter(function(r){return r.fund>r.bench;}).length/w.length*100)+'% <span class="mu">('+w.filter(function(r){return r.fund>r.bench;}).length+'/'+w.length+')</span>':'—';}
+  // 2026-12-08 사용자: 매수 비용 계산기(NAV, 환율, 매수 비중 → 거래비용, 수탁비용, 본전 초과 %p)
+  var RC_IX=null;
+  window.rcalc=function(){var el=function(i){return document.getElementById(i);}; if(!el('rc-out'))return;
+    var X=J[UI[U].k], hm=X.hold_month, bk=X.book||{}, pm=Object.keys(bk).filter(function(m){return m<hm;}).sort().pop();
+    var nm_=function(m){var w=(bk[m]||{}).w||{};return Object.keys(w).filter(function(t){return w[t]>0;}).map(function(t){return t==='IDX'?'ETF':t;});};
+    var cur=nm_(hm), prv=pm?nm_(pm):[];
+    if(RC_IX!==U){RC_IX=U; el('rc-fee').value=5;
+      el('rc-n').value=cur.filter(function(t){return prv.indexOf(t)<0;}).length;
+      el('rc-sn').value=prv.filter(function(t){return cur.indexOf(t)<0;}).length;
+      el('rc-ix').textContent=UI[U].nm+', '+(pm||'')+' → '+hm;}
+    var v=function(i){var x=parseFloat(el(i).value);return isFinite(x)?x:0;};
+    var nav=v('rc-nav')*1e8, fx=v('rc-fx'), ba=nav*v('rc-pct')/100, sa=nav*v('rc-spct')/100, bp=v('rc-bp')/1e4,
+        tcb=ba*bp, tcs=sa*bp, cub=v('rc-n')*v('rc-fee')*fx, cus=v('rc-sn')*v('rc-fee')*fx, tc=tcb+tcs, cu=cub+cus, tot=tc+cu;
+    var won=function(x){return x>=1e8?(x/1e8).toFixed(2)+'억원':Math.round(x).toLocaleString()+'원';};
+    var pp=function(x,d){return nav>0?(x/nav*100).toFixed(d)+'%p':'—';};
+    var R=[['매수 금액',won(ba)+' ($'+(fx>0?(ba/fx/1e6).toFixed(1):'—')+'M)'],['매도 금액',won(sa)],
+      ['거래비용 매수',won(tcb)+' · '+pp(tcb,4)],['거래비용 매도',won(tcs)+' · '+pp(tcs,4)],
+      ['수탁비용 매수',won(cub)+' · '+pp(cub,4)],['수탁비용 매도',won(cus)+' · '+pp(cus,4)],
+      ['거래비용 합계',won(tc)+' · '+pp(tc,4)],['수탁비용 합계',won(cu)+' · '+pp(cu,4)],
+      ['<b>본전 초과 (NAV 기준)</b>','<b class="be">'+pp(tot,4)+(nav>0?' · '+(tot/nav*1e4).toFixed(2)+'bp':'')+'</b>']];
+    el('rc-out').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="r">'+r[1]+'</td></tr>';}).join('');};
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.rcalc'))window.rcalc();});
+  // 2026-12-08 월말 수준 차트(판단 월말 값). 점 = 그 달 판단이 바꾼 것: 실질금리 3개월 +0.20%p 이상 → 가치, −0.20%p 이하 → 성장 / 신용 스프레드 3개월 +0.20%p 이상(가치 국면이면 지수로)
+  function fullTurn(R,isI){var s=[],i;for(i=1;i<R.length;i++){var a=isI(R[i-1]),b=isI(R[i]),t=R[i].turn;s.push(a!==b?100:(b?0:(t==null?null:t)));}s=s.filter(function(v){return v!=null;});return s.length?s.reduce(function(x,y){return x+y;},0)/s.length*12:null;}   // 2026-12-10 사용자 산식: 회전율 = ((기간 매수 금액 + 기간 매도 금액) ÷ 2) ÷ 평균 자산. 바구니끼리 = 편도, 지수로 갈 때(올 때) = (100 + 100) ÷ 2 = 100%, 지수 유지 0
+  function teOf(R){var e=R.map(function(r){return (r.fund-r.bench)/100;}),m=e.reduce(function(a,b){return a+b;},0)/e.length,v=e.reduce(function(a,b){return a+(b-m)*(b-m);},0)/(e.length-1);return Math.sqrt(v*12)*100;}
+  var BT0='2020-09';   // 2026-12-08 사용자 결정: 백테스트 기간 2020-09 부터
+  function draw(){setTimeout(function(){window.rcalc&&window.rcalc();},0);var X=J[UI[U].k], R=X.rows.filter(function(r){return r.m>=BT0;}), IX=UI[U].nm+' TR', d=X.decision, S=st(R); R.forEach(function(r,i){var p=i?R[i-1]:null,ia=p&&p.sig==='가치+성장',ib=r.sig==='가치+성장'; r.ft=!p?null:(ia!==ib?200:(ib?0:(r.turn==null?null:2*r.turn)));});   // 2026-12-10 사용자: 비용도 회전율(전체) 기준(지수 전환 = 바구니 전부 + ETF)
+    el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 이번 판단 상위 1/3 '+d.n_this+'종목 + 지난 두 번 판단 몫 → <b>'+esc(d.hold_month)+'</b> 보유 <b>'+d.n_hold+'종목</b>, 지수와 다른 비중(적극 비중) '+(d.active_share*100).toFixed(0)+'%. 다음 판단 '+esc(d.hold_month)+' 월말.';
+    function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
+    var kc=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};
+    var sx=function(v,d,u){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+(u||'');};
+    var gd=function(v,n,u){return '<b class="'+(v>0?'kg':v<0?'kr':'')+'">'+sx(v,n)+u+'</b>'};
+    el('kpi').innerHTML=kc('이번 달 보유',d.n_hold+'<small>종목</small>',esc(d.hold_month)+' · 적극 비중 '+(d.active_share*100).toFixed(0)+'%')+
+      kc('연수익률',S.cagr.toFixed(1)+'%','지수 '+S.bcagr.toFixed(1)+'%, 차이 '+gd(S.ex,1,'%p')+', IR <b>'+S.ir.toFixed(2)+'</b>, t '+S.t.toFixed(2))+
+      kc('샤프 지수',S.sh.toFixed(2),'지수 '+S.bsh.toFixed(2)+', 차이 '+gd(S.sh-S.bsh,2,''))+
+      kc('최대 낙폭',sx(S.mdd,1)+'%','지수 '+sx(S.bmdd,1)+'%, 차이 '+gd(S.mdd-S.bmdd,1,'%p'))+
+      kc('연 추적오차',teOf(R).toFixed(1)+'%','최근 3년 '+teOf(R.slice(-36)).toFixed(1)+'%')+
+      kc('연 회전율(전체)',Math.round(fullTurn(R,function(r){return r.sig==='가치+성장';}))+'%','(매수 + 매도) ÷ 2, 최근 3년 '+Math.round(fullTurn(R.slice(-37),function(r){return r.sig==='가치+성장';}))+'%');
+    el('b-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
+    window._FM=R[0].m; var H2=st(R.slice(-36)), CST=.0008, SC=st(R,CST), H2C=st(R.slice(-36),CST);   // 거래비용 = 실제 사고판 금액(회전율 전체) × 0.08%, 첫 달 매수 비용 뺌
+    el('bt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률<br><span class="mu">지수 보유 달 제외</span></th><th class="r gL">샤프<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">최대 낙폭<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">변동성 (지수)</th><th class="r">연 회전율<br><span class="mu">편도</span></th></tr></thead><tbody>'+
+      [['전체',S],['전체, 거래비용 반영',SC,1],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H2],['최근 3년, 거래비용 반영',H2C,1]].map(function(a){var s=a[1];return '<tr'+(a[2]?' class="cst"':'')+'><td>'+(a[2]?'&nbsp;&nbsp;└ ':'')+a[0]+'</td><td class="r">'+p1(s.cagr)+'</td><td class="r">'+p1(s.bcagr)+'</td><td class="r '+cls(s.ex)+'">'+pp(s.ex)+'</td><td class="r">'+s.ir.toFixed(2)+'</td><td class="r">'+s.t.toFixed(2)+'</td><td class="r">'+(s.win==null?'—':s.win.toFixed(0)+'%')+'</td><td class="r gL"><b>'+s.sh.toFixed(2)+'</b></td><td class="r mu">'+s.bsh.toFixed(2)+'</td><td class="r '+cls(s.sh-s.bsh)+'">'+sn(s.sh-s.bsh)+'</td><td class="r gL"><b>'+s.mdd.toFixed(1)+'%</b></td><td class="r mu">'+s.bmdd.toFixed(1)+'%</td><td class="r '+cls(s.mdd-s.bmdd)+'">'+sn(s.mdd-s.bmdd,1)+'%p</td><td class="r gL">'+s.vol.toFixed(1)+'% ('+s.bvol.toFixed(1)+'%)</td><td class="r">'+(s.turn==null?'—':s.turn.toFixed(0)+'%')+'</td></tr>';}).join('')+'</tbody>';
+    var last=R[R.length-1].m, PER=[['1개월',1],['3개월',3],['6개월',6],['올해',+last.slice(5)],['1년',12],['3년',36],['5년',60],['전체',R.length]];
+    el('q-sub').textContent=last+' 말까지';
+    el('per').innerHTML='<thead><tr><th>기간</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th><th class="r">전략 연율</th><th class="r">'+esc(IX)+' 연율</th><th class="r">연율 초과</th><th class="r">월 승률</th></tr></thead><tbody>'+
+      PER.map(function(a){var k=Math.min(a[1],R.length), sub=R.slice(-k), f=sub.reduce(function(x,r){return x*(1+r.fund/100);},1)-1, b=sub.reduce(function(x,r){return x*(1+r.bench/100);},1)-1;
+        var an=k>12, fa=an?(Math.pow(1+f,12/k)-1)*100:null, ba=an?(Math.pow(1+b,12/k)-1)*100:null;
+        return '<tr><td>'+a[0]+(a[0]==='전체'||a[0]==='올해'?' <span class="mu">('+k+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r '+(an?cls(fa):'')+'">'+(an?p1(fa):'—')+'</td><td class="r '+(an?cls(ba):'')+'">'+(an?p1(ba):'—')+'</td><td class="r '+(an?cls(fa-ba):'')+'">'+(an?pp(fa-ba):'—')+'</td><td class="r">'+wr(sub)+'</td></tr>';}).join('')+'</tbody>';
+    // 2026-12-04 사용자 요청: 누적 성과 차트를 기간별로(버튼 + 시작/끝 달 고르기). 고른 구간 첫 달 직전 = 0%
+    var PB=[['1년',12],['3년',36],['5년',60],['전체',0]];
+    if(!window._CR||window._CR.n!==R.length)window._CR={a:0,b:R.length-1,n:R.length,k:'전체'};
+    function drawCum(){var A0=window._CR.a,B0=window._CR.b,RR=R.slice(A0,B0+1);
+    var W=900,Hh=300,EH=86,pad=40,lf=1,lb=1,F=[1],B=[1];RR.forEach(function(r){lf*=1+r.fund/100;lb*=1+r.bench/100;F.push(lf);B.push(lb);});
+    var XC=F.map(function(v,i){return (v-B[i])*100;}), xmx=Math.max(0,Math.max.apply(null,XC)), xmn=Math.min(0,Math.min.apply(null,XC)), xr=(xmx-xmn)||1, y0=Hh+8, ye=function(v){return y0+4+(xmx-v)/xr*(EH-14);};
+    var all=F.concat(B),mx=Math.max.apply(null,all),mn=Math.min.apply(null,all),rgp=(mx-mn)||1,lhi=mx+rgp*.03,llo=mn-rgp*.03,N=RR.length;
+    var xs=function(i){return pad+i*(W-pad-10)/N;},ys=function(v){return Hh-24-((v-llo)/(lhi-llo))*(Hh-40);};
+    var bg=RR.map(function(r,i){var c=r.cs?'url(#cshatch)':r.sig==='가치'?'var(--vcol)':r.sig==='성장'?'var(--gcol)':null, op=r.cs?'.9':'.16';
+      return c?'<rect x="'+xs(i)+'" y="8" width="'+((W-pad-10)/N+.5)+'" height="'+(Hh-32)+'" fill="'+c+'" opacity="'+op+'"/>':'';}).join('');
+    var path=function(A){return A.map(function(v,i){return (i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1);}).join('');};
+    function pp0(x){var v=(x-1)*100;return (v>=0?'+':'')+v.toFixed(Math.abs(v)<10?1:0);}
+    var rg=(mx-mn)*100, stp=[1,2,5,10,20,25,50,100,200,500].find(function(x){return rg/x<=6;})||1000, cand=[]; for(var t0=Math.ceil((mn-1)*100/stp)*stp;t0<=(mx-1)*100;t0+=stp)cand.push(1+t0/100);
+    var yt=cand.map(function(v){var t=Math.round((v-1)*100);return '<line x1="'+pad+'" x2="'+(W-10)+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="'+(v===1?'var(--muted)':'var(--line-soft)')+'"/><text x="'+(pad-6)+'" y="'+(ys(v)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+(t>0?'+':'')+t+'%</text>';}).join('');
+    var st_=N<=18?1:N<=40?3:12, xt=RR.map(function(r,i){var mm=+r.m.slice(5);var show=st_===12?mm===1:(mm-1)%st_===0;return show?'<text x="'+xs(i)+'" y="'+(Hh-6)+'" font-size="9" fill="var(--muted)">'+(st_===12?r.m.slice(0,4):r.m.slice(2).replace('-','.'))+'</text>':'';}).join('');
+    var opt=function(sel){return R.map(function(r,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+r.m+'</option>';}).join('');};
+    var ctl='<div class="pctl" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;font-size:12px">'+PB.map(function(a){var on=window._CR.k===a[0];return '<button type="button" data-k="'+a[0]+'" data-n="'+a[1]+'" style="padding:3px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:'+(on?'var(--panel-2)':'transparent')+';color:var(--ink);font-weight:'+(on?'700':'400')+'">'+a[0]+'</button>';}).join('')+
+      '<span class="mu" style="margin-left:8px">직접</span><select id="pc-a" style="font-size:12px">'+opt(A0)+'</select><span class="mu">~</span><select id="pc-b" style="font-size:12px">'+opt(B0)+'</select>'+
+      '<span class="mu" style="margin-left:auto">'+RR[0].m+' ~ '+RR[N-1].m+', '+N+'개월, 누적 차이 '+pp((lf-lb)*100)+'</span></div>';
+    var xa='M'+xs(0).toFixed(1)+' '+ye(0).toFixed(1)+XC.map(function(v,i){return 'L'+xs(i).toFixed(1)+' '+ye(v).toFixed(1);}).join('')+'L'+xs(N).toFixed(1)+' '+ye(0).toFixed(1)+'Z';
+    var ex='<line x1="'+pad+'" x2="'+(W-10)+'" y1="'+ye(0)+'" y2="'+ye(0)+'" stroke="var(--muted)" stroke-width=".6"/><path d="'+xa+'" fill="var(--muted)" opacity=".32"/><path d="'+XC.map(function(v,i){return (i?'L':'M')+xs(i).toFixed(1)+' '+ye(v).toFixed(1);}).join('')+'" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/><text x="'+(pad+4)+'" y="'+(y0+12)+'" font-size="10" fill="var(--ink-2)">누적 초과</text><text x="'+(W-12)+'" y="'+(ye(XC[N])+(XC[N]>=0?-5:13))+'" text-anchor="end" font-size="10" font-weight="700" fill="var(--ink-2)">'+(XC[N]>=0?'+':'')+XC[N].toFixed(1)+'%p</text><text x="'+(pad-6)+'" y="'+(ye(xmx)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+(xmx>0?'+':'')+xmx.toFixed(0)+'%p</text><text x="'+(pad-6)+'" y="'+(ye(0)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">0</text>'+(xmn<0?'<text x="'+(pad-6)+'" y="'+(ye(xmn)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+xmn.toFixed(0)+'%p</text>':'');
+    el('pchart').innerHTML=ctl+'<svg viewBox="0 0 '+W+' '+(Hh+EH+8)+'" width="100%" role="img" aria-label="누적 성과"><defs><pattern id="cshatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--hot)" opacity=".10"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--hot)" stroke-width="1.6" opacity=".55"/></pattern></defs>'+bg+yt+xt+'<path d="'+path(B)+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="'+path(F)+'" fill="none" stroke="var(--accent)" stroke-width="2.2"/><text x="'+(W-12)+'" y="'+(ys(lf)-6)+'" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">전략 '+pp0(lf)+'%</text><text x="'+(W-12)+'" y="'+(ys(lb)+16)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IX)+' '+pp0(lb)+'%</text>'+ex+'</svg>';
+    var bx=el('pchart'); [].forEach.call(bx.querySelectorAll('button[data-k]'),function(b){b.onclick=function(){var n=+b.dataset.n;window._CR.k=b.dataset.k;window._CR.b=R.length-1;window._CR.a=n?Math.max(0,R.length-n):0;drawCum();};});
+    el('pc-a').onchange=function(){var a=+this.value;window._CR.a=Math.min(a,window._CR.b);window._CR.k='';drawCum();};
+    el('pc-b').onchange=function(){var b=+this.value;window._CR.b=Math.max(b,window._CR.a);window._CR.k='';drawCum();};
+    }
+    drawCum();
+    var Y={};R.forEach(function(r){(Y[r.m.slice(0,4)]=Y[r.m.slice(0,4)]||[]).push(r);});
+    el('yr').innerHTML='<thead><tr><th>해</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th><th class="r">초과</th><th class="r">월 승률</th></tr></thead><tbody>'+Object.keys(Y).sort().map(function(y){var a=Y[y],f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1,b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;
+      return '<tr><td>'+y+(a.length<12?' <span class="mu">('+a.length+'개월)</span>':'')+'</td><td class="r '+cls(f)+'">'+p1(f*100)+'</td><td class="r '+cls(b)+'">'+p1(b*100)+'</td><td class="r '+cls(f-b)+'">'+pp((f-b)*100)+'</td><td class="r">'+wr(a)+'</td></tr>';}).join('')+'</tbody>';
+    // 2026-12-07 사용자: 해 × 달 초과 표
+    (function(){var MM=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'], cell=function(v,b){return v==null?'<td></td>':'<td class="r '+cls(v)+'">'+(b?'<b>':'')+(v>0?'+':'')+v.toFixed(2)+(b?'</b>':'')+'</td>';}, col=MM.map(function(){return [];});
+      var body=Object.keys(Y).sort().map(function(y){var a=Y[y], byM={}; a.forEach(function(r){var e=r.fund-r.bench; byM[+r.m.slice(5)]=e; col[+r.m.slice(5)-1].push(e);});
+        var f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1, b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;
+        return '<tr><td>'+y+'</td>'+MM.map(function(_,i){return cell(byM[i+1]);}).join('')+cell((f-b)*100,1)+'</tr>';}).join('');
+      var av='<tr><td><b>평균</b></td>'+col.map(function(c){return cell(c.length?c.reduce(function(s,v){return s+v;},0)/c.length:null,1);}).join('')+'<td></td></tr>';
+      el('x-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · %p';
+      var ys=Object.keys(Y).sort(), xv=ys.map(function(y){var a=Y[y],f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1,b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;return (f-b)*100;});
+      var W=1400,H=190,pd=40,mx=Math.max.apply(null,xv.concat([0])),mn=Math.min.apply(null,xv.concat([0])),rg=(mx-mn)||1,bw=(W-pd-10)/ys.length, yy=function(v){return 14+(mx-v)/rg*(H-40);};
+      el('xbar').innerHTML='<div class="mu" style="font-size:12px;margin:0 0 4px">해마다 '+esc(IX)+' 대비 초과(%p, 연간 칸과 같음)</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="해마다 초과"><line x1="'+pd+'" x2="'+(W-10)+'" y1="'+yy(0)+'" y2="'+yy(0)+'" stroke="var(--muted)"/>'+
+        ys.map(function(y,i){var v=xv[i],x=pd+i*bw+bw*.18,w=bw*.64,y0=yy(Math.max(v,0)),h=Math.abs(yy(v)-yy(0));return '<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+Math.max(h,1)+'" fill="var(--'+(v>=0?'deploy':'hot')+')" opacity=".8"/><text x="'+(x+w/2)+'" y="'+(v>=0?y0-4:y0+h+11)+'" text-anchor="middle" font-size="14" fill="var(--ink-2)">'+(v>0?'+':'')+v.toFixed(1)+'</text><text x="'+(x+w/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="14" fill="var(--muted)">'+y+(Y[y].length<12?'*':'')+'</text>';}).join('')+'</svg><div class="mu" style="font-size:11px">* 열두 달이 안 되는 해</div>';
+      el('mx').innerHTML='<thead><tr><th>연도</th>'+MM.map(function(m){return '<th class="r">'+m+'</th>';}).join('')+'<th class="r">연간</th></tr></thead><tbody>'+body+av+'</tbody>';})();
+    el('epi').innerHTML=epiHTML(R,IX);
+    var hm=X.hold_month||d.hold_month; el('h-sub').textContent=hm+' 보유 · 판단 '+X.factor_month+' 말 기준 · 최근 3번 판단 1/3씩'+(X.basket_prov&&hm===d.hold_month?' · 잠정: '+X.factor_month+' 말 S&P 팩터가 구성 종목의 '+X.basket_prov+' 만 적재된 상태로 만듦, 적재가 늘면 매일 다시 만들고 95% 이상이면 확정':'');
+    el('hold').setAttribute('data-bm',JSON.stringify(X.idx_sec||{})); el('hold').setAttribute('data-bmnm',UI[U].nm);   // 업종별 비중 BM 대비(layout_kit)
+    (function(){var SWc={}; (X.hold['바구니']||[]).forEach(function(h){if(h.w>0)SWc[h.sec||'기타']=(SWc[h.sec||'기타']||0)+h.w;}); el('hold').setAttribute('data-sw',JSON.stringify(SWc));})();
+    var HL=X.hold['바구니']||[];
+    el('hold').innerHTML='<div class="tblwrap act"><h3>'+HL.length+'종목 — '+hm+' 보유</h3><table class="gt"><thead><tr><th class="r">#</th><th>종목</th><th>섹터</th><th class="r">바구니 비중</th><th class="r">지수 내 비중</th><th class="r">차이</th></tr></thead><tbody>'+
+      HL.map(function(h,i){var df=(h.w-(h.iw||0))*100;return '<tr><td class="r">'+(i+1)+'</td><td><a href="stocks.html#t='+encodeURIComponent(h.t)+'"><b>'+esc(h.t)+'</b></a>'+(h.name?' <span class="mu">'+esc(h.name)+'</span>':'')+'</td><td class="mu">'+esc(h.sec||'—')+'</td><td class="r">'+(h.w*100).toFixed(2)+'%</td><td class="r mu">'+(h.iw!=null?(h.iw*100).toFixed(2)+'%':'—')+'</td><td class="r '+cls(df)+'">'+(df>0?'+':'')+df.toFixed(2)+'%p</td></tr>';}).join('')+'</tbody></table></div>';
+    drawMon();}
+  function drawMon(){var ml=J[UI[U].k].rows.filter(function(r){return r.m>=BT0;}).slice().reverse(), rows=allM?ml:ml.slice(0,12);
+    el('mon').innerHTML='<thead><tr><th>보유 달</th><th class="r">종목 수</th><th class="r">전략</th><th class="r">'+esc(UI[U].nm+' TR')+'</th><th class="r">초과</th><th class="r">회전율</th></tr></thead><tbody>'+
+      rows.map(function(r){return '<tr><td>'+esc(r.m)+(r.src==='추적'?' <span class="pill">'+esc(r.src)+'</span>':'')+'</td><td class="r">'+(r.n==null?'—':r.n)+'</td><td class="r '+cls(r.fund)+'">'+p1(r.fund)+'</td><td class="r '+cls(r.bench)+'">'+p1(r.bench)+'</td><td class="r '+cls(r.fund-r.bench)+'">'+pp(r.fund-r.bench)+'</td><td class="r">'+(r.turn==null?'—':r.turn.toFixed(0)+'%')+'</td></tr>';}).join('')+'</tbody>';
+    el('monbtn').textContent=allM?'최근 12개월만 보기':'전체 '+ml.length+'개월 보기';}
+  el('monbtn').onclick=function(){allM=!allM;drawMon();};
+  var T=null;
+  function p2(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(2)+'%';} function pp2(v){return (v>0?'+':'')+v.toFixed(2)+'%p';}
+  function drawDay(){var o=T&&T[UI[U].k], sec=el('dsec'); if(!o||!o.series||o.series.length<2){sec.hidden=true;return;} sec.hidden=false;
+    var S=o.series, IX=UI[U].nm+' TR', L=S[S.length-1], ex=L.fund-L.bench, NMP={'바구니':'바구니'};
+    el('d-sub').textContent=o.month+' 보유 · '+(NMP[o.pick]||o.pick)+' · '+o.base+' 종가 = 0%, 첫 거래일 종가 리밸런싱 · '+L.d+' 까지';
+    function tl(c,v,l,s2){return '<div class="ty" style="--edge:var(--'+c+')"><b>'+v+'</b><span>'+l+'</span><em>'+(s2||'')+'</em></div>';}
+    var P=S[S.length-2], d1=((1+L.fund/100)/(1+P.fund/100)-1)*100, b1=((1+L.bench/100)/(1+P.bench/100)-1)*100;
+    var kc2=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};   // 2026-12-08 1쪽 핵심 지표와 같은 틀
+    var gd2=function(v){return '<b class="'+(v>0?'kg':v<0?'kr':'')+'">'+pp2(v)+'</b>'};
+    el('dkpi').className='ks'; el('dkpi').innerHTML=kc2('이번 달 수익률',p2(L.fund),'지수 '+p2(L.bench)+', 차이 '+gd2(ex))+kc2('마지막 하루 수익률',p2(d1),'지수 '+p2(b1)+', 차이 '+gd2(d1-b1));
+    var W=900,Hh=260,pl=48,pr=12,pt=14,pb=26,n=S.length, all=[].concat(S.map(function(r){return r.fund;}),S.map(function(r){return r.bench;}),S.map(function(r){return r.alt==null?0:r.alt;}),[0]);
+    var M0=Math.max(Math.abs(Math.min.apply(null,all)),Math.abs(Math.max.apply(null,all)),.05)*1.05, st=[.05,.1,.2,.25,.5,1,1.5,2,2.5,3,4,5,10,20,25,50].find(function(x){return 2*x>=M0;})||100, lo=-2*st, hi=2*st;   // 2026-12-08 사용자: 0 가운데, 간격 일정
+    function X(i){return pl+(W-pl-pr)*i/Math.max(1,n-1);} function Y(v){return pt+(Hh-pt-pb)*(hi-v)/(hi-lo);}
+    var g=''; for(var k=-2;k<=2;k++){var v=st*k; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line-soft)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+(v>0?'+':'')+v.toFixed(st<.1?2:1)+'%</text>';}
+    g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--muted)" stroke-width="1"/>';
+    var sp=Math.max(1,Math.ceil(n/10)); S.forEach(function(r,i){if(i%sp===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(Hh-8)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+r.d.slice(5)+'</text>';});
+    function path(f){return S.map(function(r,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(f(r)).toFixed(1);}).join('');}
+    g+='<path d="'+path(function(r){return r.bench;})+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    var CK={'가치':'var(--vcol)','성장':'var(--gcol)'}, fc=CK[o.pick]||'var(--accent)', ac=CK[o.alt_pick], hasA=o.alt_pick&&L.alt!=null;
+    if(hasA) g+='<path d="'+path(function(r){return r.alt;})+'" fill="none" stroke="'+ac+'" stroke-width="1.6" stroke-opacity=".28"/>';
+    g+='<path d="'+path(function(r){return r.fund;})+'" fill="none" stroke="'+fc+'" stroke-width="2.4"/>';
+    g+='<text x="'+(X(n-1)-4)+'" y="'+(Y(L.fund)+(L.fund>=L.bench?-8:16))+'" text-anchor="end" font-size="10" font-weight="700" fill="'+fc+'">전략('+(NMP[o.pick]||o.pick)+') '+p2(L.fund)+'</text><text x="'+(X(n-1)-4)+'" y="'+(Y(L.bench)+(L.fund>=L.bench?16:-8))+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IX)+' '+p2(L.bench)+'</text>';
+    if(hasA){var ya=Y(L.alt), yf=Y(L.fund), yb=Y(L.bench); if(Math.abs(ya-yf)<12) ya=yf+(ya>=yf?13:-13); if(Math.abs(ya-yb)<12) ya=yb+(ya>=yb?13:-13);
+      g+='<text x="'+(X(n-1)-4)+'" y="'+(ya+4)+'" text-anchor="end" font-size="10" fill="'+ac+'" fill-opacity=".55">'+NMP[o.alt_pick]+' '+p2(L.alt)+'</text>';}
+    var NM={}; ['바구니'].forEach(function(k){((J&&J[UI[U].k].hold||{})[k]||[]).forEach(function(h){NM[h.t]=h;});});
+    var DS=o.days||[], H=o.hold||[]; var F=o.first||{}, PN={'바구니':'바구니'};
+    function c2(v){return v==null?'—':'<span class="'+cls(v)+'">'+(v>0?'+':'')+v.toFixed(2)+'</span>';}
+    // 열 고정: 전일 % · 전일 초과 기여 · 누적 % · 누적 초과 기여(리밸런싱 뒤부터). 초과 기여 = 비중 × (종목 수익 − 지수 수익)
+    var BD=o.bench_d||[], nD=DS.length, k0=F.d?DS.indexOf(F.d)+1:0, LD=DS[nD-1];
+    var bLast=BD[nD-1], fLast=nD?(((1+S[nD].fund/100)/(1+S[nD-1].fund/100)-1)*100):null;
+    function cp(a,b){var c=1;for(var q=a;q<b;q++){if(BD[q]==null)return null;c*=1+BD[q]/100;}return (c-1)*100;}
+    var bC=cp(k0,nD);   // 리밸런싱 뒤 지수 누적
+    function cs(h,a,b){var c=1;for(var q=a;q<b;q++){if(h.d[q]==null)return null;c*=1+h.d[q]/100;}return (c-1)*100;}
+    var onNew=nD>k0;   // 마지막 날이 새 바구니로 들고 있던 날인가
+    var wd={}, sw=0; H.forEach(function(h){if(h.skip)return;var g=cs(h,k0,nD-1);var v=h.w*(1+(g==null?0:g)/100);wd[h.t]=v;sw+=v;});
+    var exAll=L.fund-L.bench, exF=F.d?(F.fund-(o.series[k0]?o.series[k0].bench:0)):0;
+    var hd='<thead><tr><th>종목</th><th>섹터</th><th class="r">비중</th><th class="r">지수 내 비중</th><th class="r">전일 %<br><span class="mu">'+(LD?LD.slice(5):'')+'</span></th><th class="r">전일 초과 기여 %p</th><th class="r">누적 %<br><span class="mu">'+(F.d&&onNew?F.d.slice(5)+' 종가 뒤':'이번 달')+'</span></th><th class="r">누적 초과 기여 %p</th></tr></thead><tbody>';
+    var rows='<tr><td><b>'+esc(UI[U].nm)+'</b> <span class="mu">지수</span></td><td></td><td class="r">—</td><td></td><td class="r">'+c2(bLast)+'</td><td class="r">—</td><td class="r">'+c2(L.bench)+'</td><td class="r">—</td></tr>'+
+      '<tr><td><b>전략</b> <span class="mu">초과 = 전략 − 지수</span></td><td></td><td class="r">100%</td><td></td><td class="r">'+c2(fLast)+'</td><td class="r">'+c2(fLast==null||bLast==null?null:fLast-bLast)+'</td><td class="r">'+c2(L.fund)+'</td><td class="r">'+c2(exAll)+'</td></tr>'+
+      (F.d?'<tr><td><b>'+F.d.slice(5)+' 지난 달 보유</b> <span class="mu">'+(PN[F.prev_pick]||'')+', 그날 종가에 리밸런싱</span></td><td></td><td class="r">—</td><td></td><td class="r">'+(onNew?'':c2(F.fund))+'</td><td class="r">'+(onNew?'':c2(exF))+'</td><td class="r">'+c2(F.fund)+'</td><td class="r">'+c2(exF)+'</td></tr>':'');
+    rows+=H.map(function(h){var n=h.t==='IDX'?{name:'지수 몫'}:(NM[h.t]||{});
+      var r1=onNew?h.d[nD-1]:null, c1=(!h.skip&&r1!=null&&bLast!=null&&sw)?wd[h.t]/sw*(r1-bLast):null;
+      var cu=onNew?cs(h,k0,nD):null, cc=(!h.skip&&cu!=null&&bC!=null)?h.w*(cu-bC):null;
+      return '<tr'+(h.skip?' class="skip" title="바구니 안 비중 1% 미만 → 사지 않고 남은 종목에 다시 나눔"':'')+'><td><b>'+esc(h.t==='IDX'?UI[U].nm:h.t)+'</b>'+(n.name?' <span class="mu">'+esc(n.name)+'</span>':'')+'</td><td class="mu">'+esc(n.sec||'')+'</td><td class="r">'+(h.skip?'<s>'+((h.raw||0)*100).toFixed(2)+'%</s> 안 삼':(h.w*100).toFixed(1)+'%')+'</td><td class="r mu">'+(n.iw!=null?(n.iw*100).toFixed(2)+'%':'')+'</td><td class="r">'+c2(r1)+'</td><td class="r">'+(h.skip?'—':c2(c1))+'</td><td class="r">'+c2(cu)+'</td><td class="r">'+(h.skip?'—':c2(cc))+'</td></tr>';}).join('');
+    el('dhold').innerHTML=H.length?hd+rows+'</tbody>':'';
+    el('dchart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="이번 달 일간 누적 성과">'+g+'</svg>';}
+  fetch('data/inrev_track.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){T=j;drawDay();}).catch(function(){});
+  
+  fetch('data/inrev.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){J=j;go(U);}).catch(function(e){el('hd').innerHTML='<b>불러오지 못했습니다</b> — '+esc(e);});
+  go(U);
+})();
+</script>
+
+</body>
+</html>
