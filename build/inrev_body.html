@@ -85,9 +85,9 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   .ty em i.up{color:var(--deploy)} .ty em i.dn{color:var(--hot)}
 </style>
 <main class="wrap wide" id="main">
-  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 업종 안 이익 전망 리비전 전략</nav>
-  <h1>업종 안 이익 전망 리비전 전략</h1>
-  <p class="lede">S&amp;P 500 의 <b>산업그룹 비중은 지수와 똑같이</b> 두고, 같은 산업그룹 안에서 <b>애널리스트 이익 전망이 가장 많이 오른 1/3</b> 종목만 시가총액 비중으로 담습니다. 업종을 고르지 않고 업종 안 종목만 고릅니다. 월말에 판단하고, <b>최근 3번 판단을 1/3씩 겹쳐</b> 들고 갑니다.</p>
+  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 이익 전망 상향 산업 집중 전략</nav>
+  <h1>이익 전망 상향 산업 집중 전략</h1>
+  <p class="lede">S&amp;P 500 산업그룹 가운데 <b>애널리스트 이익 전망이 가장 많이 오른 10개 그룹</b>을 고르고, 그룹마다 <b>전망 상향이 가장 큰 3종목</b>을 담습니다. 그룹 비중과 종목 비중은 모두 시가총액 비율입니다. 월말에 판단해 바구니를 통째로 바꿉니다.</p>
   <div class="pbtn" id="utab" hidden><button data-u="spx">S&amp;P 500</button></div>
   <div class="note" id="hd">불러오는 중…</div>
   <div class="ks" id="kpi"></div>
@@ -151,23 +151,22 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     <h3>규칙</h3>
     <table>
       <tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일의 S&amp;P 500 구성 종목(시점정합)</td></tr>
-      <tr><td class="k">2. 묶음</td><td><div>• GICS 산업그룹(24개 안팎)</div><div class="sub" style="margin:0 0 0 12px;opacity:.75">이유: 업종 고르기는 10년 동안 지수를 못 이겼다. 업종 비중을 지수에 묶어 업종 쏠림을 없애고, 같은 업종 안 종목 차이만 남긴다</div></td></tr>
+      <tr><td class="k">2. 묶음</td><td><div>• GICS 산업그룹(24개 안팎)</div><div>• 점수 있는 종목이 5개 이상인 그룹만 순위를 매김</div></td></tr>
       <tr><td class="k">3. 점수</td><td><div><b>FY1 EPS 전망 3개월 변화 ÷ 주가</b> <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">Rev3MFY1C</span></div><div>• (올해 EPS 컨센서스 평균 − 3개월 전 값) ÷ 현재 주가, S&amp;P Global 팩터</div><div class="sub" style="margin:4px 0 0;opacity:.75">월마다 상하위 1% 에서 자름</div></td></tr>
-      <tr><td class="k">4. 바구니</td><td><div>• 산업그룹 비중 = 지수 안 비중</div><div>• 그룹 안 점수 상위 1/3(올림), 그룹 안에서는 시가총액 비중</div><div>• 그룹 안 점수 있는 종목이 3개 미만이면 그룹 전체를 지수 비중대로</div></td></tr>
-      <tr><td class="k">5. 겹쳐 보유</td><td><div>• 이번 달 말, 1달 전 말, 2달 전 말 판단의 목표 비중을 1/3씩 평균</div><div>• 지금 지수에 없는 종목은 빼고 다시 맞춤</div><div class="sub" style="margin:0 0 0 12px;opacity:.75">이유: 이익 전망 상향 뒤 초과수익은 6~12개월 이어진다. 지난 판단의 남은 몫을 함께 들고 가고, 매매도 줄어든다</div></td></tr>
+      <tr><td class="k">4. 산업 고르기</td><td><div>• 그룹 점수 = 그룹 안 종목 점수의 시가총액 가중 평균</div><div>• 그룹 점수 상위 <b>10개 산업그룹</b></div><div>• 그룹 비중 = 10개 그룹의 시가총액 비율</div></td></tr>
+      <tr><td class="k">5. 종목 고르기</td><td><div>• 그룹마다 점수 상위 <b>3종목</b>, 그룹 안에서는 시가총액 비중</div><div>• 매달 바구니를 통째로 새로 만듦</div></td></tr>
       <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 첫 거래일 종가 체결(첫날 하루는 지난 달 보유). 거래비용 8bp</td></tr>
       <tr><td class="k">7. 수익 계산</td><td>전략 = 종목 총수익(배당 재투자, 분할 조정), 첫 거래일 종가 → 다음 달 첫 거래일 종가. 지수 = S&amp;P 500 총수익(TR) 같은 구간.</td></tr>
     </table>
     <h3>근거 논문</h3>
     <table>
       <tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr>
-      <tr><td>Chan, Jegadeesh, Lakonishok (1996)<br><span class="mu" style="font-size:.78rem">Journal of Finance 51(5)</span></td><td>애널리스트 이익 전망 상향(REV)이 큰 종목이 다음 6~12개월 수익이 높다. 시장이 이익 뉴스를 천천히 반영한다</td><td>점수 = 전망 변화 ÷ 주가(REV 정의), 겹쳐 보유</td></tr>
-      <tr><td>Asness, Porter, Stevens (2000)<br><span class="mu" style="font-size:.78rem">working paper</span></td><td>종목 특성은 같은 산업 안 상대값으로 볼 때 예측력이 더 크다. 산업 전체 값은 약하거나 반대</td><td>산업그룹 안에서 순위를 매김</td></tr>
-      <tr><td>Moskowitz, Grinblatt (1999)<br><span class="mu" style="font-size:.78rem">Journal of Finance 54(4)</span></td><td>산업 고르기와 산업 안 종목 고르기를 나눠 본다</td><td>산업 축은 지수와 같게, 종목 축만 씀</td></tr>
-      <tr><td>Jegadeesh, Titman (1993)<br><span class="mu" style="font-size:.78rem">Journal of Finance 48(1)</span></td><td>여러 달의 판단을 겹쳐 들고 가는 포트폴리오로 모멘텀 수익을 잰다</td><td>최근 3번 판단 1/3씩</td></tr>
+      <tr><td>Chan, Jegadeesh, Lakonishok (1996)<br><span class="mu" style="font-size:.78rem">Journal of Finance 51(5)</span></td><td>애널리스트 이익 전망 상향(REV)이 큰 종목이 다음 6~12개월 수익이 높다. 시장이 이익 뉴스를 천천히 반영한다</td><td>종목 점수 = 전망 변화 ÷ 주가(REV 정의)</td></tr>
+      <tr><td>Howe, Unlu, Yan (2009)<br><span class="mu" style="font-size:.78rem">Journal of Accounting Research 47(3)</span></td><td>산업 단위로 모은 애널리스트 의견 변화가 다음 산업 수익을 예측한다</td><td>산업그룹 점수 = 그룹 안 전망 변화 평균</td></tr>
+      <tr><td>Moskowitz, Grinblatt (1999)<br><span class="mu" style="font-size:.78rem">Journal of Finance 54(4)</span></td><td>산업 단위 수익은 지속된다. 산업 고르기와 산업 안 종목 고르기를 나눠 본다</td><td>산업 고르기, 그다음 산업 안 종목 고르기 두 단계</td></tr>
     </table>
     <h3>약점</h3>
-    <ul><li>2016-12 ~ 2020-08 은 초과가 0 근처였다. 초과는 거의 2020-09 이후에서 나왔다</li><li>기술 하드웨어, 반도체 그룹 안 종목 차이에 성과가 몰린다(MU, 저장장치)</li><li>점수는 월초 S&amp;P 팩터 적재가 끝나야 확정된다. 적재 중에는 잠정 바구니</li></ul>
+    <ul><li>30종목에 몰아 담아 지수와 차이가 크다. 한 해에 지수 대비 ±15%p 이상 벌어질 수 있다</li><li>큰 그룹 안 1등 종목은 비중이 커진다(2026-12 바구니 MU 19%)</li><li>매달 바구니의 절반쯤을 갈아 끼운다</li><li>2016-12 ~ 2020-08 은 초과가 작았다. 초과의 큰 몫은 2020-09 이후, 특히 2025년 이후에서 나왔다</li><li>점수는 월초 S&amp;P 팩터 적재가 끝나야 확정된다. 적재 중에는 잠정 바구니</li></ul>
   </div></details>
 
   <section aria-labelledby="h-h">
@@ -268,7 +267,9 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   function teOf(R){var e=R.map(function(r){return (r.fund-r.bench)/100;}),m=e.reduce(function(a,b){return a+b;},0)/e.length,v=e.reduce(function(a,b){return a+(b-m)*(b-m);},0)/(e.length-1);return Math.sqrt(v*12)*100;}
   var BT0='2020-09';   // 2026-12-08 사용자 결정: 백테스트 기간 2020-09 부터
   function draw(){setTimeout(function(){window.rcalc&&window.rcalc();},0);var X=J[UI[U].k], R=X.rows.filter(function(r){return r.m>=BT0;}), IX=UI[U].nm+' TR', d=X.decision, S=st(R); R.forEach(function(r,i){var p=i?R[i-1]:null,ia=p&&p.sig==='가치+성장',ib=r.sig==='가치+성장'; r.ft=!p?null:(ia!==ib?200:(ib?0:(r.turn==null?null:2*r.turn)));});   // 2026-12-10 사용자: 비용도 회전율(전체) 기준(지수 전환 = 바구니 전부 + ETF)
-    el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 이번 판단 상위 1/3 '+d.n_this+'종목 + 지난 두 번 판단 몫 → <b>'+esc(d.hold_month)+'</b> 보유 <b>'+d.n_hold+'종목</b>, 지수와 다른 비중(적극 비중) '+(d.active_share*100).toFixed(0)+'%. 다음 판단 '+esc(d.hold_month)+' 월말.';
+    var GN={'Semiconductors & Semiconductor Equipment':'반도체','Technology Hardware & Equipment':'기술 하드웨어','Software & Services':'소프트웨어','Media & Entertainment':'미디어, 엔터','Financial Services':'금융 서비스','Banks':'은행','Insurance':'보험','Energy':'에너지','Materials':'소재','Capital Goods':'자본재','Commercial & Professional Services':'상업 서비스','Transportation':'운송','Automobiles & Components':'자동차','Consumer Durables & Apparel':'내구재, 의류','Consumer Services':'소비자 서비스','Consumer Discretionary Distribution & Retail':'경기소비재 유통','Consumer Staples Distribution & Retail':'필수소비재 유통','Food, Beverage & Tobacco':'음식료, 담배','Household & Personal Products':'생활용품','Health Care Equipment & Services':'헬스케어 장비, 서비스','Pharmaceuticals Biotechnology & Life Sciences':'제약, 바이오','Real Estate':'부동산','Utilities':'유틸리티','Telecommunication Services':'통신 서비스'};
+    var GL=(d.groups||[]).map(function(g){return esc(GN[g.grp]||g.grp)+' '+(g.w*100).toFixed(1)+'%';}).join(', ');
+    el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 이익 전망 상향 상위 10개 산업그룹 × 3종목 → <b>'+esc(d.hold_month)+'</b> 보유 <b>'+d.n_hold+'종목</b>, 지수와 다른 비중(적극 비중) '+(d.active_share*100).toFixed(0)+'%. 다음 판단 '+esc(d.hold_month)+' 월말.'+(GL?'<br>산업그룹: '+GL:'');
     function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
     var kc=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};
     var sx=function(v,d,u){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+(u||'');};
@@ -332,7 +333,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
         ys.map(function(y,i){var v=xv[i],x=pd+i*bw+bw*.18,w=bw*.64,y0=yy(Math.max(v,0)),h=Math.abs(yy(v)-yy(0));return '<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+Math.max(h,1)+'" fill="var(--'+(v>=0?'deploy':'hot')+')" opacity=".8"/><text x="'+(x+w/2)+'" y="'+(v>=0?y0-4:y0+h+11)+'" text-anchor="middle" font-size="14" fill="var(--ink-2)">'+(v>0?'+':'')+v.toFixed(1)+'</text><text x="'+(x+w/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="14" fill="var(--muted)">'+y+(Y[y].length<12?'*':'')+'</text>';}).join('')+'</svg><div class="mu" style="font-size:11px">* 열두 달이 안 되는 해</div>';
       el('mx').innerHTML='<thead><tr><th>연도</th>'+MM.map(function(m){return '<th class="r">'+m+'</th>';}).join('')+'<th class="r">연간</th></tr></thead><tbody>'+body+av+'</tbody>';})();
     el('epi').innerHTML=epiHTML(R,IX);
-    var hm=X.hold_month||d.hold_month; el('h-sub').textContent=hm+' 보유 · 판단 '+X.factor_month+' 말 기준 · 최근 3번 판단 1/3씩'+(X.basket_prov&&hm===d.hold_month?' · 잠정: '+X.factor_month+' 말 S&P 팩터가 구성 종목의 '+X.basket_prov+' 만 적재된 상태로 만듦, 적재가 늘면 매일 다시 만들고 95% 이상이면 확정':'');
+    var hm=X.hold_month||d.hold_month; el('h-sub').textContent=hm+' 보유 · 판단 '+X.factor_month+' 말 기준 · 상위 10개 산업그룹 × 3종목'+(X.basket_prov&&hm===d.hold_month?' · 잠정: '+X.factor_month+' 말 S&P 팩터가 구성 종목의 '+X.basket_prov+' 만 적재된 상태로 만듦, 적재가 늘면 매일 다시 만들고 95% 이상이면 확정':'');
     el('hold').setAttribute('data-bm',JSON.stringify(X.idx_sec||{})); el('hold').setAttribute('data-bmnm',UI[U].nm);   // 업종별 비중 BM 대비(layout_kit)
     (function(){var SWc={}; (X.hold['바구니']||[]).forEach(function(h){if(h.w>0)SWc[h.sec||'기타']=(SWc[h.sec||'기타']||0)+h.w;}); el('hold').setAttribute('data-sw',JSON.stringify(SWc));})();
     var HL=X.hold['바구니']||[];

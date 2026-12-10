@@ -1,6 +1,6 @@
 {
  "note": "메뉴 정본(build/nav_items.json)에서 생성. 직접 고치지 말 것.",
- "generated_from": "2b3150418bb7c747",
+ "generated_from": "816d0b0ffd17cf15",
  "categories": [
   {
    "name": "시장",
@@ -163,10 +163,10 @@
      "live": true
     },
     {
-     "name": "업종 안 이익 전망 리비전 전략",
+     "name": "이익 전망 상향 산업 집중 전략",
      "file": "inrev.html",
      "status": "existing",
-     "desc": "S&P 500 — 산업그룹 비중은 지수와 같게, 그룹 안 이익 전망 상향 상위 1/3 · 3개월 겹쳐 보유 · 이번 달 바구니 · 표본 밖 추적 · 성과",
+     "desc": "S&P 500 — 이익 전망 상향 상위 10개 산업그룹, 그룹마다 3종목 · 이번 달 바구니 · 표본 밖 추적 · 성과",
      "verdict": "unverified",
      "src": "model",
      "effort": "S",
