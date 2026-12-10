@@ -287,7 +287,7 @@ def build_json():
         bo = [{"t": t, "name": BASE[t]["name"], "mc": BASE[t]["mc"], "ks": v} for t, v in sorted(big_out.items(), key=lambda x: -(BASE[x[0]]["mc"] or 0))[:10]]
         return {"n": sum(1 for r in ROWS[0].values() if u in (r.get("idx") or [])), "ret": RET[u], "ix1": ixr(SNAP[1])[u], "ix4": ixr(SNAP[4])[u], "lists": lists, "big_in": bi, "big_out": bo}
     UU = {u: one(u) for u in ("SPX", "NDX")}
-    # 회의표 칸 작은 차트: 기준일까지 최근 1개월(22거래일) 종가, 첫날 = 0 기준 %
+    # 회의표 칸 작은 차트: 기준일까지 최근 1주(6거래일 종가 = 5일 움직임), 첫날 = 0 기준 %
     SPK = {}
     for u in UU.values():
         for L in u["lists"]:
@@ -295,7 +295,7 @@ def build_json():
                 for x in v:
                     t = x["t"]
                     if t in SPK or t not in FR: continue
-                    c = FR[t]["c"].loc[:D1].iloc[-22:]
+                    c = FR[t]["c"].loc[SNAP[1]:D1]   # 1주 전 사진 날 종가 → 기준일
                     SPK[t] = [round(float(y / c.iloc[0] - 1) * 100, 1) for y in c]
     J = {"as_of": AS, "snap": SNAP, "spk": SPK, "sets": [{"row": a, "t": b, "up": c, "dn": d} for a, b, c, d in SETS], "U": UU,
          "note": "판정 기준은 원 논문 또는 지표 창안자가 제시한 값. 비율 기준(상위 10%, 30%)은 그날 그 지수(S&P 500 또는 나스닥 100) 구성 종목 안에서. 주간 사진 = 기준일과 7일 간격 같은 요일의 마지막 거래일, 지난 사진도 지금 규칙으로 다시 판정. 구성 종목은 현재 명단. 상위 10 = 상태 조건은 머문 주 수, 같으면 시가총액 순, 사건 조건은 시가총액 순. 가격 Yahoo(data/sd), 잔고 일수 FINRA(data/short.json, 결제일 + 10일 지난 값)."}
@@ -350,7 +350,7 @@ STYLE = """<style>
   table.sm td.nm{white-space:normal;max-width:320px} table.ev td.chips{white-space:normal;line-height:1.9} table.ev td{vertical-align:top}
   .sec h2 .kd{float:right;font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:1px 8px}
   svg.spk{display:block;width:100%;max-width:70px;height:12px;margin-top:1px;overflow:visible} svg.spk polyline{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke} svg.spk line{vector-effect:non-scaling-stroke} svg.spk polyline.u{stroke:#1a8f4c} svg.spk polyline.d{stroke:#d0453f} svg.spk line.z{stroke:var(--line);stroke-width:.8;stroke-dasharray:2 2} svg.spk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  table.mv td.ot b{color:#d0453f} tr.dtr th{font-size:.72rem;font-weight:600;padding:2px 5px} .tb{white-space:normal;font-size:.74rem;margin-top:3px;color:var(--ink-2);font-weight:400} .tb b{font-weight:700}
+  table.mv td.ot{background:#d0453f1c} tr.dtr th{font-size:.72rem;font-weight:600;padding:2px 5px} .tb{white-space:normal;font-size:.74rem;margin-top:3px;color:var(--ink-2);font-weight:400} .tb b{font-weight:700}
   .ixl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:-2px 0 12px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);font-size:.92rem} .ixl span{color:var(--ink-2)} .ixl em{font-style:normal;color:var(--ink-3,var(--ink-2));font-size:.82rem;margin-left:auto}
   .ptab{display:flex;gap:6px;margin:-4px 0 10px} .ptab button{font:inherit;font-size:.84rem;padding:5px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer}
   .ptab button.on{border-color:var(--accent);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
@@ -433,7 +433,7 @@ MAIN = """<main id="main">
   }
   function spk(t){ var v=D.spk&&D.spk[t]; if(!v||v.length<2) return ''; var lo=Math.min.apply(null,v.concat([0])), hi=Math.max.apply(null,v.concat([0])), r=hi-lo||1, W=46, H=14;
     var p=v.map(function(y,i){ return (i*W/(v.length-1)).toFixed(1)+','+(H-1-(y-lo)/r*(H-2)).toFixed(1); }).join(' '), z=(H-1-(0-lo)/r*(H-2)).toFixed(1), e=v[v.length-1];
-    return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-label="'+esc(t)+' 1개월 '+sg(e,'%')+'"><line x1="0" x2="'+W+'" y1="'+z+'" y2="'+z+'" class="z"/><polyline points="'+p+'" class="'+(e>=0?'u':'d')+'"/></svg>'; }
+    return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-label="'+esc(t)+' 1주 '+sg(e,'%')+'"><line x1="0" x2="'+W+'" y1="'+z+'" y2="'+z+'" class="z"/><polyline points="'+p+'" class="'+(e>=0?'u':'d')+'"/></svg>'; }
   var T10=null, HZ={'52주 신고가/신저가':'3개월','12개월 모멘텀':'3개월','200일 이동평균':'3개월','거래량':'1개월','1주 반전':'1주','RSI':'1주','이동평균 크로스':'1개월'};
   function tcl(t){ return t==null?'':Math.abs(t)>=2?(t>0?'g':'r'):'nm'; }
   function tk(k,hz){ var o=T10&&T10.U[cu]&&T10.U[cu].k[k]; o=o&&o[hz]; if(!o) return ''; return '<div class="tb">10년 검정 그 뒤 '+hz+' <b class="'+cls(o.m)+'">'+sg(o.m,'%p')+'</b> <span class="'+tcl(o.t)+'">t '+o.t.toFixed(1)+'</span></div>'; }
@@ -442,7 +442,7 @@ MAIN = """<main id="main">
   function arr(e){ return e>0?'<span class="ex g">▲ 논문: 더 오름</span>':e<0?'<span class="ex r">▼ 논문: 덜 오름</span>':'<span class="ex">● 방향 근거 없음</span>'; }
   function meet(){
     var U=D.U[cu], S=D.snap, P=cp, d0=S[P], ixr=P===1?U.ix1:U.ix4;
-    var h='<div class="mhd"><b>'+esc(IXN[cu])+' 조건별 상위 10</b> '+md(d0)+' → '+md(S[0])+' <span class="nm">빨간 티커 = 이번 주 목록에서 빠짐, 초록 바탕 = 이번 주 새로 들어옴</span></div>';
+    var h='<div class="mhd"><b>'+esc(IXN[cu])+' 조건별 상위 10</b> '+md(d0)+' → '+md(S[0])+' <span class="nm">빨간 바탕 = 이번 주 목록에서 빠짐, 초록 바탕 = 이번 주 새로 들어옴</span></div>';
     var BY={}; U.lists.forEach(function(L){ BY[L.k]=L; });
     function avg(L){ var v=L.top[String(P)].filter(function(x){return x.r!=null;}).map(function(x){return x.r;}); return v.length?v.reduce(function(a,b){return a+b;},0)/v.length-ixr:null; }
     [['slow','느린 조건 (몇 달 단위 효과)','상위 10 = 그 상태에 오래 머문 순, 같으면 시가총액 순'],['fast','빠른 신호 (몇 주 단위 효과)','상위 10 = 지표가 센 순']].forEach(function(g){
