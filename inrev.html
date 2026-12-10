@@ -1105,11 +1105,11 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     <p class="one" style="font-size:.92rem;margin:0 0 4px">S&amp;P 500 산업그룹 가운데 애널리스트 이익 전망이 가장 많이 오른 10개 그룹을 골라, 그룹마다 전망 상향이 가장 큰 3종목을 담습니다. 이익 전망 상향이 뒤 주가로 천천히 이어지고, 산업 단위로 더 뚜렷한 점을 노립니다.</p>
     <h3>규칙</h3>
     <table>
-      <tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일의 S&amp;P 500 구성 종목</td></tr>
-      <tr><td class="k">2. 묶음</td><td><div>• GICS 산업그룹(24개 안팎)</div><div>• 점수 있는 종목이 있는 그룹은 모두 순위를 매김</div></td></tr>
-      <tr><td class="k">3. 점수</td><td><div><b>FY1 EPS 전망 3개월 변화 ÷ 주가</b> <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">Rev3MFY1C</span></div><div>• (올해 EPS 컨센서스 평균 − 3개월 전 값) ÷ 현재 주가, S&amp;P Global 팩터</div><div class="sub" style="margin:4px 0 0;opacity:.75">월마다 상하위 1% 에서 자름</div></td></tr>
-      <tr><td class="k">4. 산업 고르기</td><td><div>• 그룹 점수 = 그룹 안 종목 점수의 시가총액 가중 평균</div><div>• 그룹 점수 상위 <b>10개 산업그룹</b></div><div>• 그룹 비중 = 10개 그룹 <b>각 10%</b></div></td></tr>
-      <tr><td class="k">5. 종목 고르기</td><td><div>• 그룹마다 점수 상위 <b>3종목</b>, 그룹 안에서는 시가총액 비중</div></td></tr>
+      <tr><td class="k">1. 유니버스</td><td>S&amp;P 500 구성 종목</td></tr>
+      <tr><td class="k">2. 묶음</td><td>GICS 산업그룹</td></tr>
+      <tr><td class="k">3. 점수</td><td><div><b>FY1 EPS 전망 3개월 변화 ÷ 주가</b> <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">Rev3MFY1C</span></div></td></tr>
+      <tr><td class="k">4. 산업 고르기</td><td>그룹 점수(종목 점수 시가총액 가중 평균) 상위 <b>10개 그룹</b>, <b>각 10%</b></td></tr>
+      <tr><td class="k">5. 종목 고르기</td><td>그룹마다 점수 상위 <b>3종목</b>, 시가총액 비중</td></tr>
       <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 첫 거래일 종가 체결. 거래비용 8bp</td></tr>
     </table>
     <h3>근거 논문</h3>
