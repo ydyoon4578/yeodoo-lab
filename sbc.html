@@ -613,7 +613,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     'sbc.html':{tabs:'u',src:function(u){return [u==='ndx'?'data/sbc_track.json':'data/sbc_track_spx.json'];},
       rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,turn:r.turn,g:r.k==null?null:String(Math.round(r.k))};});},
       ix:function(u){return u==='ndx'?'나스닥 100 TR':'S&P 500 TR';},
-      tile:function(a,u){var j=a[0],n=+j.n_hold||50,ix=(j.holdings||[]).some(function(h){return h.t==='QQQM';});return {edge:'accent',v:ix?'나스닥 100 ETF':n+'종목',l:(j.exec_date||'').slice(0,7)+' 보유',e:ix?'변동성이 평소보다 높아 이번 달은 QQQM 보유':'한 회사 10% 상한, 매달 50종목 맞춤'};},   // 2026-12-10 하락 방어 켜진 달
+      tile:function(a,u){var j=a[0],n=+j.n_hold||50,ix=(j.holdings||[]).some(function(h){return h.t==='QQQM';});return {edge:'accent',v:ix?'나스닥 100 ETF':n+'종목',l:(j.exec_date||'').slice(0,7)+' 보유',e:ix?'50일선이 200일선 아래라 이번 달은 QQQM 보유':'한 회사 10% 상한, 매달 50종목 맞춤'};},   // 2026-12-10 하락 방어 켜진 달
       band:null,legend:'',grp:null,
       cost:'매매 비용 없음 기준입니다.'},
     'dtck.html':{tabs:'id',ids:['spx_dtck','ndx_dtck'],src:function(){return ['data/strat_track.json','data/tilt_bt.json'];},
@@ -1242,17 +1242,16 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 </section>
 <script>
 (function(){
-  // 2026-12-10 사용자 «Switch to volatility»: 하락 방어 재료 = 판단 월말 나스닥 100 TR 21거래일 실현 변동성과 앞 12개 월말 평균. 점 = 평균 위 → 다음 달 나스닥 100 ETF
+  // 2026-12-10 사용자 «Use 50/200 cross»: 하락 방어 재료 = 판단 월말 나스닥 100 TR 과 50일, 200일 이동평균. 점 = 50일 < 200일 → 다음 달 나스닥 100 ETF
   var BT0='2020-08', LV=null;
-  function tab(){return /u=ndx/.test(location.hash)?'ndx':'spx';}
   function draw(){
     var sec=document.getElementById('ma200sec'); if(!sec)return;
-    if(tab()!=='ndx'||!LV){sec.style.display='none';return;} sec.style.display='';
+    if(!LV){sec.style.display='none';return;} sec.style.display='';
     var idx=LV.m.map(function(m,i){return i;}).filter(function(i){return LV.m[i]>=BT0;});
     var L0=LV.last, live=L0.d>LV.d[LV.d.length-1];
     document.getElementById('lv-sub').textContent=LV.m[idx[0]]+' ~ '+LV.m[idx[idx.length-1]]+' 판단 월말 · 사내 DB 나스닥 100 TR'+(live?' · 최신 '+L0.d:'');
-    var gap=function(i){return LV.rv[i]-LV.avg[i];};
-    function frame(id,series,ttl,cap,fmt,mark,extra){
+    var gap=function(i){return LV.ma50[i]/LV.ma200[i]-1;}, on=function(i){return gap(i)<0;};
+    function frame(id,series,ttl,cap,fmt,extra){
       var W=600,H=210,L=52,Rr=14,T=12,B=26,n=idx.length+(live?1:0);
       var vals=[].concat.apply([],series.map(function(s){return idx.map(function(i){return s.v(i);}).concat(live?[s.live]:[]);}));
       var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),pd_=(hi-lo)*.08||.1;lo-=pd_;hi+=pd_;
@@ -1264,19 +1263,18 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       series.forEach(function(s){var pts=idx.map(function(i,j){return X(j).toFixed(1)+','+Y(s.v(i)).toFixed(1);});
         g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+s.col+'" stroke-width="'+(s.w||1.6)+'"'+(s.dash?' stroke-dasharray="'+s.dash+'"':'')+'/>';
         if(live)g+='<line x1="'+X(n-2)+'" y1="'+Y(s.v(idx[idx.length-1]))+'" x2="'+X(n-1)+'" y2="'+Y(s.live)+'" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="'+X(n-1)+'" cy="'+Y(s.live)+'" r="3" fill="var(--bg,#fff)" stroke="var(--muted)" stroke-width="1.3"/>';});
-      var s0=series[0]; idx.forEach(function(i,j){if(mark(i))g+='<circle cx="'+X(j)+'" cy="'+Y(s0.v(i))+'" r="3.4" fill="var(--hot)"><title>'+LV.m[i]+' 월말 변동성 '+LV.rv[i].toFixed(1)+'%, 앞 12개월 평균 '+LV.avg[i].toFixed(1)+'% ('+(gap(i)>0?'+':'')+gap(i).toFixed(1)+'%p)</title></circle>';});
+      var s0=series[0]; idx.forEach(function(i,j){if(on(i))g+='<circle cx="'+X(j)+'" cy="'+Y(s0.v(i))+'" r="3.4" fill="var(--hot)"><title>'+LV.m[i]+' 월말 50일 평균 '+LV.ma50[i].toFixed(0)+', 200일 평균 '+LV.ma200[i].toFixed(0)+' ('+(gap(i)*100).toFixed(1)+'%)</title></circle>';});
       document.getElementById(id).innerHTML='<figcaption><b>'+ttl+'</b><span>'+cap+'</span></figcaption><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+ttl+' 월말 추이">'+g+'</svg>';}
-    var li=idx[idx.length-1], g0=gap(li), gl=L0.rv-L0.avg, k0=function(v){return v.toFixed(0)+'%';};
-    frame('lv1',[{v:function(i){return LV.rv[i];},live:L0.rv,col:'var(--ink-2,var(--ink))'},{v:function(i){return LV.avg[i];},live:L0.avg,col:'var(--muted)',dash:'4 3',w:1.4}],
-      '나스닥 100 TR 실현 변동성 (21거래일, 연율)',LV.m[li]+' 말 '+LV.rv[li].toFixed(1)+'% · 평균 '+LV.avg[li].toFixed(1)+'%'+(live?' · 최신 '+L0.rv.toFixed(1)+'%':''),k0,function(i){return gap(i)>0;});
-    frame('lv2',[{v:function(i){return gap(i);},live:gl,col:'var(--ink-2,var(--ink))'}],
-      '앞 12개월 평균 대비 (%p)',LV.m[li]+' 말 '+(g0>0?'+':'')+g0.toFixed(1)+'%p'+(live?' · 최신 '+(gl>0?'+':'')+gl.toFixed(1)+'%p':''),function(v){return (v>0?'+':'')+v.toFixed(0);},function(i){return gap(i)>0;},
+    var li=idx[idx.length-1], g0=gap(li), gl=L0.ma50/L0.ma200-1, k0=function(v){return v>=1000?(v/1000).toFixed(0)+'k':v.toFixed(0);};
+    frame('lv1',[{v:function(i){return LV.ma50[i];},live:L0.ma50,col:'var(--ink-2,var(--ink))'},{v:function(i){return LV.ma200[i];},live:L0.ma200,col:'var(--muted)',dash:'4 3',w:1.4},{v:function(i){return LV.close[i];},live:L0.close,col:'var(--line-strong,var(--muted))',w:1}],
+      '나스닥 100 TR 50일, 200일 이동평균',LV.m[li]+' 말 50일 '+LV.ma50[li].toFixed(0)+' · 200일 '+LV.ma200[li].toFixed(0)+(live?' · 최신 '+L0.ma50.toFixed(0)+' / '+L0.ma200.toFixed(0):''),k0);
+    frame('lv2',[{v:function(i){return gap(i)*100;},live:gl*100,col:'var(--ink-2,var(--ink))'}],
+      '50일 평균 ÷ 200일 평균 − 1 (%)',LV.m[li]+' 말 '+(g0>0?'+':'')+(g0*100).toFixed(1)+'%'+(live?' · 최신 '+(gl>0?'+':'')+(gl*100).toFixed(1)+'%':''),function(v){return (v>0?'+':'')+v.toFixed(0);},
       function(Y,L,W,Rr){return '<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--muted)" stroke-width="1"/>';});
-    document.getElementById('lv1').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--ink-2,var(--ink))"></i>월말 변동성<i style="background:var(--muted)"></i>앞 12개월 평균(점선)<i style="background:var(--hot)"></i>평균 위 → 다음 달 나스닥 100 ETF</p>');
-    document.getElementById('lv2').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--hot)"></i>0 위 → 다음 달 나스닥 100 ETF (QQQM)</p>');
+    document.getElementById('lv1').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--ink-2,var(--ink))"></i>50일 평균<i style="background:var(--muted)"></i>200일 평균(점선)<i style="background:var(--muted);opacity:.5"></i>월말 종가<i style="background:var(--hot)"></i>50일 < 200일 → 다음 달 나스닥 100 ETF</p>');
+    document.getElementById('lv2').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--hot)"></i>0 아래 → 다음 달 나스닥 100 ETF (QQQM)</p>');
   }
-  fetch('data/sbc/ndx_vol.json?v='+Date.now()).then(function(r){return r.json();}).then(function(j){LV=j;draw();}).catch(function(){});
-  window.addEventListener('hashchange',draw); document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button'))setTimeout(draw,0);});
+  fetch('data/sbc/ndx_ma.json?v='+Date.now()).then(function(r){return r.json();}).then(function(j){LV=j;draw();}).catch(function(){});
 })();
 </script>
 
@@ -1408,7 +1406,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 })();
 </script>
 
-<details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">나스닥 100 종목 가운데 직원에게 주식으로 보상을 많이 준 회사 50종목을 골라, 시가총액(지수) 비중대로 담습니다. 주식 보상이 인재를 붙잡고 혁신을 끌어내 뒤 성과로 이어진다는 기전에 기댑니다.</p><div class="ptree" data-tree="sbc_ndx"></div><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>판단 월말 나스닥 100 구성 종목. 한 회사의 여러 종류주(GOOGL, GOOG 등)는 큰 쪽 하나만 남김</td></tr><tr><td class="k">2. 신호</td><td>주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ 회계연도 초 시가총액. 비용은 SEC 10-K 에 처음 공시된 값, 판단일 전날까지 제출된 것만. 회계연도 말 3개월 뒤부터 쓰고, 1년 3개월이 지나도록 새 10-K 가 없으면 신호 없음</td></tr><tr><td class="k">3. 바구니</td><td>신호 상위 50종목. 비중 = 지수 비중(시가총액) 그대로, 합 100% 로 다시 나눔. 한 종목 10% 상한</td></tr><tr><td class="k">4. 하락 방어</td><td>판단일 나스닥 100 TR 의 최근 21거래일 실현 변동성(연율)이 앞 12개 월말 값의 평균보다 높으면 그달은 나스닥 100 ETF(QQQM) 보유</td></tr><tr><td class="k">5. 매매</td><td>월말 판단, 다음 거래일 종가 체결. 매달 목표 비중대로 전부 맞춤. 매매 비용 0</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Sloan, Wang (2026)<br><span style="color:var(--muted);font-size:.78rem">원고(SSRN), 2026-10</span></td><td>미국 전체 상장 주식(Compustat · CRSP, 2006 ~ 2023, 주가 5달러 이상, 4만 4,822 회사-해)을 주식 보상 발행으로 <b>십분위</b>로 나눠 회계연도 말 4개월 뒤부터 보유하면, 같은 비중 기준 <b>상위 10% − 하위 10%</b> 3년 누적 수익 차이가 +16.19%(t 3.22). 시가총액 가중 +14.88%, 업종 안 +12.12%</td><td>신호 정의 그대로</td></tr><tr><td>Hochberg, Lindsey (2010)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies 23(11)</span></td><td>임원이 아닌 직원에게 넓게 준 스톡옵션의 유인이 클수록 뒤 영업 성과가 좋다. 직원이 적고 성장 기회가 큰 회사에서 뚜렷</td><td>주식 보상이 성과로 이어지는 기전</td></tr><tr><td>Chang, Fu, Low, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics 115(1)</span></td><td>일반 직원 스톡옵션이 많은 회사일수록 특허 수와 인용이 많다. 주로 위험을 감수하게 만드는 유인 때문</td><td>주식 보상 → 혁신</td></tr><tr><td>Eisfeldt, Papanikolaou (2013)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 68(4)</span></td><td>핵심 인재에 붙은 조직 자본이 큰 회사는 인재 이탈 위험만큼 기대수익이 높다</td><td>주식 보상 = 인재 붙잡기 비용, 그 위험 프리미엄</td></tr><tr><td>Eisfeldt, Falato, Xiaolan (2023)<br><span style="color:var(--muted);font-size:.78rem">NBER Macroeconomics Annual 37</span></td><td>고숙련 인재는 주식 보상으로 회사의 일부 주주가 된다. 이를 넣으면 고숙련 노동 몫의 감소가 거의 사라진다</td><td>주식 보상이 인적 자본 몫이라는 해석</td></tr><tr><td>Moreira, Muir (2017)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 72(4)</span></td><td>직전 달 실현 변동성이 높을 때 위험 노출을 줄이고 낮을 때 늘리면, 변동성이 높다고 기대수익이 그만큼 높아지지 않기 때문에 위험 대비 수익이 좋아진다</td><td>하락 방어: 변동성이 평소보다 높은 달은 지수(QQQM)로</td></tr><tr><td>Barroso, Santa-Clara (2015)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics 116(1)</span></td><td>모멘텀 전략의 큰 손실은 변동성이 치솟은 시기에 몰리며, 실현 변동성으로 노출을 조절하면 그 붕괴를 대부분 피한다</td><td>주식 고르기 전략의 손실이 고변동성 달에 몰린다는 근거</td></tr></table></div></details>
+<details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">나스닥 100 종목 가운데 직원에게 주식으로 보상을 많이 준 회사 50종목을 골라, 시가총액(지수) 비중대로 담습니다. 주식 보상이 인재를 붙잡고 혁신을 끌어내 뒤 성과로 이어진다는 기전에 기댑니다.</p><div class="ptree" data-tree="sbc_ndx"></div><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>판단 월말 나스닥 100 구성 종목. 한 회사의 여러 종류주(GOOGL, GOOG 등)는 큰 쪽 하나만 남김</td></tr><tr><td class="k">2. 신호</td><td>주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ 회계연도 초 시가총액. 비용은 SEC 10-K 에 처음 공시된 값, 판단일 전날까지 제출된 것만. 회계연도 말 3개월 뒤부터 쓰고, 1년 3개월이 지나도록 새 10-K 가 없으면 신호 없음</td></tr><tr><td class="k">3. 바구니</td><td>신호 상위 50종목. 비중 = 지수 비중(시가총액) 그대로, 합 100% 로 다시 나눔. 한 종목 10% 상한</td></tr><tr><td class="k">4. 하락 방어</td><td>판단일 나스닥 100 TR 의 50거래일 이동평균이 200거래일 이동평균보다 낮으면 그달은 나스닥 100 ETF(QQQM) 보유</td></tr><tr><td class="k">5. 매매</td><td>월말 판단, 다음 거래일 종가 체결. 매달 목표 비중대로 전부 맞춤. 매매 비용 0</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Sloan, Wang (2026)<br><span style="color:var(--muted);font-size:.78rem">원고(SSRN), 2026-10</span></td><td>미국 전체 상장 주식(Compustat · CRSP, 2006 ~ 2023, 주가 5달러 이상, 4만 4,822 회사-해)을 주식 보상 발행으로 <b>십분위</b>로 나눠 회계연도 말 4개월 뒤부터 보유하면, 같은 비중 기준 <b>상위 10% − 하위 10%</b> 3년 누적 수익 차이가 +16.19%(t 3.22). 시가총액 가중 +14.88%, 업종 안 +12.12%</td><td>신호 정의 그대로</td></tr><tr><td>Hochberg, Lindsey (2010)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies 23(11)</span></td><td>임원이 아닌 직원에게 넓게 준 스톡옵션의 유인이 클수록 뒤 영업 성과가 좋다. 직원이 적고 성장 기회가 큰 회사에서 뚜렷</td><td>주식 보상이 성과로 이어지는 기전</td></tr><tr><td>Chang, Fu, Low, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics 115(1)</span></td><td>일반 직원 스톡옵션이 많은 회사일수록 특허 수와 인용이 많다. 주로 위험을 감수하게 만드는 유인 때문</td><td>주식 보상 → 혁신</td></tr><tr><td>Eisfeldt, Papanikolaou (2013)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 68(4)</span></td><td>핵심 인재에 붙은 조직 자본이 큰 회사는 인재 이탈 위험만큼 기대수익이 높다</td><td>주식 보상 = 인재 붙잡기 비용, 그 위험 프리미엄</td></tr><tr><td>Eisfeldt, Falato, Xiaolan (2023)<br><span style="color:var(--muted);font-size:.78rem">NBER Macroeconomics Annual 37</span></td><td>고숙련 인재는 주식 보상으로 회사의 일부 주주가 된다. 이를 넣으면 고숙련 노동 몫의 감소가 거의 사라진다</td><td>주식 보상이 인적 자본 몫이라는 해석</td></tr><tr><td>Brock, Lakonishok, LeBaron (1992)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 47(5)</span></td><td>다우 지수 90년 자료에서 짧은 이동평균이 긴 이동평균(50일, 150일, 200일 등)보다 위일 때의 수익이 아래일 때보다 높고 변동성은 낮았다</td><td>하락 방어: 50일선이 200일선 아래면 그달 지수(QQQM)로</td></tr><tr><td>Faber (2007)<br><span style="color:var(--muted);font-size:.78rem">Journal of Wealth Management 9(4)</span></td><td>자산마다 장기 이동평균(10개월, 약 200거래일) 아래로 내려가면 빠지는 규칙이 수익은 비슷하게 두고 큰 하락을 줄였다</td><td>추세가 꺾인 달 위험을 줄이는 근거</td></tr></table></div></details>
 <!-- GUIDE:END -->
 
   <section aria-labelledby="m-h">
@@ -1449,7 +1447,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         R.forEach(function(r,q){r.bw=W[q];}); R.sort(function(x,y){return y.bw-x.bw||x.rank-y.rank;});
         var nh=(tr.book||[]).filter(function(r){return r.w>0;}).length, IXN=u==='ndx'?'나스닥 100':'S&P 500', six=R.reduce(function(a,r){return a+r.wi;},0);
         var ETF=(tr.book||[]).filter(function(r){return r.t==='QQQM'&&r.w>0;})[0];   // 2026-12-10 하락 방어 달 = QQQM 한 줄
-        if(ETF){E('bk-sub').textContent=''; E('bk-h3').innerHTML='나스닥 100 ETF <span class="mu" style="font-weight:400">— '+esc0(tr.exec_date).slice(0,7)+' 보유, 변동성이 평소보다 높아 종목 대신 QQQM</span>';
+        if(ETF){E('bk-sub').textContent=''; E('bk-h3').innerHTML='나스닥 100 ETF <span class="mu" style="font-weight:400">— '+esc0(tr.exec_date).slice(0,7)+' 보유, 50일선이 200일선 아래라 종목 대신 QQQM</span>';
           E('bkt').innerHTML='<thead><tr><th class="r">#</th><th>종목</th><th>섹터</th><th class="r">점수</th><th class="r">바구니 비중</th><th class="r">지수 내 비중</th></tr></thead><tbody><tr><td class="r">1</td><td><b>QQQM</b> <span class="mu">INVESCO NASDAQ 100 ETF</span></td><td class="mu">ETF</td><td class="r">—</td><td class="r">100.0%</td><td class="r mu">—</td></tr></tbody>'; return;}
         E('bk-sub').textContent=''; E('bk-h3').innerHTML='주식 보상 '+N+'종목 <span class="mu" style="font-weight:400">— '+esc0(tr.exec_date).slice(0,7)+' 보유</span>';
         E('bkt').innerHTML='<thead><tr><th class="r">#</th><th>종목</th><th>섹터</th><th class="r">점수</th><th class="r">바구니 비중</th><th class="r">지수 내 비중</th></tr></thead><tbody>'+
