@@ -1530,7 +1530,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       el('dkpi').className='ks'; el('dkpi').innerHTML=kc2('이번 달 수익률',p2(L.fund),'지수 '+p2(L.bench)+', 차이 '+gd2(ex))+kc2('마지막 하루 수익률',p2(d1),'지수 '+p2(b1)+', 차이 '+gd2(d1-b1));
       el('c-sub').textContent=j.exec_date.slice(0,7)+' 보유 · '+S[0].d+' 종가 = 0%, 첫 거래일 종가 리밸런싱 · '+L.d+' 까지';
       var W=900,Hh=260,pl=48,pr=12,pt=14,pb=26, all=[].concat(S.map(function(r){return r.fund;}),S.map(function(r){return r.bench;}),S.map(function(r){return r.alt==null?0:r.alt;}),[0]), hasA=L.alt!=null;
-      var M0=Math.max(Math.abs(Math.min.apply(null,all)),Math.abs(Math.max.apply(null,all)),.05)*1.05, st=[.05,.1,.2,.25,.5,1,2,2.5,5,10,20,25,50].find(function(x){return 2*x>=M0;})||100, lo=-2*st, hi=2*st;
+      var M0=Math.max(Math.abs(Math.min.apply(null,all)),Math.abs(Math.max.apply(null,all)),.05)*1.05, st=[.05,.1,.2,.25,.5,1,1.5,2,2.5,3,4,5,10,20,25,50].find(function(x){return 2*x>=M0;})||100, lo=-2*st, hi=2*st;
       var X=function(i){return pl+(W-pl-pr)*i/Math.max(1,n-1);}, Y=function(v){return pt+(Hh-pt-pb)*(hi-v)/(hi-lo);}, g='';
       for(var k=-2;k<=2;k++){var v=st*k; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line-soft)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="9" fill="var(--muted)">'+(v>0?'+':'')+v.toFixed(st<.1?2:1)+'%</text>';}
       g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--muted)" stroke-width="1"/>';
