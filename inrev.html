@@ -1040,7 +1040,8 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   <div class="note" id="hd">불러오는 중…</div>
   <section aria-labelledby="g-h" id="gsec" data-cat="point">
     <h2 class="lbl" id="g-h">이번 달 고른 산업그룹 10개 <span class="sub" id="g-sub"></span></h2>
-    <p class="lblnote">이익 전망 상향(그룹 안 종목 점수의 시가총액 가중 평균)이 큰 순서. 산업그룹마다 10%, 그 안에서 점수 상위 3종목을 시가총액 비중으로 담습니다.</p>
+    <p class="lblnote">점수 = 이익 전망 상향(종목 점수의 시가총액 가중 평균)을 평균 0, 표준편차 1 로 맞춘 값. 이번 달 3종목 = 그룹 점수 상위 3종목, 그룹 안 시가총액 비중.</p>
+    <style>#gtab tr.goff td{background:var(--panel-2,rgba(128,128,128,.08));color:var(--muted)} #gtab tr.goff a{color:inherit} #gtab td.gst{white-space:normal;min-width:170px;max-width:240px} #gtab td.gst span.gs{white-space:nowrap;display:inline-block;margin-right:8px} #gtab tr.gsum td{border-top:1px solid var(--line)} #gtab tr.gtog td{text-align:center;padding:8px} #gtab tr.gtog button{border:1px solid var(--line);background:none;color:inherit;border-radius:999px;padding:4px 14px;font-size:12px;cursor:pointer}</style>
     <div class="tblwrap"><table class="gt" id="gtab"></table></div>
   </section>
   <div class="ks" id="kpi"></div>
@@ -1218,23 +1219,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   function teOf(R){var e=R.map(function(r){return (r.fund-r.bench)/100;}),m=e.reduce(function(a,b){return a+b;},0)/e.length,v=e.reduce(function(a,b){return a+(b-m)*(b-m);},0)/(e.length-1);return Math.sqrt(v*12)*100;}
   var BT0='2020-09';   // 2026-12-08 사용자 결정: 백테스트 기간 2020-09 부터
   function draw(){setTimeout(function(){window.rcalc&&window.rcalc();},0);var X=J[UI[U].k], R=X.rows.filter(function(r){return r.m>=BT0;}), IX=UI[U].nm+' TR', d=X.decision, S=st(R); R.forEach(function(r,i){var p=i?R[i-1]:null,ia=p&&p.sig==='가치+성장',ib=r.sig==='가치+성장'; r.ft=!p?null:(ia!==ib?200:(ib?0:(r.turn==null?null:2*r.turn)));});   // 2026-12-10 사용자: 비용도 회전율(전체) 기준(지수 전환 = 바구니 전부 + ETF)
-    (function(){var GK={
-      'Energy':['에너지','에너지'],'Materials':['소재','소재'],
-      'Capital Goods':['산업재','자본재'],'Commercial & Professional Services':['산업재','상업 및 전문 서비스'],'Transportation':['산업재','운송'],
-      'Automobiles & Components':['경기소비재','자동차 및 부품'],'Consumer Durables & Apparel':['경기소비재','내구소비재 및 의류'],'Consumer Services':['경기소비재','소비자 서비스'],'Consumer Discretionary Distribution & Retail':['경기소비재','경기소비재 유통 및 소매'],
-      'Consumer Staples Distribution & Retail':['필수소비재','필수소비재 유통 및 소매'],'Food, Beverage & Tobacco':['필수소비재','식품, 음료 및 담배'],'Household & Personal Products':['필수소비재','가정용품 및 개인용품'],
-      'Health Care Equipment & Services':['헬스케어','헬스케어 장비 및 서비스'],'Pharmaceuticals Biotechnology & Life Sciences':['헬스케어','제약, 바이오 및 생명과학'],
-      'Banks':['금융','은행'],'Financial Services':['금융','금융 서비스'],'Insurance':['금융','보험'],
-      'Software & Services':['IT','소프트웨어 및 서비스'],'Technology Hardware & Equipment':['IT','기술 하드웨어 및 장비'],'Semiconductors & Semiconductor Equipment':['IT','반도체 및 반도체 장비'],
-      'Telecommunication Services':['커뮤니케이션 서비스','통신 서비스'],'Media & Entertainment':['커뮤니케이션 서비스','미디어 및 엔터테인먼트'],
-      'Utilities':['유틸리티','유틸리티'],'Real Estate':['부동산','부동산']};
-      var G=d.groups||[], H=(X.hold&&X.hold['바구니'])||[]; el('gsec').hidden=!G.length; if(!G.length) return;
-      el('g-sub').textContent=d.hold_month+' 보유 · '+d.month+' 월말 판단';
-      el('gtab').innerHTML='<thead><tr><th class="r">순위</th><th>섹터</th><th>산업그룹</th><th class="r">비중</th><th class="r">지수 안 비중</th><th class="r">그룹 종목 수</th><th>담은 종목 (전략 비중)</th></tr></thead><tbody>'+
-        G.map(function(g){var k=GK[g.grp]||['—',g.grp], st=H.filter(function(h){return h.grp===g.grp;}).sort(function(a,b){return b.w-a.w;});
-          return '<tr><td class="r">'+g.rank+'</td><td>'+esc(k[0])+'</td><td><b>'+esc(k[1])+'</b><div class="mu" style="font-size:11px">'+esc(g.grp)+'</div></td><td class="r"><b>'+(g.w*100).toFixed(0)+'%</b></td><td class="r mu">'+(g.iw!=null?(g.iw*100).toFixed(1)+'%':'—')+'</td><td class="r mu">'+(g.n||'—')+'</td><td>'+
-            st.map(function(h){return '<a href="stocks.html#t='+encodeURIComponent(h.t)+'"><b>'+esc(h.t)+'</b></a> <span class="mu">'+(h.w*100).toFixed(1)+'%</span>';}).join('&nbsp;&nbsp; ')+'</td></tr>';}).join('')+
-        '<tr><td></td><td><b>합계</b></td><td></td><td class="r"><b>100%</b></td><td class="r mu">'+(G.reduce(function(a,g){return a+(g.iw||0);},0)*100).toFixed(1)+'%</td><td></td><td class="mu">'+H.length+'종목</td></tr></tbody>';})();
+    LASTG=[X,d]; drawG();
     el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 이익 전망 상향 상위 10개 산업그룹 × 3종목 → <b>'+esc(d.hold_month)+'</b> 보유 <b>'+d.n_hold+'종목</b>, 지수와 다른 비중(적극 비중) '+(d.active_share*100).toFixed(0)+'%. 다음 판단 '+esc(d.hold_month)+' 월말.';
     function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
     var kc=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};
@@ -1311,6 +1296,40 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       rows.map(function(r){return '<tr><td>'+esc(r.m)+(r.src==='추적'?' <span class="pill">'+esc(r.src)+'</span>':'')+'</td><td class="r">'+(r.n==null?'—':r.n)+'</td><td class="r '+cls(r.fund)+'">'+p1(r.fund)+'</td><td class="r '+cls(r.bench)+'">'+p1(r.bench)+'</td><td class="r '+cls(r.fund-r.bench)+'">'+pp(r.fund-r.bench)+'</td><td class="r">'+(r.turn==null?'—':r.turn.toFixed(0)+'%')+'</td></tr>';}).join('')+'</tbody>';
     el('monbtn').textContent=allM?'최근 12개월만 보기':'전체 '+ml.length+'개월 보기';}
   el('monbtn').onclick=function(){allM=!allM;drawMon();};
+  var LASTG=null;
+  // 2026-12-11 사용자 요청: 고르지 않은 그룹도(음영, 접힘), 섹터 점수, 그룹 3종목 이번 달 누적과 지수 대비
+  var GK={
+      'Energy':['에너지','에너지'],'Materials':['소재','소재'],
+      'Capital Goods':['산업재','자본재'],'Commercial & Professional Services':['산업재','상업 및 전문 서비스'],'Transportation':['산업재','운송'],
+      'Automobiles & Components':['경기소비재','자동차 및 부품'],'Consumer Durables & Apparel':['경기소비재','내구소비재 및 의류'],'Consumer Services':['경기소비재','소비자 서비스'],'Consumer Discretionary Distribution & Retail':['경기소비재','경기소비재 유통 및 소매'],
+      'Consumer Staples Distribution & Retail':['필수소비재','필수소비재 유통 및 소매'],'Food, Beverage & Tobacco':['필수소비재','식품, 음료 및 담배'],'Household & Personal Products':['필수소비재','가정용품 및 개인용품'],
+      'Health Care Equipment & Services':['헬스케어','헬스케어 장비 및 서비스'],'Pharmaceuticals Biotechnology & Life Sciences':['헬스케어','제약, 바이오 및 생명과학'],
+      'Banks':['금융','은행'],'Financial Services':['금융','금융 서비스'],'Insurance':['금융','보험'],
+      'Software & Services':['IT','소프트웨어 및 서비스'],'Technology Hardware & Equipment':['IT','기술 하드웨어 및 장비'],'Semiconductors & Semiconductor Equipment':['IT','반도체 및 반도체 장비'],
+      'Telecommunication Services':['커뮤니케이션 서비스','통신 서비스'],'Media & Entertainment':['커뮤니케이션 서비스','미디어 및 엔터테인먼트'],
+      'Utilities':['유틸리티','유틸리티'],'Real Estate':['부동산','부동산']};
+  var SKO={'Energy':'에너지','Materials':'소재','Industrials':'산업재','Consumer Discretionary':'경기소비재','Consumer Staples':'필수소비재','Health Care':'헬스케어','Financials':'금융','Information Technology':'IT','Communication Services':'커뮤니케이션 서비스','Utilities':'유틸리티','Real Estate':'부동산'};
+  var GOPEN=false;
+  function drawG(){if(!LASTG) return; var X=LASTG[0], d=LASTG[1], A=d.allg||[], H=(X.hold&&X.hold['바구니'])||[]; el('gsec').hidden=!A.length; if(!A.length) return;
+    var SZ={}; (d.secz||[]).forEach(function(r){SZ[r.sec]=r.z;});
+    var gc=T&&T.SPX&&T.SPX.grp, C=(gc&&gc.cum)||{}, B=gc?gc.bench:null;
+    var nz=function(v){return v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);};
+    var pc=function(v){return v==null?'—':'<span class="'+(v>0?'up':v<0?'dn':'mu')+'">'+(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%</span>';};
+    var pp=function(v){return v==null?'—':'<b class="'+(v>0?'up':v<0?'dn':'mu')+'">'+(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%p</b>';};
+    el('g-sub').textContent=d.hold_month+' 보유, '+d.month+' 월말 판단'+(gc?', 이번 달 '+gc.from.slice(5)+' 종가 → '+gc.to.slice(5)+' (지수 '+(B>0?'+':B<0?'−':'')+Math.abs(B).toFixed(2)+'%)':'');
+    function row(g,on){var k=GK[g.grp]||[SKO[g.sec]||g.sec, '기타 (산업그룹 못 정한 종목)'], c=C[g.grp], st;
+      if(on) st=H.filter(function(h){return h.grp===g.grp;}).sort(function(a,b){return b.w-a.w;}).map(function(h){return '<span class="gs"><a href="stocks.html#t='+encodeURIComponent(h.t)+'"><b>'+esc(h.t)+'</b></a> <span class="mu">'+(h.w*100).toFixed(1)+'%</span></span>';});
+      else st=(g.top||[]).slice().sort(function(a,b){return b[1]-a[1];}).map(function(x){return '<span class="gs"><a href="stocks.html#t='+encodeURIComponent(x[0])+'">'+esc(x[0])+'</a></span>';});
+      return '<tr'+(on?'':' class="goff"'+(GOPEN?'':' hidden'))+'><td class="r">'+(g.rank||'—')+'</td><td>'+esc(k[0])+'</td><td class="r mu">'+nz(SZ[g.sec])+'</td><td>'+(on?'<b>'+esc(k[1])+'</b>':esc(k[1]))+'<div class="mu" style="font-size:11px">'+esc(g.grp)+'</div></td><td class="r">'+(g.z==null?'<span class="mu" title="점수 있는 종목 5개 미만">순위 밖</span>':nz(g.z))+'</td>'+
+        '<td class="r">'+(on?'<b>'+(100/A.filter(function(x){return x.pick;}).length).toFixed(0)+'%</b>':'—')+'</td><td class="r mu">'+(g.iw*100).toFixed(1)+'%</td><td class="r mu">'+g.n+'</td><td class="gst">'+(st.join(' ')||'—')+'</td><td class="r">'+pc(c)+'</td><td class="r">'+(c==null||B==null?'—':pp(c-B))+'</td></tr>';}
+    var P=A.filter(function(g){return g.pick;}), O=A.filter(function(g){return !g.pick;});
+    var hc=P.reduce(function(a,g){var c=C[g.grp];return c==null?a:{s:a.s+c/P.length,n:a.n+1};},{s:0,n:0});
+    el('gtab').innerHTML='<thead><tr><th class="r">순위</th><th>섹터</th><th class="r">섹터 점수</th><th>산업그룹</th><th class="r">그룹 점수</th><th class="r">비중</th><th class="r">지수 안 비중</th><th class="r">종목 수</th><th>담은 종목 (전략 비중)</th><th class="r">이번 달 3종목</th><th class="r">지수 대비</th></tr></thead><tbody>'+
+      P.map(function(g){return row(g,true);}).join('')+
+      '<tr class="gsum"><td></td><td><b>합계</b></td><td></td><td></td><td></td><td class="r"><b>100%</b></td><td class="r mu">'+(P.reduce(function(a,g){return a+g.iw;},0)*100).toFixed(1)+'%</td><td></td><td class="mu">'+H.length+'종목</td><td class="r">'+(hc.n===P.length?pc(hc.s):'—')+'</td><td class="r">'+(hc.n===P.length&&B!=null?pp(hc.s-B):'—')+'</td></tr>'+
+      '<tr class="gtog"><td colspan="11"><button type="button" id="gtogb">'+(GOPEN?'고르지 않은 산업그룹 '+O.length+'개 접기 ▴':'고르지 않은 산업그룹 '+O.length+'개 보기 ▾')+'</button></td></tr>'+
+      O.map(function(g){return row(g,false);}).join('')+'</tbody>';
+    el('gtogb').onclick=function(){GOPEN=!GOPEN;drawG();};}
   var T=null;
   function p2(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(2)+'%';} function pp2(v){return (v>0?'+':'')+v.toFixed(2)+'%p';}
   function drawDay(){var o=T&&T[UI[U].k], sec=el('dsec'); if(!o||!o.series||o.series.length<2){sec.hidden=true;return;} sec.hidden=false;
@@ -1357,7 +1376,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       return '<tr'+(h.skip?' class="skip" title="바구니 안 비중 1% 미만 → 사지 않고 남은 종목에 다시 나눔"':'')+'><td><b>'+esc(h.t==='IDX'?UI[U].nm:h.t)+'</b>'+(n.name?' <span class="mu">'+esc(n.name)+'</span>':'')+'</td><td class="mu">'+esc(n.sec||'')+'</td><td class="r">'+(h.skip?'<s>'+((h.raw||0)*100).toFixed(2)+'%</s> 안 삼':(h.w*100).toFixed(1)+'%')+'</td><td class="r mu">'+(n.iw!=null?(n.iw*100).toFixed(2)+'%':'')+'</td><td class="r">'+c2(r1)+'</td><td class="r">'+(h.skip?'—':c2(c1))+'</td><td class="r">'+c2(cu)+'</td><td class="r">'+(h.skip?'—':c2(cc))+'</td></tr>';}).join('');
     el('dhold').innerHTML=H.length?hd+rows+'</tbody>':'';
     el('dchart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="이번 달 일간 누적 성과">'+g+'</svg>';}
-  fetch('data/inrev_track.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){T=j;drawDay();}).catch(function(){});
+  fetch('data/inrev_track.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){T=j;drawDay();drawG();}).catch(function(){});
   
   fetch('data/inrev.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){J=j;go(U);}).catch(function(e){el('hd').innerHTML='<b>불러오지 못했습니다</b> — '+esc(e);});
   go(U);
