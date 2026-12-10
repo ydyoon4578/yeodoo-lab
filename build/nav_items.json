@@ -141,6 +141,25 @@
           "effort": "S"
         },
         {
+          "name": "실질금리 성장/가치 전환 전략",
+          "file": "rrot.html",
+          "status": "existing",
+          "desc": "10년 실질금리 3개월 변화로 가치 30, 성장 30 바구니를 갈아탐 · 이번 달 판단 · 바구니 · 10년 성과",
+          "src": "model",
+          "verdict": "unverified",
+          "effort": "S"
+        },
+        {
+          "name": "주식 보상 전략",
+          "file": "sbc.html",
+          "status": "existing",
+          "desc": "나스닥 100 — 주식 보상 발행 순위로 지수 비중 기울임 · 종목별 신호 구성값 · 표본 밖 추적 · 10년 성과",
+          "src": "model",
+          "verdict": "unverified",
+          "effort": "S",
+          "verdict_note": "2026-12-01 신설 — 나스닥 펀드 운용 전략, 2026-11-30 판단부터 랩 추적."
+        },
+        {
           "name": "성장 전환 전략",
           "file": "sgc.html",
           "status": "existing",
@@ -149,16 +168,6 @@
           "verdict": "unverified",
           "effort": "S",
           "verdict_note": "2026-10-16 신설 — 표본 밖 추적이 체결일(2026-10-01)부터 시작이라 아직 판정할 길이가 없다."
-        },
-        {
-          "name": "주식 보상 전략",
-          "file": "sbc.html",
-          "status": "existing",
-          "desc": "나스닥 100 · S&P 500 — 주식 보상 발행 순위로 지수 비중 기울임 · 종목별 신호 구성값 · 표본 밖 추적 · 10년 성과",
-          "src": "model",
-          "verdict": "unverified",
-          "effort": "S",
-          "verdict_note": "2026-12-01 신설 — 나스닥 펀드 운용 전략, 2026-11-30 판단부터 랩 추적."
         },
         {
           "name": "잔고 일수 + 무형자산 헤지 전략",
@@ -175,15 +184,6 @@
           "file": "rd.html",
           "status": "existing",
           "desc": "S&P 500 섹터 중립 기울임 — 쌓인 R&D 자본이 큰 종목을 더 담는다 · 이번 달 기울임 · 표본 밖 추적 · 10년 성과",
-          "src": "model",
-          "verdict": "unverified",
-          "effort": "S"
-        },
-        {
-          "name": "실질금리 성장/가치 전환 전략",
-          "file": "rrot.html",
-          "status": "existing",
-          "desc": "10년 실질금리 3개월 변화로 가치 30, 성장 30 바구니를 갈아탐 · 이번 달 판단 · 바구니 · 10년 성과",
           "src": "model",
           "verdict": "unverified",
           "effort": "S"
