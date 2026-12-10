@@ -371,7 +371,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   :root[data-theme="dark"] .mt th{background:#2A2620}
   .mt td{padding:4px 7px;border-bottom:1px solid var(--line-soft);vertical-align:top;text-align:right} .mt .l{text-align:left} .mt td.num{font-family:var(--mono);vertical-align:middle}
   .mt tr.gh td{background:var(--panel-2);font-size:.78rem;padding:4px 7px;text-align:left} .mt tr.gh span{color:var(--muted);margin-left:6px}
-  .mt .ru{font-size:.7rem;color:var(--muted);line-height:1.3}
+  .mt .ru{font-size:.7rem;color:var(--ink);line-height:1.3;font-weight:600;margin-top:2px;white-space:normal}
   .mc{display:inline-block;min-width:17.5%;margin:1px 0;padding:1px 4px;font-size:.78rem;white-space:nowrap;border:1px solid transparent} .mc .g,.mc .r{font-family:var(--mono);font-size:.74rem}
   .mc.nw{border-color:#1a8f4c66;background:#1a8f4c14}
   .how{font-size:.78rem;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);padding:4px 8px;margin:0 0 4px;line-height:1.5}
@@ -393,7 +393,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     .tw{border:0;overflow:visible} table.cl{min-width:0;font-size:8.4pt} .cl th,.cl td{padding:2.6px 5px}
     .cl th{background:#FFF7DC!important;color:#646B74!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .rule,.cl tr.avg td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .sec{margin-bottom:14px} #top1,#lists,h2.dh,.ptab,.pghead{display:none!important} .mt{font-size:8.2pt} .mt td{padding:2.2px 5px} .mt tr{break-inside:avoid} table.mv td{padding:1.4px 5px} .mt .ru{display:none} .how{padding:3px 7px} .gt{margin:5px 0 2px} .mhd{margin-bottom:3px} .mc{font-size:7.9pt} .mt th,.mt tr.gh td,table.mv th.st,table.mv td.nw,.mt tr.ft td,.mc.nw{-webkit-print-color-adjust:exact;print-color-adjust:exact} #lists .sec.state{break-before:page} #lists .sec.event{break-inside:avoid!important} #lists .sec.event:first-of-type,#lists .state+.event{break-before:page} .utab{display:none} .tw{margin-bottom:4px} table.cl{font-size:8.6pt} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.72} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px}  table.cl{font-size:9pt}
+    .sec{margin-bottom:14px} #top1,#lists,h2.dh,.ptab,.pghead{display:none!important} .mt{font-size:8.2pt} .mt td{padding:2.2px 5px} .mt tr{break-inside:avoid} table.mv td{padding:1.4px 5px} .how{padding:3px 7px} .gt{margin:5px 0 2px} .mhd{margin-bottom:3px} .mc{font-size:7.9pt} .mt th,.mt tr.gh td,table.mv th.st,table.mv td.nw,.mt tr.ft td,.mc.nw{-webkit-print-color-adjust:exact;print-color-adjust:exact} #lists .sec.state{break-before:page} #lists .sec.event{break-inside:avoid!important} #lists .sec.event:first-of-type,#lists .state+.event{break-before:page} .utab{display:none} .tw{margin-bottom:4px} table.cl{font-size:8.6pt} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.72} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px}  table.cl{font-size:9pt}
   }
 </style>
 </head>
@@ -602,17 +602,15 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function arr(e){ return e>0?'<span class="ex g">▲ 논문: 더 오름</span>':e<0?'<span class="ex r">▼ 논문: 덜 오름</span>':'<span class="ex">● 방향 근거 없음</span>'; }
   function meet(){
     var U=D.U[cu], S=D.snap, P=cp, d0=S[P], ixr=P===1?U.ix1:U.ix4;
-    var h='<div class="mhd"><b>'+esc(IXN[cu])+' 조건별 상위 10</b> 기준일 '+esc(D.as_of)+', 지난번 = '+esc(d0)+' ('+P+'주 전). 지난번 칸 숫자 = 그날부터 기준일까지 '+esc(IXN[cu])+' 대비 %p (같은 구간 지수 '+sg(ixr,'%')+'). 이번 칸 초록 = 지난번 상위 10 에 없던 새 종목. 흐린 글씨 = 기준을 넘은 종목이 10개가 안 돼 기준에 가장 가까운 종목으로 채운 칸.</div>'
-      +'<div class="how"><b>읽는 법</b> ▲ 조건(논문상 그 뒤 더 오름)의 이번 상위 10 은 관심 후보, ▼ 조건(덜 오름)에 든 보유 종목은 점검 대상으로 본다. 논문 효과는 몇 달 단위라 1주, 4주 결과는 맞고 틀림이 섞인다. 랩 검정에서 이 조건만으로 사면 다음 달 지수를 못 이겼다(매매 신호 아님).</div>';
+    var h='<div class="mhd"><b>'+esc(IXN[cu])+' 조건별 상위 10</b> '+md(d0)+' → '+md(S[0])+'</div>';
     var BY={}; U.lists.forEach(function(L){ BY[L.k]=L; });
     function avg(L){ var v=L.top[String(P)].filter(function(x){return x.r!=null;}).map(function(x){return x.r;}); return v.length?v.reduce(function(a,b){return a+b;},0)/v.length-ixr:null; }
-    [['slow','느린 조건 (몇 달 단위 효과)','상위 10 = 그 상태에 오래 머문 순, 같으면 시가총액 순'],['fast','빠른 신호 (몇 주 단위 효과)','상위 10 = 시가총액 순']].forEach(function(g){
+    [['slow','느린 조건 (몇 달 단위 효과)','상위 10 = 그 상태에 오래 머문 순, 같으면 시가총액 순'],['fast','빠른 신호 (몇 주 단위 효과)','상위 10 = 지표가 센 순']].forEach(function(g){
       var st=D.sets.filter(function(x){ return x.row===g[0]; });
       h+='<div class="gt"><b>'+g[1]+'</b> <span>'+g[2]+'</span></div><table class="mt mv"><thead><tr>';
       st.forEach(function(x){ h+='<th colspan="4" class="st">'+esc(x.t)+'</th>'; });
       h+='</tr><tr>';
-      st.forEach(function(x){ [BY[x.up],BY[x.dn]].forEach(function(L){ h+='<th colspan="2" class="ck">'+arr(L.exp)+' <b>'+esc(L.k)+'</b><div class="br">'+esc(L.brief)+' <span>'+esc(L.cite)+'</span></div></th>'; }); });
-      h+='</tr><tr class="sub">'; st.forEach(function(){ for(var j=0;j<2;j++) h+='<th class="l pv">지난번 '+md(d0)+'</th><th class="l">이번 '+md(S[0])+'</th>'; });
+      st.forEach(function(x){ [BY[x.up],BY[x.dn]].forEach(function(L){ h+='<th colspan="2" class="ck">'+arr(L.exp)+' <b>'+esc(L.k)+'</b><div class="ru">'+esc(L.rule)+'</div><div class="br">'+esc(L.brief)+' <span>'+esc(L.cite)+'</span></div></th>'; }); });
       h+='</tr></thead><tbody>';
       var ls=[]; st.forEach(function(x){ ls.push(BY[x.up],BY[x.dn]); });
       for(var i=0;i<10;i++){ h+='<tr>';
@@ -623,9 +621,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       h+='<tr class="ft">'; ls.forEach(function(L){ var av=avg(L), ps={}; L.top[String(P)].forEach(function(x){ ps[x.t]=1; }); var nn=L.top['0'].filter(function(x){return !ps[x.t];}).length;
         h+='<td class="l pv">평균 <b class="'+cls(av)+'">'+sg(av,'%p')+'</b></td><td class="l">신규 '+nn+'</td>'; });
       h+='</tr><tr class="ft2">'; st.forEach(function(x){ var u=BY[x.up], d=BY[x.dn], au=avg(u), ad=avg(d), sp=au==null||ad==null?null:au-ad;
-        h+='<td class="l pv" colspan="4">▲ − ▼ 차이 <b class="'+cls(sp)+'">'+sg(sp,'%p')+'</b> '+(sp==null?'':sp>0?'<b class="g">논문대로</b>':'<b class="r">논문과 반대</b>')+' <span class="nm">해당 ▲ '+u.n[P]+'→'+u.n[0]+', ▼ '+d.n[P]+'→'+d.n[0]+'종목</span></td>'; });
+        h+='<td class="l pv" colspan="4">▲ − ▼ 차이 <b class="'+cls(sp)+'">'+sg(sp,'%p')+'</b> '+(sp==null?'':sp>0?'<b class="g">논문대로</b>':'<b class="r">논문과 반대</b>')+'</td>'; });
       h+='</tr></tbody></table>'; });
-    h+='<p class="mft">요지는 원 논문 또는 지표 창안자(책). 비율 기준은 '+esc(IXN[cu])+' 구성 종목 안에서. 평균 = 지난번 상위 10 동일가중. ▲ − ▼ 차이 = 지난번 두 목록 평균의 차이, 양수면 논문대로. 여두 전략 랩 lists.html</p>';
     $('meet').innerHTML=h;
     Array.prototype.forEach.call(document.querySelectorAll('#ptab button'),function(b){ b.classList.toggle('on',+b.getAttribute('data-p')===cp); });
   }
