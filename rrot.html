@@ -1361,7 +1361,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     document.getElementById('lv1').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--vcol)"></i>3개월 +0.20%p 이상 → 다음 달 가치<i style="background:var(--gcol)"></i>−0.20%p 이하 → 성장</p>');
     document.getElementById('lv2').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--hot)"></i>3개월 +0.20%p 이상 → 가치로 나와도 지수 보유</p>');
   }
-  function fullTurn(R,isI){var s=[],i;for(i=1;i<R.length;i++){var a=isI(R[i-1]),b=isI(R[i]),t=R[i].turn;s.push(a!==b?200:(b?0:(t==null?null:2*t)));}s=s.filter(function(v){return v!=null;});return s.length?s.reduce(function(x,y){return x+y;},0)/s.length*12:null;}   // 2026-12-10 사용자: 회전율(전체) = 실제 사고판 금액. 지수로 갈 때(올 때)는 바구니 전부 팔고 ETF 하나 삼(200%), 바구니끼리는 편도 × 2, 지수 유지 0
+  function fullTurn(R,isI){var s=[],i;for(i=1;i<R.length;i++){var a=isI(R[i-1]),b=isI(R[i]),t=R[i].turn;s.push(a!==b?100:(b?0:(t==null?null:t)));}s=s.filter(function(v){return v!=null;});return s.length?s.reduce(function(x,y){return x+y;},0)/s.length*12:null;}   // 2026-12-10 사용자 산식: 회전율 = ((기간 매수 금액 + 기간 매도 금액) ÷ 2) ÷ 평균 자산. 바구니끼리 = 편도, 지수로 갈 때(올 때) = (100 + 100) ÷ 2 = 100%, 지수 유지 0
   function teOf(R){var e=R.map(function(r){return (r.fund-r.bench)/100;}),m=e.reduce(function(a,b){return a+b;},0)/e.length,v=e.reduce(function(a,b){return a+(b-m)*(b-m);},0)/(e.length-1);return Math.sqrt(v*12)*100;}
   var BT0='2020-09';   // 2026-12-08 사용자 결정: 백테스트 기간 2020-09 부터
   function draw(){setTimeout(function(){window.rcalc&&window.rcalc();},0);var X=J[UI[U].k], R=X.rows.filter(function(r){return r.m>=BT0;}), IX=UI[U].nm+' TR', d=X.decision, S=st(R); R.forEach(function(r,i){var p=i?R[i-1]:null,ia=p&&p.sig==='가치+성장',ib=r.sig==='가치+성장'; r.ft=!p?null:(ia!==ib?200:(ib?0:(r.turn==null?null:2*r.turn)));});   // 2026-12-10 사용자: 비용도 회전율(전체) 기준(지수 전환 = 바구니 전부 + ETF)
@@ -1375,7 +1375,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       kc('샤프 지수',S.sh.toFixed(2),'지수 '+S.bsh.toFixed(2)+', 차이 '+gd(S.sh-S.bsh,2,''))+
       kc('최대 낙폭',sx(S.mdd,1)+'%','지수 '+sx(S.bmdd,1)+'%, 차이 '+gd(S.mdd-S.bmdd,1,'%p'))+
       kc('연 추적오차',teOf(R).toFixed(1)+'%','최근 3년 '+teOf(R.slice(-36)).toFixed(1)+'%')+
-      kc('연 회전율(전체)',Math.round(fullTurn(R,function(r){return r.sig==='가치+성장';}))+'%','사고판 금액 합, 최근 3년 '+Math.round(fullTurn(R.slice(-37),function(r){return r.sig==='가치+성장';}))+'%');
+      kc('연 회전율(전체)',Math.round(fullTurn(R,function(r){return r.sig==='가치+성장';}))+'%','(매수 + 매도) ÷ 2, 최근 3년 '+Math.round(fullTurn(R.slice(-37),function(r){return r.sig==='가치+성장';}))+'%');
     el('b-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
     window._FM=R[0].m; var H2=st(R.slice(-36)), CST=.0008, SC=st(R,CST), H2C=st(R.slice(-36),CST);   // 거래비용 = 실제 사고판 금액(회전율 전체) × 0.08%, 첫 달 매수 비용 뺌
     el('bt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률<br><span class="mu">지수 보유 달 제외</span></th><th class="r gL">샤프<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">최대 낙폭<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">변동성 (지수)</th><th class="r">연 회전율<br><span class="mu">편도</span></th></tr></thead><tbody>'+
