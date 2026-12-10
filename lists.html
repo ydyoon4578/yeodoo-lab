@@ -376,6 +376,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .mc.nw{border-color:#1a8f4c66;background:#1a8f4c14}
   .how{font-size:.78rem;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);padding:4px 8px;margin:0 0 4px;line-height:1.5}
   .mt .br{font-size:.68rem;color:var(--ink-2);line-height:1.3;margin-top:2px;font-weight:400;white-space:normal} .mt .br span{color:var(--muted)}
+  table.mv td.fl b,table.mv td.fl{color:var(--muted);font-weight:400;font-style:italic}
   .ex{font-size:.66rem;font-weight:700;margin-left:4px;color:var(--muted)} .ex.g{color:#1a8f4c} .ex.r{color:#d0453f}
   .gt{font-size:.84rem;margin:8px 0 3px} .gt span{color:var(--muted);margin-left:6px;font-size:.78rem}
   table.mv th.ck{text-align:left;border-left:2px solid var(--line);vertical-align:top;font-size:.8rem;color:var(--ink)} table.mv tr.sub th{font-size:.68rem;padding:2px 5px;font-weight:600}
@@ -600,8 +601,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   function arr(e){ return e>0?'<span class="ex g">▲ 논문: 더 오름</span>':e<0?'<span class="ex r">▼ 논문: 덜 오름</span>':'<span class="ex">● 방향 근거 없음</span>'; }
   function meet(){
     var U=D.U[cu], S=D.snap, P=cp, d0=S[P], ixr=P===1?U.ix1:U.ix4;
-    var h='<div class="mhd"><b>'+esc(IXN[cu])+' 조건별 상위 10</b> 기준일 '+esc(D.as_of)+', 지난번 = '+esc(d0)+' ('+P+'주 전). 지난번 칸 숫자 = 그날부터 기준일까지 '+esc(IXN[cu])+' 대비 %p (같은 구간 지수 '+sg(ixr,'%')+'). 이번 칸 초록 = 지난번 상위 10 에 없던 새 종목.</div>'
-      +'<div class="how"><b>읽는 법</b> ▲ 조건(논문상 그 뒤 더 오름)의 이번 상위 10 은 관심 후보, ▼ 조건(덜 오름)에 든 보유 종목은 점검 대상, ● 조건은 상태 표시로만 본다. 논문 효과는 몇 달 단위라 1주, 4주 결과는 맞고 틀림이 섞인다. 랩 검정에서 이 조건만으로 사면 다음 달 지수를 못 이겼다(매매 신호 아님).</div>';
+    var h='<div class="mhd"><b>'+esc(IXN[cu])+' 조건별 상위 10</b> 기준일 '+esc(D.as_of)+', 지난번 = '+esc(d0)+' ('+P+'주 전). 지난번 칸 숫자 = 그날부터 기준일까지 '+esc(IXN[cu])+' 대비 %p (같은 구간 지수 '+sg(ixr,'%')+'). 이번 칸 초록 = 지난번 상위 10 에 없던 새 종목. 흐린 글씨 = 기준을 넘은 종목이 10개가 안 돼 기준에 가장 가까운 종목으로 채운 칸.</div>'
+      +'<div class="how"><b>읽는 법</b> ▲ 조건(논문상 그 뒤 더 오름)의 이번 상위 10 은 관심 후보, ▼ 조건(덜 오름)에 든 보유 종목은 점검 대상으로 본다. 논문 효과는 몇 달 단위라 1주, 4주 결과는 맞고 틀림이 섞인다. 랩 검정에서 이 조건만으로 사면 다음 달 지수를 못 이겼다(매매 신호 아님).</div>';
     [['state','상태 조건','상위 10 = 그 상태에 오래 머문 순, 같으면 시가총액 순'],['event','사건 조건','며칠짜리 신호. 상위 10 = 시가총액 순']].forEach(function(g){
       var ls=U.lists.filter(function(L){ return L.kind===g[0]; });
       h+=(g[0]==='event'?'<div class="pgb"></div>':'')+'<div class="gt"><b>'+g[1]+'</b> <span>'+g[2]+'</span></div><table class="mt mv"><thead><tr>';
@@ -612,8 +613,8 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       for(var i=0;i<nr;i++){ h+='<tr>';
         ls.forEach(function(L){ var pv=L.top[String(P)], nw=L.top['0'], ps={}; pv.forEach(function(x){ ps[x.t]=1; });
           var a=pv[i], b=nw[i];
-          h+='<td class="l pv">'+(a?'<b>'+esc(a.t)+'</b> <span class="'+cls(a.r==null?null:a.r-ixr)+'">'+(a.r==null?'':sg(a.r-ixr))+'</span>':'')+'</td>';
-          h+='<td class="l'+(b&&!ps[b.t]?' nw':'')+'">'+(b?'<b>'+esc(b.t)+'</b>':'')+'</td>'; });
+          h+='<td class="l pv'+(a&&a.fill?' fl':'')+'">'+(a?'<b>'+esc(a.t)+'</b> <span class="'+cls(a.r==null?null:a.r-ixr)+'">'+(a.r==null?'':sg(a.r-ixr))+'</span>':'')+'</td>';
+          h+='<td class="l'+(b&&!ps[b.t]?' nw':'')+(b&&b.fill?' fl':'')+'">'+(b?'<b>'+esc(b.t)+'</b>':'')+'</td>'; });
         h+='</tr>'; }
       h+='<tr class="ft">'; ls.forEach(function(L){ var pv=L.top[String(P)], nw=L.top['0'], ps={}; pv.forEach(function(x){ ps[x.t]=1; });
         var v=pv.filter(function(x){return x.r!=null;}).map(function(x){return x.r;}), av=v.length?v.reduce(function(a,b){return a+b;},0)/v.length-ixr:null, nn=nw.filter(function(x){return !ps[x.t];}).length;
