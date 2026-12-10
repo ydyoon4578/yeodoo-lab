@@ -331,7 +331,7 @@ STYLE = """<style>
   .io.big{margin-top:10px} .cl td.grp{background:var(--panel-2);vertical-align:top;white-space:normal;width:150px}
   table.sm td.nm{white-space:normal;max-width:320px} table.ev td.chips{white-space:normal;line-height:1.9} table.ev td{vertical-align:top}
   .sec h2 .kd{float:right;font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:1px 8px}
-  svg.spk{vertical-align:middle;margin-right:4px;overflow:visible} svg.spk polyline{fill:none;stroke-width:1.2} svg.spk polyline.u{stroke:#1a8f4c} svg.spk polyline.d{stroke:#d0453f} svg.spk line.z{stroke:var(--line);stroke-width:.8;stroke-dasharray:2 2} svg.spk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  svg.spk{display:block;width:100%;max-width:70px;height:12px;margin-top:1px;overflow:visible} svg.spk polyline{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke} svg.spk line{vector-effect:non-scaling-stroke} svg.spk polyline.u{stroke:#1a8f4c} svg.spk polyline.d{stroke:#d0453f} svg.spk line.z{stroke:var(--line);stroke-width:.8;stroke-dasharray:2 2} svg.spk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .tb{font-size:.74rem;margin-top:3px;color:var(--ink-2);font-weight:400} .tb b{font-weight:700}
   .ixl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:-2px 0 12px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);font-size:.92rem} .ixl span{color:var(--ink-2)} .ixl em{font-style:normal;color:var(--ink-3,var(--ink-2));font-size:.82rem;margin-left:auto}
   .ptab{display:flex;gap:6px;margin:-4px 0 10px} .ptab button{font:inherit;font-size:.84rem;padding:5px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer}
@@ -415,7 +415,7 @@ MAIN = """<main id="main">
   }
   function spk(t){ var v=D.spk&&D.spk[t]; if(!v||v.length<2) return ''; var lo=Math.min.apply(null,v.concat([0])), hi=Math.max.apply(null,v.concat([0])), r=hi-lo||1, W=46, H=14;
     var p=v.map(function(y,i){ return (i*W/(v.length-1)).toFixed(1)+','+(H-1-(y-lo)/r*(H-2)).toFixed(1); }).join(' '), z=(H-1-(0-lo)/r*(H-2)).toFixed(1), e=v[v.length-1];
-    return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-label="'+esc(t)+' 1개월 '+sg(e,'%')+'"><line x1="0" x2="'+W+'" y1="'+z+'" y2="'+z+'" class="z"/><polyline points="'+p+'" class="'+(e>=0?'u':'d')+'"/></svg>'; }
+    return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-label="'+esc(t)+' 1개월 '+sg(e,'%')+'"><line x1="0" x2="'+W+'" y1="'+z+'" y2="'+z+'" class="z"/><polyline points="'+p+'" class="'+(e>=0?'u':'d')+'"/></svg>'; }
   var T10=null, HZ={'52주 위치':'3개월','12개월 모멘텀':'3개월','200일 이동평균':'3개월','수급':'3개월','1주 반전':'1주','이동평균 크로스':'1개월','1개월 반전':'1개월'};
   function tcl(t){ return t==null?'':Math.abs(t)>=2?(t>0?'g':'r'):'nm'; }
   function tk(k,hz){ var o=T10&&T10.U[cu]&&T10.U[cu].k[k]; o=o&&o[hz]; if(!o) return ''; return '<div class="tb">10년 검정 그 뒤 '+hz+' <b class="'+cls(o.m)+'">'+sg(o.m,'%p')+'</b> <span class="'+tcl(o.t)+'">t '+o.t.toFixed(1)+'</span></div>'; }
@@ -437,8 +437,8 @@ MAIN = """<main id="main">
       var ls=[]; st.forEach(function(x){ ls.push(BY[x.up],BY[x.dn]); });
       for(var i=0;i<10;i++){ h+='<tr>';
         ls.forEach(function(L){ var pv=L.top[String(P)], nw=L.top['0'], ps={}; pv.forEach(function(x){ ps[x.t]=1; }); var a=pv[i], b=nw[i];
-          h+='<td class="l pv'+(a&&a.fill?' fl':'')+'">'+(a?spk(a.t)+'<b>'+esc(a.t)+'</b> <span class="'+cls(a.r==null?null:a.r-ixr)+'">'+(a.r==null?'':sg(a.r-ixr))+'</span>':'')+'</td>';
-          h+='<td class="l'+(b&&!ps[b.t]?' nw':'')+(b&&b.fill?' fl':'')+'">'+(b?spk(b.t)+'<b>'+esc(b.t)+'</b>':'')+'</td>'; });
+          h+='<td class="l pv'+(a&&a.fill?' fl':'')+'">'+(a?'<b>'+esc(a.t)+'</b> <span class="'+cls(a.r==null?null:a.r-ixr)+'">'+(a.r==null?'':sg(a.r-ixr))+'</span>'+spk(a.t):'')+'</td>';
+          h+='<td class="l'+(b&&!ps[b.t]?' nw':'')+(b&&b.fill?' fl':'')+'">'+(b?'<b>'+esc(b.t)+'</b>'+spk(b.t):'')+'</td>'; });
         h+='</tr>'; }
       h+='<tr class="ft">'; ls.forEach(function(L){ var av=avg(L), ps={}; L.top[String(P)].forEach(function(x){ ps[x.t]=1; }); var nn=L.top['0'].filter(function(x){return !ps[x.t];}).length;
         h+='<td class="l pv">평균 <b class="'+cls(av)+'">'+sg(av,'%p')+'</b></td><td class="l">신규 '+nn+'</td>'; });
