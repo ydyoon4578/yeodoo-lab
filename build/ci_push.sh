@@ -115,7 +115,14 @@ data/_monitor.json|build/monitor.py
 data/_ta_signals.json|build/ta_signals.py
 data/guru_qperf.json|build/guru_quarter_perf.py
 data/home_insider.json|build/home_insider.py
-data/rrg_board.json|build/rrg_board.py"
+data/rrg_board.json|build/rrg_board.py
+data/inrev_track.json|build/inrev_track.py
+data/sbc/inputs.json|build/bench_tr.py
+data/sbc/inputs_spx.json|build/bench_tr.py
+data/sgc/inputs_ndx.json|build/bench_tr.py
+data/tilt_bt.json|build/bench_tr.py
+data/rrot.json|build/bench_tr.py
+data/strat/inputs.json|build/bench_tr.py"
 
 # 경로 → 생성명령 (없으면 빈 문자열). bash 3.2(macOS)에도 도는 방식으로 연관배열을 피한다.
 # ⚠ 파이프라인(`printf | while`)으로 쓰면 안 된다 — 마지막 read 가 EOF 에서 1을 내고
