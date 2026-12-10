@@ -14,11 +14,11 @@ from refresh_stocks import rsi, boll, adx, sma
 NW = 13   # 주간 사진 수: 기준일과 그 앞 12주(같은 요일, 7일 간격의 마지막 거래일)
 NVR = 75  # 거래량 순위를 계산할 최근 거래일 수(사진 13장을 덮도록)
 # 상태 조건 = 지금 그 상태인 종목(몇 주째인지로 정렬), 사건 조건 = 며칠짜리 신호라 지난 4주 발생 기록으로 보여 준다
-STATE = ("52주 고점 근접", "52주 고점에서 멂", "모멘텀", "모멘텀 패자", "200일선 위", "200일선 아래", "거래급증", "공매도 과밀")   # 느린 조건(몇 달 단위)
+STATE = ("52주 신고가 근접", "52주 신저가 근접", "모멘텀", "모멘텀 패자", "200일선 위", "200일선 아래", "거래량 상위", "거래량 하위")   # 느린 조건(몇 달 단위)
 # 회의표 세트: 같은 재료의 반대 방향 둘(▲ 더 오름, ▼ 덜 오름). 1줄 = 느린 조건(몇 달 단위), 2줄 = 빠른 신호(몇 주 단위)
-SETS = [("slow", "52주 위치", "52주 고점 근접", "52주 고점에서 멂"), ("slow", "12개월 모멘텀", "모멘텀", "모멘텀 패자"),
-        ("slow", "200일 이동평균", "200일선 위", "200일선 아래"), ("slow", "수급", "거래급증", "공매도 과밀"),
-        ("fast", "1주 반전", "과매도", "과매수"), ("fast", "이동평균 크로스", "골든크로스", "데드크로스"), ("fast", "1개월 반전", "단기 낙폭", "단기 급등")]
+SETS = [("slow", "52주 신고가/신저가", "52주 신고가 근접", "52주 신저가 근접"), ("slow", "12개월 모멘텀", "모멘텀", "모멘텀 패자"),
+        ("slow", "200일 이동평균", "200일선 위", "200일선 아래"), ("slow", "거래량", "거래량 상위", "거래량 하위"),
+        ("fast", "1주 반전", "1주 급락", "1주 급등"), ("fast", "RSI", "RSI 과매도", "RSI 과매수"), ("fast", "이동평균 크로스", "골든크로스", "데드크로스")]
 # 회의표 10종목 채우기: 기준을 넘은 종목이 10개가 안 되면 기준에 가장 가까운 종목으로 채운다(표에서 회색). (열, 1=큰 값이 가까움/-1=작은 값이 가까움, 채울 수 있는 한계)
 FILL = {}   # 2026-12-10 사용자: 채운 칸 대신 판정 기준을 순위로 바꿔 늘 10종목 이상
 
@@ -27,33 +27,21 @@ FILL = {}   # 2026-12-10 사용자: 채운 칸 대신 판정 기준을 순위로
 FX = {'거래급증': '평소보다 거래량이 크게 늘었던 종목은 그 뒤 1개월에서 100일 동안 수익률이 높았다(거래량 프리미엄). 논문처럼 종목 자기 지난 50주 거래량과 비교해 상위 10% 인 주를 고른다. 관심이 몰리면서 새 매수자가 들어오는 효과로 설명한다.', '과매수': '지난 1~2주 많이 오른 종목은 다음 주에 되밀리는 경향이 있었다(주간 반전, 미국 개별 종목). 논문처럼 1주 수익률로 고른다.', '과매도': '지난 1~2주 많이 빠진 종목은 다음 주에 되오르는 경향이 있었다(주간 반전, 미국 개별 종목). 논문처럼 1주 수익률로 고른다.', '52주 고점 근접': '주가가 52주 고점에 가까운 종목은 그 뒤 6개월에서 12개월 수익률이 높았다. 고점 근처에서는 투자자가 새 소식을 늦게 반영해 오름세가 이어진다고 설명한다. 이 효과는 나중에 되돌려지지 않았다.', '모멘텀': '지난 3개월에서 12개월 동안 많이 오른 종목은 그 뒤 3개월에서 12개월에도 덜 오른 종목보다 월 1% 안팎 더 올랐다. 2년에서 3년 뒤에는 일부 되돌려졌다.', '단기 낙폭': '지난 1개월 수익률이 가장 낮았던 종목은 다음 달 수익률이 높았고, 가장 높았던 종목은 낮았다(1개월 반전). 짧은 기간의 과잉 반응이 되돌려진다고 설명한다.', '200일선 아래': '다우지수 90년 자료에서 주가가 200일 이동평균 아래에 있을 때는 위에 있을 때보다 그 뒤 수익률이 낮고 변동성이 컸다.', '골든크로스': '다우지수 90년 자료에서 이동평균을 위로 뚫은 매수 신호 뒤의 수익이 매도 신호 뒤보다 높았다. 50일선과 200일선 조합은 업계 관행이다.', '데드크로스': '다우지수 90년 자료에서 이동평균을 아래로 뚫은 매도 신호 뒤의 수익이 매수 신호 뒤보다 낮았다. 50일선과 200일선 조합은 업계 관행이다.', '공매도 과밀': '공매도 잔고를 하루 거래량으로 나눈 값(잔고 일수)이 높은 종목은 그 뒤 수익률이 낮았다. 상위와 하위의 차이는 월 1% 남짓이었고, 공매도 비율 자체보다 잘 맞았다.', '52주 고점에서 멂': '주가가 52주 고점에서 멀리 떨어진 종목(하위 30%)은 그 뒤 6개월에서 12개월 수익률이 낮았다. 52주 고점 근접의 반대편이다.', '모멘텀 패자': '지난 3개월에서 12개월 동안 많이 빠진 종목은 그 뒤 3개월에서 12개월에도 많이 오른 종목보다 월 1% 안팎 덜 올랐다. 모멘텀의 반대편이다.', '200일선 위': '다우지수 90년 자료에서 주가가 200일 이동평균 위에 있을 때는 아래에 있을 때보다 그 뒤 수익률이 높고 변동성이 작았다.', '단기 급등': '지난 1개월 수익률이 가장 높았던 종목은 다음 달 수익률이 낮았다(1개월 반전). 짧은 기간의 과잉 반응이 되돌려진다고 설명한다.'}
 
 CH = [
-  ("거래급증", "평소보다 거래가 크게 늘어난 종목", "이번 주 거래량이 자기 지난 50주 중 상위 10%(5위 안), 배율 큰 순",
+  ("거래량 상위", "평소보다 거래가 크게 늘어난 종목", "이번 주 거래량이 자기 지난 50주 중 상위 10%(5위 안), 배율 큰 순",
    "Gervais, Kaniel, Mingelgrin (2001), The High-Volume Return Premium, Journal of Finance 56(3)",
    "평소 주간 대비", "vx", "x", 1, "평소 주간 거래량 대비 배율 높은 순", ("abs", lambda s: s.get("vrk") is not None and s["vrk"] <= 5)),
-  ("과매수", "단기간에 많이 올라 숨 고르기가 나올 수 있는 종목", "1주 수익률 전체 종목 중 상위 10%",
+  ("1주 급등", "지난 1주 가장 많이 오른 종목", "1주 수익률 전체 종목 중 상위 10%",
    "Lehmann (1990), Fads, Martingales, and Market Efficiency, Quarterly Journal of Economics 105(1)",
    "1주 수익률", "r1w", "p", 1, "1주 수익률 높은 순", ("top", "r1w", .10)),
-  ("과매도", "단기간에 많이 빠져 반등 여지가 있는 종목", "1주 수익률 전체 종목 중 하위 10%",
+  ("1주 급락", "지난 1주 가장 많이 빠진 종목", "1주 수익률 전체 종목 중 하위 10%",
    "Lehmann (1990), Fads, Martingales, and Market Efficiency, Quarterly Journal of Economics 105(1)",
    "1주 수익률", "r1w", "p", -1, "1주 수익률 낮은 순", ("bot", "r1w", .10)),
-  ("52주 고점 근접", "1년 중 가장 높은 가격에 가까운 종목", "주가 ÷ 52주 고점 비율이 전체 종목 중 상위 30%",
-   "George, Hwang (2004), The 52-Week High and Momentum Investing, Journal of Finance 59(5)",
-   "52주 고점 대비", "hi52", "p", 1, "52주 고점에 가까운 순", ("top", "hi52", .30)),
-  ("52주 고점에서 멂", "1년 중 가장 높은 가격에서 멀리 떨어진 종목", "주가 ÷ 52주 고점 비율이 전체 종목 중 하위 30%",
-   "George, Hwang (2004), The 52-Week High and Momentum Investing, Journal of Finance 59(5)",
-   "52주 고점 대비", "hi52", "p", -1, "52주 고점에서 먼 순", ("bot", "hi52", .30)),
   ("모멘텀", "지난 1년 동안 가장 많이 오른 종목", "12개월 수익률(최근 1개월 제외) 전체 종목 중 상위 10%",
    "Jegadeesh, Titman (1993), Returns to Buying Winners and Selling Losers, Journal of Finance 48(1)",
    "12개월(1개월 제외)", "mom", "p", 1, "12개월 수익률 높은 순", ("top", "mom", .10)),
   ("모멘텀 패자", "지난 1년 동안 가장 많이 빠진 종목", "12개월 수익률(최근 1개월 제외) 전체 종목 중 하위 10%",
    "Jegadeesh, Titman (1993), Returns to Buying Winners and Selling Losers, Journal of Finance 48(1)",
    "12개월(1개월 제외)", "mom", "p", -1, "12개월 수익률 낮은 순", ("bot", "mom", .10)),
-  ("단기 낙폭", "최근 한 달 가장 많이 빠진 종목", "1개월 수익률 전체 종목 중 하위 10%",
-   "Jegadeesh (1990), Evidence of Predictable Behavior of Security Returns, Journal of Finance 45(3)",
-   "1개월 수익률", "m1", "p", -1, "1개월 수익률 낮은 순", ("bot", "m1", .10)),
-  ("단기 급등", "최근 한 달 가장 많이 오른 종목", "1개월 수익률 전체 종목 중 상위 10%",
-   "Jegadeesh (1990), Evidence of Predictable Behavior of Security Returns, Journal of Finance 45(3)",
-   "1개월 수익률", "m1", "p", 1, "1개월 수익률 높은 순", ("top", "m1", .10)),
   ("200일선 위", "장기 추세선 위에 있는 종목", "종가가 200일 이동평균보다 1% 넘게 위",
    "Brock, Lakonishok, LeBaron (1992), Simple Technical Trading Rules and the Stochastic Properties of Stock Returns, Journal of Finance 47(5)",
    "200일선 대비", "d200", "p", 1, "200일선 위로 많이 오른 순", ("abs", lambda s: s.get("d200") is not None and s["d200"] > 1)),
@@ -66,9 +54,21 @@ CH = [
   ("데드크로스", "최근 4주 안에 장기 추세가 아래로 돌아선 종목", "50일선이 200일선보다 1% 넘게 아래로 내려간 지 20거래일 안, 두 선 간격 큰 순",
    "Brock, Lakonishok, LeBaron (1992), Simple Technical Trading Rules and the Stochastic Properties of Stock Returns, Journal of Finance 47(5), 1% 띠; 50일선과 200일선은 Murphy (1999) 관행",
    "50일선 ÷ 200일선", "gap", "p", -1, "두 선 간격 큰 순", ("abs", lambda s: s.get("bdn") is not None and s["bdn"] <= 19)),
-  ("공매도 과밀", "공매도가 몰려 있는 종목", "공매도 잔고 일수 전체 종목 중 상위 10%",
-   "Hong, Li, Ni, Scheinkman, Yan (2016), Days to Cover and Stock Returns, NBER Working Paper 21166",
-   "잔고 일수", "dtc", "d", 1, "잔고 일수 긴 순", ("top", "dtc", .10)),
+  ("거래량 하위", "평소보다 거래가 크게 줄어든 종목", "이번 주 거래량이 자기 지난 50주 중 하위 10%(46위 아래), 배율 작은 순",
+   "Gervais, Kaniel, Mingelgrin (2001), The High-Volume Return Premium, Journal of Finance 56(3)",
+   "평소 주간 대비", "vx", "x", -1, "평소 주간 거래량 대비 배율 낮은 순", ("abs", lambda s: s.get("vrk") is not None and s["vrk"] >= 46)),
+  ("52주 신고가 근접", "1년 중 가장 높은 가격에 가장 가까운 종목", "주가 ÷ 52주 고점 비율이 전체 종목 중 상위 10%",
+   "George, Hwang (2004), The 52-Week High and Momentum Investing, Journal of Finance 59(5)",
+   "52주 고점 대비", "hi52", "p", 1, "52주 고점에 가까운 순", ("top", "hi52", .10)),
+  ("52주 신저가 근접", "1년 중 가장 낮은 가격에 가장 가까운 종목", "주가 ÷ 52주 저점 비율이 전체 종목 중 하위 10%",
+   "George, Hwang (2004), The 52-Week High and Momentum Investing, Journal of Finance 59(5)",
+   "52주 저점 대비", "lo52", "p", -1, "52주 저점에 가까운 순", ("bot", "lo52", .10)),
+  ("RSI 과매수", "짧은 기간 오름세가 과열된 종목", "RSI(14일) 70 이상, RSI 높은 순",
+   "Wilder (1978), New Concepts in Technical Trading Systems; Wong, Manzur, Chew (2003), How Rewarding Is Technical Analysis? Evidence from Singapore Stock Market, Applied Financial Economics 13(7)",
+   "RSI", "rsi", "n", 1, "RSI 높은 순", ("abs", lambda s: s.get("rsi") is not None and s["rsi"] >= 70)),
+  ("RSI 과매도", "짧은 기간 내림세가 과열된 종목", "RSI(14일) 30 이하, RSI 낮은 순",
+   "Wilder (1978), New Concepts in Technical Trading Systems; Wong, Manzur, Chew (2003), How Rewarding Is Technical Analysis? Evidence from Singapore Stock Market, Applied Financial Economics 13(7)",
+   "RSI", "rsi", "n", -1, "RSI 낮은 순", ("abs", lambda s: s.get("rsi") is not None and s["rsi"] <= 30)),
 ]
 
 # 회의표 한 줄 요지: (논문이 말한 그 뒤 방향 1=더 오름, -1=덜 오름, 0=방향 없음 또는 검증 없음, 요지, 짧은 출처)
@@ -86,6 +86,24 @@ BR = {"52주 고점 근접": (1, "그 뒤 6~12개월 더 오름. 고점 근처�
       "단기 낙폭": (1, "지난 1개월 가장 많이 빠진 종목은 다음 달 되올랐다(1개월 반전)", "Jegadeesh 1990"),
       "골든크로스": (1, "이동평균 위로 1% 넘게 뚫은 매수 신호 뒤 수익이 높았다. 50/200일은 관행", "Brock 외 1992"),
       "데드크로스": (-1, "이동평균 아래로 1% 넘게 뚫은 매도 신호 뒤 수익이 낮았다. 50/200일은 관행", "Brock 외 1992")}
+
+# 2026-12-10 조건 바꿈: 양 끝단(상위 10%, 하위 10%)을 보도록. 1개월 반전, 공매도 과밀 뺌
+for _o, _n in (("거래급증", "거래량 상위"), ("과매수", "1주 급등"), ("과매도", "1주 급락")):
+    FX[_n] = FX.pop(_o); BR[_n] = BR.pop(_o)
+for _k in ("단기 낙폭", "단기 급등", "공매도 과밀", "52주 고점 근접", "52주 고점에서 멂"):
+    FX.pop(_k, None); BR.pop(_k, None)
+FX.update({"거래량 하위": "평소보다 거래량이 크게 줄었던 종목은 그 뒤 수익률이 낮았다(거래량 프리미엄의 반대편). 종목 자기 지난 50주 거래량과 비교해 하위 10% 인 주를 고른다.",
+           "52주 신고가 근접": "주가가 52주 고점에 가까운 종목은 그 뒤 6개월에서 12개월 수익률이 높았다. 고점 근처에서는 투자자가 새 소식을 늦게 반영해 오름세가 이어진다고 설명한다. 양 끝단을 보려고 상위 10% 만 고른다.",
+           "52주 신저가 근접": "52주 고점에서 가장 먼 종목은 그 뒤 6개월에서 12개월 수익률이 낮았다. 저점 근처 종목이 그 끝단이라 52주 저점에 가장 가까운 하위 10% 를 고른다.",
+           "RSI 과매수": "RSI 70 이상은 지표 창안자가 과열로 본 기준이다. 미국 밖 시장 검정에서 RSI 신호의 초과 수익은 작거나 없었다. 방향은 창안자 해석(되밀림)을 따른다.",
+           "RSI 과매도": "RSI 30 이하는 지표 창안자가 침체로 본 기준이다. 미국 밖 시장 검정에서 RSI 신호의 초과 수익은 작거나 없었다. 방향은 창안자 해석(되오름)을 따른다."})
+BR.update({"거래량 하위": (-1, "거래가 크게 줄었던 종목은 그 뒤 덜 올랐다", "Gervais 외 2001"),
+           "52주 신고가 근접": (1, "그 뒤 6~12개월 더 오름. 고점 근처에선 좋은 소식이 늦게 반영된다", "George, Hwang 2004"),
+           "52주 신저가 근접": (-1, "고점에서 가장 먼 종목은 그 뒤 6~12개월 덜 오름", "George, Hwang 2004"),
+           "RSI 과매수": (-1, "70 이상 = 과열, 되밀림(창안자 해석). 검정 근거는 약함", "Wilder 1978, Wong 외 2003"),
+           "RSI 과매도": (1, "30 이하 = 침체, 되오름(창안자 해석). 검정 근거는 약함", "Wilder 1978, Wong 외 2003"),
+           "1주 급등": (-1, "1주 가장 많이 오른 종목은 다음 주 되밀렸다(주간 반전)", "Lehmann 1990"),
+           "1주 급락": (1, "1주 가장 많이 빠진 종목은 다음 주 되올랐다(주간 반전)", "Lehmann 1990")})
 
 KS = {"Information Technology": "정보기술", "Financials": "금융", "Health Care": "헬스케어", "Industrials": "산업재", "Consumer Discretionary": "경기소비재",
       "Consumer Staples": "필수소비재", "Utilities": "유틸리티", "Real Estate": "부동산", "Materials": "소재", "Communication Services": "커뮤니케이션", "Energy": "에너지"}
@@ -129,7 +147,7 @@ def frame(sd, dates):
         if idx[-1] < 0 or any(np.isnan(wv[k]) for k in idx): continue
         arr = wv[idx]; vrk.iloc[i] = 1 + (arr[1:] > arr[0]).sum(); vx.iloc[i] = arr[0] / arr[1:].mean()
     return pd.DataFrame({"c": c, "rsi": rsi(c), "adx": ax, "pdi": pdi, "mdi": mdi, "d200": (c / s200 - 1) * 100,
-                         "hi52": (c / c.rolling(252, min_periods=250).max() - 1) * 100, "bbw": bw,
+                         "hi52": (c / c.rolling(252, min_periods=250).max() - 1) * 100, "lo52": (c / c.rolling(252, min_periods=250).min() - 1) * 100, "bbw": bw,
                          "sqz": (bw <= bw.rolling(126, min_periods=126).min() + 1e-12).astype(float).where(bw.rolling(126, min_periods=126).count() == 126),
                          "mom": (c.shift(21) / c.shift(252) - 1) * 100, "m1": (c / c.shift(21) - 1) * 100,
                          "gap": gap, "gap0": gap.shift(5), "vrk": vrk, "vx": vx, "xup": xup, "xdn": xdn, "bup": bup, "bdn": bdn,
@@ -332,7 +350,7 @@ STYLE = """<style>
   table.sm td.nm{white-space:normal;max-width:320px} table.ev td.chips{white-space:normal;line-height:1.9} table.ev td{vertical-align:top}
   .sec h2 .kd{float:right;font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:1px 8px}
   svg.spk{display:block;width:100%;max-width:70px;height:12px;margin-top:1px;overflow:visible} svg.spk polyline{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke} svg.spk line{vector-effect:non-scaling-stroke} svg.spk polyline.u{stroke:#1a8f4c} svg.spk polyline.d{stroke:#d0453f} svg.spk line.z{stroke:var(--line);stroke-width:.8;stroke-dasharray:2 2} svg.spk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .tb{white-space:normal;font-size:.74rem;margin-top:3px;color:var(--ink-2);font-weight:400} .tb b{font-weight:700}
+  table.mv td.ot b{color:#d0453f} tr.dtr th{font-size:.72rem;font-weight:600;padding:2px 5px} .tb{white-space:normal;font-size:.74rem;margin-top:3px;color:var(--ink-2);font-weight:400} .tb b{font-weight:700}
   .ixl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:-2px 0 12px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);font-size:.92rem} .ixl span{color:var(--ink-2)} .ixl em{font-style:normal;color:var(--ink-3,var(--ink-2));font-size:.82rem;margin-left:auto}
   .ptab{display:flex;gap:6px;margin:-4px 0 10px} .ptab button{font:inherit;font-size:.84rem;padding:5px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer}
   .ptab button.on{border-color:var(--accent);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
@@ -424,7 +442,7 @@ MAIN = """<main id="main">
   function arr(e){ return e>0?'<span class="ex g">▲ 논문: 더 오름</span>':e<0?'<span class="ex r">▼ 논문: 덜 오름</span>':'<span class="ex">● 방향 근거 없음</span>'; }
   function meet(){
     var U=D.U[cu], S=D.snap, P=cp, d0=S[P], ixr=P===1?U.ix1:U.ix4;
-    var h='<div class="mhd"><b>'+esc(IXN[cu])+' 조건별 상위 10</b> '+md(d0)+' → '+md(S[0])+'</div>';
+    var h='<div class="mhd"><b>'+esc(IXN[cu])+' 조건별 상위 10</b> '+md(d0)+' → '+md(S[0])+' <span class="nm">빨간 티커 = 이번 주 목록에서 빠짐, 초록 바탕 = 이번 주 새로 들어옴</span></div>';
     var BY={}; U.lists.forEach(function(L){ BY[L.k]=L; });
     function avg(L){ var v=L.top[String(P)].filter(function(x){return x.r!=null;}).map(function(x){return x.r;}); return v.length?v.reduce(function(a,b){return a+b;},0)/v.length-ixr:null; }
     [['slow','느린 조건 (몇 달 단위 효과)','상위 10 = 그 상태에 오래 머문 순, 같으면 시가총액 순'],['fast','빠른 신호 (몇 주 단위 효과)','상위 10 = 지표가 센 순']].forEach(function(g){
@@ -433,11 +451,13 @@ MAIN = """<main id="main">
       st.forEach(function(x){ h+='<th colspan="4" class="st">'+esc(x.t)+'</th>'; });
       h+='</tr><tr>';
       st.forEach(function(x){ [BY[x.up],BY[x.dn]].forEach(function(L){ h+='<th colspan="2" class="ck">'+arr(L.exp)+' <b>'+esc(L.k)+'</b><div class="ru">'+esc(L.rule)+'</div><div class="br">'+esc(L.brief)+' <span>'+esc(L.cite)+'</span></div>'+tk(L.k,HZ[x.t])+'</th>'; }); });
+      h+='</tr><tr class="dtr">';
+      st.forEach(function(){ for(var q=0;q<2;q++) h+='<th class="l pv">'+md(d0)+' 목록 <span class="nm">그 뒤</span></th><th class="l">'+md(S[0])+' 목록</th>'; });
       h+='</tr></thead><tbody>';
       var ls=[]; st.forEach(function(x){ ls.push(BY[x.up],BY[x.dn]); });
       for(var i=0;i<10;i++){ h+='<tr>';
-        ls.forEach(function(L){ var pv=L.top[String(P)], nw=L.top['0'], ps={}; pv.forEach(function(x){ ps[x.t]=1; }); var a=pv[i], b=nw[i];
-          h+='<td class="l pv'+(a&&a.fill?' fl':'')+'">'+(a?'<b>'+esc(a.t)+'</b> <span class="'+cls(a.r==null?null:a.r-ixr)+'">'+(a.r==null?'':sg(a.r-ixr))+'</span>'+spk(a.t):'')+'</td>';
+        ls.forEach(function(L){ var pv=L.top[String(P)], nw=L.top['0'], ps={}, ns={}; pv.forEach(function(x){ ps[x.t]=1; }); nw.forEach(function(x){ ns[x.t]=1; }); var a=pv[i], b=nw[i];
+          h+='<td class="l pv'+(a&&a.fill?' fl':'')+(a&&!ns[a.t]?' ot':'')+'">'+(a?'<b>'+esc(a.t)+'</b> <span class="'+cls(a.r==null?null:a.r-ixr)+'">'+(a.r==null?'':sg(a.r-ixr))+'</span>'+spk(a.t):'')+'</td>';
           h+='<td class="l'+(b&&!ps[b.t]?' nw':'')+(b&&b.fill?' fl':'')+'">'+(b?'<b>'+esc(b.t)+'</b>'+spk(b.t):'')+'</td>'; });
         h+='</tr>'; }
       h+='<tr class="ft">'; ls.forEach(function(L){ var av=avg(L), ps={}; L.top[String(P)].forEach(function(x){ ps[x.t]=1; }); var nn=L.top['0'].filter(function(x){return !ps[x.t];}).length;
@@ -489,7 +509,7 @@ MAIN = """<main id="main">
 def build_html():
     src = io.open(P("short.html"), encoding="utf-8").read()
     head = src[:src.index("<!-- NAVCSS:END -->") + len("<!-- NAVCSS:END -->")]
-    desc = "여두 전략 랩 — 기술적 조건(거래급증, 과매수, 과매도, 52주 고점, 모멘텀 등, 근거 논문 기준)별 S&amp;P 500, 나스닥 100 회의용 주간 사진: 상태 조건은 몇 주째 머무는지, 사건 조건은 지난 4주 발생 기록과 그 뒤 수익."
+    desc = "여두 전략 랩 — 기술적 조건(52주 신고가와 신저가, 모멘텀, 200일선, 거래량, 1주 반전, RSI, 이동평균 크로스, 근거 논문 기준)별 S&amp;P 500, 나스닥 100 회의용 주간 사진: 상태 조건은 몇 주째 머무는지, 사건 조건은 지난 4주 발생 기록과 그 뒤 수익."
     head = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"', lambda m: m.group(1) + desc + '"', head)
     head = head.replace("<title>여두 · 공매도 현황</title>", "<title>여두 · 조건별 종목 리스트</title>").replace("short.html", "lists.html")
     head = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"', lambda m: m.group(1) + '여두 · 조건별 종목 리스트"', head)
