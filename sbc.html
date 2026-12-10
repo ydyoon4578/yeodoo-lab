@@ -674,10 +674,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     var mean=function(x){return x.reduce(function(a,v){return a+v;},0)/x.length;};
     var sd=function(x){var m=mean(x);return Math.sqrt(x.reduce(function(a,v){return a+(v-m)*(v-m);},0)/(x.length-1));};
     var mdd=function(x){var l=1,p=1,m=0;x.forEach(function(v){l*=1+v;p=Math.max(p,l);m=Math.min(m,l/p-1);});return m*100;};
-    var a=e.filter(function(v){return Math.abs(v)>1e-12;});
+    var a=e.filter(function(v){return Math.abs(v)>1e-12;});   // 2026-12-10 차이(ex) = 전략 연수익 − 지수 연수익(옆에 보이는 두 숫자의 차), 옛 월 초과 평균 × 12 는 exm
     var tv=rows.filter(function(r){return r.turn!=null;}), turn=tv.length?tv.reduce(function(q,r){return q+r.turn;},0)/tv.length*12:null;   // 2026-12-09 rrot 처럼 연 회전율(편도)
     return {turn:turn,n:n,cagr:cg(f),bcagr:cg(b),vol:sd(f)*Math.sqrt(12)*100,bvol:sd(b)*Math.sqrt(12)*100,sh:mean(f)/sd(f)*Math.sqrt(12),bsh:mean(b)/sd(b)*Math.sqrt(12),
-      mdd:mdd(f),bmdd:mdd(b),ex:mean(e)*1200,te:sd(e)*Math.sqrt(12)*100,ir:mean(e)/sd(e)*Math.sqrt(12),t:mean(e)/sd(e)*Math.sqrt(n),win:a.length?a.filter(function(v){return v>0;}).length/a.length*100:null};}
+      mdd:mdd(f),bmdd:mdd(b),ex:cg(f)-cg(b),exm:mean(e)*1200,te:sd(e)*Math.sqrt(12)*100,ir:mean(e)/sd(e)*Math.sqrt(12),t:mean(e)/sd(e)*Math.sqrt(n),win:a.length?a.filter(function(v){return v>0;}).length/a.length*100:null};}
   var SEC='<section aria-labelledby="sb-h" id="std-bt"><h2 class="lbl" id="sb-h">최근 10년 성과 <span class="sub" id="sb-sub"></span></h2><p class="lblnote" id="sb-note"></p><div class="tblwrap"><table class="gt" id="sbt"></table></div></section>'+
     '<section class="half" aria-labelledby="sq-h" id="std-per"><h2 class="lbl" id="sq-h">기간별 성과 <span class="sub" id="sq-sub"></span></h2><div class="tblwrap"><table class="gt" id="sper"></table></div></section>'+
     '<section class="half" aria-labelledby="sy-h" id="std-yr"><h2 class="lbl" id="sy-h">해마다</h2><div class="tblwrap"><table class="gt" id="syr"></table></div></section>'+
