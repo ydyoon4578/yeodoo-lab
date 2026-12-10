@@ -154,7 +154,7 @@
           "name": "이익 전망 상향 산업 집중 전략",
           "file": "inrev.html",
           "status": "existing",
-          "desc": "S&P 500 — 이익 전망 상향 상위 10개 산업그룹, 그룹마다 3종목 · 이번 달 바구니 · 표본 밖 추적 · 성과",
+          "desc": "S&P 500 — 이익 전망 상향 상위 10개 산업그룹 각 10%, 그룹마다 3종목 · 이번 달 바구니 · 표본 밖 추적 · 성과",
           "src": "model",
           "verdict": "unverified",
           "effort": "S",

@@ -618,7 +618,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     'rrot.html':['국면 전환','실질금리 신호','가치/성장 30종목','시가총액 가중','월간 리밸런싱'],
     'sgc.html':['성장 전환','실질금리/추세 신호','40종목','월간 리밸런싱'],
     'sbc.html':['지수 기울임','주식 보상','월간 리밸런싱'],
-    'inrev.html':['산업 고르기','이익 전망 리비전','상위 10개 산업그룹','그룹당 3종목','월간 리밸런싱'],
+    'inrev.html':['산업 고르기','이익 전망 리비전','상위 10개 산업그룹','산업 동일 10%','그룹당 3종목','월간 리밸런싱'],
     'dtck.html':['지수 기울임','잔고 일수','무형자산 헤지','섹터 중립','월간 리밸런싱'],
     'rd.html':['지수 기울임','R&D 자본','섹터 중립','월간 리밸런싱']};
   function h2t(el){var h=el.querySelector('h2,h3,summary');return h?h.textContent.replace(/\s+/g,''):'';}
@@ -1034,7 +1034,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
 <main class="wrap wide" id="main">
   <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 이익 전망 상향 산업 집중 전략</nav>
   <h1>이익 전망 상향 산업 집중 전략</h1>
-  <p class="lede">S&amp;P 500 산업그룹 가운데 <b>애널리스트 이익 전망이 가장 많이 오른 10개 그룹</b>을 고르고, 그룹마다 <b>전망 상향이 가장 큰 3종목</b>을 담습니다. 그룹 비중과 종목 비중은 모두 시가총액 비율입니다. 월말에 판단해 바구니를 통째로 바꿉니다.</p>
+  <p class="lede">S&amp;P 500 산업그룹 가운데 <b>애널리스트 이익 전망이 가장 많이 오른 10개 그룹</b>을 고르고, 그룹마다 <b>전망 상향이 가장 큰 3종목</b>을 담습니다. 그룹 비중은 10개 그룹 각 10%, 그룹 안 종목은 시가총액 비율입니다. 월말에 판단해 바구니를 통째로 바꿉니다.</p>
   <div class="pbtn" id="utab" hidden><button data-u="spx">S&amp;P 500</button></div>
   <div class="note" id="hd">불러오는 중…</div>
   <div class="ks" id="kpi"></div>
@@ -1100,7 +1100,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       <tr><td class="k">1. 유니버스</td><td>매달 마지막 거래일의 S&amp;P 500 구성 종목(시점정합)</td></tr>
       <tr><td class="k">2. 묶음</td><td><div>• GICS 산업그룹(24개 안팎)</div><div>• 점수 있는 종목이 5개 이상인 그룹만 순위를 매김</div></td></tr>
       <tr><td class="k">3. 점수</td><td><div><b>FY1 EPS 전망 3개월 변화 ÷ 주가</b> <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">Rev3MFY1C</span></div><div>• (올해 EPS 컨센서스 평균 − 3개월 전 값) ÷ 현재 주가, S&amp;P Global 팩터</div><div class="sub" style="margin:4px 0 0;opacity:.75">월마다 상하위 1% 에서 자름</div></td></tr>
-      <tr><td class="k">4. 산업 고르기</td><td><div>• 그룹 점수 = 그룹 안 종목 점수의 시가총액 가중 평균</div><div>• 그룹 점수 상위 <b>10개 산업그룹</b></div><div>• 그룹 비중 = 10개 그룹의 시가총액 비율</div></td></tr>
+      <tr><td class="k">4. 산업 고르기</td><td><div>• 그룹 점수 = 그룹 안 종목 점수의 시가총액 가중 평균</div><div>• 그룹 점수 상위 <b>10개 산업그룹</b></div><div>• 그룹 비중 = 10개 그룹 <b>각 10%</b></div></td></tr>
       <tr><td class="k">5. 종목 고르기</td><td><div>• 그룹마다 점수 상위 <b>3종목</b>, 그룹 안에서는 시가총액 비중</div><div>• 매달 바구니를 통째로 새로 만듦</div></td></tr>
       <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 첫 거래일 종가 체결(첫날 하루는 지난 달 보유). 거래비용 8bp</td></tr>
       <tr><td class="k">7. 수익 계산</td><td>전략 = 종목 총수익(배당 재투자, 분할 조정), 첫 거래일 종가 → 다음 달 첫 거래일 종가. 지수 = S&amp;P 500 총수익(TR) 같은 구간.</td></tr>
@@ -1113,7 +1113,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       <tr><td>Moskowitz, Grinblatt (1999)<br><span class="mu" style="font-size:.78rem">Journal of Finance 54(4)</span></td><td>산업 단위 수익은 지속된다. 산업 고르기와 산업 안 종목 고르기를 나눠 본다</td><td>산업 고르기, 그다음 산업 안 종목 고르기 두 단계</td></tr>
     </table>
     <h3>약점</h3>
-    <ul><li>30종목에 몰아 담아 지수와 차이가 크다. 한 해에 지수 대비 ±15%p 이상 벌어질 수 있다</li><li>큰 그룹 안 1등 종목은 비중이 커진다(2026-12 바구니 MU 19%)</li><li>매달 바구니의 절반쯤을 갈아 끼운다</li><li>2016-12 ~ 2020-08 은 초과가 작았다. 초과의 큰 몫은 2020-09 이후, 특히 2025년 이후에서 나왔다</li><li>점수는 월초 S&amp;P 팩터 적재가 끝나야 확정된다. 적재 중에는 잠정 바구니</li></ul>
+    <ul><li>30종목에 몰아 담아 지수와 차이가 크다. 한 해에 지수 대비 ±10%p 이상 벌어질 수 있다</li><li>그룹마다 10%라 작은 그룹 종목은 지수보다 훨씬 크게 담긴다(2026-12 바구니 TGT 5.7%, 지수 0.12%)</li><li>그룹 안에서는 시가총액 비중이라 큰 1등 종목이 그룹 몫 대부분을 가져간다(2026-12 MU 9.5%)</li><li>매달 바구니의 절반쯤을 갈아 끼운다</li><li>2016-12 ~ 2020-08 은 초과가 작았다. 초과의 큰 몫은 2020-09 이후, 특히 2025년 이후에서 나왔다</li><li>점수는 월초 S&amp;P 팩터 적재가 끝나야 확정된다. 적재 중에는 잠정 바구니</li></ul>
   </div></details>
 
   <section aria-labelledby="h-h">
@@ -1215,7 +1215,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   var BT0='2020-09';   // 2026-12-08 사용자 결정: 백테스트 기간 2020-09 부터
   function draw(){setTimeout(function(){window.rcalc&&window.rcalc();},0);var X=J[UI[U].k], R=X.rows.filter(function(r){return r.m>=BT0;}), IX=UI[U].nm+' TR', d=X.decision, S=st(R); R.forEach(function(r,i){var p=i?R[i-1]:null,ia=p&&p.sig==='가치+성장',ib=r.sig==='가치+성장'; r.ft=!p?null:(ia!==ib?200:(ib?0:(r.turn==null?null:2*r.turn)));});   // 2026-12-10 사용자: 비용도 회전율(전체) 기준(지수 전환 = 바구니 전부 + ETF)
     var GN={'Semiconductors & Semiconductor Equipment':'반도체','Technology Hardware & Equipment':'기술 하드웨어','Software & Services':'소프트웨어','Media & Entertainment':'미디어, 엔터','Financial Services':'금융 서비스','Banks':'은행','Insurance':'보험','Energy':'에너지','Materials':'소재','Capital Goods':'자본재','Commercial & Professional Services':'상업 서비스','Transportation':'운송','Automobiles & Components':'자동차','Consumer Durables & Apparel':'내구재, 의류','Consumer Services':'소비자 서비스','Consumer Discretionary Distribution & Retail':'경기소비재 유통','Consumer Staples Distribution & Retail':'필수소비재 유통','Food, Beverage & Tobacco':'음식료, 담배','Household & Personal Products':'생활용품','Health Care Equipment & Services':'헬스케어 장비, 서비스','Pharmaceuticals Biotechnology & Life Sciences':'제약, 바이오','Real Estate':'부동산','Utilities':'유틸리티','Telecommunication Services':'통신 서비스'};
-    var GL=(d.groups||[]).map(function(g){return esc(GN[g.grp]||g.grp)+' '+(g.w*100).toFixed(1)+'%';}).join(', ');
+    var GL=(d.groups||[]).map(function(g){return esc(GN[g.grp]||g.grp);}).join(', '); if(GL) GL+=' (각 10%)';
     el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 이익 전망 상향 상위 10개 산업그룹 × 3종목 → <b>'+esc(d.hold_month)+'</b> 보유 <b>'+d.n_hold+'종목</b>, 지수와 다른 비중(적극 비중) '+(d.active_share*100).toFixed(0)+'%. 다음 판단 '+esc(d.hold_month)+' 월말.'+(GL?'<br>산업그룹: '+GL:'');
     function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
     var kc=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};

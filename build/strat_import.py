@@ -47,7 +47,7 @@ STRATS = [
          rule="주식 보상 ÷ 시가총액 상위 30종목, 시가총액 비례, 종목 상한 20%",
          repo="SBC-Tilt-Strategy", hist="S&P500 주식 보상 발행 S1"),
     dict(id="spx_inrev", key="SPX_INREV", name="S&P 500 이익 전망 상향 산업 집중", univ="SPX", status="표본 밖 추적",
-         rule="FY1 EPS 전망 3개월 변화가 큰 상위 10개 산업그룹, 그룹마다 상위 3종목, 그룹과 종목 모두 시가총액 비중, 매달 통째로 교체",
+         rule="FY1 EPS 전망 3개월 변화가 큰 상위 10개 산업그룹, 그룹마다 상위 3종목, 그룹은 각 10% · 그룹 안은 시가총액 비중, 매달 통째로 교체",
          repo=None, hist=None),
     dict(id="ndx_dtc_top", key="DTC_NDX_TOP3C", name="나스닥 100 잔고 일수 집중", univ="NDX", status="추적만(쓰지 않음)",
          rule="잔고 일수 낮은 종목 위주 집중 포트폴리오, 종목 상한 10%",
