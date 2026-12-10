@@ -145,6 +145,8 @@ BLOCK = r"""<style>
     if(C.tabs==='u'){return (location.hash.match(/u=(ndx|spx)/)||[])[1]||'spx';}
     if(C.tabs==='id'){var b=document.querySelector('#utab button.on');return b?b.getAttribute('data-id'):C.ids[0];}
     return null;}
+  function fullTurn(R,isI){var s=[],i;for(i=1;i<R.length;i++){var a=isI(R[i-1]),b=isI(R[i]),t=R[i].turn;s.push(a!==b?200:(b?0:(t==null?null:2*t)));}s=s.filter(function(v){return v!=null;});return s.length?s.reduce(function(x,y){return x+y;},0)/s.length*12:null;}   // 2026-12-10 사용자: 회전율(전체) = 실제 사고판 금액. 지수로 갈 때(올 때)는 바구니 전부 팔고 ETF 하나 삼(200%), 바구니끼리는 편도 × 2, 지수 유지 0
+  function teOf(R){var e=R.map(function(r){return (r.fund-r.bench)/100;}),m=e.reduce(function(a,b){return a+b;},0)/e.length,v=e.reduce(function(a,b){return a+(b-m)*(b-m);},0)/(e.length-1);return Math.sqrt(v*12)*100;}
   var CACHE={};
   function get(u){return CACHE[u]||(CACHE[u]=fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}));}
   function render(){var u=cur(); U=u;
@@ -154,7 +156,7 @@ BLOCK = r"""<style>
       function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
       var kc=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';}, gd=function(v,d,u){return '<b class="'+cls(v)+'">'+sn(v,d)+u+'</b>';};   // 2026-12-08 사용자: rrot 와 같은 4칸, 차이 초록/빨강
       document.getElementById('skpi').innerHTML=kc(T.l,T.v,T.e)+kc('연수익률',S.cagr.toFixed(1)+'%','지수 '+S.bcagr.toFixed(1)+'%, 차이 '+gd(S.ex,1,'%p')+', IR <b>'+S.ir.toFixed(2)+'</b>, t '+S.t.toFixed(2))+
-        kc('샤프 지수',S.sh.toFixed(2),'지수 '+S.bsh.toFixed(2)+', 차이 '+gd(S.sh-S.bsh,2,''))+kc('최대 낙폭',S.mdd.toFixed(1)+'%','지수 '+S.bmdd.toFixed(1)+'%, 차이 '+gd(S.mdd-S.bmdd,1,'%p'));
+        kc('샤프 지수',S.sh.toFixed(2),'지수 '+S.bsh.toFixed(2)+', 차이 '+gd(S.sh-S.bsh,2,''))+kc('최대 낙폭',S.mdd.toFixed(1)+'%','지수 '+S.bmdd.toFixed(1)+'%, 차이 '+gd(S.mdd-S.bmdd,1,'%p'))+kc('연 추적오차',teOf(R).toFixed(1)+'%','최근 3년 '+teOf(R.slice(-36)).toFixed(1)+'%')+(R.some(function(r){return r.turn!=null;})?kc('연 회전율(전체)',Math.round(fullTurn(R,function(r){return r.idx;}))+'%','사고판 금액 합, 최근 3년 '+Math.round(fullTurn(R.slice(-37),function(r){return r.idx;}))+'%'):''); (function(k){var n=k.children.length; if(window.innerWidth>760) k.style.gridTemplateColumns='1.3fr repeat('+(n-1)+',1fr)';})(document.getElementById('skpi'));
         ty('rp',S.sh.toFixed(2),'샤프','지수 '+S.bsh.toFixed(2)+' · <i class="'+cls(S.sh-S.bsh)+'">'+sn(S.sh-S.bsh)+'</i>')+ty('hot',S.mdd.toFixed(1)+'%','최대 낙폭','지수 '+S.bmdd.toFixed(1)+'% · <i class="'+cls(S.mdd-S.bmdd)+'">'+sn(S.mdd-S.bmdd,1)+'%p</i>');
       el('sb-h').firstChild.textContent=(R.length<120?R[0].m+' 이후 성과 ':'최근 10년 성과 ');
       el('sb-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';

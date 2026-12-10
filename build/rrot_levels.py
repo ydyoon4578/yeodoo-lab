@@ -18,7 +18,7 @@ for s in ("DFII10", "BAA10Y"):
     out[s] = m
 ms = sorted(set(out["DFII10"]) & set(out["BAA10Y"]))
 J = json.load(open(P, encoding="utf-8"))
-J["lv"] = {"note": "월말(그 달 마지막 관측일) 수준, %. DFII10 = 10년 물가연동 국채 금리, BAA10Y = BAA 회사채 − 10년 국채. FRED, 사내 DB yd_schema.fred_series",
+J["lv"] = {"note": "월말(그 달 마지막 관측일) 수준, %. DFII10 = 10년 물가연동 국채 금리, BAA10Y = BAA 회사채 − 10년 국채. FRED",
            "m": ms, "d": [out["DFII10"][k][0] for k in ms], "dfii": [out["DFII10"][k][1] for k in ms], "baa": [out["BAA10Y"][k][1] for k in ms]}
 json.dump(J, open(P, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("rrot 월말 금리 수준 %s ~ %s · %d달 · 마지막 DFII10 %.2f BAA10Y %.2f" % (ms[0], ms[-1], len(ms), J["lv"]["dfii"][-1], J["lv"]["baa"][-1]))

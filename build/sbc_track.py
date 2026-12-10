@@ -183,7 +183,7 @@ def main(u="ndx"):
             w = min(cand, key=lambda k: abs(cand[k] - old)); w = w if abs(cand[w] - old) <= 0.5 or "cal" not in cand else "cal"
             xr = r["ex"] if r.get("ex") is not None else r["fund"] - old; r["bench"] = round(cand[w], 4); r["fund"] = round(cand[w] + xr, 4); r["ex"] = round(xr, 4)
             if r.get("fund90") is not None: r["fund90"] = round(r["bench"] + 0.1 * xr, 4)
-        ml = out["monthly"]; out["bt_sum"] = {"y10": summ(ml[-120:]), "y3": summ(ml[-36:])}; out["bench_src"] = "사내 DB 지수 TR(SPXT Index, XNDX Index, 블룸버그)"
+        ml = out["monthly"]; out["bt_sum"] = {"y10": summ(ml[-120:]), "y3": summ(ml[-36:])}; out["bench_src"] = "지수 공식 총수익 지수(S&P 500 TR, 나스닥 100 TR)"
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{out['as_of']} · 체결 {ex} {'이후 초과 %+.2f%%p' % ((f - b) * 100) if series else '대기'} · 보유 {len(px)}종 · 없음 {miss}")
 

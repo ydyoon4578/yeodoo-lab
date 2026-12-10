@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>/* 2026-12-10 S&P 500 판 뺌: 늘 나스닥 100 */ if(!/u=ndx/.test(location.hash)){try{history.replaceState(null,"",location.pathname+location.search+"#u=ndx");}catch(e){location.hash="u=ndx";}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
@@ -265,6 +266,36 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   #dkpi.ks .ke b{font-weight:600;color:var(--ink-2,var(--ink))}
   #dkpi.ks .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:2px}
   #kpi.ks .ke b.kg,#dkpi.ks .ke b.kg{color:#1a8f4c} #kpi.ks .ke b.kr,#dkpi.ks .ke b.kr{color:#d0453f}
+  /* 2026-12-08 사용자: 매수 비용 계산기 — 전략 칸 오른쪽, 인쇄(PDF)에는 안 나옴 */
+  #cat-info:has(> .rcalc){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 20px;align-items:start}
+  #cat-info:has(> .rcalc) > .cath{grid-column:1/-1}
+  #cat-info > .rcalc{grid-column:2;grid-row:2;position:sticky;top:64px}
+  .rcalc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card,transparent);font-size:13px}
+  .rcalc h3{margin:0 0 8px;font-size:14px}
+  .rcalc label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
+  .rcalc input{width:110px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+  .rcalc table{width:100%;border-collapse:collapse;margin-top:8px}
+  .rcalc td{padding:3px 0;border-top:1px solid var(--line)}
+  .rcalc td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .rcalc .be{font-size:15px}
+  .rcalc .note{color:var(--muted);font-size:11.5px;margin:8px 0 0;line-height:1.45}
+  @media (max-width:900px){#cat-info:has(> .rcalc){display:block} #cat-info > .rcalc{position:static;margin-top:14px}}
+  @media print{.rcalc{display:none!important} #cat-info:has(> .rcalc){display:block!important}}
+  /* 2026-12-08 사용자: 매수 비용 계산기 — 전략 칸 오른쪽, 인쇄(PDF)에는 안 나옴 */
+  #cat-info:has(> .rcalc){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 20px;align-items:start}
+  #cat-info:has(> .rcalc) > .cath{grid-column:1/-1}
+  #cat-info > .rcalc{grid-column:2;grid-row:2;position:sticky;top:64px}
+  .rcalc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card,transparent);font-size:13px}
+  .rcalc h3{margin:0 0 8px;font-size:14px}
+  .rcalc label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
+  .rcalc input{width:110px;text-align:right;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+  .rcalc table{width:100%;border-collapse:collapse;margin-top:8px}
+  .rcalc td{padding:3px 0;border-top:1px solid var(--line)}
+  .rcalc td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .rcalc .be{font-size:15px}
+  .rcalc .note{color:var(--muted);font-size:11.5px;margin:8px 0 0;line-height:1.45}
+  @media (max-width:900px){#cat-info:has(> .rcalc){display:block} #cat-info > .rcalc{position:static;margin-top:14px}}
+  @media print{.rcalc{display:none!important} #cat-info:has(> .rcalc){display:block!important}}
 </style>
 <!-- NAVCSS:BEGIN -->
 <style>
@@ -926,7 +957,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .lvf .lvk i:first-child{margin-left:0}
   @media screen and (max-width:760px){.lvw{grid-template-columns:1fr}}
   /* 2026-12-08 사용자 «캡처한 부분 AI가 대충 만든 느낌»: 핵심 지표 = 팩트시트식 한 줄(색 테두리, 고정폭 글꼴 뺌) */
-  #kpi.ks{display:grid;grid-template-columns:1.3fr repeat(3,1fr);margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
+  #kpi.ks{display:grid;grid-template-columns:1.3fr repeat(5,1fr);margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--card,transparent)}
   #kpi.ks .kc{padding:11px 16px 12px;border-left:1px solid var(--line);min-width:0}
   #kpi.ks .kc:first-child{border-left:0}
   #kpi.ks .kl{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin-bottom:5px}
@@ -1330,6 +1361,8 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     document.getElementById('lv1').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--vcol)"></i>3개월 +0.20%p 이상 → 다음 달 가치<i style="background:var(--gcol)"></i>−0.20%p 이하 → 성장</p>');
     document.getElementById('lv2').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--hot)"></i>3개월 +0.20%p 이상 → 가치로 나와도 지수 보유</p>');
   }
+  function fullTurn(R,isI){var s=[],i;for(i=1;i<R.length;i++){var a=isI(R[i-1]),b=isI(R[i]),t=R[i].turn;s.push(a!==b?200:(b?0:(t==null?null:2*t)));}s=s.filter(function(v){return v!=null;});return s.length?s.reduce(function(x,y){return x+y;},0)/s.length*12:null;}   // 2026-12-10 사용자: 회전율(전체) = 실제 사고판 금액. 지수로 갈 때(올 때)는 바구니 전부 팔고 ETF 하나 삼(200%), 바구니끼리는 편도 × 2, 지수 유지 0
+  function teOf(R){var e=R.map(function(r){return (r.fund-r.bench)/100;}),m=e.reduce(function(a,b){return a+b;},0)/e.length,v=e.reduce(function(a,b){return a+(b-m)*(b-m);},0)/(e.length-1);return Math.sqrt(v*12)*100;}
   var BT0='2020-09';   // 2026-12-08 사용자 결정: 백테스트 기간 2020-09 부터
   function draw(){setTimeout(function(){window.rcalc&&window.rcalc();},0);var X=J[UI[U].k], R=X.rows.filter(function(r){return r.m>=BT0;}), IX=UI[U].nm+' TR', d=X.decision, S=st(R);
     el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 10년 실질금리 '+d.dfii10.toFixed(2)+'% (3개월 전 '+d.base.toFixed(2)+'%), 3개월 변화 <b>'+sg(d.d3)+'</b> → <b>'+esc(d.hold_month)+'</b> 보유 '+NM[d.pick]+'. 다음 판단 '+esc(d.hold_month)+' 월말.';
@@ -1340,7 +1373,9 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     el('kpi').innerHTML=kc('이번 달 보유','<i class="dot" style="background:var(--'+(({'가치':'vcol','성장':'gcol'})[d.pick]||'muted')+')"></i>'+TX[d.pick],esc(d.hold_month)+' · 실질금리 3개월 '+sg(d.d3))+
       kc('연수익률',S.cagr.toFixed(1)+'%','지수 '+S.bcagr.toFixed(1)+'%, 차이 '+gd(S.ex,1,'%p')+', IR <b>'+S.ir.toFixed(2)+'</b>, t '+S.t.toFixed(2))+
       kc('샤프 지수',S.sh.toFixed(2),'지수 '+S.bsh.toFixed(2)+', 차이 '+gd(S.sh-S.bsh,2,''))+
-      kc('최대 낙폭',sx(S.mdd,1)+'%','지수 '+sx(S.bmdd,1)+'%, 차이 '+gd(S.mdd-S.bmdd,1,'%p'));
+      kc('최대 낙폭',sx(S.mdd,1)+'%','지수 '+sx(S.bmdd,1)+'%, 차이 '+gd(S.mdd-S.bmdd,1,'%p'))+
+      kc('연 추적오차',teOf(R).toFixed(1)+'%','최근 3년 '+teOf(R.slice(-36)).toFixed(1)+'%')+
+      kc('연 회전율(전체)',Math.round(fullTurn(R,function(r){return r.sig==='가치+성장';}))+'%','사고판 금액 합, 최근 3년 '+Math.round(fullTurn(R.slice(-37),function(r){return r.sig==='가치+성장';}))+'%');
     el('b-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
     window._FM=R[0].m; var H2=st(R.slice(-36)), CST=.0008, SC=st(R,CST), H2C=st(R.slice(-36),CST);   // 2026-12-08 사용자: 거래비용 = 거래금액 8bp(편도 회전율 × 2 × 0.08%), 첫 달 매수 비용 뺌
     el('bt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률<br><span class="mu">지수 보유 달 제외</span></th><th class="r gL">샤프<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">최대 낙폭<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">변동성 (지수)</th><th class="r">연 회전율<br><span class="mu">편도</span></th></tr></thead><tbody>'+

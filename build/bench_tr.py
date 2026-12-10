@@ -70,7 +70,7 @@ if "--export" in sys.argv:   # 이 PC(사내 DB)에서만: 월 구간별 지수 
 
 
 
-    T = {"source": "사내 DB public.price_index SPXT Index, XNDX Index(블룸버그 PX_LAST) 월 수익률 %", "as_of": str(LAST.date()), "windows": {
+    T = {"source": "지수 공식 총수익 지수(S&P 500 TR, 나스닥 100 TR) 월 수익률 %", "as_of": str(LAST.date()), "windows": {
         "cal": "앞달 마지막 거래일 → 그 달 마지막 거래일", "fd": "그 달 첫 거래일 → 다음 달 첫 거래일", "live": "표본 밖 추적 달(체결 → 다음 체결)"}}
     ms = sorted(set(mon))
     for ix in ("SPX", "NDX"):
@@ -79,7 +79,7 @@ if "--export" in sys.argv:   # 이 PC(사내 DB)에서만: 월 구간별 지수 
     print("표 저장", TAB, "기준일", T["as_of"])
     # 2026-12-09 사용자 «일간도 바꿔»: 이번 달 일간 차트 지수도 DB TR. 최근 400 거래일만(사이트 가볍게)
     dq = q[q.index >= q.index[-400]]
-    json.dump({"source": "사내 DB public.price_index SPXT Index, XNDX Index(블룸버그 PX_LAST) 일간 종가", "as_of": str(LAST.date()),
+    json.dump({"source": "지수 공식 총수익 지수(S&P 500 TR, 나스닥 100 TR) 일간 종가", "as_of": str(LAST.date()),
                "dates": [d.strftime("%Y-%m-%d") for d in dq.index], "SPX": [round(float(v), 4) for v in dq["SPX"]], "NDX": [round(float(v), 4) for v in dq["NDX"]]},
               open(os.path.join(DATA, "bench_tr_daily.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("일간 저장 bench_tr_daily.json", len(dq), "일")
@@ -126,7 +126,7 @@ def rw(path, fn):
         json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
-SRC = "사내 DB 지수 TR(SPXT Index, XNDX Index, 블룸버그)"
+SRC = "지수 공식 총수익 지수(S&P 500 TR, 나스닥 100 TR)"
 print("지수 TR 표 기준일", T["as_of"])
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sbc_track import summ  # noqa: E402   같은 요약식(sgc_track 안의 것과 같고 n_live 만 더 있음)

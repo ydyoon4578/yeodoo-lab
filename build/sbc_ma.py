@@ -26,7 +26,7 @@ if __name__ == "__main__":
     s, a, b = series(); last = s.index[-1]
     me = [d for d in s.groupby(s.index.to_period("M")).tail(1).index if d >= pd.Timestamp("2020-06-01")]
     full = [d for d in me if d.to_period("M") < last.to_period("M") or last.is_month_end]
-    J = {"source": "사내 DB public.price_index XNDX Index(나스닥 100 TR, 블룸버그 PX_LAST) 일간 종가, 50, 200거래일 단순 평균",
+    J = {"source": "나스닥 100 공식 총수익 지수(나스닥 100 TR) 일간 종가, 50, 200거래일 단순 평균",
          "m": [d.strftime("%Y-%m") for d in full], "d": [d.strftime("%Y-%m-%d") for d in full],
          "close": [round(float(s[d]), 2) for d in full], "ma50": [round(float(a[d]), 2) for d in full], "ma200": [round(float(b[d]), 2) for d in full],
          "last": {"d": last.strftime("%Y-%m-%d"), "close": round(float(s.iloc[-1]), 2), "ma50": round(float(a.iloc[-1]), 2), "ma200": round(float(b.iloc[-1]), 2)}}
