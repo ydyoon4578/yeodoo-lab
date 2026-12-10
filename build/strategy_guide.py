@@ -68,7 +68,7 @@ GUIDES = [
      ]},
     {"id": "sbc_ndx", "tab": "ndx", "file": "sbc.html", "univ": "나스닥 100", "fund": "",
      "name": "나스닥 100 주식 보상 전략",
-     "one": "나스닥 100 종목 가운데 직원에게 주식으로 보상을 많이 준 회사 50종목을 골라, 시가총액(지수) 비중대로 담습니다. 주식 보상이 인재를 붙잡고 혁신을 끌어내 뒤 성과로 이어진다는 기전에 기댑니다.",
+     "one": "나스닥 100 종목 가운데 직원에게 주식으로 보상을 많이 준 회사 50종목을 골라, 시가총액(지수) 비중대로 담습니다. 주식 보상이 인재를 붙잡고 혁신을 끌어내 뒤 성과로 이어지는 점을 노립니다.",
      "rules": [
          ("1. 유니버스", "판단 월말 나스닥 100 구성 종목. 한 회사의 여러 종류주(GOOGL, GOOG 등)는 큰 쪽 하나만 남김"),
          ("2. 신호", "주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ 회계연도 초 시가총액. 비용은 SEC 10-K 에 처음 공시된 값, 판단일 전날까지 제출된 것만. 회계연도 말 3개월 뒤부터 쓰고, 1년 3개월이 지나도록 새 10-K 가 없으면 신호 없음"),
@@ -138,7 +138,7 @@ GUIDES = [
      ]},
     {"id": "rrot", "file": "rrot.html", "univ": "S&P 500 · 나스닥 100", "fund": "", "noinject": True,
      "name": "실질금리 성장/가치 전환",
-     "one": "10년 실질금리가 3개월 동안 크게 오르면 가치 30종목, 크게 내리면 성장 30종목, 그 사이면 지수를 그대로 들고 갑니다. 금리가 오르면 먼 미래 현금흐름에 기대는 성장주가 더 깎인다는 듀레이션 기전에 기댑니다.",
+     "one": "10년 실질금리가 3개월 동안 크게 오르면 가치 30종목, 크게 내리면 성장 30종목, 그 사이면 지수를 그대로 들고 갑니다. 금리가 오르면 먼 미래 현금흐름에 기대는 성장주가 더 깎이는 점을 노립니다.",
      "rules": [
          ("1. 유니버스", "판단 월말 지수 구성 종목(S&P 500 판, 나스닥 100 판 따로). 한 회사의 두 번째 종류주(GOOG, FOX, NWS)는 뺌"),
          ("2. 점수", "가치 = ( z(장부가 ÷ 시가총액) + z(주당이익 ÷ 주가) + z(매출 ÷ 시가총액) + z(잉여현금흐름 ÷ 시가총액) + z(매출총이익 ÷ 자산) ) ÷ 5. 점수 재료는 모두 S&P 스타일 팩터 값. 장부가 ÷ 시가총액 <span style='color:var(--accent);font-family:var(--mono);font-size:.85em'>Book to Price (BP)</span> = 최근 분기 보통주 자본 ÷ 월말 시가총액. 주당이익 ÷ 주가 <span style='color:var(--accent);font-family:var(--mono);font-size:.85em'>Earnings to Price (EP), Forward Earnings to Price (FwdEPC)</span> = (최근 4개 분기 희석 주당이익 합계 + 올해 회계연도 예상 주당이익 컨센서스) ÷ 2 ÷ 월말 주가. 매출 ÷ 시가총액 <span style='color:var(--accent);font-family:var(--mono);font-size:.85em'>Sales to Price Ratio (SP)</span> = 최근 4개 분기 매출 합계 ÷ 최근 4개 분기 평균 시가총액. 잉여현금흐름 ÷ 시가총액 <span style='color:var(--accent);font-family:var(--mono);font-size:.85em'>Free Cash Flow to Price (FCFP)</span> = 최근 4개 분기 (영업현금흐름 − 설비투자 − 배당) 합계 ÷ 최근 4개 분기 평균 시가총액, 금융, 부동산 제외. 매출총이익 ÷ 자산 <span style='color:var(--accent);font-family:var(--mono);font-size:.85em'>Gross Profit to Assets (GrPftToAst)</span> = 최근 4개 분기 매출총이익 합계 ÷ 총자산 / 성장 = ( z(3년 평균 매출 성장률) + z(3년 주당이익 변화 ÷ 주가) + z(12개월 주가 수익률, 최근 1개월 제외) ) ÷ 3. 3년 평균 매출 성장률 <span style='color:var(--accent);font-family:var(--mono);font-size:.85em'>3Y Average Annual Sales Growth (3YAvgAnnSalesGrw)</span> = 최근 3년 각 1년 매출 성장률의 평균(1년 매출 = 4개 분기 합계, 올해 ÷ 1년 전 − 1, 1년 전 ÷ 2년 전 − 1, 2년 전 ÷ 3년 전 − 1 의 평균). 3년 주당이익 변화 ÷ 주가 <span style='color:var(--accent);font-family:var(--mono);font-size:.85em'>3Y Chg in Earnings to Price (PAdjChg3YEPS)</span> = (최근 4개 분기 희석 주당이익 합계 − 3년 전 같은 값) ÷ 기준일 주가. 주당이익은 특별손익 제외. 12개월 주가 수익률, 최근 1개월 제외 <span style='color:var(--accent);font-family:var(--mono);font-size:.85em'>12M - 1M Price Momentum (PM12M1M)</span> = 1개월 전 월말 주가 ÷ 13개월 전 월말 주가 − 1 / z(x) = (x − 지수 안 평균) ÷ 지수 안 표준편차, x 는 상하위 10% 에서 자름"),
