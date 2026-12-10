@@ -268,7 +268,18 @@ def build_json():
         bi = [{"t": t, "name": BASE[t]["name"], "mc": BASE[t]["mc"], "ks": v} for t, v in sorted(big_in.items(), key=lambda x: -(BASE[x[0]]["mc"] or 0))[:10]]
         bo = [{"t": t, "name": BASE[t]["name"], "mc": BASE[t]["mc"], "ks": v} for t, v in sorted(big_out.items(), key=lambda x: -(BASE[x[0]]["mc"] or 0))[:10]]
         return {"n": sum(1 for r in ROWS[0].values() if u in (r.get("idx") or [])), "ret": RET[u], "ix1": ixr(SNAP[1])[u], "ix4": ixr(SNAP[4])[u], "lists": lists, "big_in": bi, "big_out": bo}
-    J = {"as_of": AS, "snap": SNAP, "sets": [{"row": a, "t": b, "up": c, "dn": d} for a, b, c, d in SETS], "U": {u: one(u) for u in ("SPX", "NDX")},
+    UU = {u: one(u) for u in ("SPX", "NDX")}
+    # 회의표 칸 작은 차트: 기준일까지 최근 1개월(22거래일) 종가, 첫날 = 0 기준 %
+    SPK = {}
+    for u in UU.values():
+        for L in u["lists"]:
+            for v in L["top"].values():
+                for x in v:
+                    t = x["t"]
+                    if t in SPK or t not in FR: continue
+                    c = FR[t]["c"].loc[:D1].iloc[-22:]
+                    SPK[t] = [round(float(y / c.iloc[0] - 1) * 100, 1) for y in c]
+    J = {"as_of": AS, "snap": SNAP, "spk": SPK, "sets": [{"row": a, "t": b, "up": c, "dn": d} for a, b, c, d in SETS], "U": UU,
          "note": "판정 기준은 원 논문 또는 지표 창안자가 제시한 값. 비율 기준(상위 10%, 30%)은 그날 그 지수(S&P 500 또는 나스닥 100) 구성 종목 안에서. 주간 사진 = 기준일과 7일 간격 같은 요일의 마지막 거래일, 지난 사진도 지금 규칙으로 다시 판정. 구성 종목은 현재 명단. 상위 10 = 상태 조건은 머문 주 수, 같으면 시가총액 순, 사건 조건은 시가총액 순. 가격 Yahoo(data/sd), 잔고 일수 FINRA(data/short.json, 결제일 + 10일 지난 값)."}
     json.dump(J, io.open(P("data", "chip_lists.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     return J
@@ -320,6 +331,8 @@ STYLE = """<style>
   .io.big{margin-top:10px} .cl td.grp{background:var(--panel-2);vertical-align:top;white-space:normal;width:150px}
   table.sm td.nm{white-space:normal;max-width:320px} table.ev td.chips{white-space:normal;line-height:1.9} table.ev td{vertical-align:top}
   .sec h2 .kd{float:right;font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:1px 8px}
+  svg.spk{vertical-align:middle;margin-right:4px;overflow:visible} svg.spk polyline{fill:none;stroke-width:1.2} svg.spk polyline.u{stroke:#1a8f4c} svg.spk polyline.d{stroke:#d0453f} svg.spk line.z{stroke:var(--line);stroke-width:.8;stroke-dasharray:2 2} svg.spk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tb{font-size:.74rem;margin-top:3px;color:var(--ink-2);font-weight:400} .tb b{font-weight:700}
   .ixl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:-2px 0 12px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);font-size:.92rem} .ixl span{color:var(--ink-2)} .ixl em{font-style:normal;color:var(--ink-3,var(--ink-2));font-size:.82rem;margin-left:auto}
   .ptab{display:flex;gap:6px;margin:-4px 0 10px} .ptab button{font:inherit;font-size:.84rem;padding:5px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer}
   .ptab button.on{border-color:var(--accent);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
@@ -400,6 +413,14 @@ MAIN = """<main id="main">
       t+='<tr><td class="l">'+(i?i+'주 전':'이번 주')+' <span class="nm">'+md(w.d)+'</span></td><td class="num">'+w.n+'</td><td class="num '+cls(e)+'">'+(i?sg(e,'%p'):'-')+'</td><td class="l chips">'+chips(w.names,null,true,ixr)+'</td></tr>'; });
     return t+'</tbody></table></div>';
   }
+  function spk(t){ var v=D.spk&&D.spk[t]; if(!v||v.length<2) return ''; var lo=Math.min.apply(null,v.concat([0])), hi=Math.max.apply(null,v.concat([0])), r=hi-lo||1, W=46, H=14;
+    var p=v.map(function(y,i){ return (i*W/(v.length-1)).toFixed(1)+','+(H-1-(y-lo)/r*(H-2)).toFixed(1); }).join(' '), z=(H-1-(0-lo)/r*(H-2)).toFixed(1), e=v[v.length-1];
+    return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-label="'+esc(t)+' 1개월 '+sg(e,'%')+'"><line x1="0" x2="'+W+'" y1="'+z+'" y2="'+z+'" class="z"/><polyline points="'+p+'" class="'+(e>=0?'u':'d')+'"/></svg>'; }
+  var T10=null, HZ={'52주 위치':'3개월','12개월 모멘텀':'3개월','200일 이동평균':'3개월','수급':'3개월','1주 반전':'1주','이동평균 크로스':'1개월','1개월 반전':'1개월'};
+  function tcl(t){ return t==null?'':Math.abs(t)>=2?(t>0?'g':'r'):'nm'; }
+  function tk(k,hz){ var o=T10&&T10.U[cu]&&T10.U[cu].k[k]; o=o&&o[hz]; if(!o) return ''; return '<div class="tb">10년 검정 그 뒤 '+hz+' <b class="'+cls(o.m)+'">'+sg(o.m,'%p')+'</b> <span class="'+tcl(o.t)+'">t '+o.t.toFixed(1)+'</span></div>'; }
+  function tset(nm){ var hz=HZ[nm], o=T10&&T10.U[cu]&&T10.U[cu].sets[nm]; o=o&&o[hz]; if(!o) return ''; var ok=Math.abs(o.t)>=2;
+    return '<div class="tb">10년 검정 ('+esc(T10.U[cu].from.slice(0,7))+'~) 그 뒤 '+hz+' ▲ − ▼ <b class="'+cls(o.m)+'">'+sg(o.m,'%p')+'</b> <span class="'+tcl(o.t)+'">t '+o.t.toFixed(1)+'</span> '+(ok?(o.m>0?'<b class="g">논문대로, 뚜렷</b>':'<b class="r">논문과 반대, 뚜렷</b>'):'<span class="nm">우연과 구분 안 됨</span>')+'</div>'; }
   function arr(e){ return e>0?'<span class="ex g">▲ 논문: 더 오름</span>':e<0?'<span class="ex r">▼ 논문: 덜 오름</span>':'<span class="ex">● 방향 근거 없음</span>'; }
   function meet(){
     var U=D.U[cu], S=D.snap, P=cp, d0=S[P], ixr=P===1?U.ix1:U.ix4;
@@ -411,18 +432,18 @@ MAIN = """<main id="main">
       h+='<div class="gt"><b>'+g[1]+'</b> <span>'+g[2]+'</span></div><table class="mt mv"><thead><tr>';
       st.forEach(function(x){ h+='<th colspan="4" class="st">'+esc(x.t)+'</th>'; });
       h+='</tr><tr>';
-      st.forEach(function(x){ [BY[x.up],BY[x.dn]].forEach(function(L){ h+='<th colspan="2" class="ck">'+arr(L.exp)+' <b>'+esc(L.k)+'</b><div class="ru">'+esc(L.rule)+'</div><div class="br">'+esc(L.brief)+' <span>'+esc(L.cite)+'</span></div></th>'; }); });
+      st.forEach(function(x){ [BY[x.up],BY[x.dn]].forEach(function(L){ h+='<th colspan="2" class="ck">'+arr(L.exp)+' <b>'+esc(L.k)+'</b><div class="ru">'+esc(L.rule)+'</div><div class="br">'+esc(L.brief)+' <span>'+esc(L.cite)+'</span></div>'+tk(L.k,HZ[x.t])+'</th>'; }); });
       h+='</tr></thead><tbody>';
       var ls=[]; st.forEach(function(x){ ls.push(BY[x.up],BY[x.dn]); });
       for(var i=0;i<10;i++){ h+='<tr>';
         ls.forEach(function(L){ var pv=L.top[String(P)], nw=L.top['0'], ps={}; pv.forEach(function(x){ ps[x.t]=1; }); var a=pv[i], b=nw[i];
-          h+='<td class="l pv'+(a&&a.fill?' fl':'')+'">'+(a?'<b>'+esc(a.t)+'</b> <span class="'+cls(a.r==null?null:a.r-ixr)+'">'+(a.r==null?'':sg(a.r-ixr))+'</span>':'')+'</td>';
-          h+='<td class="l'+(b&&!ps[b.t]?' nw':'')+(b&&b.fill?' fl':'')+'">'+(b?'<b>'+esc(b.t)+'</b>':'')+'</td>'; });
+          h+='<td class="l pv'+(a&&a.fill?' fl':'')+'">'+(a?spk(a.t)+'<b>'+esc(a.t)+'</b> <span class="'+cls(a.r==null?null:a.r-ixr)+'">'+(a.r==null?'':sg(a.r-ixr))+'</span>':'')+'</td>';
+          h+='<td class="l'+(b&&!ps[b.t]?' nw':'')+(b&&b.fill?' fl':'')+'">'+(b?spk(b.t)+'<b>'+esc(b.t)+'</b>':'')+'</td>'; });
         h+='</tr>'; }
       h+='<tr class="ft">'; ls.forEach(function(L){ var av=avg(L), ps={}; L.top[String(P)].forEach(function(x){ ps[x.t]=1; }); var nn=L.top['0'].filter(function(x){return !ps[x.t];}).length;
         h+='<td class="l pv">평균 <b class="'+cls(av)+'">'+sg(av,'%p')+'</b></td><td class="l">신규 '+nn+'</td>'; });
       h+='</tr><tr class="ft2">'; st.forEach(function(x){ var u=BY[x.up], d=BY[x.dn], au=avg(u), ad=avg(d), sp=au==null||ad==null?null:au-ad;
-        h+='<td class="l pv" colspan="4">▲ − ▼ 차이 <b class="'+cls(sp)+'">'+sg(sp,'%p')+'</b> '+(sp==null?'':sp>0?'<b class="g">논문대로</b>':'<b class="r">논문과 반대</b>')+'</td>'; });
+        h+='<td class="l pv" colspan="4">▲ − ▼ 차이 <b class="'+cls(sp)+'">'+sg(sp,'%p')+'</b> '+(sp==null?'':sp>0?'<b class="g">논문대로</b>':'<b class="r">논문과 반대</b>')+tset(x.t)+'</td>'; });
       h+='</tr></tbody></table>'; });
     $('meet').innerHTML=h;
   }
@@ -457,6 +478,7 @@ MAIN = """<main id="main">
   Array.prototype.forEach.call(document.querySelectorAll('#utab button'),function(b){ b.onclick=function(){ cu=b.getAttribute('data-u'); setHash(); if(D) draw(); }; });
   window.addEventListener('hashchange',function(){ var o=cu; fromHash(); if(D&&o!==cu) draw(); });
   fromHash();
+  fetch('data/chip_cond10y.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){ T10=j; if(D) draw(); }).catch(function(){});
   fetch('data/chip_lists.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){ D=d; draw(); })
     .catch(function(e){ $('sub').textContent='자료를 불러오지 못했습니다 ('+(e&&e.message)+')'; });
 })();
