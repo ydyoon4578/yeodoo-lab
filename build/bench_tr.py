@@ -120,8 +120,9 @@ def fix(rows, ix, win, keep, tag):
 
 
 def rw(path, fn):
-    p = os.path.join(DATA, path); d = json.load(open(p, encoding="utf-8")); fn(d)
-    if "--check" not in sys.argv:
+    p = os.path.join(DATA, path); d = json.load(open(p, encoding="utf-8")); d0 = json.dumps(d, sort_keys=True); fn(d)
+    # 값이 그대로면 쓰지 않음(다른 스크립트가 들여쓰기로 쓴 파일을 서식만 바꿔 ci_push 누락 검사에 걸리던 일, 2026-12-10)
+    if "--check" not in sys.argv and json.dumps(d, sort_keys=True) != d0:
         json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
