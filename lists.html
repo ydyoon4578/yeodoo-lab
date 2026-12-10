@@ -374,6 +374,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .mt .ru{font-size:.7rem;color:var(--muted);line-height:1.3}
   .mc{display:inline-block;min-width:17.5%;margin:1px 0;padding:1px 4px;font-size:.78rem;white-space:nowrap;border:1px solid transparent} .mc .g,.mc .r{font-family:var(--mono);font-size:.74rem}
   .mc.nw{border-color:#1a8f4c66;background:#1a8f4c14}
+  .gt{font-size:.84rem;margin:8px 0 3px} .gt span{color:var(--muted);margin-left:6px;font-size:.78rem}
+  table.mv th.ck{text-align:left;border-left:2px solid var(--line);vertical-align:top;font-size:.8rem;color:var(--ink)} table.mv tr.sub th{font-size:.68rem;padding:2px 5px;font-weight:600}
+  table.mv td{padding:2.5px 5px;font-size:.78rem;white-space:nowrap;overflow:hidden} table.mv td span{font-family:var(--mono);font-size:.72rem}
+  table.mv .pv{border-left:2px solid var(--line)} table.mv td.nw{background:#1a8f4c1c} table.mv tr.ft td{border-top:1px solid var(--line);font-size:.74rem;background:var(--panel-2)} table.mv tr.ft2 td{font-size:.68rem;color:var(--muted)}
   .mft{font-size:.72rem;color:var(--muted);margin:5px 0 0} .pgb{height:10px}
   h2.dh{font-size:1.05rem;margin:26px 0 10px} h2.dh span{font-size:.8rem;color:var(--muted);font-weight:400}
   @media print{
@@ -384,7 +388,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     .tw{border:0;overflow:visible} table.cl{min-width:0;font-size:8.4pt} .cl th,.cl td{padding:2.6px 5px}
     .cl th{background:#FFF7DC!important;color:#646B74!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .rule,.cl tr.avg td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .sec{margin-bottom:14px} #top1,#lists,h2.dh,.ptab,.pghead{display:none!important} .mt{font-size:8.2pt} .mt td{padding:2.2px 5px} .mt tr{break-inside:avoid} .pgb{break-before:page;height:0} .mc{font-size:7.9pt} .mt th,.mt tr.gh td,.mc.nw{-webkit-print-color-adjust:exact;print-color-adjust:exact} #lists .sec.state{break-before:page} #lists .sec.event{break-inside:avoid!important} #lists .sec.event:first-of-type,#lists .state+.event{break-before:page} .utab{display:none} .tw{margin-bottom:4px} table.cl{font-size:8.6pt} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.8} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px}  table.cl{font-size:9pt}
+    .sec{margin-bottom:14px} #top1,#lists,h2.dh,.ptab,.pghead{display:none!important} .mt{font-size:8.2pt} .mt td{padding:2.2px 5px} .mt tr{break-inside:avoid} table.mv td{padding:1.6px 5px} .gt{margin:5px 0 2px} .mhd{margin-bottom:3px} .mc{font-size:7.9pt} .mt th,.mt tr.gh td,table.mv td.nw,.mt tr.ft td,.mc.nw{-webkit-print-color-adjust:exact;print-color-adjust:exact} #lists .sec.state{break-before:page} #lists .sec.event{break-inside:avoid!important} #lists .sec.event:first-of-type,#lists .state+.event{break-before:page} .utab{display:none} .tw{margin-bottom:4px} table.cl{font-size:8.6pt} .sec{break-inside:auto!important;page-break-inside:auto!important} body{zoom:.8} .sec h2{margin-bottom:3px} .rule{padding:3px 8px;margin-bottom:4px}  table.cl{font-size:9pt}
   }
 </style>
 </head>
@@ -592,16 +596,24 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   }
   function meet(){
     var U=D.U[cu], S=D.snap, P=cp, d0=S[P], ixr=P===1?U.ix1:U.ix4;
-    function cp_(a,prev){ var ps={}; (prev||[]).forEach(function(x){ ps[x.t]=1; });
-      return a.map(function(x){ var nw=prev&&!ps[x.t]; return '<span class="mc'+(nw?' nw':'')+'"><b>'+esc(x.t)+'</b>'+(x.r!=null?' <span class="'+cls(x.r-ixr)+'">'+sg(x.r-ixr)+'</span>':'')+'</span>'; }).join(''); }
-    var h='<div class="mhd"><b>'+esc(IXN[cu])+' 조건별 상위 10</b> 기준일 '+esc(D.as_of)+', 지난번 = '+esc(d0)+' ('+P+'주 전). 지난번 상위 10 옆 숫자 = 그날부터 기준일까지 '+esc(IXN[cu])+' 대비 %p (같은 구간 지수 '+sg(ixr,'%')+'). 이번 상위 10 의 초록 칸 = 지난번 상위 10 에 없던 새 종목.</div>';
-    var TH='<table class="mt"><colgroup><col style="width:13%"><col style="width:39%"><col style="width:7%"><col style="width:41%"></colgroup><thead><tr><th class="l">조건</th><th class="l">지난번 상위 10 ('+md(d0)+') 그 뒤 성과</th><th>평균</th><th class="l">이번 상위 10 ('+md(S[0])+')</th></tr></thead><tbody>';
+    var h='<div class="mhd"><b>'+esc(IXN[cu])+' 조건별 상위 10</b> 기준일 '+esc(D.as_of)+', 지난번 = '+esc(d0)+' ('+P+'주 전). 지난번 칸 숫자 = 그날부터 기준일까지 '+esc(IXN[cu])+' 대비 %p (같은 구간 지수 '+sg(ixr,'%')+'). 이번 칸 초록 = 지난번 상위 10 에 없던 새 종목.</div>';
     [['state','상태 조건','상위 10 = 그 상태에 오래 머문 순, 같으면 시가총액 순'],['event','사건 조건','며칠짜리 신호. 상위 10 = 시가총액 순']].forEach(function(g){
-      h+=(g[0]==='event'?'<div class="pgb"></div>':'')+TH+'<tr class="gh"><td colspan="4"><b>'+g[1]+'</b> <span>'+g[2]+'</span></td></tr>';
-      U.lists.filter(function(L){ return L.kind===g[0]; }).forEach(function(L){
-        var pv=L.top[String(P)], nw=L.top['0'], v=pv.filter(function(x){return x.r!=null;}).map(function(x){return x.r;}), av=v.length?v.reduce(function(a,b){return a+b;},0)/v.length-ixr:null;
-        h+='<tr><td class="l"><b>'+esc(L.k)+'</b><div class="ru">'+esc(L.rule)+'</div><div class="ru">해당 '+L.n[P]+' → '+L.n[0]+'종목</div></td><td class="l">'+(pv.length?cp_(pv,null):'<span class="nm">없음</span>')+'</td><td class="num '+cls(av)+'"><b>'+sg(av,'%p')+'</b></td><td class="l">'+(nw.length?cp_(nw,pv):'<span class="nm">없음</span>')+'</td></tr>'; });
-      h+='</tbody></table>'; });
+      var ls=U.lists.filter(function(L){ return L.kind===g[0]; });
+      h+=(g[0]==='event'?'<div class="pgb"></div>':'')+'<div class="gt"><b>'+g[1]+'</b> <span>'+g[2]+'</span></div><table class="mt mv"><thead><tr>';
+      ls.forEach(function(L){ h+='<th colspan="2" class="ck"><b>'+esc(L.k)+'</b><div class="ru">'+esc(L.rule)+'</div></th>'; });
+      h+='</tr><tr class="sub">'; ls.forEach(function(){ h+='<th class="l pv">지난번 '+md(d0)+'</th><th class="l">이번 '+md(S[0])+'</th>'; });
+      h+='</tr></thead><tbody>';
+      for(var i=0;i<10;i++){ h+='<tr>';
+        ls.forEach(function(L){ var pv=L.top[String(P)], nw=L.top['0'], ps={}; pv.forEach(function(x){ ps[x.t]=1; });
+          var a=pv[i], b=nw[i];
+          h+='<td class="l pv">'+(a?'<b>'+esc(a.t)+'</b> <span class="'+cls(a.r==null?null:a.r-ixr)+'">'+(a.r==null?'':sg(a.r-ixr))+'</span>':'')+'</td>';
+          h+='<td class="l'+(b&&!ps[b.t]?' nw':'')+'">'+(b?'<b>'+esc(b.t)+'</b>':'')+'</td>'; });
+        h+='</tr>'; }
+      h+='<tr class="ft">'; ls.forEach(function(L){ var pv=L.top[String(P)], nw=L.top['0'], ps={}; pv.forEach(function(x){ ps[x.t]=1; });
+        var v=pv.filter(function(x){return x.r!=null;}).map(function(x){return x.r;}), av=v.length?v.reduce(function(a,b){return a+b;},0)/v.length-ixr:null, nn=nw.filter(function(x){return !ps[x.t];}).length;
+        h+='<td class="l pv">평균 <b class="'+cls(av)+'">'+sg(av,'%p')+'</b></td><td class="l">신규 '+nn+'</td>'; });
+      h+='</tr><tr class="ft2">'; ls.forEach(function(L){ h+='<td class="l pv" colspan="2">해당 '+L.n[P]+' → '+L.n[0]+'종목</td>'; });
+      h+='</tr></tbody></table>'; });
     h+='<p class="mft">판정 기준은 원 논문 또는 지표 창안자 값(조건별 근거는 화면 아래 자세히 보기). 비율 기준은 '+esc(IXN[cu])+' 구성 종목 안에서. 평균 = 지난번 상위 10 동일가중. 리스트는 매매 신호가 아니다(칩 조건 검정에서 다음 달 지수를 못 이김). 여두 전략 랩 lists.html</p>';
     $('meet').innerHTML=h;
     Array.prototype.forEach.call(document.querySelectorAll('#ptab button'),function(b){ b.classList.toggle('on',+b.getAttribute('data-p')===cp); });
