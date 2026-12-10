@@ -20,17 +20,16 @@ for u, f in (("ndx", "inputs.json"),):   # 2026-12-10 S&P 500 판 뺌
     rows = sorted([r for r in sg["rows"] if r.get("rank") and iw.get(r["t"])], key=lambda r: r["rank"])[:50]
     raw = {r["t"]: iw[r["t"]] * (1.0 if u == "ndx" else max(0.0, 2 * r["p"])) for r in rows}; s = sum(raw.values())   # 2026-12-09 나스닥 100 = 시가총액(지수) 비중 그대로
     w = recap({t: v / s for t, v in raw.items()}, 0.10)
-    if u == "ndx":   # 2026-12-10 사용자 «200일 이동평균선, 적용해»: 판단일 나스닥 100 TR 종가 < 200거래일 평균이면 그달 지수 그대로
-        sys.path.insert(0, r"C:\Projects\Yeouido\strategy"); from _common import conn; import pandas as pd
-        q = pd.read_sql("select dt, px_last from public.price_index where bb_ticker='XNDX INDEX' and dt <= %(d)s order by dt", conn(), params={"d": inp["decision_date"]})
-        q = q.dropna(); q = q[pd.to_datetime(q.dt).dt.dayofweek < 5]; px = float(q.px_last.iloc[-1]); ma = float(q.px_last.iloc[-200:].mean())
-        inp["trend200"] = {"date": str(q.dt.iloc[-1]), "close": round(px, 2), "ma200": round(ma, 2), "on": px < ma}
-        if px < ma:
+    if u == "ndx":   # 2026-12-10 사용자 «Switch to volatility»: 판단일 나스닥 100 TR 21거래일 실현 변동성 > 앞 12개 월말 평균이면 그달 나스닥 100 ETF(QQQM)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from sbc_vol import state
+        inp.pop("trend200", None); inp["vol"] = st = state(inp["decision_date"])
+        if st["on"]:
             inp["alt_w"] = {t: round(v, 8) for t, v in w.items()}   # 2026-12-10 사용자 «50종목 담았으면 성과도 같이»: 차트 비교선
-            w = {"QQQM": 1.0}   # 2026-12-10 사용자 «종목 다 사는 게 아니라 ETF(QQQM)로»: 보유 = QQQM 한 줄
+            w = {"QQQM": 1.0}   # 종목 다 사는 게 아니라 ETF(QQQM) 한 줄
             inp.setdefault("names", {})["QQQM"] = {"name": "INVESCO NASDAQ 100 ETF (QQQM)", "sector": "ETF"}
-        if px >= ma: inp.pop("alt_w", None)
-        print("200일", inp["trend200"])
+        else:
+            inp.pop("alt_w", None)
+        print("변동성", st)
     old = inp["prev_old_rule"]
     inp["prev"] = {t: v for t, v in (inp.get("prev") or {}).items()} or old
     inp["hold_nav"] = {t: round(v, 8) for t, v in w.items()}; inp["tgt"] = dict(inp["hold_nav"])

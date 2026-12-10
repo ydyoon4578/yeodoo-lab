@@ -57,7 +57,7 @@ BLOCK = r"""<style>
     'sbc.html':{tabs:'u',src:function(u){return [u==='ndx'?'data/sbc_track.json':'data/sbc_track_spx.json'];},
       rows:function(a){return (a[0].monthly||[]).map(function(r){return {m:r.m,fund:r.fund,bench:r.bench,turn:r.turn,g:r.k==null?null:String(Math.round(r.k))};});},
       ix:function(u){return u==='ndx'?'나스닥 100 TR':'S&P 500 TR';},
-      tile:function(a,u){var j=a[0],n=+j.n_hold||50,ix=(j.holdings||[]).some(function(h){return h.t==='QQQM';});return {edge:'accent',v:ix?'나스닥 100 ETF':n+'종목',l:(j.exec_date||'').slice(0,7)+' 보유',e:ix?'200일 이동평균선 아래라 이번 달은 QQQM 보유':'한 회사 10% 상한, 매달 50종목 맞춤'};},   // 2026-12-10 하락 방어 켜진 달
+      tile:function(a,u){var j=a[0],n=+j.n_hold||50,ix=(j.holdings||[]).some(function(h){return h.t==='QQQM';});return {edge:'accent',v:ix?'나스닥 100 ETF':n+'종목',l:(j.exec_date||'').slice(0,7)+' 보유',e:ix?'변동성이 평소보다 높아 이번 달은 QQQM 보유':'한 회사 10% 상한, 매달 50종목 맞춤'};},   // 2026-12-10 하락 방어 켜진 달
       band:null,legend:'',grp:null,
       cost:'매매 비용 없음 기준입니다.'},
     'dtck.html':{tabs:'id',ids:['spx_dtck','ndx_dtck'],src:function(){return ['data/strat_track.json','data/tilt_bt.json'];},
