@@ -3,7 +3,7 @@
  "cost_note": "비용은 **왕복 bp** 로 통일했다. 원 자료의 단위가 다르다 — 종목 랩은 편도 5·10·20bp(왕복 10·20·40), 자산 랩은 왕복 5bp 한 점이다. ⚠ 왕복으로 맞춰도 두 랩의 크기를 나란히 비교하면 안 된다: 자산 랩은 ETF 를, 종목 랩은 개별주 10종을 매매한다.",
  "as_of": {
   "tech": "2026-12-04",
-  "asset": "2026-12-08",
+  "asset": "2026-12-09",
   "pit": "2026-09-21"
  },
  "t_crit": {
@@ -8962,7 +8962,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9129,7 +9129,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9301,7 +9301,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9475,7 +9475,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9795,7 +9795,7 @@
      "beta": 0.583
     },
     "five": {
-     "alpha": 4.21,
+     "alpha": 4.22,
      "t": 1.14,
      "n": 505,
      "vs": [
@@ -9816,7 +9816,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9984,7 +9984,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10159,7 +10159,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10329,7 +10329,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10492,7 +10492,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10667,7 +10667,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10830,7 +10830,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11000,7 +11000,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11170,7 +11170,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11337,7 +11337,7 @@
      "beta": 0.605
     },
     "five": {
-     "alpha": -0.39,
+     "alpha": -0.38,
      "t": -0.18,
      "n": 505,
      "vs": [
@@ -11358,7 +11358,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11565,7 +11565,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11740,7 +11740,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11886,7 +11886,7 @@
      "corr": 0.698,
      "alpha": 0.24,
      "t": 0.1,
-     "beta": 1.296
+     "beta": 1.295
     },
     "five": {
      "alpha": 0.26,
@@ -11910,7 +11910,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12081,7 +12081,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12256,7 +12256,7 @@
      "beta": 0.708
     },
     "five": {
-     "alpha": 4.59,
+     "alpha": 4.58,
      "t": 1.13,
      "n": 377,
      "vs": [
@@ -12277,7 +12277,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12447,7 +12447,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12610,7 +12610,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12739,7 +12739,7 @@
      {
       "k": "최대낙폭 개선(%p)",
       "v": 1.59,
-      "p": 0.4435
+      "p": 0.4437
      },
      {
       "k": "꼬리위험 CVaR 개선",
@@ -12786,30 +12786,30 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "XLU",
-      14.4
+      14.5
      ],
      [
       "XLF",
-      14.0
+      14.1
      ],
      [
       "XLP",
-      12.4
+      12.3
      ],
      [
       "XLB",
-      11.7
+      11.6
      ],
      [
       "XLI",
-      11.2
+      11.1
      ],
      [
       "XLV",
@@ -12821,7 +12821,7 @@
      ],
      [
       "XLE",
-      9.3
+      9.4
      ],
      [
       "XLK",
@@ -12988,7 +12988,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13195,7 +13195,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13365,7 +13365,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13532,13 +13532,13 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
-      "XLF",
+      "XLB",
       33.4
      ],
      [
@@ -13703,7 +13703,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13874,7 +13874,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14026,7 +14026,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14202,7 +14202,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14377,7 +14377,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14529,7 +14529,7 @@
    "incr": {
     "one": {
      "vs": "섹터 모멘텀 로테이션 (12-1 상위 4)",
-     "corr": 0.297,
+     "corr": 0.298,
      "alpha": -1.92,
      "t": -0.73,
      "beta": 0.338
@@ -14556,7 +14556,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14709,7 +14709,7 @@
      "beta": 0.632
     },
     "five": {
-     "alpha": -1.49,
+     "alpha": -1.48,
      "t": -0.69,
      "n": 377,
      "vs": [
@@ -14730,7 +14730,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14900,7 +14900,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15067,7 +15067,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15229,13 +15229,13 @@
     "one": {
      "vs": "테일 리스크 헤지 (SPY 95% + VIXY 5%)",
      "corr": 0.936,
-     "alpha": -6.19,
-     "t": -1.1,
-     "beta": 10.373
+     "alpha": -6.21,
+     "t": -1.11,
+     "beta": 10.372
     },
     "five": {
-     "alpha": -3.7,
-     "t": -0.83,
+     "alpha": -3.72,
+     "t": -0.84,
      "n": 377,
      "vs": [
       "테일 리스크 헤지 (SPY 95% + VIXY 5%)",
@@ -15255,7 +15255,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15425,7 +15425,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15562,7 +15562,7 @@
     "one": {
      "vs": "200일 이동평균 (Faber)",
      "corr": 0.976,
-     "alpha": 0.85,
+     "alpha": 0.84,
      "t": 1.13,
      "beta": 0.924
     },
@@ -15588,7 +15588,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15762,7 +15762,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15930,14 +15930,18 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
+      "SPY",
+      55.2
+     ],
+     [
       "DBC",
-      100.0
+      44.8
      ]
     ],
     "exposure_now": null,
@@ -16065,7 +16069,7 @@
     },
     "five": {
      "alpha": -2.97,
-     "t": -1.47,
+     "t": -1.48,
      "n": 505,
      "vs": [
       "오버나이트 드리프트 (종가 매수 → 시가 매도)",
@@ -16085,7 +16089,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16256,7 +16260,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16428,26 +16432,26 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "TLT",
-      38.3
+      38.2
      ],
      [
       "SPY",
-      25.0
+      25.1
      ],
      [
       "DBC",
-      20.3
+      20.4
      ],
      [
       "GLD",
-      16.4
+      16.3
      ]
     ],
     "exposure_now": null,
@@ -16610,7 +16614,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16773,7 +16777,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16936,7 +16940,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17085,7 +17089,7 @@
      "beta": 0.758
     },
     "five": {
-     "alpha": -0.2,
+     "alpha": -0.21,
      "t": -0.13,
      "n": 505,
      "vs": [
@@ -17106,7 +17110,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17276,7 +17280,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17446,22 +17450,22 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "TLT",
-      43.0
+      42.6
      ],
      [
       "DBC",
-      19.8
+      19.9
      ],
      [
       "VNQ",
-      16.5
+      16.7
      ],
      [
       "SPY",
@@ -17469,7 +17473,7 @@
      ],
      [
       "EFA",
-      4.5
+      4.6
      ]
     ],
     "exposure_now": null,
@@ -17625,7 +17629,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17793,7 +17797,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17971,7 +17975,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18111,14 +18115,14 @@
    "incr": {
     "one": {
      "vs": "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
-     "corr": 0.829,
-     "alpha": 1.65,
-     "t": 0.63,
-     "beta": 0.927
+     "corr": 0.83,
+     "alpha": 1.76,
+     "t": 0.67,
+     "beta": 0.928
     },
     "five": {
-     "alpha": 0.81,
-     "t": 0.25,
+     "alpha": 0.96,
+     "t": 0.3,
      "n": 377,
      "vs": [
       "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
@@ -18138,7 +18142,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18313,7 +18317,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18491,7 +18495,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18662,7 +18666,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18837,22 +18841,22 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "TIP",
-      34.7
+      34.6
      ],
      [
       "EMB",
-      25.0
+      25.2
      ],
      [
       "TLT",
-      14.1
+      14.0
      ],
      [
       "SPY",
@@ -19036,18 +19040,18 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "SHY",
-      51.7
+      51.8
      ],
      [
       "TLT",
-      18.5
+      18.4
      ],
      [
       "SPY",
@@ -19134,9 +19138,9 @@
     },
     {
      "k": "샤프",
-     "s": -0.017,
+     "s": -0.018,
      "b": 0.66,
-     "d": -0.677
+     "d": -0.678
     },
     {
      "k": "최대낙폭",
@@ -19146,7 +19150,7 @@
     }
    ],
    "excess_cagr": -11.78,
-   "d_sharpe": -0.677,
+   "d_sharpe": -0.678,
    "t": -1.74,
    "t_crit": null,
    "cost": {
@@ -19202,7 +19206,7 @@
     },
     "five": {
      "alpha": -1.03,
-     "t": -0.37,
+     "t": -0.38,
      "n": 377,
      "vs": [
       "크로스에셋 RP 12자산 — 변동성 추정창 90일",
@@ -19222,7 +19226,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -19365,7 +19369,7 @@
     },
     "five": {
      "alpha": -0.04,
-     "t": -0.35,
+     "t": -0.36,
      "n": 377,
      "vs": [
       "크로스에셋 RP 12자산 — 변동성 추정창 90일",
@@ -19385,58 +19389,62 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
+      "HYG",
+      17.7
+     ],
+     [
       "SHY",
-      27.7
+      15.5
      ],
      [
       "UUP",
-      15.9
+      14.7
      ],
      [
       "LQD",
-      12.0
+      11.1
      ],
      [
       "IEF",
-      11.7
+      10.8
      ],
      [
       "TLT",
-      6.6
+      6.1
      ],
      [
       "VNQ",
-      5.0
+      4.6
      ],
      [
       "EFA",
-      4.7
+      4.3
      ],
      [
       "DBC",
-      4.5
+      4.2
      ],
      [
       "SPY",
-      3.9
+      3.6
      ],
      [
       "GLD",
-      3.1
-     ],
-     [
-      "QQQ",
-      2.5
+      2.8
      ],
      [
       "EEM",
-      2.4
+      2.3
+     ],
+     [
+      "QQQ",
+      2.3
      ]
     ],
     "exposure_now": null,
@@ -19572,7 +19580,7 @@
     },
     "five": {
      "alpha": 0.01,
-     "t": 0.1,
+     "t": 0.11,
      "n": 377,
      "vs": [
       "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
@@ -19592,58 +19600,62 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
+      "HYG",
+      18.3
+     ],
+     [
       "SHY",
-      28.9
+      16.2
      ],
      [
       "UUP",
-      14.8
+      13.7
      ],
      [
       "IEF",
-      11.9
+      11.0
      ],
      [
       "LQD",
-      11.7
+      10.8
      ],
      [
       "TLT",
-      6.6
+      6.0
      ],
      [
       "VNQ",
-      5.1
+      4.7
      ],
      [
       "EFA",
-      4.9
+      4.5
      ],
      [
       "SPY",
-      4.2
-     ],
-     [
-      "DBC",
       3.9
      ],
      [
-      "GLD",
-      2.8
+      "DBC",
+      3.6
      ],
      [
-      "EEM",
+      "GLD",
       2.6
      ],
      [
       "QQQ",
-      2.6
+      2.4
+     ],
+     [
+      "EEM",
+      2.3
      ]
     ],
     "exposure_now": null,
@@ -19804,7 +19816,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -19983,7 +19995,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -36983,7 +36995,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -57579,7 +57591,6 @@
     "n": 155,
     "tickers": [
      "ABNB",
-     "ABT",
      "ACN",
      "ADI",
      "ADM",
@@ -57719,6 +57730,7 @@
      "TWLO",
      "UAL",
      "UBER",
+     "UNH",
      "UPS",
      "VEEV",
      "VICI",
@@ -57736,7 +57748,6 @@
     ],
     "names": {
      "ABNB": "AIRBNB INC-CLASS A",
-     "ABT": "ABBOTT LABORATORIES",
      "ACN": "ACCENTURE PLC-CL A",
      "ADI": "ANALOG DEVICES INC",
      "ADM": "ARCHER-DANIELS-MIDLAND CO",
@@ -57876,6 +57887,7 @@
      "TWLO": "Twilio",
      "UAL": "UNITED AIRLINES HOLDINGS INC",
      "UBER": "UBER TECHNOLOGIES INC",
+     "UNH": "UNITEDHEALTH GROUP INC",
      "UPS": "UNITED PARCEL SERVICE-CL B",
      "VEEV": "Veeva Systems Inc A",
      "VICI": "VICI PROPERTIES INC",
@@ -59664,13 +59676,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 86.4,
-    "note": "노출 86%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 88.4,
+    "note": "노출 88%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -60238,13 +60250,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 60.6,
-    "note": "노출 61%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 60.4,
+    "note": "노출 60%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -60424,7 +60436,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -60603,7 +60615,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -62477,13 +62489,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 100.0,
-    "note": "노출 100%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 75.0,
+    "note": "노출 75%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -64534,7 +64546,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -65148,7 +65160,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -65334,7 +65346,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
@@ -65513,13 +65525,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 53.6,
-    "note": "노출 54%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 52.7,
+    "note": "노출 53%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -65699,13 +65711,13 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": null,
-    "exposure_now": 58.7,
-    "note": "노출 59%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
+    "exposure_now": 58.0,
+    "note": "노출 58%는 동일가중 유니버스 전체를 그 비율로 보유한다는 뜻이다. 나머지는 무위험(현금)."
    },
    "verdict": "측정만",
    "refs": {
@@ -65878,7 +65890,7 @@
    "pool": null,
    "holdings": {
     "kind": "timing",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "n": null,
     "tickers": null,
     "names": null,
