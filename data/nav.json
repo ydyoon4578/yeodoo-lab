@@ -1,6 +1,6 @@
 {
  "note": "메뉴 정본(build/nav_items.json)에서 생성. 직접 고치지 말 것.",
- "generated_from": "211e1195d1747e0c",
+ "generated_from": "d2e40aa8f474ae8c",
  "categories": [
   {
    "name": "시장",
@@ -171,6 +171,33 @@
      "src": "model",
      "effort": "S",
      "live": true
+    }
+   ]
+  },
+  {
+   "name": "연구실",
+   "slug": "strategy",
+   "short": "연구실",
+   "tools": [
+    {
+     "name": "전략 랩",
+     "file": "explorer.html",
+     "status": "existing",
+     "desc": "원장·돌린 규칙·재현 재점검을 한 곳에서",
+     "verdict": "unverified",
+     "src": "model",
+     "effort": "S",
+     "live": true
+    },
+    {
+     "name": "후보 전략",
+     "file": "strat.html",
+     "status": "existing",
+     "desc": "나스닥 100 · S&P 500 완성 전략 8개의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 기여 종목",
+     "verdict": "unverified",
+     "src": "model",
+     "effort": "S",
+     "live": true
     },
     {
      "name": "성장 전환 전략",
@@ -197,33 +224,6 @@
      "file": "rd.html",
      "status": "existing",
      "desc": "S&P 500 섹터 중립 기울임 — 쌓인 R&D 자본이 큰 종목을 더 담는다 · 이번 달 기울임 · 표본 밖 추적 · 10년 성과",
-     "verdict": "unverified",
-     "src": "model",
-     "effort": "S",
-     "live": true
-    }
-   ]
-  },
-  {
-   "name": "연구실",
-   "slug": "strategy",
-   "short": "연구실",
-   "tools": [
-    {
-     "name": "전략 랩",
-     "file": "explorer.html",
-     "status": "existing",
-     "desc": "원장·돌린 규칙·재현 재점검을 한 곳에서",
-     "verdict": "unverified",
-     "src": "model",
-     "effort": "S",
-     "live": true
-    },
-    {
-     "name": "후보 전략",
-     "file": "strat.html",
-     "status": "existing",
-     "desc": "나스닥 100 · S&P 500 완성 전략 8개의 월말 목표를 매 거래일 종가로 평가 — 지수 대비 누적 초과 · 기여 종목",
      "verdict": "unverified",
      "src": "model",
      "effort": "S",

@@ -245,7 +245,8 @@ HUB_MAIN = """
   .then(function(D){
     var st=D[2],bt=D[3],out=[];
     // 2026-12-07 사용자: 두 지수 판 모두, S&P 500 먼저
-    [[D[0],'sgc.html','S&P 500',''],[D[5],'sgc.html#u=ndx','나스닥 100','']].forEach(function(a){ var sg=a[0]; if(!sg) return;
+    // 2026-12-10 사용자: 성장 전환, 잔고 일수 + 무형, R&D 는 아직 완성 아님 → 카드 뺌(연구실로)
+    [].forEach(function(a){ var sg=a[0]; if(!sg) return;
       var sh=sg.shares||{}, l=live(sg.monthly), y=(sg.bt_sum||{}).y10||{}, e=Math.round((sh.E||0)*100), v=Math.round((sh.V||0)*100);
       out.push(card({file:a[1],univ:a[2],fund:a[3],name:'성장 전환',
         state:'기대성장 '+e+'% · 가치주 '+v+'% ('+esc(sg.exec_date||'')+' 체결)',
@@ -268,7 +269,7 @@ HUB_MAIN = """
         state:'섹터 중립 기울임 · 액티브 '+(s.active_share!=null?(s.active_share*100).toFixed(1)+'%':'—')+(st.exec_date?' ('+esc(st.exec_date)+' 체결)':''),
         live:o.live?f(o.live.ex)+'%p <small>'+o.live.n+'개월</small>':'시작 전',
         ex:o.ex==null?'—':f(o.ex)+'%p'+(o.n<120?' <small>'+o.from.slice(0,4)+'~</small>':''), ir:o.ir==null?'—':o.ir.toFixed(2)})); }
-    if(st&&bt){ tcard('spx_dtck','dtck.html','S&P 500','잔고 일수 + 무형자산 헤지'); tcard('ndx_dtck','dtck.html','나스닥 100','잔고 일수 + 무형자산 헤지');
+    if(false&&st&&bt){ tcard('spx_dtck','dtck.html','S&P 500','잔고 일수 + 무형자산 헤지'); tcard('ndx_dtck','dtck.html','나스닥 100','잔고 일수 + 무형자산 헤지');
       tcard('spx_rd','rd.html','S&P 500','R&D 자본 기울임'); }
     var rr=D[4], TXR={'가치':'가치 30종목','성장':'성장 30종목','가치+성장':'지수 그대로'};
     if(rr) [['SPX','S&P 500','spx'],['NDX','나스닥 100','ndx']].forEach(function(a){ var X=rr[a[0]]; if(!X) return;

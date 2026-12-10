@@ -78,10 +78,10 @@ TREES = {
 }
 
 NAMES = {  # 결합 나무에 쓰는 전략 단위(지수별)
-    "SPX": [("sgc", "성장 전환", "sgc.html", "sgc"), ("sbc_spx", "주식 보상", "sbc.html#spx", "sbc_spx"),
-            ("spx_dtck", "잔고 일수 + 무형", "dtck.html", "dtck"), ("spx_rd", "R&D 자본", "rd.html", "rd"),
+    # 2026-12-10 사용자: 성장 전환, 잔고 일수 + 무형, R&D 는 아직 완성 아님 → 뺌
+    "SPX": [("sbc_spx", "주식 보상", "sbc.html#spx", "sbc_spx"),
             ("rrot_spx", "실질금리 성장/가치", "rrot.html#u=spx", "rrot")],
-    "NDX": [("sbc_ndx", "주식 보상", "sbc.html#ndx", "sbc_ndx"), ("ndx_dtck", "잔고 일수 + 무형", "dtck.html", "dtck"),
+    "NDX": [("sbc_ndx", "주식 보상", "sbc.html#ndx", "sbc_ndx"),
             ("rrot_ndx", "실질금리 성장/가치", "rrot.html#u=ndx", "rrot")],
 }
 
