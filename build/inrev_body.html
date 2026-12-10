@@ -90,6 +90,11 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   <p class="lede">S&amp;P 500 산업그룹 가운데 <b>애널리스트 이익 전망이 가장 많이 오른 10개 그룹</b>을 고르고, 그룹마다 <b>전망 상향이 가장 큰 3종목</b>을 담습니다. 그룹 비중은 10개 그룹 각 10%, 그룹 안 종목은 시가총액 비율입니다. 월말에 판단해 바구니를 통째로 바꿉니다.</p>
   <div class="pbtn" id="utab" hidden><button data-u="spx">S&amp;P 500</button></div>
   <div class="note" id="hd">불러오는 중…</div>
+  <section aria-labelledby="g-h" id="gsec" data-cat="point">
+    <h2 class="lbl" id="g-h">이번 달 고른 산업그룹 10개 <span class="sub" id="g-sub"></span></h2>
+    <p class="lblnote">이익 전망 상향(그룹 안 종목 점수의 시가총액 가중 평균)이 큰 순서. 산업그룹마다 10%, 그 안에서 점수 상위 3종목을 시가총액 비중으로 담습니다.</p>
+    <div class="tblwrap"><table class="gt" id="gtab"></table></div>
+  </section>
   <div class="ks" id="kpi"></div>
 
   <section aria-labelledby="d-h" id="dsec" hidden>
@@ -267,9 +272,24 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   function teOf(R){var e=R.map(function(r){return (r.fund-r.bench)/100;}),m=e.reduce(function(a,b){return a+b;},0)/e.length,v=e.reduce(function(a,b){return a+(b-m)*(b-m);},0)/(e.length-1);return Math.sqrt(v*12)*100;}
   var BT0='2020-09';   // 2026-12-08 사용자 결정: 백테스트 기간 2020-09 부터
   function draw(){setTimeout(function(){window.rcalc&&window.rcalc();},0);var X=J[UI[U].k], R=X.rows.filter(function(r){return r.m>=BT0;}), IX=UI[U].nm+' TR', d=X.decision, S=st(R); R.forEach(function(r,i){var p=i?R[i-1]:null,ia=p&&p.sig==='가치+성장',ib=r.sig==='가치+성장'; r.ft=!p?null:(ia!==ib?200:(ib?0:(r.turn==null?null:2*r.turn)));});   // 2026-12-10 사용자: 비용도 회전율(전체) 기준(지수 전환 = 바구니 전부 + ETF)
-    var GN={'Semiconductors & Semiconductor Equipment':'반도체','Technology Hardware & Equipment':'기술 하드웨어','Software & Services':'소프트웨어','Media & Entertainment':'미디어, 엔터','Financial Services':'금융 서비스','Banks':'은행','Insurance':'보험','Energy':'에너지','Materials':'소재','Capital Goods':'자본재','Commercial & Professional Services':'상업 서비스','Transportation':'운송','Automobiles & Components':'자동차','Consumer Durables & Apparel':'내구재, 의류','Consumer Services':'소비자 서비스','Consumer Discretionary Distribution & Retail':'경기소비재 유통','Consumer Staples Distribution & Retail':'필수소비재 유통','Food, Beverage & Tobacco':'음식료, 담배','Household & Personal Products':'생활용품','Health Care Equipment & Services':'헬스케어 장비, 서비스','Pharmaceuticals Biotechnology & Life Sciences':'제약, 바이오','Real Estate':'부동산','Utilities':'유틸리티','Telecommunication Services':'통신 서비스'};
-    var GL=(d.groups||[]).map(function(g){return esc(GN[g.grp]||g.grp);}).join(', '); if(GL) GL+=' (각 10%)';
-    el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 이익 전망 상향 상위 10개 산업그룹 × 3종목 → <b>'+esc(d.hold_month)+'</b> 보유 <b>'+d.n_hold+'종목</b>, 지수와 다른 비중(적극 비중) '+(d.active_share*100).toFixed(0)+'%. 다음 판단 '+esc(d.hold_month)+' 월말.'+(GL?'<br>산업그룹: '+GL:'');
+    (function(){var GK={
+      'Energy':['에너지','에너지'],'Materials':['소재','소재'],
+      'Capital Goods':['산업재','자본재'],'Commercial & Professional Services':['산업재','상업 및 전문 서비스'],'Transportation':['산업재','운송'],
+      'Automobiles & Components':['경기소비재','자동차 및 부품'],'Consumer Durables & Apparel':['경기소비재','내구소비재 및 의류'],'Consumer Services':['경기소비재','소비자 서비스'],'Consumer Discretionary Distribution & Retail':['경기소비재','경기소비재 유통 및 소매'],
+      'Consumer Staples Distribution & Retail':['필수소비재','필수소비재 유통 및 소매'],'Food, Beverage & Tobacco':['필수소비재','식품, 음료 및 담배'],'Household & Personal Products':['필수소비재','가정용품 및 개인용품'],
+      'Health Care Equipment & Services':['헬스케어','헬스케어 장비 및 서비스'],'Pharmaceuticals Biotechnology & Life Sciences':['헬스케어','제약, 바이오 및 생명과학'],
+      'Banks':['금융','은행'],'Financial Services':['금융','금융 서비스'],'Insurance':['금융','보험'],
+      'Software & Services':['IT','소프트웨어 및 서비스'],'Technology Hardware & Equipment':['IT','기술 하드웨어 및 장비'],'Semiconductors & Semiconductor Equipment':['IT','반도체 및 반도체 장비'],
+      'Telecommunication Services':['커뮤니케이션 서비스','통신 서비스'],'Media & Entertainment':['커뮤니케이션 서비스','미디어 및 엔터테인먼트'],
+      'Utilities':['유틸리티','유틸리티'],'Real Estate':['부동산','부동산']};
+      var G=d.groups||[], H=(X.hold&&X.hold['바구니'])||[]; el('gsec').hidden=!G.length; if(!G.length) return;
+      el('g-sub').textContent=d.hold_month+' 보유 · '+d.month+' 월말 판단';
+      el('gtab').innerHTML='<thead><tr><th class="r">순위</th><th>섹터</th><th>산업그룹</th><th class="r">비중</th><th class="r">지수 안 비중</th><th class="r">그룹 종목 수</th><th>담은 종목 (전략 비중)</th></tr></thead><tbody>'+
+        G.map(function(g){var k=GK[g.grp]||['—',g.grp], st=H.filter(function(h){return h.grp===g.grp;}).sort(function(a,b){return b.w-a.w;});
+          return '<tr><td class="r">'+g.rank+'</td><td>'+esc(k[0])+'</td><td><b>'+esc(k[1])+'</b><div class="mu" style="font-size:11px">'+esc(g.grp)+'</div></td><td class="r"><b>'+(g.w*100).toFixed(0)+'%</b></td><td class="r mu">'+(g.iw!=null?(g.iw*100).toFixed(1)+'%':'—')+'</td><td class="r mu">'+(g.n||'—')+'</td><td>'+
+            st.map(function(h){return '<a href="stocks.html#t='+encodeURIComponent(h.t)+'"><b>'+esc(h.t)+'</b></a> <span class="mu">'+(h.w*100).toFixed(1)+'%</span>';}).join('&nbsp;&nbsp; ')+'</td></tr>';}).join('')+
+        '<tr><td></td><td><b>합계</b></td><td></td><td class="r"><b>100%</b></td><td class="r mu">'+(G.reduce(function(a,g){return a+(g.iw||0);},0)*100).toFixed(1)+'%</td><td></td><td class="mu">'+H.length+'종목</td></tr></tbody>';})();
+    el('hd').innerHTML='<b>'+esc(d.month)+'</b> 월말 판단 — 이익 전망 상향 상위 10개 산업그룹 × 3종목 → <b>'+esc(d.hold_month)+'</b> 보유 <b>'+d.n_hold+'종목</b>, 지수와 다른 비중(적극 비중) '+(d.active_share*100).toFixed(0)+'%. 다음 판단 '+esc(d.hold_month)+' 월말.';
     function ty(edge,v,l,e){return '<div class="ty" style="--edge:var(--'+edge+')"><b>'+v+'</b><span>'+l+'</span><em>'+e+'</em></div>';}
     var kc=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};
     var sx=function(v,d,u){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+(u||'');};
