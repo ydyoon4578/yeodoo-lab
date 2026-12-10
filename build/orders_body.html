@@ -2,14 +2,15 @@
   <header class="mast">
     <div class="eyebrow">Orders</div>
     <h1 class="title">주문지 만들기</h1>
-    <p class="lede">NAV 와 전략별 비중을 넣으면 종목별 매매 금액, 수량을 계산하고 주문지 엑셀을 내려받습니다. 계산은 이 브라우저 안에서만 합니다.</p>
+    <p class="lede">NAV(원), 환율, 전략별 비중을 넣으면 종목별 매매 금액, 수량을 계산하고 주문지 엑셀을 내려받습니다. 계산은 이 브라우저 안에서만 합니다.</p>
   </header>
 
   <section>
     <h2 class="lbl">입력</h2>
     <div class="card og">
       <label>펀드 코드<input id="o-fund" type="text" placeholder="예: 2A81" autocomplete="off"></label>
-      <label>NAV (USD)<input id="o-nav" type="text" inputmode="decimal" placeholder="예: 50,000,000"></label>
+      <label>NAV (원)<input id="o-nav" type="text" inputmode="decimal" placeholder="예: 70,000,000,000"></label>
+      <label>환율 (원/달러)<input id="o-fx" type="text" inputmode="decimal" placeholder="예: 1,400"></label>
       <label>주문 구분 (C열)<input id="o-c" type="text" value="2"></label>
     </div>
     <div class="card"><table class="ot" id="o-strat"><thead><tr><th>전략</th><th>이번 달 보유</th><th class="r">종목 수</th><th class="r">비중 (NAV %)</th></tr></thead><tbody></tbody></table></div>
@@ -21,7 +22,7 @@
   <section>
     <h2 class="lbl">매매 <span id="o-asof" class="mut"></span></h2>
     <div class="card" id="o-sum"></div>
-    <div class="card"><table class="ot" id="o-res"><thead><tr><th>종목</th><th>전략</th><th class="r">목표 비중</th><th class="r">가격</th><th class="r">목표 수량</th><th class="r">보유</th><th class="r">매매 수량</th><th class="r">매매 금액</th></tr></thead><tbody></tbody></table></div>
+    <div class="card"><table class="ot" id="o-res"><thead><tr><th>종목</th><th>종목명</th><th>섹터</th><th>전략</th><th class="r">목표 비중</th><th class="r">가격</th><th class="r">목표 수량</th><th class="r">보유</th><th class="r">매매 수량</th><th class="r">매매 금액 (USD)</th><th class="r">매매 금액 (원)</th></tr></thead><tbody></tbody></table></div>
     <p><button id="o-dl" type="button" class="obtn">주문지 엑셀 내려받기</button></p>
   </section>
 
@@ -50,17 +51,27 @@
   let A=null;
   async function etfpx(e){if(!A)A=await getj('data/assets.json');const v=(A&&A.px&&A.px[e])||[];for(let i=v.length-1;i>=0;i--)if(v[i])return v[i];return null;}
   const J={};
+  const SK={'Information Technology':'IT','Financials':'금융','Health Care':'헬스케어','Consumer Discretionary':'경기소비재','Industrials':'산업재','Communication Services':'커뮤니케이션','Consumer Staples':'필수소비재','Energy':'에너지','Utilities':'유틸리티','Real Estate':'부동산','Materials':'소재',
+    XLK:'IT',XLF:'금융',XLV:'헬스케어',XLY:'경기소비재',XLI:'산업재',XLC:'커뮤니케이션',XLP:'필수소비재',XLE:'에너지',XLU:'유틸리티',XLRE:'부동산',XLB:'소재'};
+  const META={};
+  function meta(t,nm,sec){const m=META[t]=META[t]||{};if(nm&&!m.nm)m.nm=nm;if(sec&&!m.sec)m.sec=SK[sec]||sec;}
+  async function loadMeta(){
+    const r=J['data/rrot.json'];if(r)['SPX','NDX'].forEach(k=>{const h=(r[k]||{}).hold||{};Object.values(h).forEach(a=>(a||[]).forEach(x=>meta(x.t,x.name,x.sec)));});
+    const v=J['data/inrev.json'];if(v&&v.SPX)Object.values(v.SPX.hold||{}).forEach(a=>(a||[]).forEach(x=>meta(x.t,x.name,x.sec)));
+    const b=J['data/sbc/inputs.json'];if(b&&b.names)Object.entries(b.names).forEach(([t,x])=>meta(t,null,x&&x.sector));
+    const hs=await getj('data/home_stocks.json');if(hs&&hs.rows)hs.rows.forEach(x=>{const m=META[x.nm]=META[x.nm]||{};m.nm=x.sn||m.nm;if(!m.sec&&x.sec)m.sec=SK[x.sec]||x.sec;});
+    meta('SPY','SPDR S&P 500 ETF','ETF');meta('QQQ','INVESCO QQQ TRUST','ETF');}
   async function init(){
     for(const s of S){J[s.src]=J[s.src]||await getj(s.src);const j=J[s.src];const p=j?s.pick(j):{lab:'자료 없음',w:null};
       s.lab=p.lab;s.w=p.w||[[s.etf,1]];s.isEtf=!p.w;}
     const tb=$('#o-strat tbody');tb.innerHTML=S.map(s=>`<tr><td>${s.nm}</td><td>${s.lab}${s.isEtf?' ('+s.etf+')':''}</td><td class="r">${s.w.length}</td><td class="r"><input class="pct" data-id="${s.id}" type="text" inputmode="decimal" value="${saved['w_'+s.id]||''}" placeholder="0"></td></tr>`).join('');
-    $('#o-fund').value=saved.fund||'';$('#o-nav').value=saved.nav||'';$('#o-c').value=saved.c||'2';$('#o-hold').value=saved.hold||'';
-    await Promise.all(S.flatMap(s=>s.w.map(([t])=>s.isEtf?etfpx(t).then(v=>PX[t]=v):price(t))));
+    $('#o-fund').value=saved.fund||'';$('#o-nav').value=saved.nav||'';$('#o-fx').value=saved.fx||'';$('#o-c').value=saved.c||'2';$('#o-hold').value=saved.hold||'';
+    await Promise.all([loadMeta(),...S.flatMap(s=>s.w.map(([t])=>s.isEtf?etfpx(t).then(v=>PX[t]=v):price(t)))]);
     document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',calc));calc();}
   function holds(){const H={};($('#o-hold').value||'').split(/\n/).forEach(l=>{const m=l.trim().toUpperCase().replace(/\s+US\b/,'').split(/[\s,\t]+/);if(m.length>=2&&m[0])H[m[0].replace('/','.')]=(H[m[0].replace('/','.')]||0)+num(m[m.length-1]);});return H;}
   let ROWS=[];
   function calc(){
-    const nav=num($('#o-nav').value);const sv={fund:$('#o-fund').value.trim(),nav:$('#o-nav').value,c:$('#o-c').value,hold:$('#o-hold').value};
+    const fx=num($('#o-fx').value),navk=num($('#o-nav').value),nav=fx?navk/fx:0;const sv={fund:$('#o-fund').value.trim(),nav:$('#o-nav').value,fx:$('#o-fx').value,c:$('#o-c').value,hold:$('#o-hold').value};
     const T={},by={};let wsum=0;
     document.querySelectorAll('.pct').forEach(el=>{const s=S.find(x=>x.id===el.dataset.id);const p=num(el.value)/100;sv['w_'+s.id]=el.value;wsum+=p;
       if(p>0)s.w.forEach(([t,w])=>{T[t]=(T[t]||0)+nav*p*w;(by[t]=by[t]||[]).push(s.nm.replace(/ \(.*\)/,''));});});
@@ -70,10 +81,10 @@
     for(const t of all){const px=PX[t];const tgt=T[t]||0;const tq=px?Math.round(tgt/px):0;const h=H[t]||0;const d=px?tq-h:(tgt?0:-h);
       ROWS.push({t,st:(by[t]||['보유만']).join(', '),w:nav?tgt/nav:0,px,tq,h,d,amt:px?d*px:0});}
     ROWS.sort((a,b)=>b.d*(b.px||0)-a.d*(a.px||0));
-    $('#o-res tbody').innerHTML=ROWS.map(r=>`<tr><td>${r.t}</td><td class="mut">${r.st}</td><td class="r">${(r.w*100).toFixed(2)}%</td><td class="r">${r.px?fmt(r.px,2):'<b class="bad">가격 없음</b>'}</td><td class="r">${fmt(r.tq)}</td><td class="r">${fmt(r.h)}</td><td class="r ${r.d>0?'up':r.d<0?'dn':''}">${fmt(r.d)}</td><td class="r">${fmt(r.amt)}</td></tr>`).join('');
+    $('#o-res tbody').innerHTML=ROWS.map(r=>{const m=META[r.t]||{};return `<tr><td>${r.t}</td><td class="nmc" title="${esc(m.nm||'')}">${esc(m.nm||'')}</td><td>${esc(m.sec||'')}</td><td class="mut">${r.st}</td><td class="r">${(r.w*100).toFixed(2)}%</td><td class="r">${r.px?fmt(r.px,2):'<b class="bad">가격 없음</b>'}</td><td class="r">${fmt(r.tq)}</td><td class="r">${fmt(r.h)}</td><td class="r ${r.d>0?'up':r.d<0?'dn':''}">${fmt(r.d)}</td><td class="r">${fmt(r.amt)}</td><td class="r">${fmt(r.amt*fx)}</td></tr>`;}).join('');
     const buy=ROWS.filter(r=>r.d>0).reduce((a,r)=>a+r.amt,0),sell=Math.abs(ROWS.filter(r=>r.d<0).reduce((a,r)=>a+r.amt,0));
     $('#o-asof').textContent=ASOF?'(가격 '+ASOF+' 종가)':'';
-    $('#o-sum').innerHTML=`전략 비중 합 <b>${(wsum*100).toFixed(1)}%</b> · 매수 <b>${fmt(buy)}</b> USD · 매도 <b>${fmt(sell)}</b> USD · 순매수 <b>${fmt(buy-sell)}</b> USD · 주문 <b>${ROWS.filter(r=>r.d).length}</b>건`.replace(/ · /g,', ');}
+    $('#o-sum').innerHTML=(fx?'':'<b class="bad">환율을 넣어 주세요</b>, ')+`NAV <b>${fmt(nav)}</b> USD, 전략 비중 합 <b>${(wsum*100).toFixed(1)}%</b> · 매수 <b>${fmt(buy)}</b> USD (${fmt(buy*fx/1e8,1)}억 원) · 매도 <b>${fmt(sell)}</b> USD (${fmt(sell*fx/1e8,1)}억 원) · 순매수 <b>${fmt(buy-sell)}</b> USD · 주문 <b>${ROWS.filter(r=>r.d).length}</b>건`.replace(/ · /g,', ');}
   // ── xlsx(저장 방식 zip) ──
   const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};})();
   function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
