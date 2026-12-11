@@ -488,7 +488,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 #cat-point > section:has(#m-h){order:2;grid-column:1}
     html.pz57 .lvw{grid-template-columns:1fr!important;gap:6px} html.pz57 .lvf{padding:6px 10px 4px} html.pz57 .lvf svg{max-height:none;width:100%} html.pz57 #lv-sub{display:none}
     html.pz57 #pchart svg{max-height:300px;width:100%}   /* 2026-12-07 사용자 «2페이지 차트 더 키워» */
-    html.pz57 #pchart .pctl{display:none!important}
+    html.pz57 #pchart .pctl, html.pz57 #dchart .pctl{display:none!important}
     html.pz57 #pchart svg text{font-size:17px!important}   /* 2026-12-07 사용자: 누적 차트 축 글자 4.4pt → 키움 */
     html.pz57 #m-sub{display:none!important}
     html.pz57 #sig td, html.pz57 #sig th{white-space:nowrap}   /* 날짜 한 줄 */
@@ -1480,6 +1480,9 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     var kc2=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};   // 2026-12-08 1쪽 핵심 지표와 같은 틀
     var gd2=function(v){return '<b class="'+(v>0?'kg':v<0?'kr':'')+'">'+pp2(v)+'</b>'};
     el('dkpi').className='ks'; el('dkpi').innerHTML=kc2('이번 달 수익률',p2(L.fund),'지수 '+p2(L.bench)+', 차이 '+gd2(ex))+kc2('마지막 하루 수익률',p2(d1),'지수 '+p2(b1)+', 차이 '+gd2(d1-b1));
+    // 2026-12-11 사용자 «버튼 누르면 지수 대비로도»: 지수 대비 = (1+선)/(1+지수)−1, 지수 선은 0. 표와 카드는 그대로
+    var REL=window._DREL===true, S0=S, L0=L;
+    if(REL){ S=S.map(function(r){var b=1+r.bench/100, q=function(v){return v==null?null:((1+v/100)/b-1)*100;}; return {d:r.d,fund:q(r.fund),bench:0,alt:q(r.alt)};}); L=S[S.length-1]; }
     var W=900,Hh=260,pl=48,pr=12,pt=14,pb=26,n=S.length, all=[].concat(S.map(function(r){return r.fund;}),S.map(function(r){return r.bench;}),S.map(function(r){return r.alt==null?0:r.alt;}),[0]);
     var M0=Math.max(Math.abs(Math.min.apply(null,all)),Math.abs(Math.max.apply(null,all)),.05)*1.05, st=[.05,.1,.2,.25,.5,1,1.5,2,2.5,3,4,5,10,20,25,50].find(function(x){return 2*x>=M0;})||100, lo=-2*st, hi=2*st;   // 2026-12-08 사용자: 0 가운데, 간격 일정
     function X(i){return pl+(W-pl-pr)*i/Math.max(1,n-1);} function Y(v){return pt+(Hh-pt-pb)*(hi-v)/(hi-lo);}
@@ -1492,12 +1495,13 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     if(hasA) g+='<path d="'+path(function(r){return r.alt;})+'" fill="none" stroke="'+ac+'" stroke-width="1.6" stroke-opacity=".28"/>';
     g+='<path d="'+path(function(r){return r.fund;})+'" fill="none" stroke="'+fc+'" stroke-width="2.4"/>';
     // 2026-12-11 사용자 «글자 겹침»: 끝 글자 세 개를 위아래로 밀어 13px 간격 확보(선 순서 그대로)
-    var LB=[{y:Y(L.fund),t:'전략('+(NMP[o.pick]||o.pick)+') '+p2(L.fund),a:'font-weight="700" fill="'+fc+'"'},{y:Y(L.bench),t:esc(IX)+' '+p2(L.bench),a:'fill="var(--muted)"'}];
+    var LB=[{y:Y(L.fund),t:'전략('+(NMP[o.pick]||o.pick)+') '+p2(L.fund),a:'font-weight="700" fill="'+fc+'"'},{y:Y(L.bench),t:REL?esc(IX)+' 기준 0%':esc(IX)+' '+p2(L.bench),a:'fill="var(--muted)"'}];
     if(hasA) LB.push({y:Y(L.alt),t:NMP[o.alt_pick]+' '+p2(L.alt),a:'fill="'+ac+'" fill-opacity=".7"'});
     LB.sort(function(a,b){return a.y-b.y;}); var GAP=13, top=14, bot=Hh-24;
     for(var q=1;q<LB.length;q++) if(LB[q].y-LB[q-1].y<GAP) LB[q].y=LB[q-1].y+GAP;
     if(LB.length&&LB[LB.length-1].y>bot){ var sh=LB[LB.length-1].y-bot; LB.forEach(function(l){l.y-=sh;}); for(var q=LB.length-2;q>=0;q--) if(LB[q+1].y-LB[q].y<GAP) LB[q].y=LB[q+1].y-GAP; }
     LB.forEach(function(l){ l.y=Math.max(top,l.y); g+='<text x="'+(X(n-1)-6)+'" y="'+(l.y+4)+'" text-anchor="end" font-size="10" paint-order="stroke" stroke="var(--panel)" stroke-width="3" '+l.a+'>'+l.t+'</text>'; });
+    S=S0; L=L0;
     var NM={}; ['가치','성장'].forEach(function(k){((J&&J[UI[U].k].hold||{})[k]||[]).forEach(function(h){NM[h.t]=h;});});
     var DS=o.days||[], H=o.hold||[]; var F=o.first||{}, PN={'가치':'가치 바구니','성장':'성장 바구니','가치+성장':'지수'};
     function c2(v){return v==null?'—':'<span class="'+cls(v)+'">'+(v>0?'+':'')+v.toFixed(2)+'</span>';}
@@ -1519,7 +1523,9 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       var cu=onNew?cs(h,k0,nD):null, cc=(!h.skip&&cu!=null&&bC!=null)?h.w*(cu-bC):null;
       return '<tr'+(h.skip?' class="skip" title="바구니 안 비중 1% 미만 → 사지 않고 남은 종목에 다시 나눔"':'')+'><td><b>'+esc(h.t==='IDX'?UI[U].nm:h.t)+'</b>'+(n.name?' <span class="mu">'+esc(n.name)+'</span>':'')+'</td><td class="mu">'+esc(n.sec||'')+'</td><td class="r">'+(h.skip?'<s>'+((h.raw||0)*100).toFixed(2)+'%</s> 안 삼':(h.w*100).toFixed(1)+'%')+'</td><td class="r mu">'+(n.iw!=null?(n.iw*100).toFixed(2)+'%':'')+'</td><td class="r">'+c2(r1)+'</td><td class="r">'+(h.skip?'—':c2(c1))+'</td><td class="r">'+c2(cu)+'</td><td class="r">'+(h.skip?'—':c2(cc))+'</td></tr>';}).join('');
     el('dhold').innerHTML=H.length?hd+rows+'</tbody>':'';
-    el('dchart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="이번 달 일간 누적 성과">'+g+'</svg>';}
+    var bt=function(v,t){var on=REL===v; return '<button type="button" data-rel="'+(v?1:0)+'" style="padding:3px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:'+(on?'var(--panel-2)':'transparent')+';color:var(--ink);font-weight:'+(on?'700':'400')+'">'+t+'</button>';};
+    el('dchart').innerHTML='<div class="pctl" style="display:flex;gap:6px;margin:0 0 6px;font-size:12px">'+bt(false,'누적 수익률')+bt(true,esc(IX)+' 대비')+'</div><svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="이번 달 일간 누적 성과">'+g+'</svg>';
+    el('dchart').querySelectorAll('button[data-rel]').forEach(function(x){x.onclick=function(){window._DREL=x.getAttribute('data-rel')==='1'; drawDay();};});}
   fetch('data/rrot_track.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){T=j;drawDay();}).catch(function(){});
   window.addEventListener('hashchange',function(){var u=(location.hash.match(/u=(ndx|spx)/)||[])[1];if(u&&u!==U)go(u);});
   fetch('data/rrot.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){J=j;go(U);}).catch(function(e){el('hd').innerHTML='<b>불러오지 못했습니다</b> — '+esc(e);});
