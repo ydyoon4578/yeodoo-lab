@@ -76,12 +76,12 @@ BLOCK = r"""<style>
     html.pz57 #cat-info .gb > h3:nth-of-type(2){order:2}
     html.pz57 #cat-info .gb > table:nth-of-type(2){order:3;zoom:1.2}
     html.pz57 #cat-info .gb > h3:nth-of-type(1){order:4;break-before:page;page-break-before:always}
-    html.pz57 #cat-info .gb > table:nth-of-type(1){order:5;zoom:1.38} html.pz57 #cat-info, html.pz57 #cat-info .gd, html.pz57 #cat-info .gb{padding-bottom:0!important;margin-bottom:0!important}   /* 규칙 쪽을 꽉 채워 글자 키움 */
+    html.pz57 #cat-info .gb > table:nth-of-type(1){order:5;zoom:1.12} html.pz57 #cat-info, html.pz57 #cat-info .gd, html.pz57 #cat-info .gb{padding-bottom:0!important;margin-bottom:0!important}   /* 규칙 쪽을 꽉 채워 글자 키움 */
     html.pz57 #cat-info tr, html.pz57 #cat-hold tr, html.pz57 #dsec tr{break-inside:avoid}
     /* 2026-12-04 사용자: 2~4쪽 빈 곳 줄이기 — 2쪽은 누적 차트(가로로 넓음)를 위, 신호 표를 아래로 */
-    html.pz57 section:has(#b-h){zoom:1.15}
-    html.pz57 section:has(#q-h), html.pz57 section:has(#y-h){zoom:1.34}
-    html.pz57 #cat-ret > section:has(#q-h), html.pz57 #cat-ret > section:has(#y-h){break-before:page;page-break-before:always}   /* 2026-12-08 나스닥 100 은 종목 표가 짧아 기간별 머리가 종목 쪽 끝에 걸치던 것 */
+    html.pz57 section:has(#b-h){zoom:1.0;break-before:page;page-break-before:always}   /* 2026-12-11 «5페이지 공백»: 10년 표 + 기간별|해마다 + 국면 한 쪽 */
+    html.pz57 section:has(#q-h), html.pz57 section:has(#y-h){zoom:1.05}
+    html.pz57 #cat-ret > section:has(#q-h), html.pz57 #cat-ret > section:has(#y-h){break-before:auto;page-break-before:auto}   /* 2026-12-08 나스닥 100 은 종목 표가 짧아 기간별 머리가 종목 쪽 끝에 걸치던 것 */
     html.pz57 #cat-point{display:grid!important;grid-template-columns:1.5fr 1fr;grid-auto-flow:row dense;gap:0 16px;align-items:start}   /* 2026-12-08 월말 금리 차트 추가 뒤 한 쪽: 왼쪽 = 누적 차트 + 신호 표, 오른쪽 = 금리 차트 둘 */
     html.pz57 #cat-point > *{grid-column:1 / -1}
     html.pz57 #cat-point > section:has(#p-h){order:1;grid-column:1}
@@ -100,7 +100,7 @@ BLOCK = r"""<style>
     html.pz57 section:has(#x-h){zoom:1}
     html.pz57 #mx td, html.pz57 #mx th{padding-top:9px!important;padding-bottom:9px!important;font-size:15px!important}
     html.pz57 #mx th{font-size:13px!important}
-    html.pz57 #cat-ret > section:has(#g-h){grid-column:1 / -1;order:1;zoom:1.45}   /* 4쪽 아래: 국면 */
+    html.pz57 #cat-ret > section:has(#g-h){grid-column:1 / -1;order:1;zoom:1.0}   /* 4쪽 아래: 국면 */
     html.pz57 #cat-ret > section:has(#x-h){order:2}
     html.pz57 #cat-ret > section:has(#e-h){grid-column:1 / -1;order:3;break-before:page;page-break-before:always}
     html.pz57 #rg{width:100%}
