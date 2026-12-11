@@ -460,7 +460,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pzstd #chart svg{max-height:190px}
     html.pzstd section:has(#r-h){display:none!important}
     html.pzstd .gt td, html.pzstd .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
-    html.pz57 body{page:rrland;zoom:.78}
+    html.pz57 body{page:rrland;zoom:.70}   /* 2026-12-11 바구니 표 넘침 고친 뒤 전체 축소가 풀려 .78 → .70 */
     html.pz57 #cat-point, html.pz57 #cat-ret, html.pz57 #cat-hold{break-before:page;page-break-before:always}   /* 2026-12-08 사용자 «1페이지 빈칸 너무 많아»: 성과 표 앞 쪽나눔 뺌 → 1쪽 = 핵심 지표 + 성과 표 + 흐름 그림 + 근거 논문 */
     html.pz57 #kpi.ks .kv{font-size:22px} html.pz57 #kcap{margin-bottom:6px}
     html.pz57 #kpi.ks{grid-template-columns:1.1fr repeat(5,1fr)!important} html.pz57 #kpi.ks .kc{padding:8px 14px 9px}
@@ -511,16 +511,22 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 #dsec > #dkpi.ks .kc{border-left:0;border-top:1px solid var(--line)} html.pz57 #dsec > #dkpi.ks .kc:first-child{border-top:0}
     html.pz57 #dsec > .chartbox{grid-column:2;padding:4px}
     html.pz57 #dsec > h3{margin-top:4px}
-    html.pz57 #dsec > .tblwrap{zoom:.76} html.pz57 #dsec tr td, html.pz57 #dsec tr th{padding-top:1px!important;padding-bottom:1px!important}
+    html.pz57 #dsec > .tblwrap{zoom:.82} html.pz57 #dsec tr td, html.pz57 #dsec tr th{padding-top:1px!important;padding-bottom:1px!important}
     html.pz57 #dsec > .chartbox svg{max-height:250px;width:100%}
     html.pz57 #kpi.ks .ke{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}   /* 2026-12-11 사용자 «캡처 부분 한 줄로» */
     html.pz57 section:has(#r-h){display:none!important}   /* 월별 기록은 화면 전용(신호 표에 최근 달 있음) */
     html.pz57 .gt td, html.pz57 .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
     html.pz57 #hold{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px}
     html.pz57 #cat-hold{zoom:1.12}   /* 2026-12-07 사용자 «7페이지 글자 더 키워»: .92 → 1.12, 업종 막대 .72 → 1 */
-    html.pz57 #cat-hold .secw{zoom:1.6}
+    html.pz57 #cat-hold .secw{zoom:1.0}   /* 2026-12-11 사용자 «글자 크기 맞추기»: 업종 막대 12pt → 본문 크기 */
     html.pz57 #cat-hold > section:has(#h-h){break-before:page;page-break-before:always}   /* 업종 막대 한 쪽, 바구니 표 한 쪽 */
-    html.pz57 #hold{zoom:1.55}
+    html.pz57 #hold{zoom:1.2;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+    html.pz57 #hold .gt{table-layout:fixed;width:100%}
+    html.pz57 #hold .gt th{font-size:10px!important;font-weight:600!important;color:#555!important}   /* 2026-12-11 사용자 «열 이름만 유독 큼»: 머리줄 = 본문보다 작게 */
+    html.pz57 #hold .gt td{font-size:10.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    html.pz57 #hold .gt th:nth-child(1), html.pz57 #hold .gt td:nth-child(1){width:4%}
+    html.pz57 #hold .gt th:nth-child(2), html.pz57 #hold .gt td:nth-child(2){width:40%}
+    html.pz57 #hold .gt th:nth-child(3), html.pz57 #hold .gt td:nth-child(3){width:24%}
     html,body{background:#fff!important;color:#111!important}
     body{zoom:.62}   /* A4 세로, 글자 전체를 줄여 쪽수를 줄인다 */
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -999,7 +1005,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 html:root{--vcol:#4F86D0;--gcol:#8A5CC2}
 html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
 @media (prefers-color-scheme: dark){html:root:not([data-theme]){--vcol:#8FB4E8;--gcol:#B99BE6}}
-  /* KB 서식(연노랑 · 회색)은 build/pdf_kit.py 의 KB 블록이 전략 페이지 공통으로 넣는다(2026-12-04) */
+  /* KB 서식(연노랑, 회색)은 build/pdf_kit.py 의 KB 블록이 전략 페이지 공통으로 넣는다(2026-12-04) */
   #p-h i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
   .pbtn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px} .pbtn button{font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5px 11px;color:var(--ink-2);cursor:pointer}
   .pbtn button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
@@ -1034,9 +1040,9 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   .ty em i.up{color:var(--deploy)} .ty em i.dn{color:var(--hot)}
 </style>
 <main class="wrap wide" id="main">
-  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a> · 실질금리 성장/가치 전환 전략</nav>
+  <nav class="crumb" aria-label="위치"><a href="index.html">여두 전략 랩</a>, 실질금리 성장/가치 전환 전략</nav>
   <h1>실질금리 성장/가치 전환 전략</h1>
-  <p class="lede">10년 실질금리가 <b>3개월 동안 0.20%p 이상 오르면 가치 30종목</b>, <b>0.20%p 이상 내리면 성장 30종목</b>, 그 사이면 <b>지수를 그대로</b> 들고 갑니다. 종목은 그달 지수 구성 종목 안에서 고르고 시가총액 가중(한 종목 10% 상한)입니다. 월말에 판단하고 다음 달 내내 보유합니다.</p>
+  <p class="lede">10년 실질금리가 <b>3개월 동안 20bp 이상 오르면 가치 30종목</b>, <b>20bp 이상 내리면 성장 30종목</b>, 그 사이면 <b>지수를 그대로</b> 들고 갑니다. 종목은 그달 지수 구성 종목 안에서 고르고 시가총액 가중(한 종목 10% 상한)입니다. 월말에 판단하고 다음 달 내내 보유합니다.</p>
   <div class="pbtn" id="utab"><button data-u="spx">S&amp;P 500</button><button data-u="ndx">나스닥 100</button></div>
   <div class="note" id="hd">불러오는 중…</div>
   <div class="ks" id="kpi"></div>
@@ -1237,7 +1243,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       <tr><td class="k">2. 가치 점수</td><td><div><b>다섯 재료 z 평균</b></div><div>• 장부가 ÷ 시가총액 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">BP</span>: 최근 분기 보통주 자본 ÷ 월말 시가총액</div><div>• 주당이익 ÷ 주가 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">EP, FwdEPC</span>: (최근 4분기 희석 EPS + 올해 예상 EPS) ÷ 2 ÷ 주가</div><div>• 매출 ÷ 시가총액 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">SP</span>: 최근 4분기 매출 ÷ 평균 시가총액</div><div>• 잉여현금흐름 ÷ 시가총액 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">FCFP</span>: 최근 4분기 (영업현금 − 설비투자 − 배당) ÷ 평균 시가총액, 금융 부동산 제외</div><div>• 매출총이익 ÷ 자산 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">GrPftToAst</span>: 최근 4분기 매출총이익 ÷ 총자산</div><div class="sub" style="margin:4px 0 0;opacity:.75">z = 지수 안 표준화(상하위 10% 에서 자름). 재료는 모두 S&amp;P 스타일 팩터</div></td></tr>
       <tr><td class="k">3. 성장 점수</td><td><div><b>세 재료 z 평균</b></div><div>• 3년 매출 성장률 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">3YAvgAnnSalesGrw</span>: 최근 3년 각 1년 매출 성장률의 평균</div><div>• 3년 EPS 변화 ÷ 주가 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">PAdjChg3YEPS</span>: (최근 4분기 EPS − 3년 전 값) ÷ 주가, 특별손익 제외</div><div>• 12개월 주가 수익률, 최근 1개월 제외 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">PM12M1M</span>: 1개월 전 주가 ÷ 13개월 전 주가 − 1</div><div class="sub" style="margin:4px 0 0;opacity:.75">z = 지수 안 표준화(상하위 10% 에서 자름). 재료는 모두 S&amp;P 스타일 팩터</div></td></tr>
       <tr><td class="k">4. 바구니</td><td><div>• 점수 상위 30종목, 시가총액 가중</div><div>• 한 종목 10% 상한</div></td></tr>
-      <tr><td class="k">5. 국면</td><td><div>• <b>실질금리</b>(FRED DFII10) 3개월 변화: +0.20%p 이상 → 가치 100%, −0.20%p 이하 → 성장 100%, 그 사이 → 지수</div><div class="sub" style="margin:0 0 6px 12px;opacity:.75">이유: 실질금리가 오르면 먼 미래 이익의 현재 가치가 크게 깎여 성장주가 더 빠진다</div><div>• <b>신용 스프레드</b>(FRED BAA10Y) 3개월 변화 +0.20%p 이상이면 가치 쉬고 지수</div><div class="sub" style="margin:0 0 0 12px;opacity:.75">이유: 기업 신용이 나빠질 때 은행, 정유 같은 경기 민감 가치주가 더 크게 빠진다</div></td></tr>
+      <tr><td class="k">5. 국면</td><td><div>• <b>실질금리</b>(FRED DFII10) 3개월 변화: +20bp 이상 → 가치 100%, −20bp 이하 → 성장 100%, 그 사이 → 지수</div><div class="sub" style="margin:0 0 6px 12px;opacity:.75">이유: 실질금리가 오르면 먼 미래 이익의 현재 가치가 크게 깎여 성장주가 더 빠진다</div><div>• <b>신용 스프레드</b>(FRED BAA10Y) 3개월 변화 +20bp 이상이면 가치 쉬고 지수</div><div class="sub" style="margin:0 0 0 12px;opacity:.75">이유: 기업 신용이 나빠질 때 은행, 정유 같은 경기 민감 가치주가 더 크게 빠진다</div></td></tr>
       <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 둘째 거래일 종가 체결(월말 금리 값이 나온 뒤). 거래비용 8bp</td></tr>
     </table>
     <h3>근거 논문</h3>
@@ -1261,7 +1267,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     <button class="more" id="monbtn">전체 보기</button>
   </section>
 
-  <footer><a href="index.html">← 전략 랩 홈</a> · 데이터 <a href="data/rrot.json">rrot.json</a></footer>
+  <footer><a href="index.html">← 전략 랩 홈</a>, 데이터 <a href="data/rrot.json">rrot.json</a></footer>
 </main>
 
 <script>
@@ -1337,19 +1343,19 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     var won=function(x){return x>=1e8?(x/1e8).toFixed(2)+'억원':Math.round(x).toLocaleString()+'원';};
     var pp=function(x,d){return nav>0?(x/nav*100).toFixed(d)+'%p':'—';};
     var R=[['매수 금액',won(ba)+' ($'+(fx>0?(ba/fx/1e6).toFixed(1):'—')+'M)'],['매도 금액',won(sa)],
-      ['거래비용 매수',won(tcb)+' · '+pp(tcb,4)],['거래비용 매도',won(tcs)+' · '+pp(tcs,4)],
-      ['수탁비용 매수',won(cub)+' · '+pp(cub,4)],['수탁비용 매도',won(cus)+' · '+pp(cus,4)],
-      ['거래비용 합계',won(tc)+' · '+pp(tc,4)],['수탁비용 합계',won(cu)+' · '+pp(cu,4)],
-      ['<b>본전 초과 (NAV 기준)</b>','<b class="be">'+pp(tot,4)+(nav>0?' · '+(tot/nav*1e4).toFixed(2)+'bp':'')+'</b>']];
+      ['거래비용 매수',won(tcb)+', '+pp(tcb,4)],['거래비용 매도',won(tcs)+', '+pp(tcs,4)],
+      ['수탁비용 매수',won(cub)+', '+pp(cub,4)],['수탁비용 매도',won(cus)+', '+pp(cus,4)],
+      ['거래비용 합계',won(tc)+', '+pp(tc,4)],['수탁비용 합계',won(cu)+', '+pp(cu,4)],
+      ['<b>본전 초과 (NAV 기준)</b>','<b class="be">'+pp(tot,4)+(nav>0?', '+(tot/nav*1e4).toFixed(2)+'bp':'')+'</b>']];
     el('rc-out').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="r">'+r[1]+'</td></tr>';}).join('');};
   document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.rcalc'))window.rcalc();});
-  // 2026-12-08 월말 수준 차트(판단 월말 값). 점 = 그 달 판단이 바꾼 것: 실질금리 3개월 +0.20%p 이상 → 가치, −0.20%p 이하 → 성장 / 신용 스프레드 3개월 +0.20%p 이상(가치 국면이면 지수로)
+  // 2026-12-08 월말 수준 차트(판단 월말 값). 점 = 그 달 판단이 바꾼 것: 실질금리 3개월 +20bp 이상 → 가치, −20bp 이하 → 성장 / 신용 스프레드 3개월 +20bp 이상(가치 국면이면 지수로)
   function lvChart(LV,d,R){
     var f0=(function(m){var y=+m.slice(0,4),mo=+m.slice(5)-1;if(mo===0){y--;mo=12;}return y+'-'+(mo<10?'0':'')+mo;})(R[0].m);   // 첫 보유 달의 판단 월말
     var idx=LV.m.map(function(m,i){return i;}).filter(function(i){return LV.m[i]>=f0&&LV.m[i]<=d.month;});
     var last=LV.m.length-1, live=LV.m[last]>d.month;
     var ch3=function(k,i){return i>=3?LV[k][i]-LV[k][i-3]:null;};
-    document.getElementById('lv-sub').textContent=LV.m[idx[0]]+' ~ '+d.month+' 판단 월말 · FRED'+(live?' · 최신 '+LV.d[last]:'');
+    document.getElementById('lv-sub').textContent=LV.m[idx[0]]+' ~ '+d.month+' 판단 월말, FRED'+(live?', 최신 '+LV.d[last]:'');
     function one(id,k,ttl,unit,mark){
       var W=600,H=210,L=40,Rr=14,T=12,B=26, xs=idx.map(function(i){return i;}), vals=idx.map(function(i){return LV[k][i];}).concat(live?[LV[k][last]]:[]);
       var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals), pd_=(hi-lo)*.08||.1; lo-=pd_; hi+=pd_;
@@ -1363,13 +1369,13 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       if(live)g+='<line x1="'+X(n-2)+'" y1="'+Y(LV[k][idx[idx.length-1]])+'" x2="'+X(n-1)+'" y2="'+Y(LV[k][last])+'" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="'+X(n-1)+'" cy="'+Y(LV[k][last])+'" r="3" fill="var(--bg,#fff)" stroke="var(--muted)" stroke-width="1.3"/>';
       idx.forEach(function(i,j){var c=ch3(k,i),col=mark(c);if(col)g+='<circle cx="'+X(j)+'" cy="'+Y(LV[k][i])+'" r="3.4" fill="var(--'+col+')"><title>'+LV.m[i]+' 월말 '+LV[k][i].toFixed(2)+'%, 3개월 '+(c>0?'+':'')+c.toFixed(2)+'%p</title></circle>';});
       var li=idx[idx.length-1], c3=ch3(k,li);
-      var cap='<figcaption><b>'+ttl+'</b><span>'+d.month+' 말 '+LV[k][li].toFixed(2)+unit+' · 3개월 '+(c3>0?'+':'')+c3.toFixed(2)+'%p'+(live?' · 최신 '+LV[k][last].toFixed(2)+unit:'')+'</span></figcaption>';
+      var cap='<figcaption><b>'+ttl+'</b><span>'+d.month+' 말 '+LV[k][li].toFixed(2)+unit+', 3개월 '+(c3>0?'+':'')+c3.toFixed(2)+'%p'+(live?', 최신 '+LV[k][last].toFixed(2)+unit:'')+'</span></figcaption>';
       document.getElementById(id).innerHTML=cap+'<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+ttl+' 월말 추이">'+g+'</svg>';
       return id;}
     one('lv1','dfii','10년 실질금리 (DFII10)','%',function(c){return c==null?null:(c>=.2-1e-9?'vcol':(c<=-.2+1e-9?'gcol':null));});
     one('lv2','baa','신용 스프레드 (BAA10Y)','%p',function(c){return c!=null&&c>=.2-1e-9?'hot':null;});
-    document.getElementById('lv1').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--vcol)"></i>3개월 +0.20%p 이상 → 다음 달 가치<i style="background:var(--gcol)"></i>−0.20%p 이하 → 성장</p>');
-    document.getElementById('lv2').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--hot)"></i>3개월 +0.20%p 이상 → 가치로 나와도 지수 보유</p>');
+    document.getElementById('lv1').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--vcol)"></i>3개월 +20bp 이상 → 다음 달 가치<i style="background:var(--gcol)"></i>−20bp 이하 → 성장</p>');
+    document.getElementById('lv2').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--hot)"></i>3개월 +20bp 이상 → 가치로 나와도 지수 보유</p>');
   }
   function fullTurn(R,isI){var s=[],i;for(i=1;i<R.length;i++){var a=isI(R[i-1]),b=isI(R[i]),t=R[i].turn;s.push(a!==b?100:(b?0:(t==null?null:t)));}s=s.filter(function(v){return v!=null;});return s.length?s.reduce(function(x,y){return x+y;},0)/s.length*12:null;}   // 2026-12-10 사용자 산식: 회전율 = ((기간 매수 금액 + 기간 매도 금액) ÷ 2) ÷ 평균 자산. 바구니끼리 = 편도, 지수로 갈 때(올 때) = (100 + 100) ÷ 2 = 100%, 지수 유지 0
   function teOf(R){var e=R.map(function(r){return (r.fund-r.bench)/100;}),m=e.reduce(function(a,b){return a+b;},0)/e.length,v=e.reduce(function(a,b){return a+(b-m)*(b-m);},0)/(e.length-1);return Math.sqrt(v*12)*100;}
@@ -1380,13 +1386,13 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     var kc=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};
     var sx=function(v,d,u){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+(u||'');};
     var gd=function(v,n,u){return '<b class="'+(v>0?'kg':v<0?'kr':'')+'">'+sx(v,n)+u+'</b>'};
-    el('kpi').innerHTML=kc('이번 달 보유','<i class="dot" style="background:var(--'+(({'가치':'vcol','성장':'gcol'})[d.pick]||'muted')+')"></i>'+TX[d.pick],esc(d.hold_month)+' · 실질금리 3개월 '+sg(d.d3))+
+    el('kpi').innerHTML=kc('이번 달 보유','<i class="dot" style="background:var(--'+(({'가치':'vcol','성장':'gcol'})[d.pick]||'muted')+')"></i>'+TX[d.pick],esc(d.hold_month)+', 실질금리 3개월 '+sg(d.d3))+
       kc('연수익률',S.cagr.toFixed(1)+'%','지수 '+S.bcagr.toFixed(1)+'%, 차이 '+gd(S.ex,1,'%p')+', IR <b>'+S.ir.toFixed(2)+'</b>, t '+S.t.toFixed(2))+
       kc('샤프 지수',S.sh.toFixed(2),'지수 '+S.bsh.toFixed(2)+', 차이 '+gd(S.sh-S.bsh,2,''))+
       kc('최대 낙폭',sx(S.mdd,1)+'%','지수 '+sx(S.bmdd,1)+'%, 차이 '+gd(S.mdd-S.bmdd,1,'%p'))+
       kc('연 추적오차',teOf(R).toFixed(1)+'%','최근 3년 '+teOf(R.slice(-36)).toFixed(1)+'%')+
       kc('연 회전율(전체)',Math.round(fullTurn(R,function(r){return r.sig==='가치+성장';}))+'%','(매수 + 매도) ÷ 2, 최근 3년 '+Math.round(fullTurn(R.slice(-37),function(r){return r.sig==='가치+성장';}))+'%');
-    el('b-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · '+R.length+'개월';
+    el('b-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+', '+R.length+'개월';
     window._FM=R[0].m; var H2=st(R.slice(-36)), CST=.0008, SC=st(R,CST), H2C=st(R.slice(-36),CST);   // 거래비용 = 실제 사고판 금액(회전율 전체) × 0.08%, 첫 달 매수 비용 뺌
     el('bt').innerHTML='<thead><tr><th>구간</th><th class="r">전략 연수익</th><th class="r">'+esc(IX)+'</th><th class="r">연 초과</th><th class="r">IR</th><th class="r">t</th><th class="r">월 승률<br><span class="mu">지수 보유 달 제외</span></th><th class="r">상승장 승률<br><span class="mu">지수 오른 달</span></th><th class="r">하락장 승률<br><span class="mu">지수 빠진 달</span></th><th class="r gL">샤프<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">최대 낙폭<br><span class="mu">전략</span></th><th class="r"><br><span class="mu">지수</span></th><th class="r"><br><span class="mu">차이</span></th><th class="r gL">변동성 (지수)</th><th class="r">연 회전율<br><span class="mu">편도</span></th></tr></thead><tbody>'+
       [['전체',S],['전체, 거래비용 반영',SC,1],['최근 3년 '+R[Math.max(0,R.length-36)].m+'~',H2],['최근 3년, 거래비용 반영',H2C,1]].map(function(a){var s=a[1];return '<tr'+(a[2]?' class="cst"':'')+'><td>'+(a[2]?'&nbsp;&nbsp;└ ':'')+a[0]+'</td><td class="r">'+p1(s.cagr)+'</td><td class="r">'+p1(s.bcagr)+'</td><td class="r '+cls(s.ex)+'">'+pp(s.ex)+'</td><td class="r">'+s.ir.toFixed(2)+'</td><td class="r">'+s.t.toFixed(2)+'</td><td class="r">'+(s.win==null?'—':s.win.toFixed(0)+'%')+'</td><td class="r">'+(s.wup?s.wup.p.toFixed(0)+'% <span class="mu">('+s.wup.k+'/'+s.wup.n+')</span>':'—')+'</td><td class="r">'+(s.wdn?s.wdn.p.toFixed(0)+'% <span class="mu">('+s.wdn.k+'/'+s.wdn.n+')</span>':'—')+'</td><td class="r gL"><b>'+s.sh.toFixed(2)+'</b></td><td class="r mu">'+s.bsh.toFixed(2)+'</td><td class="r '+cls(s.sh-s.bsh)+'">'+sn(s.sh-s.bsh)+'</td><td class="r gL"><b>'+s.mdd.toFixed(1)+'%</b></td><td class="r mu">'+s.bmdd.toFixed(1)+'%</td><td class="r '+cls(s.mdd-s.bmdd)+'">'+sn(s.mdd-s.bmdd,1)+'%p</td><td class="r gL">'+s.vol.toFixed(1)+'% ('+s.bvol.toFixed(1)+'%)</td><td class="r">'+(s.turn==null?'—':s.turn.toFixed(0)+'%')+'</td></tr>';}).join('')+'</tbody>';
@@ -1432,7 +1438,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
         var f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1, b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;
         return '<tr><td>'+y+'</td>'+MM.map(function(_,i){return cell(byM[i+1]);}).join('')+cell((f-b)*100,1)+'</tr>';}).join('');
       var av='<tr><td><b>평균</b></td>'+col.map(function(c){return cell(c.length?c.reduce(function(s,v){return s+v;},0)/c.length:null,1);}).join('')+'<td></td></tr>';
-      el('x-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+' · %p';
+      el('x-sub').textContent=R[0].m+' ~ '+R[R.length-1].m+', %p';
       var ys=Object.keys(Y).sort(), xv=ys.map(function(y){var a=Y[y],f=a.reduce(function(s,r){return s*(1+r.fund/100);},1)-1,b=a.reduce(function(s,r){return s*(1+r.bench/100);},1)-1;return (f-b)*100;});
       var W=1400,H=190,pd=40,mx=Math.max.apply(null,xv.concat([0])),mn=Math.min.apply(null,xv.concat([0])),rg=(mx-mn)||1,bw=(W-pd-10)/ys.length, yy=function(v){return 14+(mx-v)/rg*(H-40);};
       el('xbar').innerHTML='<div class="mu" style="font-size:12px;margin:0 0 4px">해마다 '+esc(IX)+' 대비 초과(%p, 연간 칸과 같음)</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="해마다 초과"><line x1="'+pd+'" x2="'+(W-10)+'" y1="'+yy(0)+'" y2="'+yy(0)+'" stroke="var(--muted)"/>'+
@@ -1451,12 +1457,12 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     el('m-sub').textContent='최근 12개월';
     el('sig').innerHTML='<thead><tr><th>보유 달</th><th>판단 월말</th><th class="r">실질금리 월말</th><th class="r">3개월 변화</th><th class="r">신용 스프레드 월말</th><th class="r">3개월 변화</th><th>보유</th><th class="r">전략</th><th class="r">'+esc(IX)+'</th></tr></thead><tbody>'+sh.map(function(r){var y=+r.m.slice(0,4),mo=+r.m.slice(5)-1;if(mo===0){y--;mo=12;}var pms=y+'-'+(mo<10?'0':'')+mo;
       return '<tr'+(r.now?' class="sum"':'')+'><td>'+esc(r.m)+(r.now?' (이번 달)':'')+'</td><td>'+pms+'</td><td class="r">'+lvf(LVM[pms],'dfii')+'</td><td class="r">'+sg(r.d3)+'</td><td class="r">'+lvf(LVM[pms],'baa')+'</td><td class="r">'+(r.b3==null?'—':(r.cs?'<b>'+sg(r.b3)+'</b>':sg(r.b3)))+'</td><td>'+NM[r.sig]+(r.cs?' <span class="mu">(신용)</span>':'')+'</td><td class="r">'+(r.now?'—':p1(r.fund))+'</td><td class="r">'+(r.now?'—':p1(r.bench))+'</td></tr>';}).join('')+'</tbody>';
-    var hm=X.hold_month||d.hold_month, wait=X.basket_wait; el('h-sub').textContent=hm+' 보유 바구니 · 팩터와 구성 종목 '+X.factor_month+' 말 기준'+(X.basket_prov&&hm===d.hold_month?' · 잠정: '+X.factor_month+' 말 S&P 팩터가 구성 종목의 '+X.basket_prov+' 만 적재된 상태로 만듦, 적재가 늘면 매일 다시 만들고 95% 이상이면 확정':'')+(wait?' · '+d.hold_month+' 바구니는 '+wait+' 말 S&P 팩터 적재 대기(국면 판단은 끝남'+(X.basket_cov?', 지금 구성 종목의 '+X.basket_cov+' 적재, 95% 이상이면 만듦':'')+')':'');
+    var hm=X.hold_month||d.hold_month, wait=X.basket_wait; el('h-sub').textContent=hm+' 보유 바구니, 팩터와 구성 종목 '+X.factor_month+' 말 기준'+(X.basket_prov&&hm===d.hold_month?', 잠정: '+X.factor_month+' 말 S&P 팩터가 구성 종목의 '+X.basket_prov+' 만 적재된 상태로 만듦, 적재가 늘면 매일 다시 만들고 95% 이상이면 확정':'')+(wait?', '+d.hold_month+' 바구니는 '+wait+' 말 S&P 팩터 적재 대기(국면 판단은 끝남'+(X.basket_cov?', 지금 구성 종목의 '+X.basket_cov+' 적재, 95% 이상이면 만듦':'')+')':'');
     el('hold').setAttribute('data-bm',JSON.stringify(X.idx_sec||{})); el('hold').setAttribute('data-bmnm',UI[U].nm);   // 업종별 비중 BM 대비(layout_kit)
     (function(){var pk0=hm===d.hold_month?d.pick:((X.book||{})[hm]||{}).pick||d.pick, SWc={};   // 보유 전 종목(실제 비중, 1% 미만 제외) — 지수 국면이면 지수 그대로
       if(pk0==='가치+성장') SWc=X.idx_sec||{}; else ((X.hold||{})[pk0]||[]).forEach(function(h){if(h.t!=='IDX'&&h.w>0)SWc[h.sec||'기타']=(SWc[h.sec||'기타']||0)+h.w;});
       el('hold').setAttribute('data-sw',JSON.stringify(SWc));})();
-    el('hold').innerHTML=['가치','성장'].map(function(k){var pk=hm===d.hold_month?d.pick:((X.book||{})[hm]||{}).pick||d.pick, on=pk.indexOf(k)>=0;return '<div class="tblwrap'+(on?' act':'')+'"><h3>'+NM[k]+' '+X.hold[k].filter(function(h){return h.t!=='IDX';}).length+'종목 '+(on?'— '+hm+' 보유':'— '+hm+' 미보유')+'</h3><table class="gt"><thead><tr><th class="r">#</th><th>종목</th><th>섹터</th><th class="r" title="팩터 z 점수 평균(높을수록 상위, 상위 30종목 선정 기준)">점수</th><th class="r">바구니 비중</th><th class="r">지수 내 비중</th></tr></thead><tbody>'+
+    el('hold').innerHTML=['가치','성장'].map(function(k){var pk=hm===d.hold_month?d.pick:((X.book||{})[hm]||{}).pick||d.pick, on=pk.indexOf(k)>=0;return '<div class="tblwrap'+(on?' act':'')+'"><h3>'+NM[k]+' '+X.hold[k].filter(function(h){return h.t!=='IDX';}).length+'종목, '+(on?hm+' 보유':hm+' 미보유')+'</h3><table class="gt"><thead><tr><th class="r">#</th><th>종목</th><th>섹터</th><th class="r" title="팩터 z 점수 평균(높을수록 상위, 상위 30종목 선정 기준)">점수</th><th class="r">바구니 비중</th><th class="r">지수 내 비중</th></tr></thead><tbody>'+
       X.hold[k].map(function(h,i){if(h.t==='IDX')return '<tr><td class="r"></td><td><b>'+esc(UI[U].nm)+'</b> <span class="mu">지수</span></td><td></td><td></td><td class="r">'+(h.w*100).toFixed(1)+'%</td><td></td></tr>';var sk=h.skip;return '<tr'+(sk?' class="skip" title="바구니 안 비중 1% 미만 → 사지 않고 남은 종목에 다시 나눔"':'')+'><td class="r">'+(i+1)+'</td><td><a href="stocks.html#t='+encodeURIComponent(h.t)+'"><b>'+esc(h.t)+'</b></a>'+(h.name?' <span class="mu">'+esc(h.name)+'</span>':'')+'</td><td class="mu">'+esc(h.sec||'—')+'</td><td class="r">'+(h.score!=null?h.score.toFixed(2):'—')+'</td><td class="r">'+(sk?'<s>'+((h.raw||0)*100).toFixed(2)+'%</s> 안 삼':(h.w*100).toFixed(1)+'%')+'</td><td class="r mu">'+(h.iw!=null?(h.iw*100).toFixed(2)+'%':'—')+'</td></tr>';}).join('')+'</tbody></table></div>';}).join('');
     drawMon();}
   function drawMon(){var ml=J[UI[U].k].rows.filter(function(r){return r.m>=BT0;}).slice().reverse(), rows=allM?ml:ml.slice(0,12);
@@ -1468,7 +1474,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   function p2(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(2)+'%';} function pp2(v){return (v>0?'+':'')+v.toFixed(2)+'%p';}
   function drawDay(){var o=T&&T[UI[U].k], sec=el('dsec'); if(!o||!o.series||o.series.length<2){sec.hidden=true;return;} sec.hidden=false;
     var S=o.series, IX=UI[U].nm+' TR', L=S[S.length-1], ex=L.fund-L.bench, NMP={'가치':'가치 바구니','성장':'성장 바구니','가치+성장':'지수'};
-    el('d-sub').textContent=o.month+' 보유 · '+(NMP[o.pick]||o.pick)+' · '+o.base+' 종가 = 0%, 둘째 거래일 종가 리밸런싱 · '+L.d+' 까지';
+    el('d-sub').textContent=o.month+' 보유, '+(NMP[o.pick]||o.pick)+', '+o.base+' 종가 = 0%, 둘째 거래일 종가 리밸런싱, '+L.d+' 까지';
     function tl(c,v,l,s2){return '<div class="ty" style="--edge:var(--'+c+')"><b>'+v+'</b><span>'+l+'</span><em>'+(s2||'')+'</em></div>';}
     var P=S[S.length-2], d1=((1+L.fund/100)/(1+P.fund/100)-1)*100, b1=((1+L.bench/100)/(1+P.bench/100)-1)*100;
     var kc2=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};   // 2026-12-08 1쪽 핵심 지표와 같은 틀
@@ -1495,7 +1501,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     var NM={}; ['가치','성장'].forEach(function(k){((J&&J[UI[U].k].hold||{})[k]||[]).forEach(function(h){NM[h.t]=h;});});
     var DS=o.days||[], H=o.hold||[]; var F=o.first||{}, PN={'가치':'가치 바구니','성장':'성장 바구니','가치+성장':'지수'};
     function c2(v){return v==null?'—':'<span class="'+cls(v)+'">'+(v>0?'+':'')+v.toFixed(2)+'</span>';}
-    // 열 고정: 전일 % · 전일 초과 기여 · 누적 % · 누적 초과 기여(리밸런싱 뒤부터). 초과 기여 = 비중 × (종목 수익 − 지수 수익)
+    // 열 고정: 전일 %, 전일 초과 기여, 누적 %, 누적 초과 기여(리밸런싱 뒤부터). 초과 기여 = 비중 × (종목 수익 − 지수 수익)
     var BD=o.bench_d||[], nD=DS.length, k0=F.d?DS.indexOf(F.d)+1:0, LD=DS[nD-1];
     var bLast=BD[nD-1], fLast=nD?(((1+S[nD].fund/100)/(1+S[nD-1].fund/100)-1)*100):null;
     function cp(a,b){var c=1;for(var q=a;q<b;q++){if(BD[q]==null)return null;c*=1+BD[q]/100;}return (c-1)*100;}

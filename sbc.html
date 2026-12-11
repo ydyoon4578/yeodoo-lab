@@ -461,7 +461,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pzstd #chart svg{max-height:190px}
     html.pzstd section:has(#r-h){display:none!important}
     html.pzstd .gt td, html.pzstd .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
-    html.pz57 body{page:rrland;zoom:.78}
+    html.pz57 body{page:rrland;zoom:.70}   /* 2026-12-11 바구니 표 넘침 고친 뒤 전체 축소가 풀려 .78 → .70 */
     html.pz57 #cat-point, html.pz57 #cat-ret, html.pz57 #cat-hold{break-before:page;page-break-before:always}   /* 2026-12-08 사용자 «1페이지 빈칸 너무 많아»: 성과 표 앞 쪽나눔 뺌 → 1쪽 = 핵심 지표 + 성과 표 + 흐름 그림 + 근거 논문 */
     html.pz57 #kpi.ks .kv{font-size:22px} html.pz57 #kcap{margin-bottom:6px}
     html.pz57 #kpi.ks{grid-template-columns:1.1fr repeat(5,1fr)!important} html.pz57 #kpi.ks .kc{padding:8px 14px 9px}
@@ -512,16 +512,22 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 #dsec > #dkpi.ks .kc{border-left:0;border-top:1px solid var(--line)} html.pz57 #dsec > #dkpi.ks .kc:first-child{border-top:0}
     html.pz57 #dsec > .chartbox{grid-column:2;padding:4px}
     html.pz57 #dsec > h3{margin-top:4px}
-    html.pz57 #dsec > .tblwrap{zoom:.76} html.pz57 #dsec tr td, html.pz57 #dsec tr th{padding-top:1px!important;padding-bottom:1px!important}
+    html.pz57 #dsec > .tblwrap{zoom:.82} html.pz57 #dsec tr td, html.pz57 #dsec tr th{padding-top:1px!important;padding-bottom:1px!important}
     html.pz57 #dsec > .chartbox svg{max-height:250px;width:100%}
     html.pz57 #kpi.ks .ke{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}   /* 2026-12-11 사용자 «캡처 부분 한 줄로» */
     html.pz57 section:has(#r-h){display:none!important}   /* 월별 기록은 화면 전용(신호 표에 최근 달 있음) */
     html.pz57 .gt td, html.pz57 .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
     html.pz57 #hold{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px}
     html.pz57 #cat-hold{zoom:1.12}   /* 2026-12-07 사용자 «7페이지 글자 더 키워»: .92 → 1.12, 업종 막대 .72 → 1 */
-    html.pz57 #cat-hold .secw{zoom:1.6}
+    html.pz57 #cat-hold .secw{zoom:1.0}   /* 2026-12-11 사용자 «글자 크기 맞추기»: 업종 막대 12pt → 본문 크기 */
     html.pz57 #cat-hold > section:has(#h-h){break-before:page;page-break-before:always}   /* 업종 막대 한 쪽, 바구니 표 한 쪽 */
-    html.pz57 #hold{zoom:1.55}
+    html.pz57 #hold{zoom:1.2;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+    html.pz57 #hold .gt{table-layout:fixed;width:100%}
+    html.pz57 #hold .gt th{font-size:10px!important;font-weight:600!important;color:#555!important}   /* 2026-12-11 사용자 «열 이름만 유독 큼»: 머리줄 = 본문보다 작게 */
+    html.pz57 #hold .gt td{font-size:10.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    html.pz57 #hold .gt th:nth-child(1), html.pz57 #hold .gt td:nth-child(1){width:4%}
+    html.pz57 #hold .gt th:nth-child(2), html.pz57 #hold .gt td:nth-child(2){width:40%}
+    html.pz57 #hold .gt th:nth-child(3), html.pz57 #hold .gt td:nth-child(3){width:24%}
     html,body{background:#fff!important;color:#111!important}
     body{zoom:.62}   /* A4 세로, 글자 전체를 줄여 쪽수를 줄인다 */
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
