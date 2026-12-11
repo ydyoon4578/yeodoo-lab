@@ -423,7 +423,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 body{page:rrland;zoom:.78}
     html.pz57 #cat-point, html.pz57 #cat-ret, html.pz57 #cat-hold{break-before:page;page-break-before:always}   /* 2026-12-08 사용자 «1페이지 빈칸 너무 많아»: 성과 표 앞 쪽나눔 뺌 → 1쪽 = 핵심 지표 + 성과 표 + 흐름 그림 + 근거 논문 */
     html.pz57 #kpi.ks .kv{font-size:22px} html.pz57 #kcap{margin-bottom:6px}
-    html.pz57 #kpi.ks{grid-template-columns:1.15fr repeat(4,1fr)!important} html.pz57 #kpi.ks .kc{padding:8px 14px 9px}
+    html.pz57 #kpi.ks{grid-template-columns:1.1fr repeat(5,1fr)!important} html.pz57 #kpi.ks .kc{padding:8px 14px 9px}
     html.pz57 #cat-info .ptree svg{max-height:235px!important}   /* 1쪽 안에 흐름 그림 + 근거 논문 */
     html.pz57 #cat-info .gb > table:nth-of-type(2){zoom:1!important}
     html.pz57 #cat-info .gb > table:nth-of-type(2) td{padding-top:3px!important;padding-bottom:3px!important}
@@ -463,16 +463,17 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     html.pz57 #cat-ret > section:has(#x-h){order:2}
     html.pz57 #cat-ret > section:has(#e-h){grid-column:1 / -1;order:3;break-before:page;page-break-before:always}
     html.pz57 #rg{width:100%}
-    html.pz57 #dsec{grid-column:1 / -1;display:grid!important;grid-template-columns:1fr;gap:6px 16px;align-items:end}   /* 2026-12-07 사용자 «3페이지 차트랑 아래 표 글자 더 키워»: 차트 칸 2배, 표 .74 → 1.05(다음 쪽으로 넘어감) */   /* 3쪽: 위 = 카드 | 일간 차트, 아래 = 종목 표 전체 폭 */
+    html.pz57 #dsec{grid-column:1 / -1;display:grid!important;grid-template-columns:1fr 3.2fr;gap:6px 14px;align-items:start}   /* 2026-12-11 사용자 «일간 차트 왜이리 커, 공백 많아»: 카드(왼쪽 세로) | 차트(오른쪽, 낮게), 그 아래 종목 표 같은 쪽 */
     html.pz57 #dsec > h2, html.pz57 #dsec > h3, html.pz57 #dsec > .tblwrap{grid-column:1 / -1}
-    html.pz57 #dsec > .tally{grid-column:1;grid-row:2;align-self:start;display:flex!important;gap:10px}
+    html.pz57 #dsec > .tally{grid-column:1 / -1;display:flex!important;gap:10px}
     html.pz57 #dsec > .tally > *{flex:1}
-    html.pz57 #dsec > .tally{zoom:1.45}
-    html.pz57 #dsec > #dkpi.ks{display:grid!important;grid-template-columns:repeat(3,1fr)!important;grid-column:1 / -1;zoom:1.2}
-    html.pz57 #dsec > .chartbox{grid-column:1;grid-row:3}
-    html.pz57 #dsec > h3{break-before:page;page-break-before:always}   /* 종목 표는 따로 한 쪽(끝 몇 줄만 다음 쪽으로 넘어가던 것 없앰) */
-    html.pz57 #dsec > .tblwrap{zoom:1.22}
-    html.pz57 #dsec > .chartbox svg{max-height:560px;width:100%}   /* 일간 쪽 = 카드 한 줄 + 차트 전체 폭 */
+    html.pz57 #dsec > #dkpi.ks{display:grid!important;grid-template-columns:1fr!important;grid-column:1;margin-top:0}
+    html.pz57 #dsec > #dkpi.ks .kc{border-left:0;border-top:1px solid var(--line)} html.pz57 #dsec > #dkpi.ks .kc:first-child{border-top:0}
+    html.pz57 #dsec > .chartbox{grid-column:2;padding:4px}
+    html.pz57 #dsec > h3{margin-top:4px}
+    html.pz57 #dsec > .tblwrap{zoom:.76} html.pz57 #dsec tr td, html.pz57 #dsec tr th{padding-top:1px!important;padding-bottom:1px!important}
+    html.pz57 #dsec > .chartbox svg{max-height:250px;width:100%}
+    html.pz57 #kpi.ks .ke{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}   /* 2026-12-11 사용자 «캡처 부분 한 줄로» */
     html.pz57 section:has(#r-h){display:none!important}   /* 월별 기록은 화면 전용(신호 표에 최근 달 있음) */
     html.pz57 .gt td, html.pz57 .gt th{padding-top:1.5px!important;padding-bottom:1.5px!important;line-height:1.25!important}
     html.pz57 #hold{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px}
