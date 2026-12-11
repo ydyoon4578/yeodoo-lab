@@ -1115,6 +1115,12 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   .pt-data rect{fill:color-mix(in srgb,#16a34a 12%,var(--panel));stroke:#16a34a}
   .pt-step rect{fill:color-mix(in srgb,#2563eb 10%,var(--panel));stroke:#2563eb}
   .pt-out rect{fill:color-mix(in srgb,var(--accent) 14%,var(--panel));stroke:var(--accent)}
+  /* 2026-12-11 사용자 «녹색 재료 빼고 다 파란색»: 단계마다 색 */
+  .pt-score rect{fill:color-mix(in srgb,#2563eb 10%,var(--panel));stroke:#2563eb}
+  .pt-signal rect{fill:color-mix(in srgb,#d97706 12%,var(--panel));stroke:#d97706}
+  .pt-basket rect{fill:color-mix(in srgb,#7c3aed 10%,var(--panel));stroke:#7c3aed}
+  .pt-pick rect{fill:color-mix(in srgb,#d97706 12%,var(--panel));stroke:#d97706;stroke-dasharray:4 3}
+  .pt-hold rect{fill:color-mix(in srgb,#0f766e 14%,var(--panel));stroke:#0f766e;stroke-width:1.8}
   .pt-n text{fill:var(--ink);font-size:12px}
   .pt-n text.b{font-weight:700;font-size:12.5px}
   .pt-n text.s{fill:var(--muted);font-size:11px}
@@ -1151,7 +1157,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   function hcurve(svg,x1,y1,x2,y2,id){ var mx=(x1+x2)/2; el('path',{d:'M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+(x2-1)+' '+y2,'class':'pt-e','marker-end':'url(#'+id+')'},svg); }
   // ---- 전략 하나: 데이터 → 계산 → 결과
   function drawTree(box){
-    var key=box.getAttribute('data-tree'), T=DATA.trees[key]; if(!T){ box.style.display='none'; var h=box.previousElementSibling; if(h) h.style.display='none'; return; }
+    var key=box.getAttribute('data-tree'), T=DATA.trees[key]; if(T) T=T.filter(function(l){return !l.every(function(nd){return nd.k==='out';});});   // 2026-12-11 사용자: 결과 칸 뺌 if(!T){ box.style.display='none'; var h=box.previousElementSibling; if(h) h.style.display='none'; return; }
     // 2026-12-07 사용자: 왼쪽 → 오른쪽(가로 PDF 에서 세로 공간 절약)
     var W=176,H=62,GX=44,GY=12, maxN=Math.max.apply(null,T.map(function(l){return l.length;})), width=T.length*(W+GX)-GX+4, id='ah-'+key;
     var res=sers(key).map(function(o){ var m=DATA.series[o.s.id], st=stats(Object.keys(m).map(function(k){return m[k];})); return UN[o.u]+' IR '+(st&&st.ir!=null?st.ir.toFixed(2):'—')+', 연 '+sg(st&&st.ex,1)+'%p'; });
@@ -1165,7 +1171,9 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       var t=el('text',{x:p.x+W/2,y:y,'text-anchor':'middle','class':'b'},g); t.textContent=nd.t;
       lines.forEach(function(s,k){ var tt=el('text',{x:p.x+W/2,y:y+16+k*14,'text-anchor':'middle','class':'s'},g); tt.textContent=s; }); }); });
     box.innerHTML=''; box.appendChild(svg);
-    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML='<i style="border-color:#16a34a"></i>데이터<i style="border-color:#2563eb"></i>계산<i style="border-color:var(--accent)"></i>결과('+(/rrot|sbc/.test(location.pathname)?'2020-09 이후':'최근 10년')+', 전략 100%, 지수 대비)'; box.appendChild(k);
+    var KN={data:['#16a34a','데이터'],step:['#2563eb','계산'],score:['#2563eb','점수'],signal:['#d97706','국면 신호'],basket:['#7c3aed','바구니'],pick:['#d97706','고르기'],hold:['#0f766e','보유']}, seen=[];
+    T.forEach(function(l){ l.forEach(function(nd){ if(KN[nd.k]&&seen.indexOf(nd.k)<0) seen.push(nd.k); }); });
+    var k=document.createElement('p'); k.className='pt-key'; k.innerHTML=seen.map(function(q){return '<i style="border-color:'+KN[q][0]+'"></i>'+KN[q][1];}).join(''); box.appendChild(k);
   }
   // ---- 여러 전략 결합: 나무 숲
   function drawForest(root){
