@@ -102,7 +102,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     <h2 class="lbl" id="d-h">이번 달 일간 누적 성과 <span class="sub" id="d-sub"></span></h2>
     <div class="tally" id="dkpi"></div>
     <div class="chartbox" id="dchart"></div>
-    <h3 style="font-size:13px;margin:14px 0 6px">종목별 <span class="mu" style="font-weight:400">첫 거래일은 지난 달 보유, 그날 종가에 새 바구니로. 종목 누적은 리밸런싱 뒤부터. 초과 기여 = 비중 × (종목 수익 − 지수 수익), 합치면 전략 초과</span></h3>
+    <h3 style="font-size:13px;margin:14px 0 6px">종목별 <span class="mu" style="font-weight:400">둘째 거래일까지는 지난 달 보유, 그날 종가에 새 바구니로. 종목 누적은 리밸런싱 뒤부터. 초과 기여 = 비중 × (종목 수익 − 지수 수익), 합치면 전략 초과</span></h3>
     <div class="tblwrap"><table class="gt" id="dhold"></table></div>
   </section>
 
@@ -162,7 +162,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       <tr><td class="k">3. 점수</td><td><div><b>FY1 EPS 전망 3개월 변화 ÷ 주가</b> <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">Rev3MFY1C</span></div></td></tr>
       <tr><td class="k">4. 산업 고르기</td><td>그룹 점수(종목 점수 시가총액 가중 평균) 상위 <b>10개 그룹</b>, <b>각 10%</b></td></tr>
       <tr><td class="k">5. 종목 고르기</td><td>그룹마다 점수 상위 <b>3종목</b>, 시가총액 비중</td></tr>
-      <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 첫 거래일 종가 체결. 거래비용 8bp</td></tr>
+      <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 둘째 거래일 종가 체결. 거래비용 8bp</td></tr>
     </table>
     <h3>근거 논문</h3>
     <table>
@@ -386,7 +386,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   function p2(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(2)+'%';} function pp2(v){return (v>0?'+':'')+v.toFixed(2)+'%p';}
   function drawDay(){var o=T&&T[UI[U].k], sec=el('dsec'); if(!o||!o.series||o.series.length<2){sec.hidden=true;return;} sec.hidden=false;
     var S=o.series, IX=UI[U].nm+' TR', L=S[S.length-1], ex=L.fund-L.bench, NMP={'바구니':'바구니'};
-    el('d-sub').textContent=o.month+' 보유 · '+(NMP[o.pick]||o.pick)+' · '+o.base+' 종가 = 0%, 첫 거래일 종가 리밸런싱 · '+L.d+' 까지';
+    el('d-sub').textContent=o.month+' 보유 · '+(NMP[o.pick]||o.pick)+' · '+o.base+' 종가 = 0%, 둘째 거래일 종가 리밸런싱 · '+L.d+' 까지';
     function tl(c,v,l,s2){return '<div class="ty" style="--edge:var(--'+c+')"><b>'+v+'</b><span>'+l+'</span><em>'+(s2||'')+'</em></div>';}
     var P=S[S.length-2], d1=((1+L.fund/100)/(1+P.fund/100)-1)*100, b1=((1+L.bench/100)/(1+P.bench/100)-1)*100;
     var kc2=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};   // 2026-12-08 1쪽 핵심 지표와 같은 틀
