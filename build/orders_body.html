@@ -2,28 +2,39 @@
   <header class="mast">
     <div class="eyebrow">Orders</div>
     <h1 class="title">주문지 만들기</h1>
-    <p class="lede">NAV(원), 환율, 전략별 비중을 넣으면 종목별 매매 금액, 수량을 계산하고 주문지 엑셀을 내려받습니다. 계산은 이 브라우저 안에서만 합니다.</p>
+    <p class="lede">전략 하나를 골라 배정 금액을 넣으면 종목별 수량과 주문지 엑셀이 나옵니다. 주문을 내면 «체결로 기록»을 눌러 두세요. 체결일 종가에 그 수량을 산 것으로 보고 그날부터 성과를 따라갑니다. 입력과 기록은 이 브라우저 안에만 저장되고 사이트로 보내지 않습니다.</p>
   </header>
 
   <section>
-    <h2 class="lbl">입력</h2>
+    <h2 class="lbl">1. 전략 고르기</h2>
+    <div class="card"><table class="ot" id="o-strat"><thead><tr><th></th><th>전략</th><th>이번 달 보유</th><th class="r">종목 수</th><th>마지막 체결 기록</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section>
+    <h2 class="lbl">2. 주문 입력 <span id="o-snm" class="mut"></span></h2>
     <div class="card og">
-      <label>펀드 코드<input id="o-fund" type="text" placeholder="예: 2A81" autocomplete="off"></label>
-      <label>NAV (원)<input id="o-nav" type="text" inputmode="decimal" placeholder="예: 70,000,000,000"></label>
-      <label>환율 (원/달러)<input id="o-fx" type="text" inputmode="decimal" placeholder="예: 1,400"></label>
+      <label>펀드 코드<input id="o-fund" type="text" placeholder="예: 2Z30" autocomplete="off"></label>
+      <label>배정 금액 (원)<input id="o-nav" type="text" inputmode="decimal" placeholder="예: 70,000,000,000"></label>
+      <label>환율 (원/달러)<input id="o-fx" type="text" inputmode="decimal" placeholder="예: 1,450"></label>
       <label>주문 구분 (C열)<input id="o-c" type="text" value="2"></label>
+      <label>체결일 (미국 종가)<input id="o-day" type="date"></label>
     </div>
-    <div class="card"><table class="ot" id="o-strat"><thead><tr><th>전략</th><th>이번 달 보유</th><th class="r">종목 수</th><th class="r">비중 (NAV %)</th></tr></thead><tbody></tbody></table></div>
     <div class="card">
-      <label class="blk">지금 보유 수량 (선택, 한 줄에 «티커 수량». 비우면 전부 새로 사는 수량)<textarea id="o-hold" rows="5" placeholder="MU 1266&#10;AMZN US 2515"></textarea></label>
+      <label class="blk">지금 보유 수량 (한 줄에 «티커 수량». 이 펀드, 이 전략의 마지막 체결 기록이 있으면 자동으로 채움. 비우면 전부 새로 사는 수량)<textarea id="o-hold" rows="5" placeholder="MU 1266&#10;AMZN US 2515"></textarea></label>
     </div>
   </section>
 
   <section>
-    <h2 class="lbl">매매 <span id="o-asof" class="mut"></span></h2>
+    <h2 class="lbl">3. 매매 <span id="o-asof" class="mut"></span></h2>
     <div class="card" id="o-sum"></div>
-    <div class="card"><table class="ot" id="o-res"><thead><tr><th>종목</th><th>종목명</th><th>섹터</th><th>전략</th><th class="r">목표 비중</th><th class="r">가격</th><th class="r">목표 수량</th><th class="r">보유</th><th class="r">매매 수량</th><th class="r">매매 금액 (USD)</th><th class="r">매매 금액 (원)</th></tr></thead><tbody></tbody></table></div>
-    <p><button id="o-dl" type="button" class="obtn">주문지 엑셀 내려받기</button></p>
+    <div class="card"><table class="ot" id="o-res"><thead><tr><th>종목</th><th>종목명</th><th>섹터</th><th class="r">목표 비중</th><th class="r">가격</th><th class="r">목표 수량</th><th class="r">보유 수량</th><th class="r">매매 수량</th><th class="r">금액 (USD)</th><th class="r">금액 (원)</th></tr></thead><tbody></tbody></table></div>
+    <p class="btns"><button id="o-dl" type="button" class="obtn">주문지 엑셀 내려받기</button> <button id="o-book" type="button" class="obtn alt">체결로 기록</button> <span id="o-msg" class="mut"></span></p>
+  </section>
+
+  <section>
+    <h2 class="lbl">4. 체결 뒤 성과 <span class="mut">체결일 종가 = 0%, 보유 수량 × 랩 일간 종가, 배당 빠짐</span></h2>
+    <div class="card" id="o-perf"><p class="mut">아직 체결 기록이 없습니다.</p></div>
+    <p class="btns"><button id="o-exp" type="button" class="obtn ghost">기록 내보내기 (json)</button> <label class="obtn ghost" style="display:inline-block">기록 불러오기<input id="o-imp" type="file" accept=".json" hidden></label></p>
   </section>
 
   <footer>
@@ -35,56 +46,71 @@
   const $=s=>document.querySelector(s), fmt=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
   const num=s=>{const v=parseFloat(String(s||'').replace(/[, ]/g,''));return isFinite(v)?v:0;};
   const getj=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const pc=v=>v==null?'—':(v>0?'+':'')+(v*100).toFixed(2)+'%', pp=v=>v==null?'—':(v>0?'+':'')+(v*100).toFixed(2)+'%p';
   const S=[
-    {id:'rrot_spx',nm:'실질금리 성장/가치 전환 (S&P 500)',etf:'SPY',src:'data/rrot.json',pick:j=>{const x=j.SPX;return rr(x);}},
-    {id:'inrev',nm:'이익 전망 상향 산업 집중 (S&P 500)',etf:'SPY',src:'data/inrev.json',pick:j=>{const x=j.SPX;return {lab:x.hold_month+' 바구니',w:(x.hold['바구니']||[]).map(r=>[r.t,r.w])};}},
-    {id:'rrot_ndx',nm:'실질금리 성장/가치 전환 (나스닥 100)',etf:'QQQ',src:'data/rrot.json',pick:j=>{const x=j.NDX;return rr(x);}},
-    {id:'sbc',nm:'주식 보상 (나스닥 100)',etf:'QQQ',src:'data/sbc/inputs.json',pick:j=>{const t=j.tgt||{};const w=Object.entries(t).filter(e=>e[1]>0);return {lab:(j.next_decision_month||'')+' 보유',w:w.length?w:null};}}];
+    {id:'rrot_spx',nm:'실질금리 성장/가치 전환 (S&P 500)',etf:'SPY',src:'data/rrot.json',pick:j=>rr(j.SPX)},
+    {id:'rrot_ndx',nm:'실질금리 성장/가치 전환 (나스닥 100)',etf:'QQQ',src:'data/rrot.json',pick:j=>rr(j.NDX)},
+    {id:'sbc',nm:'주식 보상 (나스닥 100)',etf:'QQQ',src:'data/sbc/inputs.json',pick:j=>{const t=j.tgt||{};const w=Object.entries(t).filter(e=>e[1]>0);return {lab:(j.next_decision_month||'')+' 보유',w:w.length?w:null};}},
+    {id:'inrev',nm:'이익 전망 상향 산업 집중 (S&P 500)',etf:'SPY',src:'data/inrev.json',pick:j=>{const x=j.SPX;return {lab:x.hold_month+' 바구니',w:(x.hold['바구니']||[]).map(r=>[r.t,r.w])};}}];
   function rr(x){const p=x.decision&&x.decision.pick;const L=x.hold&&x.hold[p];
     if(!L)return {lab:x.hold_month+' 지수 보유',w:null};return {lab:x.hold_month+' '+p+' 바구니',w:L.filter(r=>!r.skip&&r.w>0).map(r=>[r.t,r.w])};}
-  const K='yeodoo-orders';let saved={};try{saved=JSON.parse(localStorage.getItem(K)||'{}');}catch(e){}
-  const PX={};let ASOF='';
-  async function price(t){
-    if(t in PX)return PX[t];
-    for(const n of [t,t.replace('.','-')]){const d=await getj('data/sd/'+n+'.json');if(d&&d.pxd&&d.pxd.length){PX[t]=d.pxd[d.pxd.length-1];ASOF=ASOF||d.as_of;return PX[t];}}
-    PX[t]=null;return null;}
-  let A=null;
-  async function etfpx(e){if(!A)A=await getj('data/assets.json');const v=(A&&A.px&&A.px[e])||[];for(let i=v.length-1;i>=0;i--)if(v[i])return v[i];return null;}
-  const J={};
-  const SK={'Information Technology':'IT','Financials':'금융','Health Care':'헬스케어','Consumer Discretionary':'경기소비재','Industrials':'산업재','Communication Services':'커뮤니케이션','Consumer Staples':'필수소비재','Energy':'에너지','Utilities':'유틸리티','Real Estate':'부동산','Materials':'소재',
-    XLK:'IT',XLF:'금융',XLV:'헬스케어',XLY:'경기소비재',XLI:'산업재',XLC:'커뮤니케이션',XLP:'필수소비재',XLE:'에너지',XLU:'유틸리티',XLRE:'부동산',XLB:'소재'};
-  const META={};
+  // 저장: 입력값(전략별) + 체결 기록. 모두 localStorage, 서버로 안 보냄
+  const K='yeodoo-orders', KB='yeodoo-orders-book';
+  let saved={};try{saved=JSON.parse(localStorage.getItem(K)||'{}');}catch(e){}
+  let BOOK=[];try{BOOK=JSON.parse(localStorage.getItem(KB)||'[]');}catch(e){}
+  const saveBook=()=>{try{localStorage.setItem(KB,JSON.stringify(BOOK));}catch(e){}};
+  // 가격: data/assets.json dates 와 data/sd/*.json pxd 는 끝이 맞춰져 있음(pxd = dates 의 마지막 len 개)
+  let A=null; const SER={};
+  async function series(t){
+    if(t in SER)return SER[t];
+    if(!A)A=await getj('data/assets.json');
+    if(A&&A.px&&A.px[t]){SER[t]=A.px[t];return SER[t];}
+    for(const n of [t,t.replace('.','-')]){const d=await getj('data/sd/'+n+'.json');if(d&&d.pxd&&d.pxd.length){const off=A.dates.length-d.pxd.length;SER[t]=A.dates.map((_,i)=>i>=off?d.pxd[i-off]:null);return SER[t];}}
+    SER[t]=null;return null;}
+  const last=t=>{const v=SER[t];if(!v)return null;for(let i=v.length-1;i>=0;i--)if(v[i])return v[i];return null;};
+  const pxOn=(t,i)=>{const v=SER[t];if(!v)return null;for(let k=i;k>=0;k--)if(v[k])return v[k];return null;};
+  const J={}, META={};
+  const SK={'Information Technology':'IT','Financials':'금융','Health Care':'헬스케어','Consumer Discretionary':'경기소비재','Industrials':'산업재','Communication Services':'커뮤니케이션','Consumer Staples':'필수소비재','Energy':'에너지','Utilities':'유틸리티','Real Estate':'부동산','Materials':'소재'};
   function meta(t,nm,sec){const m=META[t]=META[t]||{};if(nm&&!m.nm)m.nm=nm;if(sec&&!m.sec)m.sec=SK[sec]||sec;}
-  async function loadMeta(){
+  function loadMeta(){
     const r=J['data/rrot.json'];if(r)['SPX','NDX'].forEach(k=>{const h=(r[k]||{}).hold||{};Object.values(h).forEach(a=>(a||[]).forEach(x=>meta(x.t,x.name,x.sec)));});
     const v=J['data/inrev.json'];if(v&&v.SPX)Object.values(v.SPX.hold||{}).forEach(a=>(a||[]).forEach(x=>meta(x.t,x.name,x.sec)));
     const b=J['data/sbc/inputs.json'];if(b&&b.names)Object.entries(b.names).forEach(([t,x])=>meta(t,null,x&&x.sector));
-    const hs=await getj('data/home_stocks.json');if(hs&&hs.rows)hs.rows.forEach(x=>{const m=META[x.nm]=META[x.nm]||{};m.nm=x.sn||m.nm;if(!m.sec&&x.sec)m.sec=SK[x.sec]||x.sec;});
     meta('SPY','SPDR S&P 500 ETF','ETF');meta('QQQ','INVESCO QQQ TRUST','ETF');}
+  let CUR=null;
+  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+  const lastBook=(fund,sid)=>BOOK.filter(b=>b.fund===fund&&b.sid===sid).sort((a,b)=>a.d<b.d?-1:1).pop();
+  function stratTable(){
+    $('#o-strat tbody').innerHTML=S.map(s=>{const lb=BOOK.filter(b=>b.sid===s.id).sort((a,b)=>a.d<b.d?-1:1).pop();
+      return `<tr class="${CUR===s?'on':''}"><td><input type="radio" name="o-s" value="${s.id}" ${CUR===s?'checked':''}></td><td>${s.nm}</td><td>${esc(s.lab)}${s.isEtf?' ('+s.etf+')':''}</td><td class="r">${s.w.length}</td><td class="mut">${lb?esc(lb.fund)+', '+lb.d:'없음'}</td></tr>`;}).join('');
+    document.querySelectorAll('input[name=o-s]').forEach(el=>el.onchange=()=>pick(el.value));}
+  function pick(id){CUR=S.find(s=>s.id===id);saved.sid=id;const v=saved['s_'+id]||{};
+    $('#o-nav').value=v.nav||'';const lb=lastBook($('#o-fund').value.trim(),id);
+    $('#o-hold').value=v.hold!=null&&v.hold!==''?v.hold:(lb?Object.entries(lb.pos).map(([t,q])=>t+' '+q).join('\n'):'');
+    $('#o-snm').textContent=CUR.nm;stratTable();calc();}
   async function init(){
-    for(const s of S){J[s.src]=J[s.src]||await getj(s.src);const j=J[s.src];const p=j?s.pick(j):{lab:'자료 없음',w:null};
-      s.lab=p.lab;s.w=p.w||[[s.etf,1]];s.isEtf=!p.w;}
-    const tb=$('#o-strat tbody');tb.innerHTML=S.map(s=>`<tr><td>${s.nm}</td><td>${s.lab}${s.isEtf?' ('+s.etf+')':''}</td><td class="r">${s.w.length}</td><td class="r"><input class="pct" data-id="${s.id}" type="text" inputmode="decimal" value="${saved['w_'+s.id]||''}" placeholder="0"></td></tr>`).join('');
-    $('#o-fund').value=saved.fund||'';$('#o-nav').value=saved.nav||'';$('#o-fx').value=saved.fx||'';$('#o-c').value=saved.c||'2';$('#o-hold').value=saved.hold||'';
-    await Promise.all([loadMeta(),...S.flatMap(s=>s.w.map(([t])=>s.isEtf?etfpx(t).then(v=>PX[t]=v):price(t)))]);
-    document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',calc));calc();}
-  function holds(){const H={};($('#o-hold').value||'').split(/\n/).forEach(l=>{const m=l.trim().toUpperCase().replace(/\s+US\b/,'').split(/[\s,\t]+/);if(m.length>=2&&m[0])H[m[0].replace('/','.')]=(H[m[0].replace('/','.')]||0)+num(m[m.length-1]);});return H;}
+    for(const s of S){J[s.src]=J[s.src]||await getj(s.src);const j=J[s.src];const p=j?s.pick(j):{lab:'자료 없음',w:null};s.lab=p.lab;s.w=p.w||[[s.etf,1]];s.isEtf=!p.w;}
+    loadMeta();
+    $('#o-fund').value=saved.fund||'';$('#o-fx').value=saved.fx||'';$('#o-c').value=saved.c||'2';$('#o-day').value=today();
+    const tk=new Set();S.forEach(s=>{tk.add(s.etf);s.w.forEach(([t])=>tk.add(t));});BOOK.forEach(b=>{Object.keys(b.pos).forEach(t=>tk.add(t));tk.add(b.etf);});
+    await Promise.all([...tk].map(series));
+    document.querySelectorAll('#o-fund,#o-nav,#o-fx,#o-c,#o-hold').forEach(el=>el.addEventListener('input',calc));
+    pick(saved.sid&&S.some(s=>s.id===saved.sid)?saved.sid:S[0].id);perf();}
+  function holds(){const H={};($('#o-hold').value||'').split(/\n/).forEach(l=>{const m=l.trim().toUpperCase().replace(/\s+US\b/,'').split(/[\s,\t]+/);if(m.length>=2&&m[0]){const t=m[0].replace('/','.');H[t]=(H[t]||0)+num(m[m.length-1]);}});return H;}
   let ROWS=[];
-  function calc(){
-    const fx=num($('#o-fx').value),navk=num($('#o-nav').value),nav=fx?navk/fx:0;const sv={fund:$('#o-fund').value.trim(),nav:$('#o-nav').value,fx:$('#o-fx').value,c:$('#o-c').value,hold:$('#o-hold').value};
-    const T={},by={};let wsum=0;
-    document.querySelectorAll('.pct').forEach(el=>{const s=S.find(x=>x.id===el.dataset.id);const p=num(el.value)/100;sv['w_'+s.id]=el.value;wsum+=p;
-      if(p>0)s.w.forEach(([t,w])=>{T[t]=(T[t]||0)+nav*p*w;(by[t]=by[t]||[]).push(s.nm.replace(/ \(.*\)/,''));});});
-    try{localStorage.setItem(K,JSON.stringify(sv));}catch(e){}
-    const H=holds();const miss=Object.keys(H).filter(t=>!(t in PX));if(miss.length){Promise.all(miss.map(price)).then(calc);}
-    const all=new Set([...Object.keys(T),...Object.keys(H)]);ROWS=[];
-    for(const t of all){const px=PX[t];const tgt=T[t]||0;const tq=px?Math.round(tgt/px):0;const h=H[t]||0;const d=px?tq-h:(tgt?0:-h);
-      ROWS.push({t,st:(by[t]||['보유만']).join(', '),w:nav?tgt/nav:0,px,tq,h,d,amt:px?d*px:0});}
-    ROWS.sort((a,b)=>b.d*(b.px||0)-a.d*(a.px||0));
-    $('#o-res tbody').innerHTML=ROWS.map(r=>{const m=META[r.t]||{};return `<tr><td>${r.t}</td><td class="nmc" title="${esc(m.nm||'')}">${esc(m.nm||'')}</td><td>${esc(m.sec||'')}</td><td class="mut">${r.st}</td><td class="r">${(r.w*100).toFixed(2)}%</td><td class="r">${r.px?fmt(r.px,2):'<b class="bad">가격 없음</b>'}</td><td class="r">${fmt(r.tq)}</td><td class="r">${fmt(r.h)}</td><td class="r ${r.d>0?'up':r.d<0?'dn':''}">${fmt(r.d)}</td><td class="r">${fmt(r.amt)}</td><td class="r">${fmt(r.amt*fx)}</td></tr>`;}).join('');
+  function calc(){if(!CUR)return;
+    const fx=num($('#o-fx').value),navk=num($('#o-nav').value),nav=fx?navk/fx:0;
+    saved.fund=$('#o-fund').value.trim();saved.fx=$('#o-fx').value;saved.c=$('#o-c').value;saved['s_'+CUR.id]={nav:$('#o-nav').value,hold:$('#o-hold').value};
+    try{localStorage.setItem(K,JSON.stringify(saved));}catch(e){}
+    const H=holds();const miss=Object.keys(H).filter(t=>!(t in SER));if(miss.length){Promise.all(miss.map(series)).then(calc);}
+    const T={};CUR.w.forEach(([t,w])=>{T[t]=nav*w;});
+    ROWS=[];for(const t of new Set([...Object.keys(T),...Object.keys(H)])){const px=last(t),tgt=T[t]||0,tq=px?Math.round(tgt/px):0,h=H[t]||0,d=px?tq-h:(tgt?0:-h);ROWS.push({t,w:nav?tgt/nav:0,px,tq,h,d,amt:px?d*px:0});}
+    ROWS.sort((a,b)=>b.amt-a.amt);
+    $('#o-res tbody').innerHTML=ROWS.map(r=>{const m=META[r.t]||{};return `<tr><td>${r.t}</td><td class="nmc" title="${esc(m.nm||'')}">${esc(m.nm||'')}</td><td>${esc(m.sec||'')}</td><td class="r">${(r.w*100).toFixed(2)}%</td><td class="r">${r.px?fmt(r.px,2):'<b class="bad">가격 없음</b>'}</td><td class="r">${fmt(r.tq)}</td><td class="r">${fmt(r.h)}</td><td class="r ${r.d>0?'up':r.d<0?'dn':''}">${fmt(r.d)}</td><td class="r">${fmt(r.amt)}</td><td class="r">${fmt(r.amt*fx)}</td></tr>`;}).join('');
     const buy=ROWS.filter(r=>r.d>0).reduce((a,r)=>a+r.amt,0),sell=Math.abs(ROWS.filter(r=>r.d<0).reduce((a,r)=>a+r.amt,0));
-    $('#o-asof').textContent=ASOF?'(가격 '+ASOF+' 종가)':'';
-    $('#o-sum').innerHTML=(fx?'':'<b class="bad">환율을 넣어 주세요</b>, ')+`NAV <b>${fmt(nav)}</b> USD, 전략 비중 합 <b>${(wsum*100).toFixed(1)}%</b> · 매수 <b>${fmt(buy)}</b> USD (${fmt(buy*fx/1e8,1)}억 원) · 매도 <b>${fmt(sell)}</b> USD (${fmt(sell*fx/1e8,1)}억 원) · 순매수 <b>${fmt(buy-sell)}</b> USD · 주문 <b>${ROWS.filter(r=>r.d).length}</b>건`.replace(/ · /g,', ');}
+    $('#o-asof').textContent=A?'(가격 '+A.dates[A.dates.length-1]+' 종가)':'';
+    $('#o-sum').innerHTML=(fx?'':'<b class="bad">환율을 넣어 주세요</b>, ')+`${esc(CUR.nm)}, 배정 <b>${fmt(nav)}</b> USD, 매수 <b>${fmt(buy)}</b> USD (${fmt(buy*fx/1e8,1)}억 원), 매도 <b>${fmt(sell)}</b> USD (${fmt(sell*fx/1e8,1)}억 원), 주문 <b>${ROWS.filter(r=>r.d).length}</b>건`;}
   // ── xlsx(저장 방식 zip) ──
   const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};})();
   function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
@@ -95,7 +121,6 @@
       off+=h.length+nb.length+db.length;}
     const cs=cd.reduce((a,b)=>a+b.length,0);const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)]);
     return new Blob([...parts,...cd,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
-  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   function xlsx(rows){const cl='ABCDEF';
     const sd=rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>{const ref=cl[j]+(i+1);return typeof v==='number'?`<c r="${ref}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t>${esc(v)}</t></is></c>`;}).join('')+'</row>').join('');
     return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
@@ -106,7 +131,39 @@
   $('#o-dl').addEventListener('click',()=>{const f=$('#o-fund').value.trim(),c=num($('#o-c').value);
     const R=ROWS.filter(r=>r.d&&r.px).sort((a,b)=>b.d-a.d).map(r=>[f,r.t.replace('.','/')+' US',c,r.d,Math.round(r.px*100)/100,'USD']);
     if(!R.length){alert('주문이 없습니다');return;}
-    const a=document.createElement('a');a.href=URL.createObjectURL(xlsx(R));a.download=(f||'주문지')+'_주문지.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);});
+    const a=document.createElement('a');a.href=URL.createObjectURL(xlsx(R));a.download=(f||'주문지')+'_'+CUR.id+'_'+$('#o-day').value.replace(/-/g,'')+'_주문지.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);});
+  // 체결 기록: 체결 뒤 보유 = 목표 수량(가격 없는 종목은 보유 그대로). 같은 펀드, 전략, 날짜면 덮어씀
+  $('#o-book').addEventListener('click',()=>{const f=$('#o-fund').value.trim(),d=$('#o-day').value;
+    if(!f||!d){alert('펀드 코드와 체결일을 넣어 주세요');return;}
+    const pos={};ROWS.forEach(r=>{const q=r.px?r.tq:r.h;if(q)pos[r.t]=q;});
+    if(!Object.keys(pos).length){alert('보유가 없습니다');return;}
+    if(!confirm(f+', '+CUR.nm+'\n'+d+' 종가 체결로 기록할까요? ('+Object.keys(pos).length+'종목)'))return;
+    BOOK=BOOK.filter(b=>!(b.fund===f&&b.sid===CUR.id&&b.d===d));BOOK.push({fund:f,sid:CUR.id,nm:CUR.nm,etf:CUR.etf,d,pos,made:new Date().toISOString()});saveBook();
+    saved['s_'+CUR.id].hold='';try{localStorage.setItem(K,JSON.stringify(saved));}catch(e){}
+    $('#o-msg').textContent=d+' 종가 체결로 기록했습니다';stratTable();perf();});
+  // 성과: 펀드 x 전략마다 기록을 날짜순으로 이어 붙임. 기록 날 종가에 보유가 바뀜
+  function perf(){
+    if(!BOOK.length||!A){$('#o-perf').innerHTML='<p class="mut">아직 체결 기록이 없습니다.</p>';return;}
+    const D=A.dates, n=D.length, G={};BOOK.forEach(b=>{(G[b.fund+'|'+b.sid]=G[b.fund+'|'+b.sid]||[]).push(b);});
+    let h='';
+    for(const [k,L] of Object.entries(G)){L.sort((a,b)=>a.d<b.d?-1:1);const s0=L[0], i0=D.indexOf(s0.d);
+      const head=`<h3>${esc(s0.fund)}, ${esc(s0.nm)} <span class="mut">비교 ${s0.etf}</span></h3>`;
+      if(i0<0){h+=head+`<p class="mut">${s0.d} 종가 체결 대기 (아직 그날 종가 자료가 없음, 랩 마지막 ${D[n-1]})</p>`+books(L);continue;}
+      const rows=[];let cum=1,bcum=1;
+      for(let i=i0+1;i<n;i++){const seg=L.filter(b=>D.indexOf(b.d)>=0&&D.indexOf(b.d)<i).pop();if(!seg)continue;
+        let v0=0,v1=0,miss=[];for(const [t,q] of Object.entries(seg.pos)){const a=pxOn(t,i-1),b=pxOn(t,i);if(a&&b){v0+=q*a;v1+=q*b;}else miss.push(t);}
+        const r=v0?v1/v0-1:0,e0=pxOn(seg.etf,i-1),e1=pxOn(seg.etf,i),br=e0&&e1?e1/e0-1:0;cum*=1+r;bcum*=1+br;
+        rows.push({d:D[i],r,br,cum:cum-1,bcum:bcum-1,v:v1,miss});}
+      const lt=rows[rows.length-1];
+      h+=head+(lt?`<div class="og pk"><div><span>체결 뒤 수익률</span><b class="${lt.cum>0?'up':lt.cum<0?'dn':''}">${pc(lt.cum)}</b></div><div><span>${s0.etf}</span><b>${pc(lt.bcum)}</b></div><div><span>차이</span><b class="${lt.cum-lt.bcum>0?'up':'dn'}">${pp(lt.cum-lt.bcum)}</b></div><div><span>기간</span><b>${s0.d} → ${lt.d}</b></div></div>`:`<p class="mut">${s0.d} 종가에 체결, 다음 거래일 종가부터 수익이 나옵니다.</p>`)
+        +(L.filter(b=>D.indexOf(b.d)<0).map(b=>`<p class="mut"><b>${b.d} 종가 체결 대기</b>: 그날 종가가 들어오면 이 기록 보유로 바뀝니다 (랩 마지막 ${D[n-1]})</p>`).join(''))+(rows.length?`<table class="ot"><thead><tr><th>날짜</th><th class="r">하루</th><th class="r">${s0.etf} 하루</th><th class="r">누적</th><th class="r">${s0.etf} 누적</th><th class="r">차이</th><th class="r">평가액 (USD)</th></tr></thead><tbody>`+rows.slice().reverse().map(x=>`<tr><td>${x.d}</td><td class="r">${pc(x.r)}</td><td class="r">${pc(x.br)}</td><td class="r">${pc(x.cum)}</td><td class="r">${pc(x.bcum)}</td><td class="r ${x.cum-x.bcum>0?'up':'dn'}">${pp(x.cum-x.bcum)}</td><td class="r">${fmt(x.v)}${x.miss.length?' <span class="bad" title="가격 없음">('+x.miss.join(', ')+' 빠짐)</span>':''}</td></tr>`).join('')+'</tbody></table>':'')+books(L);}
+    $('#o-perf').innerHTML=h;
+    document.querySelectorAll('#o-perf button[data-del]').forEach(x=>x.onclick=()=>{const [f,sid,d]=x.dataset.del.split('|');if(!confirm(f+' '+d+' 기록을 지울까요?'))return;BOOK=BOOK.filter(b=>!(b.fund===f&&b.sid===sid&&b.d===d));saveBook();stratTable();perf();});}
+  function books(L){return '<p class="mut">체결 기록: '+L.map(b=>`${b.d} ${Object.keys(b.pos).length}종목 <button type="button" class="lnk" data-del="${esc(b.fund)}|${b.sid}|${b.d}">지우기</button>`).join(', ')+'</p>';}
+  $('#o-exp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(BOOK,null,1)],{type:'application/json'}));a.download='주문_체결기록_'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);});
+  $('#o-imp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const X=JSON.parse(t);if(!Array.isArray(X))throw 0;
+    X.forEach(b=>{if(b&&b.fund&&b.sid&&b.d&&b.pos){BOOK=BOOK.filter(c=>!(c.fund===b.fund&&c.sid===b.sid&&c.d===b.d));BOOK.push(b);}});saveBook();
+    Promise.all(BOOK.flatMap(b=>[...Object.keys(b.pos),b.etf]).map(series)).then(()=>{stratTable();perf();});}catch(err){alert('기록 파일을 읽지 못했습니다');}});});
   init();
 })();
 </script>
