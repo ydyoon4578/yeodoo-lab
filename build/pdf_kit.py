@@ -16,7 +16,7 @@ FILES = ["sgc.html", "sbc.html", "dtck.html", "rd.html", "rrot.html", "inrev.htm
 B, E = "<!-- PDF:BEGIN -->", "<!-- PDF:END -->"
 
 BLOCK = r"""<style>
-  .pdfbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 12px;border:1px solid var(--line,#ccd);
+  .pdfbtn{display:inline-flex;justify-self:start;width:max-content;align-items:center;gap:6px;margin:0 0 10px;padding:6px 12px;border:1px solid var(--line,#ccd);
     border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
   .pdfbtn:hover{border-color:currentColor}
   @media print{
