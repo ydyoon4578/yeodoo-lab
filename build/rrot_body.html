@@ -415,9 +415,13 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     var CK={'가치':'var(--vcol)','성장':'var(--gcol)'}, fc=CK[o.pick]||'var(--accent)', ac=CK[o.alt_pick], hasA=o.alt_pick&&L.alt!=null;
     if(hasA) g+='<path d="'+path(function(r){return r.alt;})+'" fill="none" stroke="'+ac+'" stroke-width="1.6" stroke-opacity=".28"/>';
     g+='<path d="'+path(function(r){return r.fund;})+'" fill="none" stroke="'+fc+'" stroke-width="2.4"/>';
-    g+='<text x="'+(X(n-1)-4)+'" y="'+(Y(L.fund)+(L.fund>=L.bench?-8:16))+'" text-anchor="end" font-size="10" font-weight="700" fill="'+fc+'">전략('+(NMP[o.pick]||o.pick)+') '+p2(L.fund)+'</text><text x="'+(X(n-1)-4)+'" y="'+(Y(L.bench)+(L.fund>=L.bench?16:-8))+'" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(IX)+' '+p2(L.bench)+'</text>';
-    if(hasA){var ya=Y(L.alt), yf=Y(L.fund), yb=Y(L.bench); if(Math.abs(ya-yf)<12) ya=yf+(ya>=yf?13:-13); if(Math.abs(ya-yb)<12) ya=yb+(ya>=yb?13:-13);
-      g+='<text x="'+(X(n-1)-4)+'" y="'+(ya+4)+'" text-anchor="end" font-size="10" fill="'+ac+'" fill-opacity=".55">'+NMP[o.alt_pick]+' '+p2(L.alt)+'</text>';}
+    // 2026-12-11 사용자 «글자 겹침»: 끝 글자 세 개를 위아래로 밀어 13px 간격 확보(선 순서 그대로)
+    var LB=[{y:Y(L.fund),t:'전략('+(NMP[o.pick]||o.pick)+') '+p2(L.fund),a:'font-weight="700" fill="'+fc+'"'},{y:Y(L.bench),t:esc(IX)+' '+p2(L.bench),a:'fill="var(--muted)"'}];
+    if(hasA) LB.push({y:Y(L.alt),t:NMP[o.alt_pick]+' '+p2(L.alt),a:'fill="'+ac+'" fill-opacity=".7"'});
+    LB.sort(function(a,b){return a.y-b.y;}); var GAP=13, top=14, bot=Hh-24;
+    for(var q=1;q<LB.length;q++) if(LB[q].y-LB[q-1].y<GAP) LB[q].y=LB[q-1].y+GAP;
+    if(LB.length&&LB[LB.length-1].y>bot){ var sh=LB[LB.length-1].y-bot; LB.forEach(function(l){l.y-=sh;}); for(var q=LB.length-2;q>=0;q--) if(LB[q+1].y-LB[q].y<GAP) LB[q].y=LB[q+1].y-GAP; }
+    LB.forEach(function(l){ l.y=Math.max(top,l.y); g+='<text x="'+(X(n-1)-6)+'" y="'+(l.y+4)+'" text-anchor="end" font-size="10" paint-order="stroke" stroke="var(--panel)" stroke-width="3" '+l.a+'>'+l.t+'</text>'; });
     var NM={}; ['가치','성장'].forEach(function(k){((J&&J[UI[U].k].hold||{})[k]||[]).forEach(function(h){NM[h.t]=h;});});
     var DS=o.days||[], H=o.hold||[]; var F=o.first||{}, PN={'가치':'가치 바구니','성장':'성장 바구니','가치+성장':'지수'};
     function c2(v){return v==null?'—':'<span class="'+cls(v)+'">'+(v>0?'+':'')+v.toFixed(2)+'</span>';}
