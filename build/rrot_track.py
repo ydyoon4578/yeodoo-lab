@@ -4,7 +4,7 @@
 data/rrot.json 의 {SPX,NDX}.book[hold_month].w (보유 비중, 'IDX' = 지수 몫) 를 직전 달 마지막 거래일 종가에서 출발시켜
 매 거래일 평가한다(월별 기록과 같은 월말 → 월말 기준).
   NAV_t = w_IDX · B_t/B_0 + Σ w_i · P_i,t / P_i,0      B = SPY · QQQ 수정 종가, P = data/sd/<t>.json pxd
-그달 첫 거래일 종가까지는 지난 달 보유, 첫 거래일 종가에 새 바구니로 리밸런싱(2026-12-03 사용자 운용 규칙). 가격 없는 종목은 제외 후 비례(missing). 바구니가 잠정(팩터 적재 중)이면 그 비중 그대로, 확정되면 다음 실행부터 새 비중.
+그달 둘째 거래일 종가까지는 지난 달 보유, 둘째 거래일 종가에 새 바구니로(2026-12-11 바꿈) 리밸런싱(2026-12-03 사용자 운용 규칙). 가격 없는 종목은 제외 후 비례(missing). 바구니가 잠정(팩터 적재 중)이면 그 비중 그대로, 확정되면 다음 실행부터 새 비중.
   python build/rrot_track.py   → data/rrot_track.json
 refresh-rates 잡(sbc_track 뒤)에서 매일 돈다.
 """
@@ -23,7 +23,7 @@ def sdpx(t):
 
 
 def one(X, ETF, pdates, A):
-    """판단 월말(d0) 종가 = 0%. 그달 첫 거래일(df) 종가까지는 지난 달 보유(가격 따라 움직인 비중), df 종가에 새 바구니로 바꿈(2026-12-03 사용자 규칙)."""
+    """판단 월말(d0) 종가 = 0%. 그달 둘째 거래일(df) 종가까지는 지난 달 보유(가격 따라 움직인 비중), df 종가에 새 바구니로 바꿈(2026-12-03 사용자 규칙)."""
     hm = X.get("hold_month"); book = X.get("book") or {}; bk = book.get(hm)
     if not bk: return None
     Q = dict(zip(A["dates"], A["px"][ETF]))
@@ -31,7 +31,7 @@ def one(X, ETF, pdates, A):
     if not prior: return None
     d0 = prior[-1]; days = [d0] + [d for d in pdates if d[:7] == hm and d in Q]
     pm = str(int(hm[:4]) - (hm[5:] == "01")) + "-" + ("12" if hm[5:] == "01" else "%02d" % (int(hm[5:]) - 1))
-    pf = next((d for d in pdates if d[:7] == pm and d in Q), d0)
+    pf = ([d for d in pdates if d[:7] == pm and d in Q][1:2] or [d0])[0]   # 2026-12-11 사용자: 체결 = 둘째 거래일 종가(월말 FRED 값 공개 뒤)
     def norm(ww): sw = sum(ww.values()) or 1.0; return {t: v / sw for t, v in ww.items()}
     w = norm(bk["w"]); pw = norm((book.get(pm) or {}).get("w") or {"IDX": 1.0})
     cache, miss = {}, []
@@ -53,7 +53,7 @@ def one(X, ETF, pdates, A):
                 p0 = P(t, frm); v = v * pa / p0 if p0 else v
             num += v * pb / pa; den += v
         return num / den if den else 1.0
-    df = days[1] if len(days) > 1 else None; ser = []
+    df = days[2] if len(days) > 2 else None; ser = []   # 둘째 거래일 종가에 새 바구니
     # 2026-12-04 사용자 요청: 가치 달엔 성장 바구니, 성장 달엔 가치 바구니를 샀다면 어땠을지(비교용, 첫 거래일까지는 같은 지난 달 보유)
     alt = {"가치": "성장", "성장": "가치"}.get(bk.get("pick")); aw = None
     if alt:
@@ -64,7 +64,7 @@ def one(X, ETF, pdates, A):
         else:
             nav = grow(pw, d0, df, pf) * grow(w, df, d); anv = grow(pw, d0, df, pf) * grow(aw, df, d) if aw else None
         ser.append({"d": d, "fund": round((nav - 1) * 100, 3), "bench": round((Q[d] / Q[d0] - 1) * 100, 3), **({"alt": round((anv - 1) * 100, 3)} if aw else {})})
-    nav_df = (1 + ser[1]["fund"] / 100) if df else 1.0
+    nav_df = (1 + ser[2]["fund"] / 100) if df else 1.0
     hold = []
     SK = {h["t"]: h.get("raw", 0.0) for h in ((X.get("hold") or {}).get(bk.get("pick")) or []) if h.get("skip")}   # 1% 미만이라 안 산 종목: 수익만 보여줌(비중 0)
     RW = dict(w); RW.update({t: 0.0 for t in SK})
@@ -78,7 +78,7 @@ def one(X, ETF, pdates, A):
                      "ctb": round(v * cum * nav_df, 3) if cum is not None else None,
                      **({"skip": True, "raw": round(SK[t], 5), "ctb": None} if t in SK else {})})
     bd = [round((Q[days[k]] / Q[days[k - 1]] - 1) * 100, 2) for k in range(1, len(days))]
-    first = {"d": df, "fund": ser[1]["fund"] if df else None, "prev_pick": (book.get(pm) or {}).get("pick"), "prev_idx": list(pw) == ["IDX"]}
+    first = {"d": df, "fund": ser[2]["fund"] if df else None, "prev_pick": (book.get(pm) or {}).get("pick"), "prev_idx": list(pw) == ["IDX"]}
     return {"hold": hold, "bench_d": bd, "days": days[1:], "first": first, "w_idx": w.get("IDX", 0), "month": hm, "pick": bk.get("pick"), "base": d0,
             "as_of": ser[-1]["d"], **({"alt_pick": alt} if aw else {}), "series": ser, "missing": sorted(set(miss)), "prov": X.get("basket_prov")}
 

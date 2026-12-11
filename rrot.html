@@ -1045,7 +1045,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     <h2 class="lbl" id="d-h">이번 달 일간 누적 성과 <span class="sub" id="d-sub"></span></h2>
     <div class="tally" id="dkpi"></div>
     <div class="chartbox" id="dchart"></div>
-    <h3 style="font-size:13px;margin:14px 0 6px">종목별 <span class="mu" style="font-weight:400">첫 거래일은 지난 달 보유, 그날 종가에 새 바구니로. 종목 누적은 리밸런싱 뒤부터. 초과 기여 = 비중 × (종목 수익 − 지수 수익), 합치면 전략 초과</span></h3>
+    <h3 style="font-size:13px;margin:14px 0 6px">종목별 <span class="mu" style="font-weight:400">첫 두 거래일은 지난 달 보유, 둘째 거래일 종가에 새 바구니로. 종목 누적은 리밸런싱 뒤부터. 초과 기여 = 비중 × (종목 수익 − 지수 수익), 합치면 전략 초과</span></h3>
     <div class="tblwrap"><table class="gt" id="dhold"></table></div>
   </section>
 
@@ -1230,7 +1230,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
       <tr><td class="k">3. 성장 점수</td><td><div><b>세 재료 z 평균</b></div><div>• 3년 매출 성장률 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">3YAvgAnnSalesGrw</span>: 최근 3년 각 1년 매출 성장률의 평균</div><div>• 3년 EPS 변화 ÷ 주가 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">PAdjChg3YEPS</span>: (최근 4분기 EPS − 3년 전 값) ÷ 주가, 특별손익 제외</div><div>• 12개월 주가 수익률, 최근 1개월 제외 <span style="color:var(--accent);font-family:var(--mono);font-size:.85em">PM12M1M</span>: 1개월 전 주가 ÷ 13개월 전 주가 − 1</div><div class="sub" style="margin:4px 0 0;opacity:.75">z = 지수 안 표준화(상하위 10% 에서 자름). 재료는 모두 S&amp;P 스타일 팩터</div></td></tr>
       <tr><td class="k">4. 바구니</td><td><div>• 점수 상위 30종목, 시가총액 가중</div><div>• 한 종목 10% 상한</div></td></tr>
       <tr><td class="k">5. 국면</td><td><div>• <b>실질금리</b>(FRED DFII10) 3개월 변화: +0.20%p 이상 → 가치 100%, −0.20%p 이하 → 성장 100%, 그 사이 → 지수</div><div class="sub" style="margin:0 0 6px 12px;opacity:.75">이유: 실질금리가 오르면 먼 미래 이익의 현재 가치가 크게 깎여 성장주가 더 빠진다</div><div>• <b>신용 스프레드</b>(FRED BAA10Y) 3개월 변화 +0.20%p 이상이면 가치 쉬고 지수</div><div class="sub" style="margin:0 0 0 12px;opacity:.75">이유: 기업 신용이 나빠질 때 은행, 정유 같은 경기 민감 가치주가 더 크게 빠진다</div></td></tr>
-      <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 첫 거래일 종가 체결. 거래비용 8bp</td></tr>
+      <tr><td class="k">6. 매매</td><td>월말 판단, 다음 달 둘째 거래일 종가 체결(월말 금리 값이 나온 뒤). 거래비용 8bp</td></tr>
     </table>
     <h3>근거 논문</h3>
     <table>
@@ -1460,7 +1460,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
   function p2(v){return v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(2)+'%';} function pp2(v){return (v>0?'+':'')+v.toFixed(2)+'%p';}
   function drawDay(){var o=T&&T[UI[U].k], sec=el('dsec'); if(!o||!o.series||o.series.length<2){sec.hidden=true;return;} sec.hidden=false;
     var S=o.series, IX=UI[U].nm+' TR', L=S[S.length-1], ex=L.fund-L.bench, NMP={'가치':'가치 바구니','성장':'성장 바구니','가치+성장':'지수'};
-    el('d-sub').textContent=o.month+' 보유 · '+(NMP[o.pick]||o.pick)+' · '+o.base+' 종가 = 0%, 첫 거래일 종가 리밸런싱 · '+L.d+' 까지';
+    el('d-sub').textContent=o.month+' 보유 · '+(NMP[o.pick]||o.pick)+' · '+o.base+' 종가 = 0%, 둘째 거래일 종가 리밸런싱 · '+L.d+' 까지';
     function tl(c,v,l,s2){return '<div class="ty" style="--edge:var(--'+c+')"><b>'+v+'</b><span>'+l+'</span><em>'+(s2||'')+'</em></div>';}
     var P=S[S.length-2], d1=((1+L.fund/100)/(1+P.fund/100)-1)*100, b1=((1+L.bench/100)/(1+P.bench/100)-1)*100;
     var kc2=function(l,v,e){return '<div class="kc"><span class="kl">'+l+'</span><span class="kv">'+v+'</span><span class="ke">'+e+'</span></div>';};   // 2026-12-08 1쪽 핵심 지표와 같은 틀
