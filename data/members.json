@@ -1,14 +1,20 @@
 {
- "as_of_members": "2026-12-05",
+ "as_of_members": "2026-12-12",
  "note": "지수 편입 명단. 출처 — S&P 500: 위키백과 목록 + SSGA SPY 보유내역 교차 확인, NASDAQ-100: 위키백과 목록. 오늘 스냅샷이며 과거 편입 이력이 아니다(백테스트의 생존편향은 각 결과 화면에 별도 명시).",
  "gates": {
   "spx_n": 503,
   "ndx_n": 101,
-  "added": [],
-  "removed": [],
+  "added": [
+   "RKT",
+   "SN"
+  ],
+  "removed": [
+   "AES",
+   "TECH"
+  ],
   "cross_check": "SPY 보유내역 대조",
   "sector_changed": [],
-  "name_style_kept": 509,
+  "name_style_kept": 507,
   "ndx_caveat": "NASDAQ-100은 교차할 1차 자료를 못 찾아 변동 상한에만 의존한다"
  },
  "members": {
@@ -158,16 +164,6 @@
    "sub": "Electric Utilities",
    "grp": "Utilities",
    "ind": "Electric Utilities"
-  },
-  "AES": {
-   "name": "AES CORP",
-   "sector": "Utilities",
-   "idx": [
-    "SPX"
-   ],
-   "sub": "Independent Power Producers & Energy Traders",
-   "grp": "Utilities",
-   "ind": "Independent Power and Renewable Electricity Producers"
   },
   "AFL": {
    "name": "AFLAC INC",
@@ -4102,6 +4098,16 @@
    "ind": "Aerospace & Defense",
    "grp_src": "manual"
   },
+  "RKT": {
+   "name": "Rocket Companies",
+   "sector": "Financials",
+   "idx": [
+    "SPX"
+   ],
+   "sub": "Commercial & Residential Mortgage Finance",
+   "grp": "Financial Services",
+   "ind": "Financial Services"
+  },
   "RL": {
    "name": "RALPH LAUREN CORP",
    "sector": "Consumer Discretionary",
@@ -4284,6 +4290,16 @@
    "sub": "Technology Hardware, Storage & Peripherals",
    "grp": "Technology Hardware & Equipment",
    "ind": "Technology Hardware, Storage & Peripherals"
+  },
+  "SN": {
+   "name": "SharkNinja",
+   "sector": "Consumer Discretionary",
+   "idx": [
+    "SPX"
+   ],
+   "sub": "Household Appliances",
+   "grp": "Consumer Durables & Apparel",
+   "ind": "Household Durables"
   },
   "SNA": {
    "name": "SNAP-ON INC",
@@ -4517,16 +4533,6 @@
    "sub": "Electronic Equipment & Instruments",
    "grp": "Technology Hardware & Equipment",
    "ind": "Electronic Equipment, Instruments & Components"
-  },
-  "TECH": {
-   "name": "BIO-TECHNE CORP",
-   "sector": "Health Care",
-   "idx": [
-    "SPX"
-   ],
-   "sub": "Life Sciences Tools & Services",
-   "grp": "Pharmaceuticals, Biotechnology  & Life Sciences",
-   "ind": "Life Sciences Tools & Services"
   },
   "TEL": {
    "name": "TE CONNECTIVITY PLC",
