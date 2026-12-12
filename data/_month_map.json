@@ -79,7 +79,7 @@
   "top5_carry_pct": 12.231404958677686,
   "random_pct": 5.810630596304058,
   "rank_rho_median": -0.003539854179141277,
-  "rank_rho_mean": -0.004261757149869964
+  "rank_rho_mean": -0.004152695323932639
  },
  "kinds": [
   {
@@ -165,14 +165,6 @@
      "lift": 12.5
     },
     {
-     "sid": "a-taa-baa-b",
-     "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
-     "hit": 4,
-     "in_pct": 13.8,
-     "all_pct": 4.9,
-     "lift": 8.9
-    },
-    {
      "sid": "t-t-kama",
      "name": "적응형 이동평균 (효율성 비율)",
      "hit": 3,
@@ -187,6 +179,14 @@
      "in_pct": 20.7,
      "all_pct": 13.9,
      "lift": 6.8
+    },
+    {
+     "sid": "a-taa-baa-b",
+     "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
+     "hit": 3,
+     "in_pct": 10.3,
+     "all_pct": 4.1,
+     "lift": 6.2
     },
     {
      "sid": "a-rp-voltarget",
@@ -819,20 +819,20 @@
      "lift": 4.9
     },
     {
-     "sid": "a-taa-baa-b",
-     "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
-     "hit": 4,
-     "in_pct": 9.8,
-     "all_pct": 4.9,
-     "lift": 4.8
-    },
-    {
      "sid": "t-x-lowde",
      "name": "저부채 상위 10",
      "hit": 7,
      "in_pct": 17.1,
      "all_pct": 12.3,
      "lift": 4.8
+    },
+    {
+     "sid": "t-t-mavote",
+     "name": "이동평균 합의 (20·50·100·200)",
+     "hit": 3,
+     "in_pct": 7.3,
+     "all_pct": 3.3,
+     "lift": 4.0
     }
    ]
   },
@@ -993,19 +993,19 @@
      "lift": 4.9
     },
     {
-     "sid": "a-taa-baa-b",
-     "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
-     "hit": 4,
-     "in_pct": 9.8,
-     "all_pct": 4.9,
-     "lift": 4.8
-    },
-    {
      "sid": "t-x-divgrow",
      "name": "배당 증액률 상위 10",
      "hit": 5,
      "in_pct": 12.2,
      "all_pct": 7.4,
+     "lift": 4.8
+    },
+    {
+     "sid": "t-x-revdrift-sn-band",
+     "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
+     "hit": 7,
+     "in_pct": 17.1,
+     "all_pct": 12.3,
      "lift": 4.8
     }
    ]
@@ -1025,14 +1025,6 @@
      "in_pct": 20.0,
      "all_pct": 13.1,
      "lift": 6.9
-    },
-    {
-     "sid": "a-taa-baa-b",
-     "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
-     "hit": 4,
-     "in_pct": 10.0,
-     "all_pct": 4.9,
-     "lift": 5.1
     },
     {
      "sid": "a-abs-mom",
@@ -1065,6 +1057,14 @@
      "in_pct": 17.5,
      "all_pct": 13.9,
      "lift": 3.6
+    },
+    {
+     "sid": "a-taa-baa-b",
+     "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
+     "hit": 3,
+     "in_pct": 7.5,
+     "all_pct": 4.1,
+     "lift": 3.4
     }
    ]
   },
@@ -9176,7 +9176,7 @@
    "m": "2026-12",
    "spx": -0.65,
    "ndx": -0.63,
-   "vol": 0.27711,
+   "vol": 0.27184,
    "disp": 0.05355,
    "rate12": 0.74,
    "breadth12": 0.07954,
@@ -9194,21 +9194,6 @@
    "n": 32,
    "top": [
     {
-     "sid": "a-taa-baa-a",
-     "name": "대담형 자산배분 BAA (공격형 · 1종 집중)",
-     "ex": 4.04
-    },
-    {
-     "sid": "a-taa-baa-b",
-     "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
-     "ex": 4.04
-    },
-    {
-     "sid": "a-rp-voltarget",
-     "name": "크로스에셋 RP — 목표변동성 8%",
-     "ex": 3.83
-    },
-    {
      "sid": "t-x-revdrift-sn-band",
      "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
      "ex": 3.71
@@ -9217,26 +9202,41 @@
      "sid": "t-x-revdrift-band",
      "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
      "ex": 3.71
+    },
+    {
+     "sid": "a-rp-voltarget",
+     "name": "크로스에셋 RP — 목표변동성 8%",
+     "ex": 3.58
+    },
+    {
+     "sid": "a-st-rp-trend",
+     "name": "위험균형 × 개별 추세 게이트 (2단)",
+     "ex": 3.37
+    },
+    {
+     "sid": "a-taa-baa-a",
+     "name": "대담형 자산배분 BAA (공격형 · 1종 집중)",
+     "ex": 3.2
     }
    ],
    "bot": [
     {
      "sid": "a-timing-ensemble",
      "name": "타이밍 3규칙 다수결",
-     "ex": 0.05
-    },
-    {
-     "sid": "a-overnight-ndx",
-     "name": "오버나이트 보유 (QQQ 종가→시가)",
-     "ex": -0.57
+     "ex": 0.02
     },
     {
      "sid": "a-crypto-sat",
      "name": "디지털자산 변동성 타깃 위성",
-     "ex": -0.81
+     "ex": -0.85
+    },
+    {
+     "sid": "a-overnight-ndx",
+     "name": "오버나이트 보유 (QQQ 종가→시가)",
+     "ex": -1.67
     }
    ],
-   "med": 1.35
+   "med": 0.48
   }
  ]
 }
