@@ -62,9 +62,12 @@
   const saveBook=()=>{try{localStorage.setItem(KB,JSON.stringify(BOOK));}catch(e){}};
   // 가격: data/assets.json dates 와 data/sd/*.json pxd 는 끝이 맞춰져 있음(pxd = dates 의 마지막 len 개)
   let A=null; const SER={};
+  // 2026-12-15 사용자 «ETF 말고 지수로»: 비교 = 지수 총수익(data/bench_tr_daily.json, S&P 500 TR, 나스닥 100 TR)
+  const BX=e=>e==='SPY'?'TR:SPX':'TR:NDX', BN=e=>e==='SPY'?'S&P 500 TR':'나스닥 100 TR'; let TRD=null;
   async function series(t){
     if(t in SER)return SER[t];
     if(!A)A=await getj('data/assets.json');
+    if(t.startsWith('TR:')){if(!TRD)TRD=await getj('data/bench_tr_daily.json');const k=t.slice(3),m={};if(TRD&&TRD[k])TRD.dates.forEach((d,i)=>m[d]=TRD[k][i]);SER[t]=A.dates.map(d=>m[d]||null);return SER[t];}
     if(A&&A.px&&A.px[t]){SER[t]=A.px[t];return SER[t];}
     for(const n of [t,t.replace('.','-')]){const d=await getj('data/sd/'+n+'.json');if(d&&d.pxd&&d.pxd.length){const off=A.dates.length-d.pxd.length;SER[t]=A.dates.map((_,i)=>i>=off?d.pxd[i-off]:null);return SER[t];}}
     SER[t]=null;return null;}
@@ -93,7 +96,7 @@
     for(const s of S){J[s.src]=J[s.src]||await getj(s.src);const j=J[s.src];const p=j?s.pick(j):{lab:'자료 없음',w:null};s.lab=p.lab;s.w=p.w||[[s.etf,1]];s.isEtf=!p.w;}
     loadMeta();
     $('#o-fund').value=saved.fund||'';$('#o-fx').value=saved.fx||'';$('#o-c').value=saved.c||'2';$('#o-day').value=today();
-    const tk=new Set();S.forEach(s=>{tk.add(s.etf);s.w.forEach(([t])=>tk.add(t));});BOOK.forEach(b=>{Object.keys(b.pos).forEach(t=>tk.add(t));tk.add(b.etf);});
+    const tk=new Set();S.forEach(s=>{tk.add(s.etf);tk.add(BX(s.etf));s.w.forEach(([t])=>tk.add(t));});BOOK.forEach(b=>{Object.keys(b.pos).forEach(t=>tk.add(t));tk.add(BX(b.etf));});
     await Promise.all([...tk].map(series));
     document.querySelectorAll('#o-fund,#o-nav,#o-fx,#o-c,#o-hold').forEach(el=>el.addEventListener('input',calc));
     pick(saved.sid&&S.some(s=>s.id===saved.sid)?saved.sid:S[0].id);perf();}
@@ -147,23 +150,34 @@
     const D=A.dates, n=D.length, G={};BOOK.forEach(b=>{(G[b.fund+'|'+b.sid]=G[b.fund+'|'+b.sid]||[]).push(b);});
     let h='';
     for(const [k,L] of Object.entries(G)){L.sort((a,b)=>a.d<b.d?-1:1);const s0=L[0], i0=D.indexOf(s0.d);
-      const head=`<h3>${esc(s0.fund)}, ${esc(s0.nm)} <span class="mut">비교 ${s0.etf}</span></h3>`;
+      const head=`<h3>${esc(s0.fund)}, ${esc(s0.nm)} <span class="mut">비교 ${BN(s0.etf)}</span></h3>`;
       if(i0<0){h+=head+`<p class="mut">${s0.d} 종가 체결 대기 (아직 그날 종가 자료가 없음, 랩 마지막 ${D[n-1]})</p>`+books(L);continue;}
       const rows=[];let cum=1,bcum=1;
       for(let i=i0+1;i<n;i++){const seg=L.filter(b=>D.indexOf(b.d)>=0&&D.indexOf(b.d)<i).pop();if(!seg)continue;
         let v0=0,v1=0,miss=[];for(const [t,q] of Object.entries(seg.pos)){const a=pxOn(t,i-1),b=pxOn(t,i);if(a&&b){v0+=q*a;v1+=q*b;}else miss.push(t);}
-        const r=v0?v1/v0-1:0,e0=pxOn(seg.etf,i-1),e1=pxOn(seg.etf,i),br=e0&&e1?e1/e0-1:0;cum*=1+r;bcum*=1+br;
+        const r=v0?v1/v0-1:0,e0=pxOn(BX(seg.etf),i-1),e1=pxOn(BX(seg.etf),i),br=e0&&e1?e1/e0-1:0;cum*=1+r;bcum*=1+br;
         rows.push({d:D[i],r,br,cum:cum-1,bcum:bcum-1,v:v1,miss});}
       const lt=rows[rows.length-1];
-      h+=head+(lt?`<div class="og pk"><div><span>체결 뒤 수익률</span><b class="${lt.cum>0?'up':lt.cum<0?'dn':''}">${pc(lt.cum)}</b></div><div><span>${s0.etf}</span><b>${pc(lt.bcum)}</b></div><div><span>차이</span><b class="${lt.cum-lt.bcum>0?'up':'dn'}">${pp(lt.cum-lt.bcum)}</b></div><div><span>기간</span><b>${s0.d} → ${lt.d}</b></div></div>`:`<p class="mut">${s0.d} 종가에 체결, 다음 거래일 종가부터 수익이 나옵니다.</p>`)
-        +(L.filter(b=>D.indexOf(b.d)<0).map(b=>`<p class="mut"><b>${b.d} 종가 체결 대기</b>: 그날 종가가 들어오면 이 기록 보유로 바뀝니다 (랩 마지막 ${D[n-1]})</p>`).join(''))+(rows.length?`<table class="ot"><thead><tr><th>날짜</th><th class="r">하루</th><th class="r">${s0.etf} 하루</th><th class="r">누적</th><th class="r">${s0.etf} 누적</th><th class="r">차이</th><th class="r">평가액 (USD)</th></tr></thead><tbody>`+rows.slice().reverse().map(x=>`<tr><td>${x.d}</td><td class="r">${pc(x.r)}</td><td class="r">${pc(x.br)}</td><td class="r">${pc(x.cum)}</td><td class="r">${pc(x.bcum)}</td><td class="r ${x.cum-x.bcum>0?'up':'dn'}">${pp(x.cum-x.bcum)}</td><td class="r">${fmt(x.v)}${x.miss.length?' <span class="bad" title="가격 없음">('+x.miss.join(', ')+' 빠짐)</span>':''}</td></tr>`).join('')+'</tbody></table>':'')+books(L);}
+      h+=head+(lt?`<div class="og pk"><div><span>체결 뒤 수익률</span><b class="${lt.cum>0?'up':lt.cum<0?'dn':''}">${pc(lt.cum)}</b></div><div><span>${BN(s0.etf)}</span><b>${pc(lt.bcum)}</b></div><div><span>차이</span><b class="${lt.cum-lt.bcum>0?'up':'dn'}">${pp(lt.cum-lt.bcum)}</b></div><div><span>기간</span><b>${s0.d} → ${lt.d}</b></div></div>`:`<p class="mut">${s0.d} 종가에 체결, 다음 거래일 종가부터 수익이 나옵니다.</p>`)
+        +(rows.length?chart(s0.d,rows,BN(s0.etf)):'')+(L.filter(b=>D.indexOf(b.d)<0).map(b=>`<p class="mut"><b>${b.d} 종가 체결 대기</b>: 그날 종가가 들어오면 이 기록 보유로 바뀝니다 (랩 마지막 ${D[n-1]})</p>`).join(''))+(rows.length?`<table class="ot"><thead><tr><th>날짜</th><th class="r">하루</th><th class="r">${BN(s0.etf)} 하루</th><th class="r">누적</th><th class="r">${BN(s0.etf)} 누적</th><th class="r">차이</th><th class="r">평가액 (USD)</th></tr></thead><tbody>`+rows.slice().reverse().map(x=>`<tr><td>${x.d}</td><td class="r">${pc(x.r)}</td><td class="r">${pc(x.br)}</td><td class="r">${pc(x.cum)}</td><td class="r">${pc(x.bcum)}</td><td class="r ${x.cum-x.bcum>0?'up':'dn'}">${pp(x.cum-x.bcum)}</td><td class="r">${fmt(x.v)}${x.miss.length?' <span class="bad" title="가격 없음">('+x.miss.join(', ')+' 빠짐)</span>':''}</td></tr>`).join('')+'</tbody></table>':'')+books(L);}
     $('#o-perf').innerHTML=h;
     document.querySelectorAll('#o-perf button[data-del]').forEach(x=>x.onclick=()=>{const [f,sid,d]=x.dataset.del.split('|');if(!confirm(f+' '+d+' 기록을 지울까요?'))return;BOOK=BOOK.filter(b=>!(b.fund===f&&b.sid===sid&&b.d===d));saveBook();stratTable();perf();});}
+  // 체결일 = 0%, 전략(굵은 선) 과 지수(점선) 누적
+  function chart(d0,rows,bn){const P=[{d:d0,a:0,b:0}].concat(rows.map(x=>({d:x.d,a:x.cum,b:x.bcum})));
+    const W=760,H=200,pl=52,pr=120,pt=12,pb=24,n=P.length,all=P.flatMap(p=>[p.a,p.b]),mx=Math.max(.005,...all.map(Math.abs))*1.15;
+    const X=i=>pl+(W-pl-pr)*i/Math.max(1,n-1),Y=v=>pt+(H-pt-pb)*(mx-v)/(2*mx);
+    let g='';[-mx,-mx/2,0,mx/2,mx].forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line-soft)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${(v*100).toFixed(1)}%</text>`;});
+    const sp=Math.max(1,Math.ceil(n/8));P.forEach((p,i)=>{if(i%sp===0||i===n-1)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--muted)">${p.d.slice(5)}</text>`;});
+    const pth=f=>P.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(f(p)).toFixed(1)).join('');
+    g+=`<path d="${pth(p=>p.b)}" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="${pth(p=>p.a)}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
+    const L=P[n-1],ya=Y(L.a),yb=Y(L.b),gap=13;let a1=ya,b1=yb;if(Math.abs(a1-b1)<gap){if(a1<=b1)b1=a1+gap;else a1=b1+gap;}
+    g+=`<text x="${X(n-1)+6}" y="${a1+4}" font-size="11" font-weight="700" fill="var(--accent)">전략 ${pc(L.a)}</text><text x="${X(n-1)+6}" y="${b1+4}" font-size="11" fill="var(--muted)">${esc(bn)} ${pc(L.b)}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;margin:0 0 10px" role="img" aria-label="체결 뒤 누적 비교">${g}</svg>`;}
   function books(L){return '<p class="mut">체결 기록: '+L.map(b=>`${b.d} ${Object.keys(b.pos).length}종목 <button type="button" class="lnk" data-del="${esc(b.fund)}|${b.sid}|${b.d}">지우기</button>`).join(', ')+'</p>';}
   $('#o-exp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(BOOK,null,1)],{type:'application/json'}));a.download='주문_체결기록_'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);});
   $('#o-imp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const X=JSON.parse(t);if(!Array.isArray(X))throw 0;
     X.forEach(b=>{if(b&&b.fund&&b.sid&&b.d&&b.pos){BOOK=BOOK.filter(c=>!(c.fund===b.fund&&c.sid===b.sid&&c.d===b.d));BOOK.push(b);}});saveBook();
-    Promise.all(BOOK.flatMap(b=>[...Object.keys(b.pos),b.etf]).map(series)).then(()=>{stratTable();perf();});}catch(err){alert('기록 파일을 읽지 못했습니다');}});});
+    Promise.all(BOOK.flatMap(b=>[...Object.keys(b.pos),BX(b.etf)]).map(series)).then(()=>{stratTable();perf();});}catch(err){alert('기록 파일을 읽지 못했습니다');}});});
   init();
 })();
 </script>
