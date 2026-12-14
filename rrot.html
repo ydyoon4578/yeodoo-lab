@@ -1336,7 +1336,7 @@ html:root[data-theme="dark"]{--vcol:#8FB4E8;--gcol:#B99BE6}
     if(RC_IX!==U){RC_IX=U; el('rc-fee').value=UI[U].k==='NDX'?7:5;
       el('rc-n').value=cur.filter(function(t){return prv.indexOf(t)<0;}).length;
       el('rc-sn').value=prv.filter(function(t){return cur.indexOf(t)<0;}).length;
-      el('rc-ix').textContent=UI[U].nm+', '+(pm||'')+' → '+hm;}
+      el('rc-ix').textContent=UI[U].nm;}   // 2026-12-14 사용자: '2026-11 → 2026-12' 월 표시 지움
     var v=function(i){var x=parseFloat(el(i).value);return isFinite(x)?x:0;};
     var nav=v('rc-nav')*1e8, fx=v('rc-fx'), ba=nav*v('rc-pct')/100, sa=nav*v('rc-spct')/100, bp=v('rc-bp')/1e4,
         tcb=ba*bp, tcs=sa*bp, cub=v('rc-n')*v('rc-fee')*fx, cus=v('rc-sn')*v('rc-fee')*fx, tc=tcb+tcs, cu=cub+cus, tot=tc+cu;
