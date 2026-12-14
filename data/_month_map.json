@@ -79,7 +79,7 @@
   "top5_carry_pct": 12.231404958677686,
   "random_pct": 5.810630596304058,
   "rank_rho_median": 0.0009333943855447149,
-  "rank_rho_mean": -0.0035531267769870864
+  "rank_rho_mean": -0.003371357067091543
  },
  "kinds": [
   {
@@ -9176,7 +9176,7 @@
    "m": "2026-12",
    "spx": -3.79,
    "ndx": -2.78,
-   "vol": 0.27184,
+   "vol": 0.27329,
    "disp": 0.05577,
    "rate12": 0.75,
    "breadth12": 0.08217,
@@ -9196,47 +9196,47 @@
     {
      "sid": "a-rp-voltarget",
      "name": "크로스에셋 RP — 목표변동성 8%",
-     "ex": 3.58
+     "ex": 4.5
     },
     {
      "sid": "a-st-rp-trend",
      "name": "위험균형 × 개별 추세 게이트 (2단)",
-     "ex": 3.37
+     "ex": 4.34
     },
     {
      "sid": "a-taa-baa-a",
      "name": "대담형 자산배분 BAA (공격형 · 1종 집중)",
-     "ex": 3.2
+     "ex": 4.06
     },
     {
      "sid": "a-taa-baa-b",
      "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
-     "ex": 3.2
+     "ex": 4.06
     },
     {
      "sid": "a-taa-daa-g6",
      "name": "방어형 자산배분 DAA (카나리아 2종)",
-     "ex": 3.12
+     "ex": 4.05
     }
    ],
    "bot": [
     {
-     "sid": "a-timing-ensemble",
-     "name": "타이밍 3규칙 다수결",
-     "ex": 0.02
-    },
-    {
-     "sid": "a-crypto-sat",
-     "name": "디지털자산 변동성 타깃 위성",
-     "ex": -0.85
+     "sid": "a-quality-tilt",
+     "name": "퀄리티 틸트 (QUAL, ETF 프록시)",
+     "ex": -0.14
     },
     {
      "sid": "a-overnight-ndx",
      "name": "오버나이트 보유 (QQQ 종가→시가)",
-     "ex": -1.67
+     "ex": -0.18
+    },
+    {
+     "sid": "a-crypto-sat",
+     "name": "디지털자산 변동성 타깃 위성",
+     "ex": -0.9
     }
    ],
-   "med": 0.48
+   "med": 0.82
   }
  ]
 }
