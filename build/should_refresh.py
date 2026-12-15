@@ -32,8 +32,8 @@ stocks 만 이 보호를 받고 있었다. assets 는 백업 슬롯이 없어 **
 백업은 «오늘 이미 커밋됐다» 만 보고 건너뛰었고, 종목 패널에서 굽는 것(style_perf·
 home_ind_perf·스타일 PDF 2쪽)이 전부 하루 뒤처졌다. 커밋 시각은 «돌았나» 이지
 «다 받았나» 가 아니다.
-  → --session=<json> : 그 파일의 마지막 날이 **기대 최신 미국 세션**(KST 오늘 직전의
-    NYSE 거래일)보다 이르면, 오늘 이미 커밋됐어도 돈다. 뒤처졌을 때만 돌므로 쓰로틀
+  → --session=<json> : 그 파일의 마지막 날이 **기대 최신 미국 세션**(ET 마감+40분이
+    지난 가장 최근 NYSE 거래일)보다 이르면, 오늘 이미 커밋됐어도 돈다. 뒤처졌을 때만 돌므로 쓰로틀
     절감이라는 백업의 목적은 그대로다.
   ⚠ assets.json as_of 와 비교하지 않는 이유: 그 패널엔 한국 지수가 있어 낮 슬롯에서는
     KST 오늘 날짜가 되고, 그러면 미국 격자가 늘 «뒤처짐» 으로 보여 매번 돈다.
@@ -154,15 +154,23 @@ def _us_holidays(y):
 
 
 def expected_us_session(now=None):
-    """지금(KST) 기준으로 «이미 끝났어야 할» 가장 최근 미국 세션 날짜.
+    """지금 기준으로 «이미 끝났어야 할» 가장 최근 미국 세션 날짜.
 
-    미국 D 세션은 KST D+1 05:00~06:00 에 끝난다. 'KST 오늘보다 앞선 마지막 NYSE 거래일'
-    이 곧 기대값이다.
-    ⚠ 2026-09-22 본 슬롯을 05:50 KST 로 당겼다 — 겨울엔 그 시각 미국 장이 아직 열려 있다.
-      그때는 이 기대값이 «아직 안 끝난 세션» 을 가리키지만, 슬롯 자체를 us_market_busy()
-      가드가 먼저 막으므로 여기서 받지는 않는다.
+    🚨 2026-12-16 — 종전 'KST 오늘-1' 은 KST 새벽(미국 장중)에 아직 안 끝난 세션을
+    기대했다. GitHub 스케줄이 ~18시간 지연돼 00:55 KST 에 돈 sentiment/regime 잡이
+    최신 가능 기준일(전 세션)을 커밋하고도 신선도 게이트에서 오탐으로 실패한 원인이다.
+    ET 로 환산해 마감(16:00)+40분 grace 가 지난 뒤에만 그날 세션을 기대한다.
+    grace 40분은 기존 --after-close=40 가드와 같은 값이다 — 06:45~06:59 KST 본 슬롯
+    (ET 16:45~16:56, 겨울)에서 기대 세션이 하루 밀려 백업 판정이 약해지지 않게.
+    now 는 tz 있는 datetime 이면 그대로, 없으면 KST 로 읽는다(종전 호출 규약).
     """
-    d = (now or datetime.now(KST)).date() - timedelta(days=1)
+    now = now or datetime.now(KST)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=KST)
+    et = _et_now(now.astimezone(timezone.utc))
+    d = et.date()
+    if et.hour * 60 + et.minute < 16 * 60 + 40:
+        d -= timedelta(days=1)
     hol = {}
     for _ in range(15):
         if d.year not in hol:

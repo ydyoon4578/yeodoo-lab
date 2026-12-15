@@ -15,10 +15,19 @@
 주말 제외). 해외(미국) 데이터는 해외=국내 T-1이라 정상 일일 갱신의 기준일이 '어제'가 되어 n=1이고,
 2영업일 이상(n>=2)은 갱신이 최소 한 번 이상 누락됐다는 뜻이다.
 
-  python build/check_freshness.py <json_path> <label> [max_biz_days=2] [--key 필드명]
+  python build/check_freshness.py <json_path> <label> [max_biz_days=2] [--key 필드명] [--calendar]
 
   --key 는 «실행 시점을 나타내는 필드» 를 고른다(기본 as_of). 랩 산출물은 as_of 가
   성과 기준일(전월말)이라 실행 시점이 아니어서 generated 를 봐야 하는 것들이 있다.
+
+  기준은 KST 달력이 아니라 «기대 최신 미국 세션»(should_refresh.expected_us_session —
+  ET 마감+40분 지난 가장 최근 거래일)이다. 이 게이트를 쓰는 산출물은 전부 미국 세션
+  날짜가 기준일이라서다. as_of 가 그 세션이면 n=1, 한 세션 뒤처지면 n=2, 더 최신이면
+  n=0 으로 기존 임계 의미는 그대로고, 정상 아침 슬롯에서는 달력 계산과 값이 같다.
+  달라지는 건 KST 새벽(미국 장중)뿐이다. 🚨 2026-12-16: 스케줄이 ~18시간 지연돼
+  00:55 KST 에 돈 잡이 최신 가능 기준일을 커밋하고도 달력 계산 n=2/3 으로 오탐
+  실패했다. 그 시각엔 다음 세션이 아직 안 끝났으므로 달력의 '오늘' 을 세면 안 된다.
+  달력 기준이 필요한 산출물이 생기면 --calendar 로 끈다.
 """
 from __future__ import annotations
 
@@ -30,6 +39,24 @@ try: sys.stdout.reconfigure(encoding="utf-8")   # Windows 콘솔(cp949)에서 �
 except Exception: pass
 
 KST = timezone(timedelta(hours=9))
+
+
+def _parse_date(v):
+    _p = str(v)[:10].split("-")
+    if len(_p) == 2:
+        _p = _p + ["01"]
+    y, m, d = (int(x) for x in _p)
+    return datetime(y, m, d, tzinfo=KST).date()
+
+
+def us_session_days_behind(as_of: str, expected: str) -> int:
+    """기대 최신 미국 세션 기준 지연 n. as_of==기대 세션 → 1, 한 세션 뒤 → 2, 더 최신 → 0."""
+    a, e = _parse_date(as_of), _parse_date(expected)
+    if a > e:
+        return 0
+    if a == e:
+        return 1
+    return 1 + biz_days_behind(as_of, e)
 
 
 def biz_days_behind(as_of: str, today) -> int:
@@ -45,11 +72,7 @@ def biz_days_behind(as_of: str, today) -> int:
     # ⚠ 그 달의 **첫날**로 읽는다. 말일로 읽으면 이번 달 키가 미래 날짜가 되어 지연이
     #   영원히 0 이 된다 — 「항상 신선」은 무검사와 구별되지 않는다. 첫날은 «그 키를 안다는
     #   것이 보장하는 가장 이른 시점» 이라 지연을 조금 크게 보는 쪽이고, 안전한 방향이다.
-    _p = str(as_of)[:10].split("-")
-    if len(_p) == 2:
-        _p = _p + ["01"]
-    y, m, d = (int(x) for x in _p)
-    cur = datetime(y, m, d, tzinfo=KST).date()
+    cur = _parse_date(as_of)
     n = 0
     while cur < today and n < 60:
         cur = cur + timedelta(days=1)
@@ -74,6 +97,10 @@ def main() -> int:
         i = argv.index("--key")
         key = argv[i + 1]
         del argv[i:i + 2]
+    us_session = "--calendar" not in argv
+    for flag in ("--calendar", "--us-session"):
+        if flag in argv:
+            argv.remove(flag)
     max_biz = int(argv[0]) if argv else 2
     try:
         doc = json.load(io.open(path, encoding="utf-8"))
@@ -88,13 +115,26 @@ def main() -> int:
               f"(가진 키: {', '.join(sorted(doc)[:8])})")
         return 1
     today = datetime.now(KST).date()
-    n = biz_days_behind(as_of, today)
+    basis = f"오늘({today})"
+    if us_session:
+        # 기대 세션 판정은 should_refresh 한 곳에만 둔다(휴장일·grace 규약 공유).
+        import os
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from should_refresh import expected_us_session
+        expected = expected_us_session()
+        if not expected:
+            print(f"::error::[{label}] 기대 최신 미국 세션을 못 구했다 — 검사를 통과시키지 않는다.")
+            return 1
+        n = us_session_days_behind(as_of, expected)
+        basis = f"기대 최신 미국 세션({expected})"
+    else:
+        n = biz_days_behind(as_of, today)
     if n >= max_biz:
         # 🚨 "재실행하라"만 적으면 안 된다. 지연의 원인이 **둘**이고 처방이 정반대다.
         #   실측(2026-08-04): 잡은 정상으로 돌았는데 야후가 08-03 바를 **종가 NaN** 으로 주고
         #   있었다(10/10 종목 전부). 같은 날 01:02 UTC 에는 실제 종가를 줬으니 원천이 오락가락한
         #   것이다. 그 상태에서 재실행하면 같은 NaN 을 다시 받아 또 실패한다 — 기다리는 게 맞다.
-        print(f"::error::[{label}] 기준일 {as_of} — 오늘({today}) 기준 {n}영업일 지연(허용 {max_biz - 1}).")
+        print(f"::error::[{label}] 기준일 {as_of} — {basis} 기준 {n}영업일 지연(허용 {max_biz - 1}).")
         print("::error::원인을 먼저 가를 것 — 처방이 정반대다.")
         print("::error::  (A) 잡이 안 돌았거나 죽었다 → Actions 에서 재실행한다.")
         print("::error::  (B) 원천에 아직 자료가 없다 → 재실행해도 같다. 원천이 채워지길 기다린다.")
@@ -102,7 +142,7 @@ def main() -> int:
         print("::error::  가격이면 원천을 직접 본다 — Ticker('SPY').history(period='5d') 의 "
               "최근 행 Close 가 NaN 이면 (B)다.")
         return 1
-    print(f"[{label}] 기준일 {as_of} · {n}영업일 — 신선(OK)")
+    print(f"[{label}] 기준일 {as_of} · {basis} 기준 {n}영업일 — 신선(OK)")
     return 0
 
 
