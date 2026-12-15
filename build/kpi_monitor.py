@@ -80,6 +80,21 @@ def check(book: dict) -> int:
     return 1 if bad else 0
 
 
+def _rel(px, t, end, px0):
+    """종목 t 의 end 시점 가격 / 진입가. 가격이 없으면 1.0(변동 없음)으로 본다.
+
+    🚨 2026-12-16 — yfinance 부분 다운로드 실패(타임아웃)가 간헐적으로 있어 일부
+    종목 열이 통째로 비는데, 성적 계산은 빈 경우를 막아뒀지만 다리 끝 비중 계산이
+    iloc[-1] 로 죽어 장부 전체가 실패했다(12/9·10·11·16 실측). 없는 가격은
+    «아직 모름»이지 «장부 중단»이 아니므로, 진입가 그대로(수익률 0)로 두고
+    다음 실행에서 실제 가격이 들어오면 다시 계산된다.
+    """
+    if t not in px.columns:
+        return 1.0
+    s = px[t].loc[:end].dropna()
+    return float(s.iloc[-1]) / px0 if len(s) else 1.0
+
+
 def fetch_close(tickers, start):
     import pandas as pd
     import yfinance as yf
@@ -135,6 +150,12 @@ def main() -> int:
     start = (dt.date.fromisoformat(first) - dt.timedelta(days=7)).isoformat() if first \
         else (dt.date.today() - dt.timedelta(days=14)).isoformat()
     px = fetch_close(want, start)
+    empty = sorted(t for t in want if t not in px.columns or not px[t].notna().any())
+    if empty:
+        print(f"::warning::가격을 못 받은 종목 {len(empty)}개 — 진입가 그대로 두고 계산한다: {empty[:10]}")
+    if BENCH not in px.columns or px[BENCH].dropna().empty:
+        print(f"::error::대조군({BENCH}) 가격을 못 받았다 — 기준일을 정할 수 없어 중단한다")
+        return 1
     last_day = px[BENCH].dropna().index[-1]
     month = last_day[:7]
 
@@ -174,15 +195,15 @@ def main() -> int:
             for d in seg:
                 v = 0.0
                 for t in l["tickers"]:
-                    s = px[t].loc[:d].dropna()
-                    v += w[t] * (float(s.iloc[-1]) / l["px0"][t] if len(s) else 1.0)
+                    v += w[t] * _rel(px, t, d, l["px0"][t])
                 if d == l["open"] and series:
                     continue
                 series.append((d, nav * v))
             nav = series[-1][1]
             # 다리 끝 비중(가격 따라 흘러간 것)이 다음 교체의 출발점
-            tot = sum(w[t] * (float(px[t].loc[:end].dropna().iloc[-1]) / l["px0"][t]) for t in l["tickers"])
-            w_prev = {t: w[t] * float(px[t].loc[:end].dropna().iloc[-1]) / l["px0"][t] / tot for t in l["tickers"]}
+            rel = {t: _rel(px, t, end, l["px0"][t]) for t in l["tickers"]}
+            tot = sum(w[t] * rel[t] for t in l["tickers"])
+            w_prev = {t: w[t] * rel[t] / tot for t in l["tickers"]}
         b0 = float(b.loc[t0])
         bser = [(d, float(b.loc[d]) / b0) for d, _ in series]
         r, rb = series[-1][1] - 1, bser[-1][1] - 1
