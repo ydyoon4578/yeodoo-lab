@@ -470,7 +470,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       <li class="navcat" data-cat="strategy">
         <button aria-expanded="false" aria-controls="mm-strategy">연구실<span class="cv" aria-hidden="true">▼</span></button>
         <div class="mmpanel" id="mm-strategy" hidden role="group" aria-label="연구실">
-          <a class="mmi" href="explorer.html" data-nav="explorer.html"><span class="mmn">전략 랩</span></a>
           <a class="mmi" href="strat.html" data-nav="strat.html"><span class="mmn">후보 전략</span></a>
           <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">성장 전환 전략</span></a>
           <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 전략</span></a>
@@ -636,7 +635,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   <p class="note" id="foot"></p>
 
   <footer>
-    여두 전략 랩 · <a href="index.html">홈</a> · <a href="explorer.html">전략 랩</a> · <a href="stocks.html">종목 신호</a> · <a href="co.html">종목 정보</a> · <a href="signals.html">지표별 타이밍</a><br>
+    여두 전략 랩 · <a href="index.html">홈</a> · <a href="stocks.html">종목 신호</a> · <a href="co.html">종목 정보</a> · <a href="signals.html">지표별 타이밍</a><br>
     과거 성과는 미래 수익을 보장하지 않습니다. 이 판은 매매 신호가 아닙니다.
   </footer>
 </div>
@@ -1095,7 +1094,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
     readHash();
     header(); vbox(); controls();
     $('ctl').hidden=false; $('board').hidden=false;
-    $('foot').innerHTML='종목은 <a href="explorer.html">전략 랩</a> 유니버스 '+D.universe_n+'종을 지수별로 나눈 것입니다 — S&amp;P 500 판 '+
+    $('foot').innerHTML='종목은 전략 랩 유니버스 '+D.universe_n+'종을 지수별로 나눈 것입니다 — S&amp;P 500 판 '+
       D.boards.spx.n+'종 · NASDAQ 100 판 '+D.boards.ndx.n+'종('+D.both_n+'종은 두 판 모두 · 판마다 그 지수 대비로 따로 잽니다). '+
       esc(D.member_note)+' 보기 목록에는 '+D.wide_cut+'종 이하를 쥔 전략만 싣습니다(그보다 많이 쥔 '+D.wide_n+'개는 «전체» 와 같은 그림이라 뺐습니다). '+
       esc(D.axis_note)+' '+esc(D.px_note)+' 가격 기준일 '+esc(D.px_as_of)+'.';

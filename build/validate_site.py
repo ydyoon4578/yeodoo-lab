@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # CI가 통과시켰다. 목록을 손으로 적지 않고 디스크에서 읽는다 — 페이지가 늘면 저절로 포함된다.
 # 리다이렉트 전용 페이지 — 내비·폭 토큰·본문이 없는 게 정상이다(통합으로 남은 껍데기).
 # 목록에 두면 '내비 없음'으로 매번 실패한다. 대신 리다이렉트가 살아 있는지는 아래에서 따로 본다.
-REDIRECTS = {"archive.html"}
+REDIRECTS = set()  # 2026-12-16 전략 랩(explorer)·archive 삭제 — 리다이렉트 껍데기 없음
 PAGES = sorted(f for f in os.listdir(ROOT)
                if f.endswith(".html") and not f.startswith("_") and f not in REDIRECTS)
 errors = []
@@ -56,6 +56,7 @@ def is_locked(txt):
 
 def src(p):
     """검증에 쓸 평문 소스. 잠금 페이지는 _build/pages/ 사본, 없으면 None."""
+    if not os.path.exists(os.path.join(ROOT, p)): return None  # 삭제된 페이지의 검사는 건너뛴다
     served = rd(p)
     if not is_locked(served): return served
     pp = os.path.join(PLAINDIR, p)
@@ -1376,30 +1377,8 @@ except Exception as e:
 #   2026-08-11 에 내가 ②를 만들었다. 바스켓 크기 계측(bask)을 index 까지 보내 놓고
 #   explorer 에 그리는 코드를 안 썼다. ①의 검사를 통과했기 때문에 초록불이었다.
 #   같은 자리에 has_detail 도 있었다 — 8행에 True 만 싣고 읽는 코드가 저장소에 0곳이다.
-# ⚠ 문자열 포함으로 보는 헐거운 검사다. 화면이 x.foo·"foo"·'foo' 중 어떤 형태로든
-#   한 번이라도 언급하면 통과한다. 그래도 '아예 아무 데도 없는' 필드는 확실히 잡힌다.
-try:
-    _si = json.load(io.open(os.path.join(ROOT, "data", "strategy_index.json"), encoding="utf-8"))
-    # 🚨 2026-08-13 — 읽는 화면이 explorer 하나가 아니다. 홈이 strategy_index.json 을
-    #   직접 받아 '최근 성과 상위'를 그리면서 trails·trails_base 를 쓰는데, 여기서
-    #   explorer 만 보고 있어 **그리고 있는 필드를 고아로 잡았다.**
-    #   ⚠ 면제 목록(_IDX_ORPHAN_OK)에 넣지 않는다. 그건 "안 그린다"는 뜻인데 실제로는
-    #     그리고 있다 — 검사 범위를 넓히는 것이 맞고, 면제로 덮으면 진짜 고아가 생겨도
-    #     같은 자리에 숨는다.
-    _ex = "".join(io.open(os.path.join(ROOT, _f), encoding="utf-8").read()
-                  for _f in ("explorer.html", "index.html"))
-    _IDX_ORPHAN_OK = set()      # 일부러 안 그리는 필드가 생기면 여기 사유와 함께 적을 것
-    _seen = set()
-    for _row in (_si.get("items") or []):
-        _seen |= set(_row.keys())
-    _orph = sorted(_k for _k in _seen - _IDX_ORPHAN_OK
-                   if ("." + _k) not in _ex and ('"' + _k + '"') not in _ex and ("'" + _k + "'") not in _ex)
-    if _orph:
-        errors.append("strategy_index 에 실었는데 explorer 가 한 번도 안 읽는 필드: "
-                      + ", ".join(_orph) + " — 그리든지, 안 보낼 것(재 놓고 안 그리면 잰 적 없는 것과 같다). "
-                      "일부러 남기는 것이면 validate_site 의 _IDX_ORPHAN_OK 에 사유와 함께 적을 것")
-except Exception as _e:
-    errors.append("strategy_index 고아 필드 검사 실패: %s" % _e)
+# 2026-12-16 — strategy_index 고아 필드 검사는 explorer 삭제와 함께 걷었다.
+#   남은 소비자는 홈(index.html)의 완성 전략 trails 뿐이다.
 
 # ── PowerShell 스크립트는 UTF-8 BOM 이어야 한다 ──────────────────────────
 # 🚨 2026-08-11 에 실제로 당했다. build/rotation_daily.ps1 을 BOM 없이 저장했더니
@@ -2957,7 +2936,9 @@ else:
 #   통째로 못 받았고(목록 쪽 이름은 'SPX'→'S&P 500' 을 편 뒤인데 키는 원문이었다),
 #   지수를 전략과 다른 주기로 재 같은 SPX 가 한 화면에서 두 값으로 나왔다.
 _xr = os.path.join(ROOT, "build", "test_explorer_render.js")
-if not NODE:
+if not os.path.exists(os.path.join(ROOT, "explorer.html")):
+    pass  # 2026-12-16 전략 랩 삭제 — 렌더 검사 대상 없음
+elif not NODE:
     tool_skips.append("explorer 렌더 검사(node 없음)")
 elif not os.path.exists(_xr):
     tool_skips.append("explorer 렌더 검사(스크립트 없음)")

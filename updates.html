@@ -375,7 +375,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       <li class="navcat" data-cat="strategy">
         <button aria-expanded="false" aria-controls="mm-strategy">연구실<span class="cv" aria-hidden="true">▼</span></button>
         <div class="mmpanel" id="mm-strategy" hidden role="group" aria-label="연구실">
-          <a class="mmi" href="explorer.html" data-nav="explorer.html"><span class="mmn">전략 랩</span></a>
           <a class="mmi" href="strat.html" data-nav="strat.html"><span class="mmn">후보 전략</span></a>
           <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">성장 전환 전략</span></a>
           <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 전략</span></a>
@@ -540,10 +539,10 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 
   // 대상 → [표시이름, 링크, 색]. build/log_update.py의 TARGETS와 **같은 집합**이어야 한다 —
   // 어긋나면 그 이벤트가 '기타'로 떨어지고, validate_site.py가 CI에서 실패시킨다.
-  var UPD={rotation:['전략 탐색 풀','rotation.html','var(--marg)'],explorer:['전략 랩','explorer.html','var(--rp)'],
-           archive:['기각 아카이브','archive.html','var(--hot)'],stocks:['종목 신호','stocks.html','var(--deploy)'],
+  var UPD={rotation:['전략 탐색 풀','rotation.html','var(--marg)'],explorer:['전략 랩(삭제됨)','index.html','var(--rp)'],
+           archive:['기각 아카이브(삭제됨)','index.html','var(--hot)'],stocks:['종목 신호','stocks.html','var(--deploy)'],
            regime:['시장 국면','regime.html','var(--champ)'],sentiment:['시장 심리','regime.html#sent','var(--champ)'],
-           holdings:['포트폴리오','explorer.html','var(--rp)'],
+           holdings:['포트폴리오(삭제됨)','index.html','var(--rp)'],
            market:['시장 폭(삭제됨)','sources.html','var(--muted)'],sector:['섹터 히트맵(삭제됨)','sources.html','var(--deploy)'],
            macro:['거시 지표','macro.html','var(--champ)'],screener:['스크리너','screener.html','var(--rp)'],
            relvalue:['상대가치(삭제됨)','sources.html','var(--muted)'],valuation:['가치평가(삭제됨)','sources.html','var(--muted)'],
