@@ -2,14 +2,14 @@
  "note": "탐색 풀 카드가 «왜 아직 안 쟀나» 를 말한다. 판정 넷 — measured(이미 쟀다) · ready(구현만 하면 된다) · no_input(랩에 그 자료가 없다) · underspec(원문이 수를 안 적었다). 🚨 underspec 에 기본값을 정하지 않는다 — 폐기한 자유도를 되살리는 것이다(PREREG-2026-08-29-ASWRITTEN).",
  "method": "heuristic",
  "method_note": "진입기준 산문의 낱말로 판정하는 **추정**이다. 근거 낱말을 hits 로 남긴다. 카드를 열어 보고 뒤집으면 build/pool_triage.py 의 OVERRIDE 에 사유와 함께 적을 것 — 코드에 적어야 다음 실행에도 남는다.",
- "n": 131,
+ "n": 132,
  "counts": {
   "measured": 52,
   "underspec": 46,
   "no_input": 22,
   "duplicate": 6,
   "not_a_rule": 1,
-  "ready": 4
+  "ready": 5
  },
  "cards": {
   "A1": {
@@ -1053,6 +1053,15 @@
     "과거 컨센서스"
    ],
    "name": "주성분 포트폴리오 (Principal Portfolios · Kelly·Malamud·Pedersen, The Journal of Finance 78권 1호, 2023, 347~387 · doi 10.1111/jofi.13199) — 자기 신호로 자기를 예측하는 대신 모든 자산의 신호로 각 자산을 예측하는 예측행렬을 굴려 추정하고, 그 대칭·반대칭 성분을 분해해 베타 몫과 알파 몫으로 나눈다",
+   "cat": "A"
+  },
+  "A28": {
+   "verdict": "ready",
+   "why": "원문이 크기·문턱을 구체적으로 적었고 랩에 입력이 있다 — 구현만 하면 된다",
+   "hits": [
+    "[0-9]+\\s*분위"
+   ],
+   "name": "거래량이 증폭하는 오가격 (Expected Return, Volume, and Mispricing · Han·Huang·Huang·Zhou, Journal of Financial Economics 143권 3호, 2022, 1295~1315 · doi 10.1016/j.jfineco.2021.05.014) — 11개 이상현상 순위를 평균해 오가격을 재고, 거래량이 많은 칸에서만 그 오가격에 베팅한다",
    "cat": "A"
   }
  }
