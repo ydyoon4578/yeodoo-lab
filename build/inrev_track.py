@@ -4,6 +4,8 @@ rrot_track.one() 를 그대로 쓴다(직전 달 마지막 거래일 종가 = 0%
   python build/inrev_track.py   → data/inrev_track.json      refresh-rates · refresh-assets 잡(rrot_track 뒤)에서 매일.
 """
 import datetime as dt, json, os, sys
+try: sys.stdout.reconfigure(encoding="utf-8")
+except Exception: pass
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rrot_track as RT
 

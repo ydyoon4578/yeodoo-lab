@@ -553,7 +553,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   // 가격: data/assets.json dates 와 data/sd/*.json pxd 는 끝이 맞춰져 있음(pxd = dates 의 마지막 len 개)
   let A=null; const SER={};
   // 2026-12-15 사용자 «ETF 말고 지수로»: 비교 = 지수 총수익(data/bench_tr_daily.json, S&P 500 TR, 나스닥 100 TR)
-  const BX=e=>e==='SPY'?'TR:SPX':'TR:NDX', BN=e=>e==='SPY'?'S&P 500 TR':'나스닥 100 TR'; let TRD=null;
+  const BX=e=>e==='SPY'?'TR:SPX':'TR:NDX'; const BN=e=>e==='SPY'?'S&P 500 TR':'나스닥 100 TR'; let TRD=null;
   async function series(t){
     if(t in SER)return SER[t];
     if(!A)A=await getj('data/assets.json');
@@ -655,7 +655,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   // 체결일 = 0%, 전략(굵은 선) 과 지수(점선) 누적
   function chart(d0,rows,bn){const P=[{d:d0,a:0,b:0}].concat(rows.map(x=>({d:x.d,a:x.cum,b:x.bcum})));
     const W=760,H=200,pl=52,pr=120,pt=12,pb=24,n=P.length,all=P.flatMap(p=>[p.a,p.b]),mx=Math.max(.005,...all.map(Math.abs))*1.15;
-    const X=i=>pl+(W-pl-pr)*i/Math.max(1,n-1),Y=v=>pt+(H-pt-pb)*(mx-v)/(2*mx);
+    const X=i=>pl+(W-pl-pr)*i/Math.max(1,n-1); const Y=v=>pt+(H-pt-pb)*(mx-v)/(2*mx);
     let g='';[-mx,-mx/2,0,mx/2,mx].forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line-soft)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${(v*100).toFixed(1)}%</text>`;});
     const sp=Math.max(1,Math.ceil(n/8));P.forEach((p,i)=>{if(i%sp===0||i===n-1)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--muted)">${p.d.slice(5)}</text>`;});
     const pth=f=>P.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(f(p)).toFixed(1)).join('');
