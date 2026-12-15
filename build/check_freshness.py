@@ -15,17 +15,19 @@
 주말 제외). 해외(미국) 데이터는 해외=국내 T-1이라 정상 일일 갱신의 기준일이 '어제'가 되어 n=1이고,
 2영업일 이상(n>=2)은 갱신이 최소 한 번 이상 누락됐다는 뜻이다.
 
-  python build/check_freshness.py <json_path> <label> [max_biz_days=2] [--key 필드명] [--us-session]
+  python build/check_freshness.py <json_path> <label> [max_biz_days=2] [--key 필드명] [--calendar]
 
   --key 는 «실행 시점을 나타내는 필드» 를 고른다(기본 as_of). 랩 산출물은 as_of 가
   성과 기준일(전월말)이라 실행 시점이 아니어서 generated 를 봐야 하는 것들이 있다.
 
-  --us-session 은 미국 세션 기준일 산출물용이다. KST 달력이 아니라 «기대 최신 미국
-  세션»(should_refresh.expected_us_session — ET 마감+40분 지난 가장 최근 거래일)을
-  기준으로 센다. as_of 가 그 세션이면 n=1, 한 세션 뒤처지면 n=2, 더 최신이면 n=0 으로
-  기존 임계 의미는 그대로다. 🚨 2026-12-16: 스케줄이 ~18시간 지연돼 KST 새벽(미국 장중)에
-  돈 잡이 최신 가능 기준일을 커밋하고도 달력 계산 n=2/3 으로 오탐 실패했다. 그 시각엔
-  다음 세션이 아직 안 끝났으므로 달력의 '오늘' 을 세면 안 된다.
+  기준은 KST 달력이 아니라 «기대 최신 미국 세션»(should_refresh.expected_us_session —
+  ET 마감+40분 지난 가장 최근 거래일)이다. 이 게이트를 쓰는 산출물은 전부 미국 세션
+  날짜가 기준일이라서다. as_of 가 그 세션이면 n=1, 한 세션 뒤처지면 n=2, 더 최신이면
+  n=0 으로 기존 임계 의미는 그대로고, 정상 아침 슬롯에서는 달력 계산과 값이 같다.
+  달라지는 건 KST 새벽(미국 장중)뿐이다. 🚨 2026-12-16: 스케줄이 ~18시간 지연돼
+  00:55 KST 에 돈 잡이 최신 가능 기준일을 커밋하고도 달력 계산 n=2/3 으로 오탐
+  실패했다. 그 시각엔 다음 세션이 아직 안 끝났으므로 달력의 '오늘' 을 세면 안 된다.
+  달력 기준이 필요한 산출물이 생기면 --calendar 로 끈다.
 """
 from __future__ import annotations
 
@@ -95,9 +97,10 @@ def main() -> int:
         i = argv.index("--key")
         key = argv[i + 1]
         del argv[i:i + 2]
-    us_session = "--us-session" in argv
-    if us_session:
-        argv.remove("--us-session")
+    us_session = "--calendar" not in argv
+    for flag in ("--calendar", "--us-session"):
+        if flag in argv:
+            argv.remove(flag)
     max_biz = int(argv[0]) if argv else 2
     try:
         doc = json.load(io.open(path, encoding="utf-8"))
