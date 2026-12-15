@@ -1134,7 +1134,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       <li class="navcat" data-cat="strategy">
         <button aria-expanded="false" aria-controls="mm-strategy">연구실<span class="cv" aria-hidden="true">▼</span></button>
         <div class="mmpanel" id="mm-strategy" hidden role="group" aria-label="연구실">
-          <a class="mmi" href="explorer.html" data-nav="explorer.html"><span class="mmn">전략 랩</span></a>
           <a class="mmi" href="strat.html" data-nav="strat.html"><span class="mmn">후보 전략</span></a>
           <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">성장 전환 전략</span></a>
           <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 전략</span></a>
@@ -1388,7 +1387,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   </div>
 
   <footer>
-    <a href="explorer.html">전략 랩</a><span id="ft-arc"></span> · <a href="guru17.html">운용사 복제 진단</a> · <a href="sources.html">데이터 출처·기준일</a> · <a href="method.html">등급·판정 규약</a> · <a href="updates.html">갱신 기록</a>
+    <span id="ft-arc"></span> · <a href="guru17.html">운용사 복제 진단</a> · <a href="sources.html">데이터 출처·기준일</a> · <a href="method.html">등급·판정 규약</a> · <a href="updates.html">갱신 기록</a>
     <!-- ⚠ 2026-08-12 — 여기 있던 BK(kb.html) 링크를 뺐다(사용자 요청). 페이지와 잠금은
          그대로이고 지운 것은 메뉴 칸과 이 링크다 — 이제 직접 URL 로만 들어간다.
          사유는 build/nav_items.json 의 retired 에 적었다(칸은 지우되 사유는 지우지 않는다). -->
@@ -3809,7 +3808,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
         // 🚨 딥링크는 **#s-<sid>** 다(explorer 의 _fromHash 규약). 처음에 '#s=' 로 써서
         //   눌러도 첫 카드만 열렸다. 형식이 한 글자 다르면 링크가 조용히 엉뚱한 데로 간다.
         var _w=(b||'')+'~'+(r.end||'');
-        var nm='<a class="stnm" href="explorer.html#s-'+encodeURIComponent(r.sid||'')+'">'+esc(r.name)+'</a>'+
+        var nm='<span class="stnm">'+esc(r.name)+'</span>'+
           '<small>'+esc(r.src||'')+(b&&bmax&&_w!==bmax?' · '+esc(_w.replace('~',' ~ ')):'')+'</small>';
         // 한 줄 설명(사용자 요청). rule 은 중앙 53자·최대 259자라 그대로 두면 표가 무너진다 —
         // 화면은 한 줄로 자르고 전문은 title 로 남긴다(자른 사실이 … 로 보인다).

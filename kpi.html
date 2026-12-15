@@ -380,7 +380,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       <li class="navcat" data-cat="strategy">
         <button aria-expanded="false" aria-controls="mm-strategy">연구실<span class="cv" aria-hidden="true">▼</span></button>
         <div class="mmpanel" id="mm-strategy" hidden role="group" aria-label="연구실">
-          <a class="mmi" href="explorer.html" data-nav="explorer.html"><span class="mmn">전략 랩</span></a>
           <a class="mmi" href="strat.html" data-nav="strat.html"><span class="mmn">후보 전략</span></a>
           <a class="mmi" href="sgc.html" data-nav="sgc.html"><span class="mmn">성장 전환 전략</span></a>
           <a class="mmi" href="dtck.html" data-nav="dtck.html"><span class="mmn">잔고 일수 + 무형자산 헤지 전략</span></a>
@@ -534,14 +533,14 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
       '<div class="tile"><div class="k">기록 시작</div><div class="v" style="font-size:1rem">'+esc(since)+'</div></div>';
     var h='<thead><tr><th class="l">전략</th><th class="l">축</th><th>시작</th><th>보유</th><th>교체</th><th>누적</th><th>S&amp;P 500</th><th>앞섬</th><th class="l">곡선</th><th>백테스트 초과(연)</th></tr></thead><tbody>';
     D.rows.slice().sort(function(a,b){ return b.excess-a.excess; }).forEach(function(r){
-      h+='<tr><td class="l"><a href="explorer.html#s-'+encodeURIComponent(r.sid)+'">'+esc(r.ko)+'</a></td>'+
+      h+='<tr><td class="l">'+esc(r.ko)+'</td>'+
         '<td class="l">'+esc(r.axis)+'</td><td class="num">'+esc(r.start)+'</td><td class="num">'+r.n_hold+'</td><td class="num">'+r.n_legs+'</td>'+
         '<td class="num '+cls(r.ret)+'">'+sgn(r.ret)+'</td><td class="num '+cls(r.bench_ret)+'">'+sgn(r.bench_ret)+'</td>'+
         '<td class="num '+cls(r.excess)+'">'+sgn(r.excess)+'</td><td class="l sp">'+spark(r)+'</td>'+
         '<td class="num">'+(r.bt.excess_cagr==null?'—':sgn(r.bt.excess_cagr))+'</td></tr>';
     });
     $('tbl').innerHTML=h+'</tbody>';
-    $('foot').innerHTML='보유는 <a href="explorer.html">전략 랩</a>이 매번 다시 고르는 종목(동일가중)을 그대로 씁니다. 새 보유는 그 전략의 보유 기준일이 바뀐 달에 한 번, 그날 종가로 들어갑니다(소급 없음). '+
+    $('foot').innerHTML='보유는 전략 랩이 매번 다시 고르는 종목(동일가중)을 그대로 씁니다. 새 보유는 그 전략의 보유 기준일이 바뀐 달에 한 번, 그날 종가로 들어갑니다(소급 없음). '+
       '수익은 배당을 뺀 가격수익이고 S&amp;P 500 도 같은 기준입니다. 교체 때 바뀐 비중만큼 5bp 를 뺍니다. «백테스트 초과(연)» 는 랩 백테스트의 S&amp;P 500 대비 연 초과로, 오늘 유니버스로 지난 자료를 돌린 값이라 생존편향이 들어 있습니다. '+
       '곡선은 금색이 전략, 회색이 S&amp;P 500 입니다.';
   }

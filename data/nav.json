@@ -1,6 +1,6 @@
 {
  "note": "메뉴 정본(build/nav_items.json)에서 생성. 직접 고치지 말 것.",
- "generated_from": "dd12a25b7e9bf2c8",
+ "generated_from": "875ba1aaa287057e",
  "categories": [
   {
    "name": "시장",
@@ -189,16 +189,6 @@
    "slug": "strategy",
    "short": "연구실",
    "tools": [
-    {
-     "name": "전략 랩",
-     "file": "explorer.html",
-     "status": "existing",
-     "desc": "원장·돌린 규칙·재현 재점검을 한 곳에서",
-     "verdict": "unverified",
-     "src": "model",
-     "effort": "S",
-     "live": true
-    },
     {
      "name": "후보 전략",
      "file": "strat.html",
