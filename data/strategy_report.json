@@ -3,7 +3,7 @@
  "cost_note": "비용은 **왕복 bp** 로 통일했다. 원 자료의 단위가 다르다 — 종목 랩은 편도 5·10·20bp(왕복 10·20·40), 자산 랩은 왕복 5bp 한 점이다. ⚠ 왕복으로 맞춰도 두 랩의 크기를 나란히 비교하면 안 된다: 자산 랩은 ETF 를, 종목 랩은 개별주 10종을 매매한다.",
  "as_of": {
   "tech": "2026-12-11",
-  "asset": "2026-12-15",
+  "asset": "2026-12-16",
   "pit": "2026-09-21"
  },
  "t_crit": {
@@ -8935,14 +8935,14 @@
    "incr": {
     "one": {
      "vs": "금리 국면 스타일 로테이션 — 러셀 1000 (IWD·IWF)",
-     "corr": 0.89,
-     "alpha": 1.05,
-     "t": 3.07,
-     "beta": 0.946
+     "corr": 0.892,
+     "alpha": 1.0,
+     "t": 2.96,
+     "beta": 0.951
     },
     "five": {
-     "alpha": 0.89,
-     "t": 2.93,
+     "alpha": 0.83,
+     "t": 2.77,
      "n": 506,
      "vs": [
       "금리 국면 스타일 로테이션 — 러셀 1000 (IWD·IWF)",
@@ -8962,7 +8962,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9102,14 +9102,14 @@
    "incr": {
     "one": {
      "vs": "금리 국면 스타일 로테이션 — CRSP 대형 (VTV·VUG)",
-     "corr": 0.808,
-     "alpha": 0.27,
-     "t": 0.72,
+     "corr": 0.811,
+     "alpha": 0.31,
+     "t": 0.84,
      "beta": 0.672
     },
     "five": {
-     "alpha": 0.68,
-     "t": 2.01,
+     "alpha": 0.69,
+     "t": 2.07,
      "n": 506,
      "vs": [
       "금리 국면 스타일 로테이션 — CRSP 대형 (VTV·VUG)",
@@ -9129,7 +9129,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9275,13 +9275,13 @@
     "one": {
      "vs": "통화조건 섹터 로테이션 (Conover 2008)",
      "corr": 0.171,
-     "alpha": 4.01,
-     "t": 3.78,
+     "alpha": 4.0,
+     "t": 3.77,
      "beta": 0.058
     },
     "five": {
-     "alpha": 3.89,
-     "t": 3.72,
+     "alpha": 3.88,
+     "t": 3.71,
      "n": 506,
      "vs": [
       "통화조건 섹터 로테이션 (Conover 2008)",
@@ -9301,7 +9301,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9448,14 +9448,14 @@
    "incr": {
     "one": {
      "vs": "금리 국면 스타일 로테이션 — CRSP 대형 (VTV·VUG)",
-     "corr": 0.89,
-     "alpha": -0.33,
-     "t": -1.01,
+     "corr": 0.892,
+     "alpha": -0.29,
+     "t": -0.91,
      "beta": 0.836
     },
     "five": {
-     "alpha": -0.46,
-     "t": -1.47,
+     "alpha": -0.43,
+     "t": -1.37,
      "n": 506,
      "vs": [
       "금리 국면 스타일 로테이션 — CRSP 대형 (VTV·VUG)",
@@ -9475,7 +9475,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9525,16 +9525,16 @@
    "arch": "13f-best-ideas-clone",
    "rule": "분기말 13F에서 (운용사 포트폴리오 내 비중 합) × (보유 운용사 수)가 높은 10종목을 동일가중 보유. 분기말 45일 뒤부터 적용하고 분기마다 교체.",
    "why": "'SEC 벌크 데이터셋이 분기당 180MB라 무거워서 못 한다'가 미뤄둔 이유였다. 운용사별 EDGAR 제출을 직접 읽으면 제출당 44KB라 100배 가볍다 — 그 길로 돌렸다.",
-   "note": "제출 마감 45일 지연을 반영했다. 대조군은 같은 종목 풀 동일가중이라 '고르기'의 값어치만 남는다. 13F는 롱 미국주식만 담아 실제 포트폴리오가 아니다. 베타 1.09 (아카이브가 '초과수익 전부 베타'라 적은 대목의 실측치). 명단 변경 뒤 소급 — 보유 운용사 수는 2026-09-27(사용자 결정 «c»)에 정한 집중 밸류 · 성장 축으로 옛 분기까지 거슬러 센다. 그때 이 명단이 정해져 있던 것이 아니다. 옛 명단(퀀트·분산 3곳만 뺌)으로 잰 옛 수치는 물려받지 않는다.",
+   "note": "제출 마감 45일 지연을 반영했다. 대조군은 같은 종목 풀 동일가중이라 '고르기'의 값어치만 남는다. 13F는 롱 미국주식만 담아 실제 포트폴리오가 아니다. 베타 1.08 (아카이브가 '초과수익 전부 베타'라 적은 대목의 실측치). 명단 변경 뒤 소급 — 보유 운용사 수는 2026-09-27(사용자 결정 «c»)에 정한 집중 밸류 · 성장 축으로 옛 분기까지 거슬러 센다. 그때 이 명단이 정해져 있던 것이 아니다. 옛 명단(퀀트·분산 3곳만 뺌)으로 잰 옛 수치는 물려받지 않는다.",
    "repro": {
     "src": "13F 컨빅션 복제 (13F Best-Ideas Clone)",
     "cat": "신방향 검증",
     "status": "돌림",
-    "why": "제출 마감 45일 지연을 반영했다. 대조군은 같은 종목 풀 동일가중이라 '고르기'의 값어치만 남는다. 13F는 롱 미국주식만 담아 실제 포트폴리오가 아니다. 베타 1.09 (아카이브가 '초과수익 전부 베타'라 적은 대목의 실측치). 명단 변경 뒤 소급 — 보유 운용사 수는 2026-09-27(사용자 결정 «c»)에 정한 집중 밸류 · 성장 축으로 옛 분기까지 거슬러 센다. 그때 이 명단이 정해져 있던 것이 아니다. 옛 명단(퀀트·분산 3곳만 뺌)으로 잰 옛 수치는 물려받지 않는다."
+    "why": "제출 마감 45일 지연을 반영했다. 대조군은 같은 종목 풀 동일가중이라 '고르기'의 값어치만 남는다. 13F는 롱 미국주식만 담아 실제 포트폴리오가 아니다. 베타 1.08 (아카이브가 '초과수익 전부 베타'라 적은 대목의 실측치). 명단 변경 뒤 소급 — 보유 운용사 수는 2026-09-27(사용자 결정 «c»)에 정한 집중 밸류 · 성장 축으로 옛 분기까지 거슬러 센다. 그때 이 명단이 정해져 있던 것이 아니다. 옛 명단(퀀트·분산 3곳만 뺌)으로 잰 옛 수치는 물려받지 않는다."
    },
    "window": {
-    "start": "2016-11",
-    "end": "2026-10",
+    "start": "2016-12",
+    "end": "2026-11",
     "n_days": 2520,
     "n_thin": null,
     "bench_label": "S&P 500(PR) 매수후보유",
@@ -9545,21 +9545,21 @@
    "perf": [
     {
      "k": "연복리수익률",
-     "s": 21.54,
-     "b": 13.29,
-     "d": 8.25
+     "s": 19.49,
+     "b": 12.73,
+     "d": 6.76
     },
     {
      "k": "변동성",
      "s": 18.95,
-     "b": 15.38,
-     "d": 3.57
+     "b": 15.44,
+     "d": 3.51
     },
     {
      "k": "샤프",
-     "s": 0.998,
-     "b": 0.729,
-     "d": 0.269
+     "s": 0.905,
+     "b": 0.692,
+     "d": 0.213
     },
     {
      "k": "최대낙폭",
@@ -9568,23 +9568,23 @@
      "d": -10.05
     }
    ],
-   "excess_cagr": 8.25,
-   "d_sharpe": 0.269,
-   "t": 2.71,
+   "excess_cagr": 6.76,
+   "d_sharpe": 0.213,
+   "t": 2.27,
    "t_crit": null,
    "cost": {
     "unit": "자산 랩은 왕복 bp 한 점만 잰다 — 감응 곡선이 없다",
     "rows": [
      {
       "rt": 20.0,
-      "cagr": 21.41,
-      "sharpe": 0.993,
+      "cagr": 19.37,
+      "sharpe": 0.9,
       "excess": null,
       "t": null,
       "main": true
      }
     ],
-    "drag": 0.13,
+    "drag": 0.12,
     "traded": null,
     "kill": null,
     "sensitive": null,
@@ -9597,20 +9597,20 @@
    "incr": {
     "one": {
      "vs": "섹터 시계열 모멘텀 (절대 모멘텀 게이트)",
-     "corr": -0.427,
-     "alpha": 30.55,
-     "t": 2.82,
-     "beta": -0.58
+     "corr": -0.448,
+     "alpha": 25.55,
+     "t": 2.37,
+     "beta": -0.61
     },
     "five": {
-     "alpha": 30.54,
-     "t": 2.81,
+     "alpha": 25.01,
+     "t": 2.33,
      "n": 119,
      "vs": [
       "섹터 시계열 모멘텀 (절대 모멘텀 게이트)",
       "섹터 리스크패리티",
-      "52주 고점 근접 섹터 상위 3",
       "통화조건 섹터 로테이션 (Conover 2008)",
+      "52주 고점 근접 섹터 상위 3",
       "저변동 섹터 상위 3"
      ]
     },
@@ -9624,13 +9624,13 @@
    "pool": null,
    "holdings": {
     "kind": "xsec",
-    "as_of": "2026-08",
+    "as_of": "2026-11",
     "n": 10,
     "tickers": [
-     "AMD",
      "AMZN",
      "BRK.B",
      "GOOGL",
+     "INTC",
      "KHC",
      "MA",
      "META",
@@ -9639,10 +9639,10 @@
      "V"
     ],
     "names": {
-     "AMD": "ADVANCED MICRO DEVICES",
      "AMZN": "AMAZON.COM INC",
      "BRK.B": "BERKSHIRE HATHAWAY INC-CL B",
      "GOOGL": "ALPHABET INC-CL A",
+     "INTC": "INTEL CORP",
      "KHC": "KRAFT HEINZ CO/THE",
      "MA": "MASTERCARD INC - A",
      "META": "META PLATFORMS INC-CLASS A",
@@ -9652,7 +9652,7 @@
     },
     "weights": null,
     "exposure_now": null,
-    "note": "가장 최근 분기 13F(제출 마감 45일 지연 반영)로 고른 10종목을 동일가중 보유 중이다. 성과는 전월말(2026-10)까지 재지만 이 명단은 2026-08 기준이다 — 두 질문이 다르기 때문이다."
+    "note": "가장 최근 분기 13F(제출 마감 45일 지연 반영)로 고른 10종목을 동일가중 보유 중이다. 성과는 전월말(2026-11)까지 재지만 이 명단은 2026-11 기준이다 — 두 질문이 다르기 때문이다."
    },
    "verdict": "측정만",
    "refs": {
@@ -9790,13 +9790,13 @@
     "one": {
      "vs": "통화조건 섹터 로테이션 (Conover 2008)",
      "corr": 0.421,
-     "alpha": 5.14,
-     "t": 1.29,
+     "alpha": 5.17,
+     "t": 1.3,
      "beta": 0.583
     },
     "five": {
-     "alpha": 4.22,
-     "t": 1.14,
+     "alpha": 4.26,
+     "t": 1.15,
      "n": 506,
      "vs": [
       "통화조건 섹터 로테이션 (Conover 2008)",
@@ -9816,7 +9816,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9957,14 +9957,14 @@
    "incr": {
     "one": {
      "vs": "저변동 섹터 상위 3",
-     "corr": 0.218,
-     "alpha": 1.01,
-     "t": 1.0,
+     "corr": 0.219,
+     "alpha": 1.04,
+     "t": 1.04,
      "beta": 0.067
     },
     "five": {
-     "alpha": 1.04,
-     "t": 1.05,
+     "alpha": 1.07,
+     "t": 1.08,
      "n": 506,
      "vs": [
       "저변동 섹터 상위 3",
@@ -9984,7 +9984,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10159,7 +10159,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10304,7 +10304,7 @@
      "vs": "달러 ∧ 추세 이중관문 (고베타 ↔ 저변동)",
      "corr": 0.886,
      "alpha": 2.17,
-     "t": 1.25,
+     "t": 1.26,
      "beta": 0.898
     },
     "five": {
@@ -10329,7 +10329,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10492,7 +10492,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10641,13 +10641,13 @@
     "one": {
      "vs": "저변동 섹터 상위 3",
      "corr": 0.357,
-     "alpha": 0.93,
-     "t": 0.33,
+     "alpha": 0.97,
+     "t": 0.34,
      "beta": 0.323
     },
     "five": {
-     "alpha": 1.29,
-     "t": 0.48,
+     "alpha": 1.33,
+     "t": 0.5,
      "n": 506,
      "vs": [
       "저변동 섹터 상위 3",
@@ -10667,7 +10667,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10830,7 +10830,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10979,8 +10979,8 @@
      "beta": 0.829
     },
     "five": {
-     "alpha": 4.89,
-     "t": 1.38,
+     "alpha": 4.85,
+     "t": 1.37,
      "n": 506,
      "vs": [
       "크로스에셋 RP — 추세 게이트 6개월",
@@ -11000,7 +11000,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11170,7 +11170,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11337,8 +11337,8 @@
      "beta": 0.605
     },
     "five": {
-     "alpha": -0.46,
-     "t": -0.21,
+     "alpha": -0.47,
+     "t": -0.22,
      "n": 506,
      "vs": [
       "기간스프레드 방향 섹터",
@@ -11358,7 +11358,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11565,7 +11565,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11740,7 +11740,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11910,7 +11910,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12081,38 +12081,34 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "XLB",
-      14.3
+      16.7
      ],
      [
       "XLE",
-      14.3
+      16.7
      ],
      [
       "XLI",
-      14.3
+      16.7
      ],
      [
       "XLK",
-      14.3
+      16.7
      ],
      [
       "XLP",
-      14.3
-     ],
-     [
-      "XLU",
-      14.3
+      16.6
      ],
      [
       "XLV",
-      14.2
+      16.6
      ]
     ],
     "exposure_now": null,
@@ -12273,7 +12269,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12423,7 +12419,7 @@
     },
     "five": {
      "alpha": -1.29,
-     "t": -0.83,
+     "t": -0.82,
      "n": 506,
      "vs": [
       "달러 축 팩터 전환 (고베타 ↔ 저변동)",
@@ -12443,7 +12439,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12606,7 +12602,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12782,7 +12778,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12793,11 +12789,15 @@
      ],
      [
       "XLF",
-      13.8
+      13.7
      ],
      [
       "XLP",
       12.6
+     ],
+     [
+      "XLV",
+      11.5
      ],
      [
       "XLB",
@@ -12805,10 +12805,6 @@
      ],
      [
       "XLI",
-      11.3
-     ],
-     [
-      "XLV",
       11.3
      ],
      [
@@ -12821,7 +12817,7 @@
      ],
      [
       "XLK",
-      6.2
+      6.1
      ]
     ],
     "exposure_now": null,
@@ -12984,7 +12980,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13191,7 +13187,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13340,7 +13336,7 @@
      "beta": 0.95
     },
     "five": {
-     "alpha": -0.71,
+     "alpha": -0.7,
      "t": -0.38,
      "n": 506,
      "vs": [
@@ -13361,7 +13357,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13524,7 +13520,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13695,7 +13691,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13840,13 +13836,13 @@
     "one": {
      "vs": "3자산 상대 모멘텀 (SPY·TLT·GLD)",
      "corr": 0.652,
-     "alpha": -2.12,
-     "t": -0.71,
+     "alpha": -2.05,
+     "t": -0.69,
      "beta": 0.464
     },
     "five": {
-     "alpha": -0.76,
-     "t": -0.27,
+     "alpha": -0.67,
+     "t": -0.24,
      "n": 506,
      "vs": [
       "3자산 상대 모멘텀 (SPY·TLT·GLD)",
@@ -13866,7 +13862,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13997,7 +13993,7 @@
      "beta": 0.682
     },
     "five": {
-     "alpha": 3.08,
+     "alpha": 3.09,
      "t": 2.25,
      "n": 506,
      "vs": [
@@ -14018,7 +14014,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14194,13 +14190,13 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
-      "SHY",
+      "SPY",
       100.0
      ]
     ],
@@ -14369,7 +14365,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14521,14 +14517,14 @@
    "incr": {
     "one": {
      "vs": "섹터 모멘텀 로테이션 (12-1 상위 4)",
-     "corr": 0.298,
-     "alpha": -1.91,
-     "t": -0.73,
-     "beta": 0.338
+     "corr": 0.297,
+     "alpha": -1.87,
+     "t": -0.71,
+     "beta": 0.337
     },
     "five": {
-     "alpha": -1.71,
-     "t": -0.67,
+     "alpha": -1.68,
+     "t": -0.66,
      "n": 506,
      "vs": [
       "섹터 모멘텀 로테이션 (12-1 상위 4)",
@@ -14548,7 +14544,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14722,7 +14718,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14866,7 +14862,7 @@
     "one": {
      "vs": "방어형 자산배분 DAA (카나리아 2종)",
      "corr": 0.921,
-     "alpha": 1.82,
+     "alpha": 1.81,
      "t": 0.96,
      "beta": 1.106
     },
@@ -14892,7 +14888,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15055,7 +15051,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15227,7 +15223,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15397,7 +15393,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15560,7 +15556,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15730,7 +15726,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15898,7 +15894,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16038,8 +16034,8 @@
      "vs": [
       "오버나이트 드리프트 (종가 매수 → 시가 매도)",
       "합병차익거래 (MNA ETF)",
-      "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
       "크로스에셋 RP 12자산 — 변동성 추정창 90일",
+      "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
       "크로스에셋 RP — 자산군 확장 (TIP·EMB·SLV)"
      ]
     },
@@ -16053,7 +16049,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16224,17 +16220,17 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
-      "SHY",
+      "SPY",
       66.7
      ],
      [
-      "SPY",
+      "SHY",
       33.3
      ]
     ],
@@ -16372,7 +16368,7 @@
      "corr": 0.973,
      "alpha": 0.51,
      "t": 0.57,
-     "beta": 0.943
+     "beta": 0.942
     },
     "five": {
      "alpha": 1.06,
@@ -16396,14 +16392,14 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "TLT",
-      39.1
+      39.0
      ],
      [
       "SPY",
@@ -16411,7 +16407,7 @@
      ],
      [
       "DBC",
-      20.6
+      20.7
      ],
      [
       "GLD",
@@ -16552,12 +16548,12 @@
     "one": {
      "vs": "방어형 자산배분 DAA (카나리아 2종)",
      "corr": 0.895,
-     "alpha": 0.07,
-     "t": 0.03,
+     "alpha": 0.06,
+     "t": 0.02,
      "beta": 1.143
     },
     "five": {
-     "alpha": 0.08,
+     "alpha": 0.07,
      "t": 0.04,
      "n": 506,
      "vs": [
@@ -16578,7 +16574,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16741,13 +16737,13 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
-      "SHY",
+      "SPY",
       100.0
      ]
     ],
@@ -16904,7 +16900,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17074,7 +17070,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17244,7 +17240,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17388,13 +17384,13 @@
     "one": {
      "vs": "최소 CVaR 최적화 (4자산)",
      "corr": 0.978,
-     "alpha": 0.36,
+     "alpha": 0.37,
      "t": 0.43,
      "beta": 0.924
     },
     "five": {
      "alpha": 0.48,
-     "t": 0.73,
+     "t": 0.74,
      "n": 506,
      "vs": [
       "최소 CVaR 최적화 (4자산)",
@@ -17414,14 +17410,14 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "TLT",
-      44.3
+      44.2
      ],
      [
       "DBC",
@@ -17429,7 +17425,7 @@
      ],
      [
       "VNQ",
-      16.3
+      16.2
      ],
      [
       "SPY",
@@ -17437,7 +17433,7 @@
      ],
      [
       "EFA",
-      3.9
+      4.1
      ]
     ],
     "exposure_now": null,
@@ -17567,13 +17563,13 @@
     "one": {
      "vs": "대담형 자산배분 BAA (균형형 · 6종 분산)",
      "corr": 0.921,
-     "alpha": -2.1,
-     "t": -1.34,
+     "alpha": -2.09,
+     "t": -1.33,
      "beta": 0.768
     },
     "five": {
-     "alpha": -0.7,
-     "t": -0.58,
+     "alpha": -0.69,
+     "t": -0.57,
      "n": 506,
      "vs": [
       "대담형 자산배분 BAA (균형형 · 6종 분산)",
@@ -17593,7 +17589,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17607,15 +17603,15 @@
       8.4
      ],
      [
-      "EFA",
+      "HYG",
       8.4
      ],
      [
-      "HYG",
+      "IWM",
       8.3
      ],
      [
-      "IWM",
+      "QQQ",
       8.3
      ],
      [
@@ -17760,7 +17756,7 @@
      "vs": "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
      "corr": 0.967,
      "alpha": 1.3,
-     "t": 1.66,
+     "t": 1.65,
      "beta": 0.57
     },
     "five": {
@@ -17785,7 +17781,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17942,8 +17938,8 @@
      "beta": 0.882
     },
     "five": {
-     "alpha": 1.34,
-     "t": 0.95,
+     "alpha": 1.33,
+     "t": 0.94,
      "n": 378,
      "vs": [
       "크로스에셋 RP — 목표변동성 8%",
@@ -17963,22 +17959,18 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "SHY",
-      63.4
-     ],
-     [
-      "TLT",
-      21.3
+      84.6
      ],
      [
       "VNQ",
-      15.3
+      15.4
      ]
     ],
     "exposure_now": null,
@@ -18107,14 +18099,14 @@
    "incr": {
     "one": {
      "vs": "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
-     "corr": 0.83,
-     "alpha": 1.51,
-     "t": 0.57,
-     "beta": 0.924
+     "corr": 0.831,
+     "alpha": 1.64,
+     "t": 0.62,
+     "beta": 0.927
     },
     "five": {
-     "alpha": 0.64,
-     "t": 0.2,
+     "alpha": 0.82,
+     "t": 0.26,
      "n": 378,
      "vs": [
       "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
@@ -18134,7 +18126,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18288,7 +18280,7 @@
      "beta": 1.034
     },
     "five": {
-     "alpha": -0.9,
+     "alpha": -0.91,
      "t": -1.06,
      "n": 506,
      "vs": [
@@ -18309,7 +18301,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18487,7 +18479,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18658,7 +18650,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18833,7 +18825,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -19006,12 +18998,12 @@
     "one": {
      "vs": "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
      "corr": 0.98,
-     "alpha": 0.73,
-     "t": 0.84,
+     "alpha": 0.72,
+     "t": 0.83,
      "beta": 1.012
     },
     "five": {
-     "alpha": -0.72,
+     "alpha": -0.73,
      "t": -1.05,
      "n": 378,
      "vs": [
@@ -19032,18 +19024,18 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "SHY",
-      51.7
+      51.8
      ],
      [
       "TLT",
-      18.9
+      18.8
      ],
      [
       "SPY",
@@ -19051,11 +19043,11 @@
      ],
      [
       "DBC",
-      9.9
+      10.0
      ],
      [
       "GLD",
-      7.8
+      7.7
      ]
     ],
     "exposure_now": null,
@@ -19190,19 +19182,19 @@
    },
    "incr": {
     "one": {
-     "vs": "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
+     "vs": "크로스에셋 RP 12자산 — 변동성 추정창 90일",
      "corr": 0.924,
-     "alpha": -1.43,
-     "t": -0.64,
+     "alpha": -1.48,
+     "t": -0.67,
      "beta": 1.267
     },
     "five": {
-     "alpha": -1.21,
-     "t": -0.44,
+     "alpha": -1.22,
+     "t": -0.45,
      "n": 378,
      "vs": [
-      "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
       "크로스에셋 RP 12자산 — 변동성 추정창 90일",
+      "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
       "크로스에셋 RP — 목표변동성 8%",
       "매니지드 퓨처스 위성 배분 (DBMF 20%)",
       "크로스에셋 RP — 자산군 확장 (TIP·EMB·SLV)"
@@ -19218,7 +19210,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -19356,11 +19348,11 @@
      "vs": "크로스에셋 RP 12자산 — 변동성 추정창 90일",
      "corr": 1.0,
      "alpha": -0.04,
-     "t": -0.36,
+     "t": -0.35,
      "beta": 1.0
     },
     "five": {
-     "alpha": -0.04,
+     "alpha": -0.03,
      "t": -0.32,
      "n": 378,
      "vs": [
@@ -19381,7 +19373,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -19392,23 +19384,23 @@
      ],
      [
       "SHY",
-      14.6
+      15.5
      ],
      [
       "UUP",
-      13.5
+      13.1
      ],
      [
       "LQD",
-      12.0
+      11.9
      ],
      [
       "IEF",
-      11.5
+      11.4
      ],
      [
       "TLT",
-      6.4
+      6.3
      ],
      [
       "VNQ",
@@ -19416,7 +19408,7 @@
      ],
      [
       "DBC",
-      4.2
+      4.1
      ],
      [
       "EFA",
@@ -19431,12 +19423,12 @@
       2.7
      ],
      [
-      "EEM",
+      "QQQ",
       2.3
      ],
      [
-      "QQQ",
-      2.3
+      "EEM",
+      2.2
      ]
     ],
     "exposure_now": null,
@@ -19592,26 +19584,26 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "HYG",
-      18.5
+      18.4
      ],
      [
       "SHY",
-      15.9
+      16.7
      ],
      [
       "UUP",
-      13.0
+      12.5
      ],
      [
       "IEF",
-      11.4
+      11.3
      ],
      [
       "LQD",
@@ -19619,7 +19611,7 @@
      ],
      [
       "TLT",
-      6.2
+      6.1
      ],
      [
       "VNQ",
@@ -19630,12 +19622,12 @@
       4.3
      ],
      [
-      "SPY",
+      "DBC",
       3.8
      ],
      [
-      "DBC",
-      3.6
+      "SPY",
+      3.7
      ],
      [
       "GLD",
@@ -19643,7 +19635,7 @@
      ],
      [
       "QQQ",
-      2.5
+      2.4
      ],
      [
       "EEM",
@@ -19787,7 +19779,7 @@
      "beta": 1.241
     },
     "five": {
-     "alpha": -2.38,
+     "alpha": -2.39,
      "t": -1.3,
      "n": 378,
      "vs": [
@@ -19808,7 +19800,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,
@@ -19987,7 +19979,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "n": null,
     "tickers": null,
     "names": null,

@@ -60,7 +60,7 @@
   ],
   "rate12": [
    0.03,
-   0.67
+   0.66
   ],
   "breadth12": [
    -0.0608,
@@ -77,9 +77,9 @@
  },
  "persistence": {
   "top5_carry_pct": 12.231404958677686,
-  "random_pct": 5.810630596304058,
-  "rank_rho_median": 0.0009333943855447149,
-  "rank_rho_mean": -0.002241355370574251
+  "random_pct": 5.808970574231026,
+  "rank_rho_median": -5.283364446479518e-05,
+  "rank_rho_mean": -0.0037304402926944856
  },
  "kinds": [
   {
@@ -436,7 +436,7 @@
    "level": "상",
    "n_months": 41,
    "spx_mean": -0.78,
-   "med_ex": 0.19,
+   "med_ex": 0.21,
    "recur": [
     {
      "sid": "t-t-disp",
@@ -724,56 +724,56 @@
    "axis": "rate12",
    "axis_ko": "금리 방향",
    "level": "중",
-   "n_months": 41,
-   "spx_mean": 1.27,
+   "n_months": 39,
+   "spx_mean": 1.24,
    "med_ex": 0.03,
    "recur": [
     {
      "sid": "g-overlap-top10-ov",
      "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
-     "hit": 10,
-     "in_pct": 24.4,
-     "all_pct": 13.9,
-     "lift": 10.5
-    },
-    {
-     "sid": "t-x-revdrift-sn-band",
-     "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
-     "hit": 7,
-     "in_pct": 17.1,
-     "all_pct": 11.5,
-     "lift": 5.6
+     "hit": 9,
+     "in_pct": 23.1,
+     "all_pct": 14.8,
+     "lift": 8.3
     },
     {
      "sid": "t-x-dist200",
      "name": "200일선 이격도 상위 10",
      "hit": 11,
-     "in_pct": 26.8,
+     "in_pct": 28.2,
      "all_pct": 21.3,
-     "lift": 5.5
-    },
-    {
-     "sid": "a-crypto-sat",
-     "name": "디지털자산 변동성 타깃 위성",
-     "hit": 3,
-     "in_pct": 7.3,
-     "all_pct": 3.3,
-     "lift": 4.0
-    },
-    {
-     "sid": "t-x-revdrift-band",
-     "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
-     "hit": 5,
-     "in_pct": 12.2,
-     "all_pct": 8.2,
-     "lift": 4.0
+     "lift": 6.9
     },
     {
      "sid": "t-x-ratebeta",
      "name": "금리 둔감 최하위 10 (|10년물 베타|)",
      "hit": 6,
-     "in_pct": 14.6,
+     "in_pct": 15.4,
      "all_pct": 10.7,
+     "lift": 4.7
+    },
+    {
+     "sid": "g-overlap-k2-new",
+     "name": "거장 겹침 2곳 이상 (신규 합의만)",
+     "hit": 6,
+     "in_pct": 15.4,
+     "all_pct": 10.7,
+     "lift": 4.7
+    },
+    {
+     "sid": "a-crypto-sat",
+     "name": "디지털자산 변동성 타깃 위성",
+     "hit": 3,
+     "in_pct": 7.7,
+     "all_pct": 3.3,
+     "lift": 4.4
+    },
+    {
+     "sid": "t-x-drift-t",
+     "name": "드리프트 t값 상위 10 (뉴이–웨스트)",
+     "hit": 7,
+     "in_pct": 17.9,
+     "all_pct": 13.9,
      "lift": 4.0
     }
    ]
@@ -782,57 +782,57 @@
    "axis": "rate12",
    "axis_ko": "금리 방향",
    "level": "상",
-   "n_months": 41,
-   "spx_mean": 0.2,
-   "med_ex": 0.17,
+   "n_months": 43,
+   "spx_mean": 0.28,
+   "med_ex": 0.16,
    "recur": [
     {
      "sid": "t-x-poacc",
      "name": "퍼센트 영업발생액 회피 (이익의 현금 뒷받침)",
-     "hit": 10,
-     "in_pct": 24.4,
+     "hit": 11,
+     "in_pct": 25.6,
      "all_pct": 16.4,
-     "lift": 8.0
+     "lift": 9.2
     },
     {
      "sid": "t-x-dalpha",
      "name": "알파 개선 상위 10",
-     "hit": 12,
-     "in_pct": 29.3,
+     "hit": 13,
+     "in_pct": 30.2,
      "all_pct": 23.0,
-     "lift": 6.3
+     "lift": 7.3
     },
     {
      "sid": "a-overnight-ndx",
      "name": "오버나이트 보유 (QQQ 종가→시가)",
-     "hit": 8,
-     "in_pct": 19.5,
+     "hit": 9,
+     "in_pct": 20.9,
      "all_pct": 13.9,
+     "lift": 7.0
+    },
+    {
+     "sid": "a-overnight",
+     "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
+     "hit": 7,
+     "in_pct": 16.3,
+     "all_pct": 10.7,
      "lift": 5.6
     },
     {
      "sid": "a-abs-mom",
      "name": "절대 모멘텀 (SPY 12-1)",
      "hit": 3,
-     "in_pct": 7.3,
+     "in_pct": 7.0,
      "all_pct": 2.5,
-     "lift": 4.9
+     "lift": 4.5
     },
     {
      "sid": "a-taa-baa-b",
      "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
      "hit": 4,
-     "in_pct": 9.8,
+     "in_pct": 9.3,
      "all_pct": 4.9,
-     "lift": 4.8
-    },
-    {
-     "sid": "t-x-lowde",
-     "name": "저부채 상위 10",
-     "hit": 7,
-     "in_pct": 17.1,
-     "all_pct": 12.3,
-     "lift": 4.8
+     "lift": 4.4
     }
    ]
   },
@@ -963,10 +963,10 @@
     {
      "sid": "g-overlap-top10-ov",
      "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
-     "hit": 10,
-     "in_pct": 24.4,
-     "all_pct": 13.9,
-     "lift": 10.5
+     "hit": 11,
+     "in_pct": 26.8,
+     "all_pct": 14.8,
+     "lift": 12.1
     },
     {
      "sid": "t-x-lowde",
@@ -1027,6 +1027,14 @@
      "lift": 6.9
     },
     {
+     "sid": "g-overlap-top10-ov",
+     "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
+     "hit": 8,
+     "in_pct": 20.0,
+     "all_pct": 14.8,
+     "lift": 5.2
+    },
+    {
      "sid": "a-taa-baa-b",
      "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
      "hit": 4,
@@ -1057,14 +1065,6 @@
      "in_pct": 12.5,
      "all_pct": 8.2,
      "lift": 4.3
-    },
-    {
-     "sid": "g-overlap-top10-ov",
-     "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
-     "hit": 7,
-     "in_pct": 17.5,
-     "all_pct": 13.9,
-     "lift": 3.6
     }
    ]
   },
@@ -1081,8 +1081,8 @@
      "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
      "hit": 9,
      "in_pct": 22.0,
-     "all_pct": 13.9,
-     "lift": 8.0
+     "all_pct": 14.8,
+     "lift": 7.2
     },
     {
      "sid": "a-overnight",
@@ -1205,7 +1205,7 @@
     "dconc12": "하"
    },
    "label": "상승 · 출렁임중 · 격차상 · 금리중 · 덩치상",
-   "n": 81,
+   "n": 78,
    "top": [
     {
      "sid": "t-x-payout-n50",
@@ -1250,7 +1250,7 @@
      "ex": -6.8
     }
    ],
-   "med": -0.22
+   "med": -0.24
   },
   {
    "m": "2016-12",
@@ -2002,7 +2002,7 @@
     {
      "sid": "g-overlap-k2-new",
      "name": "거장 겹침 2곳 이상 (신규 합의만)",
-     "ex": 3.84
+     "ex": 3.4
     },
     {
      "sid": "t-x-sp",
@@ -2321,12 +2321,12 @@
    "band": {
     "vol1": "상",
     "disp": "중",
-    "rate12": "중",
+    "rate12": "상",
     "breadth12": "중",
     "conc": "하",
     "dconc12": "중"
    },
-   "label": "상승 · 출렁임상 · 격차중 · 금리중 · 덩치중",
+   "label": "상승 · 출렁임상 · 격차중 · 금리상 · 덩치중",
    "n": 86,
    "top": [
     {
@@ -2519,12 +2519,12 @@
    "band": {
     "vol1": "하",
     "disp": "하",
-    "rate12": "중",
+    "rate12": "상",
     "breadth12": "중",
     "conc": "하",
     "dconc12": "상"
    },
-   "label": "상승 · 출렁임하 · 격차하 · 금리중 · 덩치중",
+   "label": "상승 · 출렁임하 · 격차하 · 금리상 · 덩치중",
    "n": 87,
    "top": [
     {
@@ -4002,7 +4002,7 @@
     {
      "sid": "g-overlap-k2",
      "name": "거장 겹침 2곳 이상 (동일가중)",
-     "ex": 3.74
+     "ex": 3.84
     }
    ],
    "bot": [
@@ -4220,7 +4220,7 @@
      "ex": -7.33
     }
    ],
-   "med": -0.27
+   "med": -0.28
   },
   {
    "m": "2020-09",
@@ -5175,7 +5175,7 @@
     {
      "sid": "g-overlap-k2-new",
      "name": "거장 겹침 2곳 이상 (신규 합의만)",
-     "ex": 5.79
+     "ex": 5.8
     },
     {
      "sid": "t-x-dist200",
@@ -6226,7 +6226,7 @@
     {
      "sid": "g-overlap-top10-ov",
      "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
-     "ex": 7.28
+     "ex": 7.27
     },
     {
      "sid": "t-x-lowde",
@@ -6444,7 +6444,7 @@
     {
      "sid": "g-overlap-k2-new",
      "name": "거장 겹침 2곳 이상 (신규 합의만)",
-     "ex": 3.85
+     "ex": 3.86
     }
    ],
    "bot": [
@@ -7424,7 +7424,7 @@
     {
      "sid": "g-overlap-k2-new",
      "name": "거장 겹침 2곳 이상 (신규 합의만)",
-     "ex": 4.64
+     "ex": 5.04
     },
     {
      "sid": "t-x-residmom",
@@ -7480,7 +7480,7 @@
     {
      "sid": "g-overlap-k2-new",
      "name": "거장 겹침 2곳 이상 (신규 합의만)",
-     "ex": 6.75
+     "ex": 5.44
     },
     {
      "sid": "a-rel-mom3",
@@ -7982,7 +7982,7 @@
      "ex": -8.82
     }
    ],
-   "med": -0.58
+   "med": -0.57
   },
   {
    "m": "2025-06",
@@ -8231,14 +8231,14 @@
    ],
    "bot": [
     {
+     "sid": "g-overlap-k2",
+     "name": "거장 겹침 2곳 이상 (동일가중)",
+     "ex": -2.34
+    },
+    {
      "sid": "a-sec-lowvol",
      "name": "저변동 섹터 상위 3",
      "ex": -2.35
-    },
-    {
-     "sid": "g-overlap-k2",
-     "name": "거장 겹침 2곳 이상 (동일가중)",
-     "ex": -2.41
     },
     {
      "sid": "g-overlap-k2-new",
@@ -9059,7 +9059,7 @@
     "dconc12": "하"
    },
    "label": "하락 · 출렁임중 · 격차상 · 금리상 · 덩치상",
-   "n": 32,
+   "n": 35,
    "top": [
     {
      "sid": "a-sec-lowvol",
@@ -9089,9 +9089,9 @@
    ],
    "bot": [
     {
-     "sid": "a-crypto-sat",
-     "name": "디지털자산 변동성 타깃 위성",
-     "ex": -0.31
+     "sid": "g-overlap-k2-new",
+     "name": "거장 겹침 2곳 이상 (신규 합의만)",
+     "ex": -5.36
     },
     {
      "sid": "a-curve-factorsw",
@@ -9125,7 +9125,7 @@
     "dconc12": "하"
    },
    "label": "하락 · 출렁임상 · 격차상 · 금리상 · 덩치상",
-   "n": 32,
+   "n": 35,
    "top": [
     {
      "sid": "a-overnight-ndx",
@@ -9143,13 +9143,13 @@
      "ex": 3.39
     },
     {
-     "sid": "a-curve-factorsw",
-     "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
-     "ex": 2.42
+     "sid": "g-overlap-top10-ov",
+     "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
+     "ex": 3.0
     },
     {
-     "sid": "a-fx-factorsw-mom",
-     "name": "달러 축 팩터 전환 (모멘텀 ↔ 저변동)",
+     "sid": "a-curve-factorsw",
+     "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
      "ex": 2.42
     }
    ],
@@ -9170,7 +9170,7 @@
      "ex": -2.61
     }
    ],
-   "med": 0.19
+   "med": 0.23
   },
   {
    "m": "2026-12",
@@ -9178,7 +9178,7 @@
    "ndx": -2.78,
    "vol": 0.27515,
    "disp": 0.06038,
-   "rate12": 0.7,
+   "rate12": 0.66,
    "breadth12": 0.08092,
    "conc": 0.36317,
    "dconc12": -0.03764,
@@ -9196,47 +9196,47 @@
     {
      "sid": "a-rp-voltarget",
      "name": "크로스에셋 RP — 목표변동성 8%",
-     "ex": 5.67
+     "ex": 4.52
     },
     {
      "sid": "a-st-rp-trend",
      "name": "위험균형 × 개별 추세 게이트 (2단)",
-     "ex": 5.43
+     "ex": 4.51
     },
     {
      "sid": "a-taa-baa-a",
      "name": "대담형 자산배분 BAA (공격형 · 1종 집중)",
-     "ex": 5.22
+     "ex": 4.37
     },
     {
      "sid": "a-taa-baa-b",
      "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
-     "ex": 5.22
+     "ex": 4.37
     },
     {
      "sid": "a-taa-daa-g6",
      "name": "방어형 자산배분 DAA (카나리아 2종)",
-     "ex": 4.91
+     "ex": 3.98
     }
    ],
    "bot": [
     {
-     "sid": "a-sec-mom4",
-     "name": "섹터 모멘텀 로테이션 (12-1 상위 4)",
-     "ex": -0.29
+     "sid": "a-sec-tsmom",
+     "name": "섹터 시계열 모멘텀 (절대 모멘텀 게이트)",
+     "ex": -0.27
     },
     {
-     "sid": "a-quality-tilt",
-     "name": "퀄리티 틸트 (QUAL, ETF 프록시)",
-     "ex": -0.7
+     "sid": "a-sec-mom4",
+     "name": "섹터 모멘텀 로테이션 (12-1 상위 4)",
+     "ex": -0.55
     },
     {
      "sid": "a-crypto-sat",
      "name": "디지털자산 변동성 타깃 위성",
-     "ex": -0.82
+     "ex": -0.94
     }
    ],
-   "med": 0.93
+   "med": 0.66
   }
  ]
 }
