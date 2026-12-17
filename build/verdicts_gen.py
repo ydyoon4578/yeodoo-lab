@@ -149,6 +149,8 @@ def _lab_counts(root: str) -> dict:
 
 if __name__ == "__main__":
     import sys
+    if not os.path.exists(os.path.join(ROOT, "explorer.html")):   # 2026-12-16 explorer.html 삭제(#5) — 원장 재생성 건너뜀
+        print("verdicts_gen: explorer.html 없음, 건너뜀"); sys.exit(0)
     doc = build()
     p = os.path.join(ROOT, "data", "verdicts.json")
     if "--check" in sys.argv:
