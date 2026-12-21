@@ -3,7 +3,7 @@
  "cost_note": "비용은 **왕복 bp** 로 통일했다. 원 자료의 단위가 다르다 — 종목 랩은 편도 5·10·20bp(왕복 10·20·40), 자산 랩은 왕복 5bp 한 점이다. ⚠ 왕복으로 맞춰도 두 랩의 크기를 나란히 비교하면 안 된다: 자산 랩은 ETF 를, 종목 랩은 개별주 10종을 매매한다.",
  "as_of": {
   "tech": "2026-12-18",
-  "asset": "2026-12-17",
+  "asset": "2026-12-18",
   "pit": "2026-09-21"
  },
  "t_crit": {
@@ -8962,18 +8962,18 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "VTV",
-      70.0
+      50.0
      ],
      [
       "VUG",
-      30.0
+      50.0
      ]
     ],
     "exposure_now": null,
@@ -9129,18 +9129,18 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "IVE",
-      70.0
+      50.0
      ],
      [
       "IVW",
-      30.0
+      50.0
      ]
     ],
     "exposure_now": null,
@@ -9301,7 +9301,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9475,18 +9475,18 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "IWD",
-      70.0
+      50.0
      ],
      [
       "IWF",
-      30.0
+      50.0
      ]
     ],
     "exposure_now": null,
@@ -9816,7 +9816,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -9984,7 +9984,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10159,7 +10159,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10329,7 +10329,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10492,7 +10492,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10667,7 +10667,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -10830,7 +10830,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11000,7 +11000,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11170,7 +11170,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11358,7 +11358,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11565,7 +11565,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11719,7 +11719,7 @@
      "beta": 0.619
     },
     "five": {
-     "alpha": 2.27,
+     "alpha": 2.26,
      "t": 1.02,
      "n": 442,
      "vs": [
@@ -11740,7 +11740,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -11910,7 +11910,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12081,7 +12081,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12277,7 +12277,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12447,7 +12447,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12610,7 +12610,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -12620,7 +12620,7 @@
       33.4
      ],
      [
-      "XLP",
+      "XLK",
       33.3
      ],
      [
@@ -12786,22 +12786,22 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "XLU",
-      14.2
+      14.3
      ],
      [
       "XLF",
-      13.6
+      13.5
      ],
      [
       "XLP",
-      12.7
+      12.8
      ],
      [
       "XLV",
@@ -12817,7 +12817,7 @@
      ],
      [
       "XLY",
-      10.3
+      10.2
      ],
      [
       "XLE",
@@ -12988,7 +12988,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13195,7 +13195,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13365,7 +13365,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13532,7 +13532,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13703,7 +13703,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13874,7 +13874,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -13884,7 +13884,7 @@
       50.0
      ],
      [
-      "VNQ",
+      "QQQ",
       50.0
      ]
     ],
@@ -13989,7 +13989,7 @@
      {
       "k": "낙폭조정수익 Calmar 개선",
       "v": 0.111,
-      "p": 0.3907
+      "p": 0.391
      }
     ],
     "n_boot": 4000,
@@ -14026,7 +14026,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14202,7 +14202,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14377,7 +14377,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14556,7 +14556,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14730,7 +14730,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -14900,7 +14900,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15067,26 +15067,30 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
+      "XLE",
+      20.0
+     ],
+     [
       "XLF",
-      25.0
+      20.0
      ],
      [
       "XLP",
-      25.0
+      20.0
      ],
      [
       "XLV",
-      25.0
+      20.0
      ],
      [
       "XLY",
-      25.0
+      20.0
      ]
     ],
     "exposure_now": null,
@@ -15247,7 +15251,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15417,7 +15421,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15555,7 +15559,7 @@
      "vs": "200일 이동평균 (Faber)",
      "corr": 0.973,
      "alpha": 1.12,
-     "t": 1.43,
+     "t": 1.42,
      "beta": 0.924
     },
     "five": {
@@ -15580,14 +15584,18 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "SHY",
-      100.0
+      75.0
+     ],
+     [
+      "SPY",
+      25.0
      ]
     ],
     "exposure_now": null,
@@ -15750,7 +15758,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -15918,7 +15926,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16073,7 +16081,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16244,7 +16252,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16416,26 +16424,26 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "TLT",
-      39.0
+      39.4
      ],
      [
       "SPY",
-      23.9
+      23.7
      ],
      [
       "DBC",
-      20.8
+      20.7
      ],
      [
       "GLD",
-      16.3
+      16.2
      ]
     ],
     "exposure_now": null,
@@ -16598,7 +16606,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16761,7 +16769,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -16924,7 +16932,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17094,7 +17102,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17264,7 +17272,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17434,7 +17442,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17445,7 +17453,7 @@
      ],
      [
       "DBC",
-      19.7
+      19.8
      ],
      [
       "VNQ",
@@ -17453,7 +17461,7 @@
      ],
      [
       "SPY",
-      15.0
+      14.9
      ],
      [
       "EFA",
@@ -17613,7 +17621,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17805,7 +17813,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -17983,18 +17991,18 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "SHY",
-      84.5
+      84.3
      ],
      [
       "VNQ",
-      15.5
+      15.7
      ]
     ],
     "exposure_now": null,
@@ -18150,7 +18158,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18325,7 +18333,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18503,7 +18511,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18674,7 +18682,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -18849,14 +18857,14 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "TIP",
-      36.6
+      36.7
      ],
      [
       "EMB",
@@ -18864,15 +18872,15 @@
      ],
      [
       "TLT",
-      13.7
+      13.8
      ],
      [
       "SPY",
-      8.4
+      8.3
      ],
      [
       "DBC",
-      7.3
+      7.2
      ],
      [
       "GLD",
@@ -19048,18 +19056,18 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "SHY",
-      52.5
+      52.4
      ],
      [
       "TLT",
-      18.5
+      18.7
      ],
      [
       "SPY",
@@ -19071,7 +19079,7 @@
      ],
      [
       "GLD",
-      7.8
+      7.7
      ]
     ],
     "exposure_now": null,
@@ -19206,10 +19214,10 @@
    },
    "incr": {
     "one": {
-     "vs": "크로스에셋 RP 12자산 — 변동성 추정창 90일",
+     "vs": "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
      "corr": 0.924,
-     "alpha": -1.48,
-     "t": -0.67,
+     "alpha": -1.44,
+     "t": -0.65,
      "beta": 1.267
     },
     "five": {
@@ -19217,8 +19225,8 @@
      "t": -0.45,
      "n": 378,
      "vs": [
-      "크로스에셋 RP 12자산 — 변동성 추정창 90일",
       "크로스에셋 리스크패리티 (12자산 · 목표변동성 10%)",
+      "크로스에셋 RP 12자산 — 변동성 추정창 90일",
       "크로스에셋 RP — 목표변동성 8%",
       "매니지드 퓨처스 위성 배분 (DBMF 20%)",
       "크로스에셋 RP — 자산군 확장 (TIP·EMB·SLV)"
@@ -19234,7 +19242,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -19397,50 +19405,50 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "HYG",
-      19.8
-     ],
-     [
-      "UUP",
-      13.2
+      20.4
      ],
      [
       "LQD",
-      13.1
+      14.0
+     ],
+     [
+      "UUP",
+      13.6
      ],
      [
       "IEF",
-      12.1
+      12.7
      ],
      [
       "SHY",
-      11.5
+      7.9
      ],
      [
       "TLT",
-      6.5
+      7.0
      ],
      [
       "VNQ",
-      4.7
+      4.9
      ],
      [
       "DBC",
-      4.2
+      4.3
      ],
      [
       "EFA",
-      4.2
+      4.3
      ],
      [
       "SPY",
-      3.4
+      3.5
      ],
      [
       "GLD",
@@ -19452,7 +19460,7 @@
      ],
      [
       "QQQ",
-      2.2
+      2.3
      ]
     ],
     "exposure_now": null,
@@ -19608,62 +19616,62 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
     "weights": [
      [
       "HYG",
-      19.0
-     ],
-     [
-      "SHY",
-      14.5
+      19.7
      ],
      [
       "UUP",
-      12.8
+      13.3
      ],
      [
       "LQD",
-      11.7
+      12.2
      ],
      [
       "IEF",
-      11.5
+      12.0
+     ],
+     [
+      "SHY",
+      11.1
      ],
      [
       "TLT",
-      6.3
+      6.5
      ],
      [
       "VNQ",
-      4.8
+      5.0
      ],
      [
       "EFA",
-      4.4
+      4.6
      ],
      [
       "DBC",
-      3.8
+      4.0
      ],
      [
       "SPY",
-      3.7
+      3.8
      ],
      [
       "GLD",
-      2.7
+      2.8
      ],
      [
       "EEM",
-      2.4
+      2.5
      ],
      [
       "QQQ",
-      2.4
+      2.5
      ]
     ],
     "exposure_now": null,
@@ -19824,7 +19832,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -20003,7 +20011,7 @@
    "pool": null,
    "holdings": {
     "kind": "asset",
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "n": null,
     "tickers": null,
     "names": null,
@@ -57595,6 +57603,7 @@
      "ATO",
      "BAC",
      "BDX",
+     "BG",
      "BIIB",
      "BNY",
      "C",
@@ -57620,7 +57629,6 @@
      "D",
      "DAL",
      "DASH",
-     "DG",
      "DHI",
      "DHR",
      "DIS",
@@ -57752,6 +57760,7 @@
      "ATO": "ATMOS ENERGY CORP",
      "BAC": "BANK OF AMERICA CORP",
      "BDX": "BECTON DICKINSON AND CO",
+     "BG": "BUNGE GLOBAL SA",
      "BIIB": "BIOGEN INC",
      "BNY": "BANK OF NEW YORK MELLON CORP",
      "C": "CITIGROUP INC",
@@ -57777,7 +57786,6 @@
      "D": "DOMINION ENERGY INC",
      "DAL": "DELTA AIR LINES INC",
      "DASH": "DOORDASH INC - A",
-     "DG": "DOLLAR GENERAL CORP",
      "DHI": "DR HORTON INC",
      "DHR": "DANAHER CORP",
      "DIS": "WALT DISNEY CO/THE",
