@@ -56,10 +56,11 @@ def fred(code):
     """FRED 공개 CSV — 키가 필요 없다. {날짜: 값}."""
     # ⚠ cosd 를 안 주면 계열마다 «기본 그래프 구간» 만 온다. 실측: BAMLH0A0HYM2 가
     #   785관측(2023-08~)만 왔다 — 1996년부터 있는 계열인데 3년치만 받고 있었다.
-    url = ("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=1990-01-01" % code)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fred_get                        # 2026-12-19 공개 CSV 403 → 키 있으면 API 먼저
     for _ in range(3):
         try:
-            txt = urllib.request.urlopen(url, timeout=60).read().decode("utf-8")
+            txt = fred_get.csv_text(code, "1990-01-01")
             break
         except Exception as e:
             print("  ⚠ %s 재시도 (%s)" % (code, str(e)[:50]))

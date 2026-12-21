@@ -194,7 +194,9 @@ def fetch_px():
 def fetch_effr():
     """FRED 실효 연방기금금리 최신값(키 없이 CSV)."""
     import urllib.request, csv
-    raw = urllib.request.urlopen("https://fred.stlouisfed.org/graph/fredgraph.csv?id=EFFR", timeout=30).read().decode()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fred_get                        # 2026-12-19 공개 CSV 403 → 키 있으면 API 먼저
+    raw = fred_get.csv_text("EFFR", "2025-01-01", timeout=30)
     vals = [r[1] for r in csv.reader(raw.splitlines()[1:]) if len(r) > 1 and r[1] not in ("", ".")]
     return float(vals[-1])
 

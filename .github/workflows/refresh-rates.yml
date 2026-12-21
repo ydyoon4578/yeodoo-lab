@@ -62,6 +62,8 @@ jobs:
       - name: Validate baseline
         run: python build/validate_gate.py baseline
       - name: Fetch rates
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # 2026-12-19 FRED 공개 CSV 403 → API (build/fred_get.py)
         run: python build/refresh_rates.py
       # 🚨 2026-08-26 — 여기 있던 «- name: Validate» 는 **run 도 uses 도 없는 빈 step**
       #   이었다. YAML 로는 멀쩡해서 파이썬 파서도 통과하는데, GitHub 의 워크플로
@@ -73,6 +75,8 @@ jobs:
       # 🚨 FedWatch(2026-08-22) — 연방기금 선물이 말하는 목표범위 확률. 이 빌더는 CME 가
       #   공표한 표로 **스스로 검산**하고 어긋나면 파일을 안 쓰고 멈춘다(refresh_fedwatch.py).
       - name: FOMC probabilities (fed funds futures)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # 2026-12-19 FRED 공개 CSV 403 → API (build/fred_get.py)
         run: python build/refresh_fedwatch.py
       # 홈의 «기간별 수익률» 지수 차트가 10년 금리를 배경선으로 쓴다 — 금리가 갱신된 날
       #   같이 다시 구워야 홈만 하루 뒤지지 않는다.

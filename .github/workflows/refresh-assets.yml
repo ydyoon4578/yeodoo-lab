@@ -133,6 +133,8 @@ jobs:
       - name: Validate baseline
         run: python build/validate_gate.py baseline
       - name: Fetch asset panel
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # 2026-12-19 FRED 공개 CSV 403 → API (build/fred_get.py)
         run: python build/refresh_assets.py
       # 🚨 2026-08-05 — 종전에는 asset_backtest 가 ml_strategies.json 을 읽어서, ML 워크플로와
       #   이 잡 사이에 '1부는 어제 것 · 2부는 오늘 것' 이라는 순서 결합이 있었다. ML 랩을

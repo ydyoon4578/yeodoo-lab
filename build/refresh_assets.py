@@ -8,7 +8,7 @@
 
 무료·무인증 경로만 쓴다.
   · 가격  : yfinance (일봉 종가·시가 — 시가는 오버나이트 계열에 필요하다)
-  · 거시  : FRED fredgraph.csv (**API 키 불필요**). 키 경로는 계정 사고 이력이 있어 피한다.
+  · 거시  : FRED — 2026-12-19 부터 공개 CSV 가 403 이라 FRED_API_KEY(저장소 비밀값, refresh-regime 과 같은 키)로 API 먼저 (build/fred_get.py)
 
 한계는 여기 적어 결과와 함께 나간다.
   · ICE BofA 신용스프레드(BAMLH0A0HYM2 등)는 공개 CSV가 최근 3년만 준다(라이선스).
@@ -148,8 +148,9 @@ FRED = {
 
 
 def fred(sid: str):
-    u = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=1990-01-01" % sid
-    raw = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read().decode()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fred_get                        # 2026-12-19 공개 CSV 403 → 키 있으면 API 먼저
+    raw = fred_get.csv_text(sid, "1990-01-01")
     out = {}
     for r in list(csv.reader(io.StringIO(raw)))[1:]:
         if len(r) > 1 and r[1] not in (".", ""):
