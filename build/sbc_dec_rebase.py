@@ -20,16 +20,8 @@ for u, f in (("ndx", "inputs.json"),):   # 2026-12-10 S&P 500 판 뺌
     rows = sorted([r for r in sg["rows"] if r.get("rank") and iw.get(r["t"])], key=lambda r: r["rank"])[:50]
     raw = {r["t"]: iw[r["t"]] * (1.0 if u == "ndx" else max(0.0, 2 * r["p"])) for r in rows}; s = sum(raw.values())   # 2026-12-09 나스닥 100 = 시가총액(지수) 비중 그대로
     w = recap({t: v / s for t, v in raw.items()}, 0.10)
-    if u == "ndx":   # 2026-12-10 사용자 «Use 50/200 cross»: 판단일 나스닥 100 TR 50거래일 평균 < 200거래일 평균이면 그달 나스닥 100 ETF(QQQM)
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from sbc_ma import state
-        inp.pop("trend200", None); inp.pop("vol", None); inp["cross"] = st = state(inp["decision_date"])
-        if st["on"]:
-            inp["alt_w"] = {t: round(v, 8) for t, v in w.items()}   # 2026-12-10 사용자 «50종목 담았으면 성과도 같이»: 차트 비교선
-            w = {"QQQM": 1.0}   # 종목 다 사는 게 아니라 ETF(QQQM) 한 줄
-            inp.setdefault("names", {})["QQQM"] = {"name": "INVESCO NASDAQ 100 ETF (QQQM)", "sector": "ETF"}
-        else:
-            inp.pop("alt_w", None)
-        print("50/200 교차", st)
+    if u == "ndx":   # 2026-12-21 사용자 «Drop the defense»: 50/200 교차 하락 방어 폐지(방어 없음 IR 1.19 대 1.16, 같은 기준). 늘 50종목
+        for k in ("trend200", "vol", "cross", "alt_w"): inp.pop(k, None)
     old = inp["prev_old_rule"]
     inp["prev"] = {t: v for t, v in (inp.get("prev") or {}).items()} or old
     inp["hold_nav"] = {t: round(v, 8) for t, v in w.items()}; inp["tgt"] = dict(inp["hold_nav"])

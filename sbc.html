@@ -1235,60 +1235,6 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.rcalc'))calc();});
   window.addEventListener('hashchange',load); document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#utab button'))setTimeout(load,0);}); load();})();
 </script>
-  <style>
-  /* 2026-12-10 사용자 «200일 이평선 차트도 (rrot 실질금리, 신용 스프레드처럼)», 같은 날 변동성으로 바꿈: rrot .lvw .lvf 와 같은 틀 */
-  .lvw{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .lvf{margin:0;border:1px solid var(--line);border-radius:6px;padding:10px 12px 6px}
-  .lvf figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin-bottom:2px}
-  .lvf figcaption b{font-weight:600}
-  .lvf figcaption span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
-  .lvf .lvk{font-size:11.5px;color:var(--muted);margin:2px 0 0}
-  .lvf .lvk i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 10px;vertical-align:0}
-  .lvf .lvk i:first-child{margin-left:0}
-  @media screen and (max-width:760px){.lvw{grid-template-columns:1fr}}
-  html.pz57 .lvw{grid-template-columns:1fr!important;gap:6px} html.pz57 .lvf{padding:6px 10px 4px} html.pz57 .lvf svg{max-height:none;width:100%} html.pz57 #lv-sub{display:none}
-</style>
-<section aria-labelledby="lv-h" id="ma200sec">
-  <h2 class="lbl" id="lv-h">신호 재료 월말 수준 <span class="sub" id="lv-sub"></span></h2>
-  <div class="lvw"><figure class="lvf" id="lv1"></figure><figure class="lvf" id="lv2"></figure></div>
-</section>
-<script>
-(function(){
-  // 2026-12-10 사용자 «Use 50/200 cross»: 하락 방어 재료 = 판단 월말 나스닥 100 TR 과 50일, 200일 이동평균. 점 = 50일 < 200일 → 다음 달 나스닥 100 ETF
-  var BT0='2020-08', LV=null;
-  function draw(){
-    var sec=document.getElementById('ma200sec'); if(!sec)return;
-    if(!LV){sec.style.display='none';return;} sec.style.display='';
-    var idx=LV.m.map(function(m,i){return i;}).filter(function(i){return LV.m[i]>=BT0;});
-    var L0=LV.last, live=L0.d>LV.d[LV.d.length-1];
-    document.getElementById('lv-sub').textContent=LV.m[idx[0]]+' ~ '+LV.m[idx[idx.length-1]]+' 판단 월말 · 나스닥 100 TR'+(live?' · 최신 '+L0.d:'');
-    var gap=function(i){return LV.ma50[i]/LV.ma200[i]-1;}, on=function(i){return gap(i)<0;};
-    function frame(id,series,ttl,cap,fmt,extra){
-      var W=600,H=210,L=52,Rr=14,T=12,B=26,n=idx.length+(live?1:0);
-      var vals=[].concat.apply([],series.map(function(s){return idx.map(function(i){return s.v(i);}).concat(live?[s.live]:[]);}));
-      var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),pd_=(hi-lo)*.08||.1;lo-=pd_;hi+=pd_;
-      var st=(function(r){var c=[.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000],j=0;while(j<c.length-1&&r/c[j]>5)j++;return c[j];})(hi-lo);
-      var X=function(j){return L+(W-L-Rr)*j/(n-1);},Y=function(v){return T+(H-T-B)*(hi-v)/(hi-lo);},g='';
-      for(var v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(v)+3.5)+'" text-anchor="end" font-size="10.5" fill="var(--muted)">'+fmt(v)+'</text>';
-      idx.forEach(function(i,j){if(LV.m[i].slice(5)==='01')g+='<line x1="'+X(j)+'" x2="'+X(j)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--line)" stroke-dasharray="2 3"/><text x="'+X(j)+'" y="'+(H-B+15)+'" text-anchor="middle" font-size="10.5" fill="var(--muted)">'+LV.m[i].slice(0,4)+'</text>';});
-      if(extra)g+=extra(Y,L,W,Rr);
-      series.forEach(function(s){var pts=idx.map(function(i,j){return X(j).toFixed(1)+','+Y(s.v(i)).toFixed(1);});
-        g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+s.col+'" stroke-width="'+(s.w||1.6)+'"'+(s.dash?' stroke-dasharray="'+s.dash+'"':'')+'/>';
-        if(live)g+='<line x1="'+X(n-2)+'" y1="'+Y(s.v(idx[idx.length-1]))+'" x2="'+X(n-1)+'" y2="'+Y(s.live)+'" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="'+X(n-1)+'" cy="'+Y(s.live)+'" r="3" fill="var(--bg,#fff)" stroke="var(--muted)" stroke-width="1.3"/>';});
-      var s0=series[0]; idx.forEach(function(i,j){if(on(i))g+='<circle cx="'+X(j)+'" cy="'+Y(s0.v(i))+'" r="3.4" fill="var(--hot)"><title>'+LV.m[i]+' 월말 50일 평균 '+LV.ma50[i].toFixed(0)+', 200일 평균 '+LV.ma200[i].toFixed(0)+' ('+(gap(i)*100).toFixed(1)+'%)</title></circle>';});
-      document.getElementById(id).innerHTML='<figcaption><b>'+ttl+'</b><span>'+cap+'</span></figcaption><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+ttl+' 월말 추이">'+g+'</svg>';}
-    var li=idx[idx.length-1], g0=gap(li), gl=L0.ma50/L0.ma200-1, k0=function(v){return v>=1000?(v/1000).toFixed(0)+'k':v.toFixed(0);};
-    frame('lv1',[{v:function(i){return LV.ma50[i];},live:L0.ma50,col:'var(--ink-2,var(--ink))'},{v:function(i){return LV.ma200[i];},live:L0.ma200,col:'var(--muted)',dash:'4 3',w:1.4},{v:function(i){return LV.close[i];},live:L0.close,col:'var(--line-strong,var(--muted))',w:1}],
-      '나스닥 100 TR 50일, 200일 이동평균',LV.m[li]+' 말 50일 '+LV.ma50[li].toFixed(0)+' · 200일 '+LV.ma200[li].toFixed(0)+(live?' · 최신 '+L0.ma50.toFixed(0)+' / '+L0.ma200.toFixed(0):''),k0);
-    frame('lv2',[{v:function(i){return gap(i)*100;},live:gl*100,col:'var(--ink-2,var(--ink))'}],
-      '50일 평균 ÷ 200일 평균 − 1 (%)',LV.m[li]+' 말 '+(g0>0?'+':'')+(g0*100).toFixed(1)+'%'+(live?' · 최신 '+(gl>0?'+':'')+(gl*100).toFixed(1)+'%':''),function(v){return (v>0?'+':'')+v.toFixed(0);},
-      function(Y,L,W,Rr){return '<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--muted)" stroke-width="1"/>';});
-    document.getElementById('lv1').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--ink-2,var(--ink))"></i>50일 평균<i style="background:var(--muted)"></i>200일 평균(점선)<i style="background:var(--muted);opacity:.5"></i>월말 종가<i style="background:var(--hot)"></i>50일 < 200일 → 다음 달 나스닥 100 ETF</p>');
-    document.getElementById('lv2').insertAdjacentHTML('beforeend','<p class="lvk"><i style="background:var(--hot)"></i>0 아래 → 다음 달 나스닥 100 ETF (QQQM)</p>');
-  }
-  fetch('data/sbc/ndx_ma.json?v='+Date.now()).then(function(r){return r.json();}).then(function(j){LV=j;draw();}).catch(function(){});
-})();
-</script>
 
 <!-- GUIDE:BEGIN -->
 <style>
@@ -1426,7 +1372,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 })();
 </script>
 
-<details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">나스닥 100 종목 가운데 직원에게 주식으로 보상을 많이 준 회사 50종목을 골라, 시가총액(지수) 비중대로 담습니다. 주식 보상이 인재를 붙잡고 혁신을 끌어내 뒤 성과로 이어지는 점을 노립니다.</p><div class="ptree" data-tree="sbc_ndx"></div><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>나스닥 100 구성 종목, 종류주는 큰 쪽 하나만</td></tr><tr><td class="k">2. 신호</td><td>주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ 회계연도 초 시가총액. 비용은 SEC 10-K 에 처음 공시된 값, 판단일 전날까지 제출된 것만. 회계연도 말 3개월 뒤부터 쓰고, 1년 3개월이 지나도록 새 10-K 가 없으면 신호 없음</td></tr><tr><td class="k">3. 바구니</td><td>신호 상위 50종목, 지수 비중(시가총액), 한 종목 10% 상한</td></tr><tr><td class="k">4. 하락 방어</td><td>판단일 나스닥 100 TR 의 50거래일 이동평균이 200거래일 이동평균보다 낮으면 그달은 나스닥 100 보유</td></tr><tr><td class="k">5. 매매</td><td>월말 판단, 다음 달 첫 거래일 종가 체결. 거래비용 8bp</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Sloan, Wang (2026)<br><span style="color:var(--muted);font-size:.78rem">원고(SSRN), 2026-10</span></td><td>미국 전체 상장 주식(Compustat · CRSP, 2006 ~ 2023, 주가 5달러 이상, 4만 4,822 회사-해)을 주식 보상 발행으로 <b>십분위</b>로 나눠 회계연도 말 4개월 뒤부터 보유하면, 같은 비중 기준 <b>상위 10% − 하위 10%</b> 3년 누적 수익 차이가 +16.19%(t 3.22). 시가총액 가중 +14.88%, 업종 안 +12.12%</td><td>신호 정의 그대로</td></tr><tr><td>Hochberg, Lindsey (2010)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies 23(11)</span></td><td>임원이 아닌 직원에게 넓게 준 스톡옵션의 유인이 클수록 뒤 영업 성과가 좋다. 직원이 적고 성장 기회가 큰 회사에서 뚜렷</td><td>주식 보상이 성과로 이어지는 기전</td></tr><tr><td>Chang, Fu, Low, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics 115(1)</span></td><td>일반 직원 스톡옵션이 많은 회사일수록 특허 수와 인용이 많다. 주로 위험을 감수하게 만드는 유인 때문</td><td>주식 보상 → 혁신</td></tr><tr><td>Eisfeldt, Papanikolaou (2013)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 68(4)</span></td><td>핵심 인재에 붙은 조직 자본이 큰 회사는 인재 이탈 위험만큼 기대수익이 높다</td><td>주식 보상 = 인재 붙잡기 비용, 그 위험 프리미엄</td></tr><tr><td>Eisfeldt, Falato, Xiaolan (2023)<br><span style="color:var(--muted);font-size:.78rem">NBER Macroeconomics Annual 37</span></td><td>고숙련 인재는 주식 보상으로 회사의 일부 주주가 된다. 이를 넣으면 고숙련 노동 몫의 감소가 거의 사라진다</td><td>주식 보상이 인적 자본 몫이라는 해석</td></tr><tr><td>Brock, Lakonishok, LeBaron (1992)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 47(5)</span></td><td>다우 지수 90년 자료에서 짧은 이동평균이 긴 이동평균(50일, 150일, 200일 등)보다 위일 때의 수익이 아래일 때보다 높고 변동성은 낮았다</td><td>하락 방어: 50일선이 200일선 아래면 그달 지수(QQQM)로</td></tr><tr><td>Faber (2007)<br><span style="color:var(--muted);font-size:.78rem">Journal of Wealth Management 9(4)</span></td><td>자산마다 장기 이동평균(10개월, 약 200거래일) 아래로 내려가면 빠지는 규칙이 수익은 비슷하게 두고 큰 하락을 줄였다</td><td>추세가 꺾인 달 위험을 줄이는 근거</td></tr></table></div></details>
+<details class="gd" open><summary>전략 설명서</summary><div class="gb"><p class="one">나스닥 100 종목 가운데 직원에게 주식으로 보상을 많이 준 회사 50종목을 골라, 시가총액(지수) 비중대로 담습니다. 주식 보상이 인재를 붙잡고 혁신을 끌어내 뒤 성과로 이어지는 점을 노립니다.</p><div class="ptree" data-tree="sbc_ndx"></div><h3>규칙</h3><table><tr><td class="k">1. 유니버스</td><td>나스닥 100 구성 종목, 종류주는 큰 쪽 하나만</td></tr><tr><td class="k">2. 신호</td><td>주식 보상 발행 = 마지막 회계연도 주식 보상 비용 ÷ 회계연도 초 시가총액. 비용은 SEC 10-K 에 처음 공시된 값, 판단일 전날까지 제출된 것만. 회계연도 말 3개월 뒤부터 쓰고, 1년 3개월이 지나도록 새 10-K 가 없으면 신호 없음</td></tr><tr><td class="k">3. 바구니</td><td>신호 상위 50종목, 지수 비중(시가총액), 한 종목 10% 상한</td></tr><tr><td class="k">4. 매매</td><td>월말 판단, 다음 달 첫 거래일 종가 체결. 거래비용 8bp</td></tr></table><h3>근거 논문</h3><table><tr><th>논문</th><th>찾은 것</th><th>이 전략에서 쓰는 곳</th></tr><tr><td>Sloan, Wang (2026)<br><span style="color:var(--muted);font-size:.78rem">원고(SSRN), 2026-10</span></td><td>미국 전체 상장 주식(Compustat · CRSP, 2006 ~ 2023, 주가 5달러 이상, 4만 4,822 회사-해)을 주식 보상 발행으로 <b>십분위</b>로 나눠 회계연도 말 4개월 뒤부터 보유하면, 같은 비중 기준 <b>상위 10% − 하위 10%</b> 3년 누적 수익 차이가 +16.19%(t 3.22). 시가총액 가중 +14.88%, 업종 안 +12.12%</td><td>신호 정의 그대로</td></tr><tr><td>Hochberg, Lindsey (2010)<br><span style="color:var(--muted);font-size:.78rem">Review of Financial Studies 23(11)</span></td><td>임원이 아닌 직원에게 넓게 준 스톡옵션의 유인이 클수록 뒤 영업 성과가 좋다. 직원이 적고 성장 기회가 큰 회사에서 뚜렷</td><td>주식 보상이 성과로 이어지는 기전</td></tr><tr><td>Chang, Fu, Low, Zhang (2015)<br><span style="color:var(--muted);font-size:.78rem">Journal of Financial Economics 115(1)</span></td><td>일반 직원 스톡옵션이 많은 회사일수록 특허 수와 인용이 많다. 주로 위험을 감수하게 만드는 유인 때문</td><td>주식 보상 → 혁신</td></tr><tr><td>Eisfeldt, Papanikolaou (2013)<br><span style="color:var(--muted);font-size:.78rem">Journal of Finance 68(4)</span></td><td>핵심 인재에 붙은 조직 자본이 큰 회사는 인재 이탈 위험만큼 기대수익이 높다</td><td>주식 보상 = 인재 붙잡기 비용, 그 위험 프리미엄</td></tr><tr><td>Eisfeldt, Falato, Xiaolan (2023)<br><span style="color:var(--muted);font-size:.78rem">NBER Macroeconomics Annual 37</span></td><td>고숙련 인재는 주식 보상으로 회사의 일부 주주가 된다. 이를 넣으면 고숙련 노동 몫의 감소가 거의 사라진다</td><td>주식 보상이 인적 자본 몫이라는 해석</td></tr></table></div></details>
 <!-- GUIDE:END -->
 
   <section aria-labelledby="m-h">
