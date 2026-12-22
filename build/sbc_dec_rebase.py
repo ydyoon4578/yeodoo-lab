@@ -19,7 +19,7 @@ for u, f in (("ndx", "inputs.json"),):   # 2026-12-10 S&P 500 판 뺌
     if "prev_old_rule" not in inp: inp["prev_old_rule"] = inp["hold_nav"]
     rows = sorted([r for r in sg["rows"] if r.get("rank") and iw.get(r["t"])], key=lambda r: r["rank"])[:50]
     raw = {r["t"]: iw[r["t"]] * (1.0 if u == "ndx" else max(0.0, 2 * r["p"])) for r in rows}; s = sum(raw.values())   # 2026-12-09 나스닥 100 = 시가총액(지수) 비중 그대로
-    w = recap({t: v / s for t, v in raw.items()}, 0.10)
+    w = recap({t: v / s for t, v in raw.items()}, 1.0 if (u == "ndx" and inp["decision_date"] >= "2026-12-31") else 0.10)  # 2026-12-22 나스닥 100 상한 폐지, 12-31 판단부터
     if u == "ndx":   # 2026-12-21 사용자 «Drop the defense»: 50/200 교차 하락 방어 폐지(방어 없음 IR 1.19 대 1.16, 같은 기준). 늘 50종목
         for k in ("trend200", "vol", "cross", "alt_w"): inp.pop(k, None)
     old = inp["prev_old_rule"]
