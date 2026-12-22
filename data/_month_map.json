@@ -78,8 +78,8 @@
  "persistence": {
   "top5_carry_pct": 12.561983471074381,
   "random_pct": 5.808970574231026,
-  "rank_rho_median": -0.015938149413546546,
-  "rank_rho_mean": -0.005351427098943107
+  "rank_rho_median": -0.0011799513930470923,
+  "rank_rho_mean": -0.003857885982634728
  },
  "kinds": [
   {
@@ -958,7 +958,7 @@
    "level": "상",
    "n_months": 41,
    "spx_mean": 0.67,
-   "med_ex": 0.06,
+   "med_ex": 0.08,
    "recur": [
     {
      "sid": "g-overlap-top10-ov",
@@ -2963,7 +2963,7 @@
     {
      "sid": "a-overnight-ndx",
      "name": "오버나이트 보유 (QQQ 종가→시가)",
-     "ex": -9.3
+     "ex": -9.31
     }
    ],
    "med": -1.09
@@ -9176,7 +9176,7 @@
    "m": "2026-12",
    "spx": -2.02,
    "ndx": 1.26,
-   "vol": 0.29436,
+   "vol": 0.2606,
    "disp": 0.07676,
    "rate12": 0.8,
    "breadth12": 0.06482,
@@ -9209,34 +9209,34 @@
      "ex": 1.33
     },
     {
-     "sid": "a-overnight",
-     "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
-     "ex": 0.28
+     "sid": "a-st-rp-trend",
+     "name": "위험균형 × 개별 추세 게이트 (2단)",
+     "ex": 0.67
     },
     {
-     "sid": "a-mf-satellite",
-     "name": "매니지드 퓨처스 위성 배분 (DBMF 20%)",
-     "ex": 0.1
+     "sid": "a-overnight",
+     "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
+     "ex": 0.34
     }
    ],
    "bot": [
     {
      "sid": "a-sector-rp",
      "name": "섹터 리스크패리티",
-     "ex": -2.49
+     "ex": -1.2
     },
     {
      "sid": "a-sec-lowvol",
      "name": "저변동 섹터 상위 3",
-     "ex": -3.16
+     "ex": -1.4
     },
     {
      "sid": "a-overnight-ndx",
      "name": "오버나이트 보유 (QQQ 종가→시가)",
-     "ex": -3.46
+     "ex": -3.07
     }
    ],
-   "med": -0.28
+   "med": 0.11
   }
  ]
 }
