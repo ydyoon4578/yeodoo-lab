@@ -76,10 +76,10 @@
   ]
  },
  "persistence": {
-  "top5_carry_pct": 12.396694214876034,
+  "top5_carry_pct": 12.561983471074381,
   "random_pct": 5.808970574231026,
   "rank_rho_median": -0.015938149413546546,
-  "rank_rho_mean": -0.005887647743134958
+  "rank_rho_mean": -0.005124980258298797
  },
  "kinds": [
   {
@@ -309,8 +309,8 @@
      "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
      "hit": 4,
      "in_pct": 20.0,
-     "all_pct": 11.5,
-     "lift": 8.5
+     "all_pct": 12.3,
+     "lift": 7.7
     }
    ]
   },
@@ -463,20 +463,20 @@
      "lift": 8.0
     },
     {
+     "sid": "a-curve-factorsw",
+     "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
+     "hit": 8,
+     "in_pct": 19.5,
+     "all_pct": 12.3,
+     "lift": 7.2
+    },
+    {
      "sid": "a-rel-mom3",
      "name": "3자산 상대 모멘텀 (SPY·TLT·GLD)",
      "hit": 8,
      "in_pct": 19.5,
      "all_pct": 13.1,
      "lift": 6.4
-    },
-    {
-     "sid": "a-curve-factorsw",
-     "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
-     "hit": 7,
-     "in_pct": 17.1,
-     "all_pct": 11.5,
-     "lift": 5.6
     },
     {
      "sid": "a-abs-mom",
@@ -679,20 +679,20 @@
      "lift": 11.9
     },
     {
-     "sid": "a-curve-factorsw",
-     "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
-     "hit": 8,
-     "in_pct": 20.0,
-     "all_pct": 11.5,
-     "lift": 8.5
-    },
-    {
      "sid": "t-m-erc",
      "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
      "hit": 12,
      "in_pct": 30.0,
      "all_pct": 22.1,
      "lift": 7.9
+    },
+    {
+     "sid": "a-curve-factorsw",
+     "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
+     "hit": 8,
+     "in_pct": 20.0,
+     "all_pct": 12.3,
+     "lift": 7.7
     },
     {
      "sid": "t-x-mom12",
@@ -1171,8 +1171,8 @@
      "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
      "hit": 7,
      "in_pct": 17.1,
-     "all_pct": 11.5,
-     "lift": 5.6
+     "all_pct": 12.3,
+     "lift": 4.8
     },
     {
      "sid": "t-x-echo",
@@ -3679,7 +3679,7 @@
     {
      "sid": "a-credit-gate",
      "name": "신용 레짐 게이트 (HYG/LQD 프록시)",
-     "ex": -2.7
+     "ex": -2.71
     },
     {
      "sid": "t-x-echo",
@@ -9176,7 +9176,7 @@
    "m": "2026-12",
    "spx": -2.02,
    "ndx": 1.26,
-   "vol": 0.20614,
+   "vol": 0.20598,
    "disp": 0.07951,
    "rate12": 0.84,
    "breadth12": 0.0666,
@@ -9209,34 +9209,34 @@
      "ex": 1.33
     },
     {
-     "sid": "a-st-rp-trend",
-     "name": "위험균형 × 개별 추세 게이트 (2단)",
-     "ex": 0.1
+     "sid": "a-curve-factorsw",
+     "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
+     "ex": 0.11
     },
     {
-     "sid": "a-infl-real",
-     "name": "인플레이션 국면 실물자산 배분",
-     "ex": 0.08
+     "sid": "a-fx-factorsw-mom",
+     "name": "달러 축 팩터 전환 (모멘텀 ↔ 저변동)",
+     "ex": 0.11
     }
    ],
    "bot": [
     {
-     "sid": "a-taa-baa-b",
-     "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
-     "ex": -1.45
+     "sid": "a-taa-baa-a",
+     "name": "대담형 자산배분 BAA (공격형 · 1종 집중)",
+     "ex": -2.26
     },
     {
-     "sid": "a-sec-lowvol",
-     "name": "저변동 섹터 상위 3",
-     "ex": -1.72
+     "sid": "a-taa-baa-b",
+     "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
+     "ex": -2.26
     },
     {
      "sid": "a-overnight-ndx",
      "name": "오버나이트 보유 (QQQ 종가→시가)",
-     "ex": -4.49
+     "ex": -4.74
     }
    ],
-   "med": -0.23
+   "med": -0.49
   }
  ]
 }
