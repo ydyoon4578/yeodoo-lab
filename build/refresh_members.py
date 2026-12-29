@@ -268,6 +268,9 @@ def main() -> int:
     #   🚨 원천이 이긴다. grp 이 이미 있으면 건드리지 않는다 — 위키·지수사가 나중에 GICS 를
     #     실으면 수기값은 저절로 물러난다. 그래야 두 값이 조용히 싸우지 않는다.
     #   🚨 섹터는 바꾸지 않는다. 산업그룹만 채운다.
+    #   🚨 2026-12-29 — 단, NDX 신규 편입 종목은 기존 명단에 없어 섹터 자체가
+    #     빈 칸이다(ANT·MDLN). 그때만 수기 표의 sector 로 빈 칸을 메운다.
+    #     섹터가 이미 있으면 수기 sector 는 무시한다(원천이 이긴다).
     #   grp_src 를 남겨 화면이 '이 종목은 수기'라고 말할 수 있게 한다.
     man_used, man_stale = [], []
     try:
@@ -280,9 +283,11 @@ def main() -> int:
         if t not in new:
             man_stale.append(t)                     # 유니버스에서 빠진 종목의 수기값
             continue
-        if new[t].get("grp"):
+        if new[t].get("grp") and (new[t].get("sector") or not mv.get("sector")):
             man_stale.append(t)                     # 원천이 값을 줬다 — 수기값은 이제 불필요
             continue
+        if not new[t].get("sector") and mv.get("sector"):
+            new[t]["sector"] = mv["sector"]
         new[t]["grp"] = mv["grp"]
         if mv.get("ind"):
             new[t]["ind"] = mv["ind"]

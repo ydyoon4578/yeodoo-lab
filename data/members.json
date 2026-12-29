@@ -1,14 +1,24 @@
 {
- "as_of_members": "2026-12-18",
+ "as_of_members": "2026-12-29",
  "note": "지수 편입 명단. 출처 — S&P 500: 위키백과 목록 + SSGA SPY 보유내역 교차 확인, NASDAQ-100: 위키백과 목록. 오늘 스냅샷이며 과거 편입 이력이 아니다(백테스트의 생존편향은 각 결과 화면에 별도 명시).",
  "gates": {
   "spx_n": 503,
   "ndx_n": 101,
-  "added": [],
-  "removed": [],
+  "added": [
+   "ANT",
+   "LNG",
+   "MDLN",
+   "ROIV"
+  ],
+  "removed": [
+   "ALNY",
+   "ARE",
+   "CRWV",
+   "MOS"
+  ],
   "cross_check": "SPY 보유내역 대조",
   "sector_changed": [],
-  "name_style_kept": 507,
+  "name_style_kept": 503,
   "ndx_caveat": "NASDAQ-100은 교차할 1차 자료를 못 찾아 변동 상한에만 의존한다"
  },
  "members": {
@@ -259,16 +269,6 @@
    "grp": "Capital Goods",
    "ind": "Building Products"
   },
-  "ALNY": {
-   "name": "ALNYLAM PHARMACEUTICALS INC",
-   "sector": "Health Care",
-   "idx": [
-    "NDX"
-   ],
-   "grp": "Pharmaceuticals, Biotechnology  & Life Sciences",
-   "ind": "Biotechnology",
-   "grp_src": "manual"
-  },
   "AMAT": {
    "name": "APPLIED MATERIALS INC",
    "sector": "Information Technology",
@@ -363,6 +363,16 @@
    "grp": "Technology Hardware & Equipment",
    "ind": "Communications Equipment"
   },
+  "ANT": {
+   "name": "Anthropic",
+   "sector": "Information Technology",
+   "idx": [
+    "NDX"
+   ],
+   "grp": "Software & Services",
+   "ind": "Software",
+   "grp_src": "manual"
+  },
   "AON": {
    "name": "AON PLC-CLASS A",
    "sector": "Financials",
@@ -443,16 +453,6 @@
    "sub": "Automotive Parts & Equipment",
    "grp": "Automobiles & Components",
    "ind": "Automobile Components"
-  },
-  "ARE": {
-   "name": "ALEXANDRIA REAL ESTATE EQUIT",
-   "sector": "Real Estate",
-   "idx": [
-    "SPX"
-   ],
-   "sub": "Office REITs",
-   "grp": "Equity Real Estate Investment Trusts (REITs)",
-   "ind": "Office REITs"
   },
   "ARES": {
    "name": "ARES MANAGEMENT CORP - A",
@@ -1234,16 +1234,6 @@
    "grp": "Software & Services",
    "ind": "Software"
   },
-  "CRWV": {
-   "name": "COREWEAVE INC-CL A",
-   "sector": "Information Technology",
-   "idx": [
-    "NDX"
-   ],
-   "grp": "Software & Services",
-   "ind": "IT Services",
-   "grp_src": "manual"
-  },
   "CSCO": {
    "name": "CISCO SYSTEMS INC",
    "sector": "Information Technology",
@@ -1573,7 +1563,6 @@
    "name": "DEXCOM INC",
    "sector": "Health Care",
    "idx": [
-    "NDX",
     "SPX"
    ],
    "sub": "Health Care Equipment",
@@ -2180,6 +2169,7 @@
    "name": "GENERAL MOTORS CO",
    "sector": "Consumer Discretionary",
    "idx": [
+    "NDX",
     "SPX"
    ],
    "sub": "Automobile Manufacturers",
@@ -2342,6 +2332,7 @@
    "name": "HILTON WORLDWIDE HOLDINGS IN",
    "sector": "Consumer Discretionary",
    "idx": [
+    "NDX",
     "SPX"
    ],
    "sub": "Hotels, Resorts & Cruise Lines",
@@ -2810,6 +2801,7 @@
    "name": "KIMBERLY-CLARK CORP",
    "sector": "Consumer Staples",
    "idx": [
+    "NDX",
     "SPX"
    ],
    "sub": "Household Products",
@@ -2948,6 +2940,16 @@
    "grp": "Capital Goods",
    "ind": "Aerospace & Defense"
   },
+  "LNG": {
+   "name": "Cheniere Energy",
+   "sector": "Energy",
+   "idx": [
+    "SPX"
+   ],
+   "sub": "Oil & Gas Storage & Transportation",
+   "grp": "Energy",
+   "ind": "Oil, Gas & Consumable Fuels"
+  },
   "LNT": {
    "name": "ALLIANT ENERGY CORP",
    "sector": "Utilities",
@@ -3084,7 +3086,6 @@
    "name": "MICROCHIP TECHNOLOGY INC",
    "sector": "Information Technology",
    "idx": [
-    "NDX",
     "SPX"
    ],
    "sub": "Semiconductors",
@@ -3110,6 +3111,16 @@
    "sub": "Financial Exchanges & Data",
    "grp": "Financial Services",
    "ind": "Capital Markets"
+  },
+  "MDLN": {
+   "name": "Medline Inc.",
+   "sector": "Health Care",
+   "idx": [
+    "NDX"
+   ],
+   "grp": "Health Care Equipment & Services",
+   "ind": "Health Care Equipment & Supplies",
+   "grp_src": "manual"
   },
   "MDLZ": {
    "name": "MONDELEZ INTERNATIONAL INC-A",
@@ -3223,16 +3234,6 @@
    "sub": "Tobacco",
    "grp": "Food, Beverage & Tobacco",
    "ind": "Tobacco"
-  },
-  "MOS": {
-   "name": "MOSAIC CO/THE",
-   "sector": "Materials",
-   "idx": [
-    "SPX"
-   ],
-   "sub": "Fertilizers & Agricultural Chemicals",
-   "grp": "Materials",
-   "ind": "Chemicals"
   },
   "MPC": {
    "name": "MARATHON PETROLEUM CORP",
@@ -3606,7 +3607,6 @@
    "name": "OLD DOMINION FREIGHT LINE",
    "sector": "Industrials",
    "idx": [
-    "NDX",
     "SPX"
    ],
    "sub": "Cargo Ground Transportation",
@@ -4121,6 +4121,16 @@
    "sub": "Health Care Equipment",
    "grp": "Health Care Equipment & Services",
    "ind": "Health Care Equipment & Supplies"
+  },
+  "ROIV": {
+   "name": "Roivant Sciences",
+   "sector": "Health Care",
+   "idx": [
+    "SPX"
+   ],
+   "sub": "Biotechnology",
+   "grp": "Pharmaceuticals, Biotechnology  & Life Sciences",
+   "ind": "Biotechnology"
   },
   "ROK": {
    "name": "ROCKWELL AUTOMATION INC",
