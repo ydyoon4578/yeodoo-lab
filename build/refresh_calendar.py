@@ -151,6 +151,13 @@ def main() -> int:
         rel[rid]["gap_days"] = med
         rel[rid]["kind"] = kind
 
+    # 🚨 2026-12-29 — 창 안에 발표일이 하나도 없는 릴리스는 위 루프를 안 거쳐
+    #    kind 가 없고, 아래 kinds 집계가 KeyError 로 죽었다(12-26 실패).
+    #    날짜가 없는 릴리스는 간격을 잴 수 없으니 '부정기' 로 둔다.
+    for v in rel.values():
+        v.setdefault("gap_days", None)
+        v.setdefault("kind", "부정기")
+
     fut = [r for r in dedup if r["d"] >= today.isoformat()]
     doc = {
         "note": "FRED 릴리스 일정. 이 랩의 국면 판정이 실제로 쓰는 39개 시리즈가 어느 릴리스에 "

@@ -50,16 +50,27 @@ def _parse_date(v):
 
 
 def us_session_days_behind(as_of: str, expected: str) -> int:
-    """기대 최신 미국 세션 기준 지연 n. as_of==기대 세션 → 1, 한 세션 뒤 → 2, 더 최신 → 0."""
+    """기대 최신 미국 세션 기준 지연 n. as_of==기대 세션 → 1, 한 세션 뒤 → 2, 더 최신 → 0.
+
+    🚨 2026-12-29 — 구간 안 미국 휴장일을 빼고 센다. 종전엔 평일만 세서
+    as_of 2026-12-24(목) · 기대 세션 12-28(월) 인데 성탄절(12-25 금)을
+    영업일로 세어 n=3 으로 오탐 실패했다(실제 한 세션 지연 = n=2).
+    휴장일 규칙은 should_refresh 한 곳에만 둔다(기대 세션 판정과 공유)."""
     a, e = _parse_date(as_of), _parse_date(expected)
     if a > e:
         return 0
     if a == e:
         return 1
-    return 1 + biz_days_behind(as_of, e)
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from should_refresh import _us_holidays
+    hol = set()
+    for y in range(a.year, e.year + 1):
+        hol |= _us_holidays(y)
+    return 1 + biz_days_behind(as_of, e, holidays=hol)
 
 
-def biz_days_behind(as_of: str, today) -> int:
+def biz_days_behind(as_of: str, today, holidays=frozenset()) -> int:
     """(as_of, today] 구간의 영업일 수. 기존 페이지 '3영업일 지연 경고' JS와 동일 규약.
 
     해외=국내 T-1이라 정상 일일 갱신은 기준일=어제 → n=1. 갱신이 한 번 누락되면 n=2.
@@ -76,7 +87,7 @@ def biz_days_behind(as_of: str, today) -> int:
     n = 0
     while cur < today and n < 60:
         cur = cur + timedelta(days=1)
-        if cur.weekday() < 5:      # 0=월 … 4=금
+        if cur.weekday() < 5 and cur.isoformat() not in holidays:  # 0=월 … 4=금, 휴장 제외
             n += 1
     return n
 

@@ -7,6 +7,9 @@
 """
 import json
 import os
+import sys
+try: sys.stdout.reconfigure(encoding="utf-8")   # Windows 콘솔(cp949) UnicodeEncodeError 방지 (validate_site 관문)
+except Exception: pass
 import urllib.request
 
 UA = {"User-Agent": "yeodoo-lab ydyoon4578@users.noreply.github.com"}
