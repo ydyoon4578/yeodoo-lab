@@ -46,6 +46,8 @@ function Say($m) {
 function Fail($m) {
   Say ("[X] " + $m)
   Say "-- 중단. 작업물은 그대로 둔다(git status 로 확인할 것)."
+  # 2026-12-30 — 12-18 부터 여섯 번 실패한 것을 아무도 몰랐다(스케줄러에는 0x0 으로 찍힌다). 화면에 알린다.
+  try { & "$env:SystemRoot\System32\msg.exe" $env:USERNAME /TIME:36000 ("전략 탐색 풀 갱신 실패: " + $m) 2>&1 | Out-Null } catch {}
   exit 1
 }
 
@@ -184,6 +186,11 @@ $outTxt = if (Test-Path $outFile) { Get-Content $outFile -Raw -Encoding utf8 } e
 $errTxt = if (Test-Path $errFile) { Get-Content $errFile -Raw -Encoding utf8 } else { "" }
 if ($errTxt -and $errTxt.Trim()) { Say ("claude stderr: " + $errTxt.Trim()) }
 
+# 2026-12-30 — 로그인이 막히면 5초 만에 끝난다. «아무것도 안 바뀌었다» 로 뭉개지 말고 원인을 말한다.
+if (($outTxt + $errTxt) -match "Failed to authenticate|OAuth (token|session|access token)") {
+  Fail "Claude 로그인이 막혔다 - claude setup-token 으로 새 토큰을 받아 CLAUDE_CODE_OAUTH_TOKEN 을 바꿀 것"
+}
+
 # 보고 한 줄(DONE ...)을 커밋 메시지에 쓴다. 없으면 기본 문구로 간다.
 $doneLine = ($outTxt -split "`n" | Where-Object { $_ -match "^\s*DONE\s" } | Select-Object -Last 1)
 if ($doneLine) { $doneLine = ($doneLine.Trim() -replace "^DONE\s*", "") } else { $doneLine = "최근동향 갱신" }
@@ -225,23 +232,41 @@ if ($vcExit -ne 0) { Fail "검증이 기준선보다 나빠졌다 - 오늘 갱�
 
 # ── ⑤ 갱신 피드 + 커밋·푸시 ────────────────────────────────────────────
 $today = Get-Date -Format "yyyy-MM-dd"
-$lu = & $Python (Join-Path $Repo "build\log_update.py") "rotation" $doneLine 2>&1
-$lu | ForEach-Object { Say ("  " + $_) }
-
 if ($DryRun) { Say "[DryRun] 여기까지. 커밋·푸시는 안 한다."; Say "===== 끝 ====="; exit 0 }
 
-git add data/rotation_pool.json data/updates.json data/asof.json
-# 🚨 git status 의 'M' 만 믿으면 안 된다. 이 저장소는 core.autocrlf=true 이고 커밋본은 LF 인데
-#   파이썬이 파일을 LF 로 다시 쓰면 **내용이 똑같아도** 작업본이 M 으로 뜬다(줄끝 정규화).
-#   그 상태로 커밋하면 'nothing to commit' 으로 죽는다. 스테이지에 실제로 뭔가 올라갔는지 본다.
-git diff --cached --quiet
-if ($LASTEXITCODE -eq 0) {
-  Fail "스테이지가 비었다 - 파일은 다시 써졌지만 내용이 그대로다. claude 가 실질적으로 아무것도 안 바꿨다."
+# 2026-12-30 — 07:55 에 받고 10분쯤 조사하는 사이 CI 자동 커밋이 먼저 올라가 푸시가 막혔다(12-14·15·17).
+#   asof·updates 는 CI 도 고치는 생성물이라 커밋 뒤에 rebase 하면 충돌한다. 그래서 커밋 **전에** 둘을
+#   되돌리고 origin 을 다시 받은 다음, 그 위에서 새로 만들어 커밋한다. 그래도 밀리면 세 번까지 되풀이한다.
+$gen = @("data/asof.json", "data/updates.json")
+foreach ($g in $gen) { if ($before -contains $g) { Fail ($g + " 이 시작 전부터 수정돼 있었다 - 사람의 작업물이라 되돌리지 않는다") } }
+$pushed = $false
+for ($try = 1; $try -le 3 -and -not $pushed; $try++) {
+  git checkout --quiet -- $gen
+  git pull --rebase --autostash --quiet origin main
+  if ($LASTEXITCODE -ne 0) { git rebase --abort 2>&1 | Out-Null; Fail "커밋 전 git pull 실패" }
+  # autostash 를 되돌리다 부딪치면 pull 은 성공으로 끝나고 충돌 표시만 남는다.
+  if (@(git diff --name-only --diff-filter=U).Count -gt 0) { Fail "조사하는 사이 origin 의 풀도 바뀌어 충돌했다 - git stash list 에 작업물이 있다" }
+  $ai = & $Python (Join-Path $Repo "build\asof_index.py") 2>&1
+  if ($LASTEXITCODE -ne 0) { $ai | ForEach-Object { Say ("  " + $_) }; Fail "asof_index 실패" }
+  $lu = & $Python (Join-Path $Repo "build\log_update.py") "rotation" $doneLine 2>&1
+  $lu | ForEach-Object { Say ("  " + $_) }
+
+  git add data/rotation_pool.json data/updates.json data/asof.json
+  # 🚨 git status 의 'M' 만 믿으면 안 된다(core.autocrlf 줄끝 정규화). 스테이지에 풀이 실제로 올라갔는지 본다.
+  git diff --cached --quiet -- data/rotation_pool.json
+  if ($LASTEXITCODE -eq 0) {
+    Fail "스테이지에 풀 변경이 없다 - 파일은 다시 써졌지만 내용이 그대로다."
+  }
+  git commit --quiet -m ("chore(rotation): " + $doneLine + " (" + $today + ")") -- data/rotation_pool.json data/updates.json data/asof.json
+  if ($LASTEXITCODE -ne 0) { Fail "커밋 실패" }
+  git push --quiet origin main
+  if ($LASTEXITCODE -eq 0) { $pushed = $true }
+  elseif ($try -lt 3) {
+    Say ("[!] 푸시가 밀렸다(" + $try + "번째) - 최신을 받아 다시 한다")
+    git reset --quiet --mixed HEAD~1
+  }
 }
-git commit --quiet -m ("chore(rotation): " + $doneLine + " (" + $today + ")")
-if ($LASTEXITCODE -ne 0) { Fail "커밋 실패" }
-git push --quiet origin main
-if ($LASTEXITCODE -ne 0) { Fail "푸시 실패 - 커밋은 남아 있다. 수동으로 push 할 것" }
+if (-not $pushed) { Fail "푸시 실패 - 커밋은 남아 있다. 수동으로 push 할 것" }
 
 Say ("[O] 완료 " + $headBefore + " -> " + (git rev-parse --short HEAD))
 Say "===== 끝 ====="
