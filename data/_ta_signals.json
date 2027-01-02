@@ -883,8 +883,8 @@
      "last": "2026-12-24",
      "days_ago": 7,
      "fired_today": false,
-     "state_now": false,
-     "state_days": 0,
+     "state_now": true,
+     "state_days": 7,
      "state_reon": 0,
      "fires": [
       "2026-01-06",
@@ -4791,8 +4791,8 @@
      "last": "2026-12-16",
      "days_ago": 15,
      "fired_today": false,
-     "state_now": false,
-     "state_days": 0,
+     "state_now": true,
+     "state_days": 15,
      "state_reon": 0,
      "fires": [
       "2026-01-07",
@@ -6974,8 +6974,8 @@
      "last": "2026-12-17",
      "days_ago": 14,
      "fired_today": false,
-     "state_now": false,
-     "state_days": null,
+     "state_now": true,
+     "state_days": 14,
      "state_reon": 0,
      "fires": [
       "2026-02-25",
@@ -7024,8 +7024,8 @@
      "last": "2026-09-21",
      "days_ago": 101,
      "fired_today": false,
-     "state_now": false,
-     "state_days": null,
+     "state_now": true,
+     "state_days": 7,
      "state_reon": 1,
      "fires": [
       "2026-04-10",
