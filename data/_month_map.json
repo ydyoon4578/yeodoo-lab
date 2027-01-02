@@ -1,10 +1,10 @@
 {
  "note": "달마다의 시장 상황과 그달 잘 간 전략. **서술이지 판정이 아니다.** 이 랩은 국면 조건부 규칙을 12번 시도해 11번 기각했고 시장상태 삼분위는 1592칸 중 3칸만 FDR 10% 를 넘었다.",
  "span": [
-  "2016-11",
-  "2026-12"
+  "2016-09",
+  "2026-09"
  ],
- "n_months": 122,
+ "n_months": 121,
  "n_rules_median": 89,
  "legend": [
   {
@@ -51,35 +51,35 @@
  "topn": 5,
  "cuts": {
   "vol1": [
-   0.10596,
-   0.1625
+   0.10541,
+   0.15089
   ],
   "disp": [
-   0.064,
-   0.07887
+   0.06396,
+   0.07788
   ],
   "rate12": [
-   0.03,
-   0.67
+   -0.01,
+   0.62
   ],
   "breadth12": [
    -0.05995,
-   -0.01438
+   -0.01491
   ],
   "conc": [
-   0.27353,
-   0.33154
+   0.26629,
+   0.32876
   ],
   "dconc12": [
-   0.00633,
+   0.00705,
    0.02734
   ]
  },
  "persistence": {
-  "top5_carry_pct": 12.231404958677686,
-  "random_pct": 5.757976212950727,
-  "rank_rho_median": -0.005121382226434351,
-  "rank_rho_mean": -0.004102942614763034
+  "top5_carry_pct": 12.5,
+  "random_pct": 5.718336483931948,
+  "rank_rho_median": -0.0029267108612593953,
+  "rank_rho_mean": -0.00025850130945293085
  },
  "kinds": [
   {
@@ -103,24 +103,24 @@
      "name": "3자산 상대 모멘텀 (SPY·TLT·GLD)",
      "hit": 6,
      "in_pct": 50.0,
-     "all_pct": 13.9,
-     "lift": 36.1
+     "all_pct": 14.0,
+     "lift": 36.0
     },
     {
      "sid": "a-tom",
      "name": "월말 효과 (마지막날 −1 ~ +3)",
      "hit": 5,
      "in_pct": 41.7,
-     "all_pct": 9.0,
-     "lift": 32.7
+     "all_pct": 8.3,
+     "lift": 33.4
     },
     {
      "sid": "a-st-minvar-lw",
      "name": "축소 공분산 최소분산 (Ledoit-Wolf 목표)",
      "hit": 4,
      "in_pct": 33.3,
-     "all_pct": 4.9,
-     "lift": 28.4
+     "all_pct": 4.1,
+     "lift": 29.2
     },
     {
      "sid": "a-abs-mom",
@@ -144,57 +144,57 @@
    "axis": "dir",
    "axis_ko": "그달 지수",
    "level": "하락",
-   "n_months": 28,
-   "spx_mean": -2.04,
-   "med_ex": 0.28,
+   "n_months": 27,
+   "spx_mean": -2.03,
+   "med_ex": 0.18,
    "recur": [
     {
      "sid": "a-overnight",
      "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
-     "hit": 7,
-     "in_pct": 25.0,
-     "all_pct": 10.7,
-     "lift": 14.3
+     "hit": 6,
+     "in_pct": 22.2,
+     "all_pct": 9.1,
+     "lift": 13.1
     },
     {
      "sid": "a-tom",
      "name": "월말 효과 (마지막날 −1 ~ +3)",
-     "hit": 6,
-     "in_pct": 21.4,
-     "all_pct": 9.0,
-     "lift": 12.4
+     "hit": 5,
+     "in_pct": 18.5,
+     "all_pct": 8.3,
+     "lift": 10.3
     },
     {
      "sid": "t-t-kama",
      "name": "적응형 이동평균 (효율성 비율)",
      "hit": 3,
-     "in_pct": 10.7,
+     "in_pct": 11.1,
      "all_pct": 2.5,
-     "lift": 8.3
+     "lift": 8.6
     },
     {
      "sid": "a-taa-baa-a",
      "name": "대담형 자산배분 BAA (공격형 · 1종 집중)",
      "hit": 4,
-     "in_pct": 14.3,
+     "in_pct": 14.8,
      "all_pct": 6.6,
-     "lift": 7.7
-    },
-    {
-     "sid": "a-overnight-ndx",
-     "name": "오버나이트 보유 (QQQ 종가→시가)",
-     "hit": 6,
-     "in_pct": 21.4,
-     "all_pct": 13.9,
-     "lift": 7.5
+     "lift": 8.2
     },
     {
      "sid": "a-taa-baa-b",
      "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
      "hit": 3,
-     "in_pct": 10.7,
+     "in_pct": 11.1,
      "all_pct": 4.1,
-     "lift": 6.6
+     "lift": 7.0
+    },
+    {
+     "sid": "a-overnight-ndx",
+     "name": "오버나이트 보유 (QQQ 종가→시가)",
+     "hit": 5,
+     "in_pct": 18.5,
+     "all_pct": 13.2,
+     "lift": 5.3
     }
    ]
   },
@@ -203,7 +203,7 @@
    "axis_ko": "그달 지수",
    "level": "상승",
    "n_months": 62,
-   "spx_mean": 2.24,
+   "spx_mean": 2.28,
    "med_ex": 0.04,
    "recur": [
     {
@@ -211,15 +211,15 @@
      "name": "저PSR (매출수익률 상위 10)",
      "hit": 14,
      "in_pct": 22.6,
-     "all_pct": 15.6,
-     "lift": 7.0
+     "all_pct": 15.7,
+     "lift": 6.9
     },
     {
      "sid": "t-x-agrow",
      "name": "자산성장 회피 (총자산 증가 최저)",
      "hit": 9,
      "in_pct": 14.5,
-     "all_pct": 8.2,
+     "all_pct": 8.3,
      "lift": 6.3
     },
     {
@@ -227,8 +227,8 @@
      "name": "잉여현금흐름 수익률 상위 10",
      "hit": 13,
      "in_pct": 21.0,
-     "all_pct": 15.6,
-     "lift": 5.4
+     "all_pct": 15.7,
+     "lift": 5.3
     },
     {
      "sid": "t-x-maxlow-band",
@@ -239,16 +239,16 @@
      "lift": 4.7
     },
     {
-     "sid": "t-x-lowde",
-     "name": "저부채 상위 10",
-     "hit": 10,
-     "in_pct": 16.1,
-     "all_pct": 11.5,
-     "lift": 4.7
+     "sid": "t-x-mommvol",
+     "name": "변동성 조정 모멘텀 상위 10",
+     "hit": 14,
+     "in_pct": 22.6,
+     "all_pct": 18.2,
+     "lift": 4.4
     },
     {
-     "sid": "t-x-payout-n50",
-     "name": "총주주환원수익률 상위 50 (원 전략 크기)",
+     "sid": "t-x-max5low",
+     "name": "복권형 회피 — MAX(5) 최하위 10",
      "hit": 7,
      "in_pct": 11.3,
      "all_pct": 7.4,
@@ -269,48 +269,48 @@
      "name": "에코 모멘텀 (12~7개월 전 구간)",
      "hit": 10,
      "in_pct": 50.0,
-     "all_pct": 22.1,
-     "lift": 27.9
+     "all_pct": 22.3,
+     "lift": 27.7
     },
     {
      "sid": "t-m-erc",
      "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
      "hit": 10,
      "in_pct": 50.0,
-     "all_pct": 22.1,
-     "lift": 27.9
+     "all_pct": 24.0,
+     "lift": 26.0
     },
     {
      "sid": "t-x-mom12",
      "name": "12-1 모멘텀 상위 10",
      "hit": 11,
      "in_pct": 55.0,
-     "all_pct": 27.9,
-     "lift": 27.1
+     "all_pct": 29.8,
+     "lift": 25.2
     },
     {
      "sid": "t-x-cdisc",
      "name": "비용규율 상위 10 (매출증가 − 원가증가)",
      "hit": 5,
      "in_pct": 25.0,
-     "all_pct": 11.5,
-     "lift": 13.5
+     "all_pct": 11.6,
+     "lift": 13.4
     },
     {
      "sid": "t-x-fip-disc",
      "name": "이산정보 모멘텀 · 6개월 보유 (거울)",
      "hit": 4,
      "in_pct": 20.0,
-     "all_pct": 8.2,
-     "lift": 11.8
+     "all_pct": 8.3,
+     "lift": 11.7
     },
     {
      "sid": "a-curve-factorsw",
      "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
      "hit": 4,
      "in_pct": 20.0,
-     "all_pct": 11.5,
-     "lift": 8.5
+     "all_pct": 10.7,
+     "lift": 9.3
     }
    ]
   },
@@ -319,7 +319,7 @@
    "axis_ko": "출렁임",
    "level": "하",
    "n_months": 40,
-   "spx_mean": 2.59,
+   "spx_mean": 2.51,
    "med_ex": 0.0,
    "recur": [
     {
@@ -327,8 +327,16 @@
      "name": "잉여현금흐름 수익률 상위 10",
      "hit": 10,
      "in_pct": 25.0,
-     "all_pct": 15.6,
-     "lift": 9.4
+     "all_pct": 15.7,
+     "lift": 9.3
+    },
+    {
+     "sid": "t-x-divgrow",
+     "name": "배당 증액률 상위 10",
+     "hit": 6,
+     "in_pct": 15.0,
+     "all_pct": 7.4,
+     "lift": 7.6
     },
     {
      "sid": "g-overlap-k2-new",
@@ -343,32 +351,24 @@
      "name": "자산성장 회피 (총자산 증가 최저)",
      "hit": 6,
      "in_pct": 15.0,
-     "all_pct": 8.2,
-     "lift": 6.8
+     "all_pct": 8.3,
+     "lift": 6.7
     },
     {
-     "sid": "t-x-dist200",
-     "name": "200일선 이격도 상위 10",
-     "hit": 11,
-     "in_pct": 27.5,
-     "all_pct": 21.3,
-     "lift": 6.2
+     "sid": "a-crypto-sat",
+     "name": "디지털자산 변동성 타깃 위성",
+     "hit": 3,
+     "in_pct": 7.5,
+     "all_pct": 2.5,
+     "lift": 5.0
     },
     {
-     "sid": "t-x-drift-t",
-     "name": "드리프트 t값 상위 10 (뉴이–웨스트)",
+     "sid": "t-x-sp",
+     "name": "저PSR (매출수익률 상위 10)",
      "hit": 8,
      "in_pct": 20.0,
-     "all_pct": 13.9,
-     "lift": 6.1
-    },
-    {
-     "sid": "t-x-divgrow",
-     "name": "배당 증액률 상위 10",
-     "hit": 5,
-     "in_pct": 12.5,
-     "all_pct": 6.6,
-     "lift": 5.9
+     "all_pct": 15.7,
+     "lift": 4.3
     }
    ]
   },
@@ -376,57 +376,57 @@
    "axis": "vol1",
    "axis_ko": "출렁임",
    "level": "중",
-   "n_months": 41,
-   "spx_mean": 1.43,
-   "med_ex": 0.11,
+   "n_months": 40,
+   "spx_mean": 1.45,
+   "med_ex": 0.15,
    "recur": [
     {
      "sid": "t-m-clust",
      "name": "상관 클러스터 10개 × 각 1종",
      "hit": 7,
-     "in_pct": 17.1,
-     "all_pct": 8.2,
-     "lift": 8.9
+     "in_pct": 17.5,
+     "all_pct": 8.3,
+     "lift": 9.2
+    },
+    {
+     "sid": "t-x-drift-t",
+     "name": "드리프트 t값 상위 10 (뉴이–웨스트)",
+     "hit": 8,
+     "in_pct": 20.0,
+     "all_pct": 14.0,
+     "lift": 6.0
+    },
+    {
+     "sid": "t-x-runs",
+     "name": "런 검정 z 최하위 10",
+     "hit": 5,
+     "in_pct": 12.5,
+     "all_pct": 7.4,
+     "lift": 5.1
     },
     {
      "sid": "t-x-max5low-band",
      "name": "복권형 회피 — MAX(5) 최하위 10 · 밴드 보유",
      "hit": 4,
-     "in_pct": 9.8,
-     "all_pct": 4.9,
-     "lift": 4.8
-    },
-    {
-     "sid": "t-x-payout-n50",
-     "name": "총주주환원수익률 상위 50 (원 전략 크기)",
-     "hit": 5,
-     "in_pct": 12.2,
-     "all_pct": 7.4,
-     "lift": 4.8
-    },
-    {
-     "sid": "t-x-max5low",
-     "name": "복권형 회피 — MAX(5) 최하위 10",
-     "hit": 5,
-     "in_pct": 12.2,
-     "all_pct": 7.4,
-     "lift": 4.8
+     "in_pct": 10.0,
+     "all_pct": 5.0,
+     "lift": 5.0
     },
     {
      "sid": "t-x-mommvol",
      "name": "변동성 조정 모멘텀 상위 10",
      "hit": 9,
-     "in_pct": 22.0,
-     "all_pct": 18.0,
-     "lift": 3.9
+     "in_pct": 22.5,
+     "all_pct": 18.2,
+     "lift": 4.3
     },
     {
-     "sid": "t-x-maxlow-band",
-     "name": "복권형 회피 (MAX 최하위 10) · 밴드 보유",
-     "hit": 4,
-     "in_pct": 9.8,
-     "all_pct": 6.6,
-     "lift": 3.2
+     "sid": "t-m-erc",
+     "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
+     "hit": 11,
+     "in_pct": 27.5,
+     "all_pct": 24.0,
+     "lift": 3.5
     }
    ]
   },
@@ -435,16 +435,16 @@
    "axis_ko": "출렁임",
    "level": "상",
    "n_months": 41,
-   "spx_mean": -0.66,
-   "med_ex": 0.18,
+   "spx_mean": -0.45,
+   "med_ex": 0.17,
    "recur": [
     {
      "sid": "a-tom",
      "name": "월말 효과 (마지막날 −1 ~ +3)",
-     "hit": 9,
-     "in_pct": 22.0,
-     "all_pct": 9.0,
-     "lift": 12.9
+     "hit": 8,
+     "in_pct": 19.5,
+     "all_pct": 8.3,
+     "lift": 11.2
     },
     {
      "sid": "t-t-disp",
@@ -455,36 +455,36 @@
      "lift": 10.5
     },
     {
-     "sid": "a-overnight",
-     "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
-     "hit": 8,
-     "in_pct": 19.5,
-     "all_pct": 10.7,
-     "lift": 8.9
-    },
-    {
      "sid": "a-overnight-ndx",
      "name": "오버나이트 보유 (QQQ 종가→시가)",
      "hit": 9,
      "in_pct": 22.0,
-     "all_pct": 13.9,
-     "lift": 8.0
+     "all_pct": 13.2,
+     "lift": 8.7
     },
     {
      "sid": "a-curve-factorsw",
      "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
      "hit": 7,
      "in_pct": 17.1,
-     "all_pct": 11.5,
-     "lift": 5.6
+     "all_pct": 10.7,
+     "lift": 6.3
+    },
+    {
+     "sid": "a-overnight",
+     "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
+     "hit": 6,
+     "in_pct": 14.6,
+     "all_pct": 9.1,
+     "lift": 5.5
     },
     {
      "sid": "a-rel-mom3",
      "name": "3자산 상대 모멘텀 (SPY·TLT·GLD)",
      "hit": 8,
      "in_pct": 19.5,
-     "all_pct": 13.9,
-     "lift": 5.6
+     "all_pct": 14.0,
+     "lift": 5.5
     }
    ]
   },
@@ -493,40 +493,40 @@
    "axis_ko": "종목 간 격차",
    "level": "하",
    "n_months": 40,
-   "spx_mean": 0.3,
+   "spx_mean": 0.21,
    "med_ex": 0.08,
    "recur": [
     {
      "sid": "t-x-sp",
      "name": "저PSR (매출수익률 상위 10)",
-     "hit": 12,
-     "in_pct": 30.0,
-     "all_pct": 15.6,
-     "lift": 14.4
+     "hit": 11,
+     "in_pct": 27.5,
+     "all_pct": 15.7,
+     "lift": 11.8
     },
     {
      "sid": "a-overnight",
      "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
      "hit": 8,
      "in_pct": 20.0,
-     "all_pct": 10.7,
-     "lift": 9.3
-    },
-    {
-     "sid": "t-x-revdrift-band",
-     "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
-     "hit": 6,
-     "in_pct": 15.0,
-     "all_pct": 8.2,
-     "lift": 6.8
+     "all_pct": 9.1,
+     "lift": 10.9
     },
     {
      "sid": "a-overnight-ndx",
      "name": "오버나이트 보유 (QQQ 종가→시가)",
      "hit": 8,
      "in_pct": 20.0,
-     "all_pct": 13.9,
-     "lift": 6.1
+     "all_pct": 13.2,
+     "lift": 6.8
+    },
+    {
+     "sid": "t-x-revdrift-band",
+     "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
+     "hit": 6,
+     "in_pct": 15.0,
+     "all_pct": 8.3,
+     "lift": 6.7
     },
     {
      "sid": "a-taa-baa-a",
@@ -537,12 +537,12 @@
      "lift": 5.9
     },
     {
-     "sid": "t-x-divgrow",
-     "name": "배당 증액률 상위 10",
-     "hit": 5,
-     "in_pct": 12.5,
-     "all_pct": 6.6,
-     "lift": 5.9
+     "sid": "t-x-ratebeta",
+     "name": "금리 둔감 최하위 10 (|10년물 베타|)",
+     "hit": 6,
+     "in_pct": 15.0,
+     "all_pct": 9.9,
+     "lift": 5.1
     }
    ]
   },
@@ -550,57 +550,57 @@
    "axis": "disp",
    "axis_ko": "종목 간 격차",
    "level": "중",
-   "n_months": 41,
-   "spx_mean": 1.23,
+   "n_months": 40,
+   "spx_mean": 1.34,
    "med_ex": 0.06,
    "recur": [
     {
      "sid": "t-x-echo",
      "name": "에코 모멘텀 (12~7개월 전 구간)",
-     "hit": 14,
-     "in_pct": 34.1,
-     "all_pct": 22.1,
-     "lift": 12.0
+     "hit": 15,
+     "in_pct": 37.5,
+     "all_pct": 22.3,
+     "lift": 15.2
     },
     {
      "sid": "t-m-clust",
      "name": "상관 클러스터 10개 × 각 1종",
      "hit": 7,
-     "in_pct": 17.1,
-     "all_pct": 8.2,
-     "lift": 8.9
+     "in_pct": 17.5,
+     "all_pct": 8.3,
+     "lift": 9.2
     },
     {
-     "sid": "t-x-reta",
-     "name": "이익잉여금 비율 상위 10",
-     "hit": 5,
-     "in_pct": 12.2,
-     "all_pct": 5.7,
-     "lift": 6.5
-    },
-    {
-     "sid": "t-m-erc",
-     "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
-     "hit": 11,
-     "in_pct": 26.8,
-     "all_pct": 22.1,
-     "lift": 4.7
-    },
-    {
-     "sid": "a-taa-daa-g6",
-     "name": "방어형 자산배분 DAA (카나리아 2종)",
-     "hit": 3,
-     "in_pct": 7.3,
-     "all_pct": 3.3,
-     "lift": 4.0
+     "sid": "t-x-lowde",
+     "name": "저부채 상위 10",
+     "hit": 7,
+     "in_pct": 17.5,
+     "all_pct": 12.4,
+     "lift": 5.1
     },
     {
      "sid": "g-overlap-k2-new",
      "name": "거장 겹침 2곳 이상 (신규 합의만)",
      "hit": 6,
-     "in_pct": 14.6,
+     "in_pct": 15.0,
      "all_pct": 10.7,
-     "lift": 4.0
+     "lift": 4.3
+    },
+    {
+     "sid": "t-x-reta",
+     "name": "이익잉여금 비율 상위 10",
+     "hit": 4,
+     "in_pct": 10.0,
+     "all_pct": 5.8,
+     "lift": 4.2
+    },
+    {
+     "sid": "t-m-erc",
+     "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
+     "hit": 11,
+     "in_pct": 27.5,
+     "all_pct": 24.0,
+     "lift": 3.5
     }
    ]
   },
@@ -609,56 +609,56 @@
    "axis_ko": "종목 간 격차",
    "level": "상",
    "n_months": 41,
-   "spx_mean": 1.77,
-   "med_ex": 0.21,
+   "spx_mean": 1.9,
+   "med_ex": 0.14,
    "recur": [
     {
      "sid": "t-x-cdisc",
      "name": "비용규율 상위 10 (매출증가 − 원가증가)",
-     "hit": 10,
-     "in_pct": 24.4,
-     "all_pct": 11.5,
-     "lift": 12.9
-    },
-    {
-     "sid": "t-x-mom12",
-     "name": "12-1 모멘텀 상위 10",
-     "hit": 16,
-     "in_pct": 39.0,
-     "all_pct": 27.9,
-     "lift": 11.2
+     "hit": 11,
+     "in_pct": 26.8,
+     "all_pct": 11.6,
+     "lift": 15.3
     },
     {
      "sid": "t-x-dist200",
      "name": "200일선 이격도 상위 10",
-     "hit": 13,
-     "in_pct": 31.7,
-     "all_pct": 21.3,
-     "lift": 10.4
+     "hit": 14,
+     "in_pct": 34.1,
+     "all_pct": 22.3,
+     "lift": 11.8
+    },
+    {
+     "sid": "t-x-mom12",
+     "name": "12-1 모멘텀 상위 10",
+     "hit": 17,
+     "in_pct": 41.5,
+     "all_pct": 29.8,
+     "lift": 11.7
+    },
+    {
+     "sid": "a-rel-mom3",
+     "name": "3자산 상대 모멘텀 (SPY·TLT·GLD)",
+     "hit": 10,
+     "in_pct": 24.4,
+     "all_pct": 14.0,
+     "lift": 10.3
     },
     {
      "sid": "t-x-dalpha",
      "name": "알파 개선 상위 10",
      "hit": 13,
      "in_pct": 31.7,
-     "all_pct": 23.0,
-     "lift": 8.8
+     "all_pct": 24.0,
+     "lift": 7.7
     },
     {
-     "sid": "a-rel-mom3",
-     "name": "3자산 상대 모멘텀 (SPY·TLT·GLD)",
-     "hit": 9,
-     "in_pct": 22.0,
-     "all_pct": 13.9,
-     "lift": 8.0
-    },
-    {
-     "sid": "t-m-erc",
-     "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
-     "hit": 11,
-     "in_pct": 26.8,
-     "all_pct": 22.1,
-     "lift": 4.7
+     "sid": "t-x-mommvol",
+     "name": "변동성 조정 모멘텀 상위 10",
+     "hit": 10,
+     "in_pct": 24.4,
+     "all_pct": 18.2,
+     "lift": 6.2
     }
    ]
   },
@@ -667,56 +667,56 @@
    "axis_ko": "금리 방향",
    "level": "하",
    "n_months": 40,
-   "spx_mean": 1.74,
-   "med_ex": 0.07,
+   "spx_mean": 1.62,
+   "med_ex": 0.08,
    "recur": [
+    {
+     "sid": "t-m-erc",
+     "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
+     "hit": 14,
+     "in_pct": 35.0,
+     "all_pct": 24.0,
+     "lift": 11.0
+    },
     {
      "sid": "a-rel-mom3",
      "name": "3자산 상대 모멘텀 (SPY·TLT·GLD)",
      "hit": 10,
      "in_pct": 25.0,
-     "all_pct": 13.9,
-     "lift": 11.1
-    },
-    {
-     "sid": "a-curve-factorsw",
-     "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
-     "hit": 8,
-     "in_pct": 20.0,
-     "all_pct": 11.5,
-     "lift": 8.5
-    },
-    {
-     "sid": "t-m-erc",
-     "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
-     "hit": 12,
-     "in_pct": 30.0,
-     "all_pct": 22.1,
-     "lift": 7.9
+     "all_pct": 14.0,
+     "lift": 11.0
     },
     {
      "sid": "t-x-mom12",
      "name": "12-1 모멘텀 상위 10",
-     "hit": 14,
-     "in_pct": 35.0,
-     "all_pct": 27.9,
-     "lift": 7.1
+     "hit": 16,
+     "in_pct": 40.0,
+     "all_pct": 29.8,
+     "lift": 10.2
     },
     {
      "sid": "t-x-fcfy",
      "name": "잉여현금흐름 수익률 상위 10",
      "hit": 9,
      "in_pct": 22.5,
-     "all_pct": 15.6,
-     "lift": 6.9
+     "all_pct": 15.7,
+     "lift": 6.8
     },
     {
-     "sid": "t-x-echo",
-     "name": "에코 모멘텀 (12~7개월 전 구간)",
+     "sid": "a-curve-factorsw",
+     "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
+     "hit": 7,
+     "in_pct": 17.5,
+     "all_pct": 10.7,
+     "lift": 6.8
+    },
+    {
+     "sid": "t-x-dist200",
+     "name": "200일선 이격도 상위 10",
      "hit": 11,
      "in_pct": 27.5,
-     "all_pct": 22.1,
-     "lift": 5.4
+     "all_pct": 22.3,
+     "lift": 5.2
     }
    ]
   },
@@ -724,57 +724,57 @@
    "axis": "rate12",
    "axis_ko": "금리 방향",
    "level": "중",
-   "n_months": 41,
+   "n_months": 38,
    "spx_mean": 1.27,
-   "med_ex": 0.05,
+   "med_ex": 0.04,
    "recur": [
-    {
-     "sid": "g-overlap-top10-ov",
-     "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
-     "hit": 10,
-     "in_pct": 24.4,
-     "all_pct": 14.8,
-     "lift": 9.6
-    },
-    {
-     "sid": "t-x-revdrift-sn-band",
-     "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
-     "hit": 7,
-     "in_pct": 17.1,
-     "all_pct": 10.7,
-     "lift": 6.4
-    },
     {
      "sid": "t-x-dist200",
      "name": "200일선 이격도 상위 10",
      "hit": 11,
-     "in_pct": 26.8,
-     "all_pct": 21.3,
-     "lift": 5.5
+     "in_pct": 28.9,
+     "all_pct": 22.3,
+     "lift": 6.6
     },
     {
      "sid": "t-x-ratebeta",
      "name": "금리 둔감 최하위 10 (|10년물 베타|)",
      "hit": 6,
-     "in_pct": 14.6,
-     "all_pct": 9.8,
-     "lift": 4.8
+     "in_pct": 15.8,
+     "all_pct": 9.9,
+     "lift": 5.9
+    },
+    {
+     "sid": "g-overlap-k2-new",
+     "name": "거장 겹침 2곳 이상 (신규 합의만)",
+     "hit": 6,
+     "in_pct": 15.8,
+     "all_pct": 10.7,
+     "lift": 5.0
     },
     {
      "sid": "t-m-clust",
      "name": "상관 클러스터 10개 × 각 1종",
      "hit": 5,
-     "in_pct": 12.2,
-     "all_pct": 8.2,
-     "lift": 4.0
+     "in_pct": 13.2,
+     "all_pct": 8.3,
+     "lift": 4.9
     },
     {
-     "sid": "t-x-revdrift-band",
-     "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
-     "hit": 5,
-     "in_pct": 12.2,
-     "all_pct": 8.2,
-     "lift": 4.0
+     "sid": "g-overlap-top10-ov",
+     "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
+     "hit": 7,
+     "in_pct": 18.4,
+     "all_pct": 14.0,
+     "lift": 4.4
+    },
+    {
+     "sid": "t-x-maxlow-band",
+     "name": "복권형 회피 (MAX 최하위 10) · 밴드 보유",
+     "hit": 4,
+     "in_pct": 10.5,
+     "all_pct": 6.6,
+     "lift": 3.9
     }
    ]
   },
@@ -782,56 +782,56 @@
    "axis": "rate12",
    "axis_ko": "금리 방향",
    "level": "상",
-   "n_months": 41,
-   "spx_mean": 0.32,
-   "med_ex": 0.16,
+   "n_months": 43,
+   "spx_mean": 0.63,
+   "med_ex": 0.13,
    "recur": [
-    {
-     "sid": "a-tom",
-     "name": "월말 효과 (마지막날 −1 ~ +3)",
-     "hit": 7,
-     "in_pct": 17.1,
-     "all_pct": 9.0,
-     "lift": 8.1
-    },
     {
      "sid": "t-x-poacc",
      "name": "퍼센트 영업발생액 회피 (이익의 현금 뒷받침)",
-     "hit": 10,
-     "in_pct": 24.4,
-     "all_pct": 16.4,
-     "lift": 8.0
-    },
-    {
-     "sid": "a-overnight",
-     "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
-     "hit": 7,
-     "in_pct": 17.1,
-     "all_pct": 10.7,
-     "lift": 6.4
+     "hit": 11,
+     "in_pct": 25.6,
+     "all_pct": 16.5,
+     "lift": 9.1
     },
     {
      "sid": "t-x-dalpha",
      "name": "알파 개선 상위 10",
-     "hit": 12,
-     "in_pct": 29.3,
-     "all_pct": 23.0,
+     "hit": 13,
+     "in_pct": 30.2,
+     "all_pct": 24.0,
      "lift": 6.3
+    },
+    {
+     "sid": "a-tom",
+     "name": "월말 효과 (마지막날 −1 ~ +3)",
+     "hit": 6,
+     "in_pct": 14.0,
+     "all_pct": 8.3,
+     "lift": 5.7
     },
     {
      "sid": "a-overnight-ndx",
      "name": "오버나이트 보유 (QQQ 종가→시가)",
      "hit": 8,
-     "in_pct": 19.5,
-     "all_pct": 13.9,
-     "lift": 5.6
+     "in_pct": 18.6,
+     "all_pct": 13.2,
+     "lift": 5.4
     },
     {
-     "sid": "a-abs-mom",
-     "name": "절대 모멘텀 (SPY 12-1)",
-     "hit": 3,
-     "in_pct": 7.3,
-     "all_pct": 2.5,
+     "sid": "t-x-sp",
+     "name": "저PSR (매출수익률 상위 10)",
+     "hit": 9,
+     "in_pct": 20.9,
+     "all_pct": 15.7,
+     "lift": 5.2
+    },
+    {
+     "sid": "a-overnight",
+     "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
+     "hit": 6,
+     "in_pct": 14.0,
+     "all_pct": 9.1,
      "lift": 4.9
     }
    ]
@@ -849,40 +849,40 @@
      "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
      "hit": 14,
      "in_pct": 35.0,
-     "all_pct": 22.1,
-     "lift": 12.9
+     "all_pct": 24.0,
+     "lift": 11.0
     },
     {
      "sid": "t-x-echo",
      "name": "에코 모멘텀 (12~7개월 전 구간)",
      "hit": 13,
      "in_pct": 32.5,
-     "all_pct": 22.1,
-     "lift": 10.4
+     "all_pct": 22.3,
+     "lift": 10.2
     },
     {
      "sid": "t-x-dist200",
      "name": "200일선 이격도 상위 10",
      "hit": 12,
      "in_pct": 30.0,
-     "all_pct": 21.3,
-     "lift": 8.7
-    },
-    {
-     "sid": "t-x-mom12",
-     "name": "12-1 모멘텀 상위 10",
-     "hit": 14,
-     "in_pct": 35.0,
-     "all_pct": 27.9,
-     "lift": 7.1
+     "all_pct": 22.3,
+     "lift": 7.7
     },
     {
      "sid": "t-x-mommvol",
      "name": "변동성 조정 모멘텀 상위 10",
      "hit": 10,
      "in_pct": 25.0,
-     "all_pct": 18.0,
-     "lift": 7.0
+     "all_pct": 18.2,
+     "lift": 6.8
+    },
+    {
+     "sid": "t-x-mom12",
+     "name": "12-1 모멘텀 상위 10",
+     "hit": 14,
+     "in_pct": 35.0,
+     "all_pct": 29.8,
+     "lift": 5.2
     },
     {
      "sid": "t-t-kama",
@@ -898,57 +898,57 @@
    "axis": "breadth12",
    "axis_ko": "덩치 싸움",
    "level": "중",
-   "n_months": 41,
-   "spx_mean": 0.71,
-   "med_ex": 0.11,
+   "n_months": 40,
+   "spx_mean": 0.78,
+   "med_ex": 0.12,
    "recur": [
     {
      "sid": "t-x-drift-t",
      "name": "드리프트 t값 상위 10 (뉴이–웨스트)",
      "hit": 10,
-     "in_pct": 24.4,
-     "all_pct": 13.9,
-     "lift": 10.5
+     "in_pct": 25.0,
+     "all_pct": 14.0,
+     "lift": 11.0
     },
     {
      "sid": "a-rel-mom3",
      "name": "3자산 상대 모멘텀 (SPY·TLT·GLD)",
      "hit": 8,
-     "in_pct": 19.5,
-     "all_pct": 13.9,
-     "lift": 5.6
-    },
-    {
-     "sid": "a-crypto-sat",
-     "name": "디지털자산 변동성 타깃 위성",
-     "hit": 3,
-     "in_pct": 7.3,
-     "all_pct": 2.5,
-     "lift": 4.9
-    },
-    {
-     "sid": "t-x-coskew",
-     "name": "공편왜도 최저 (가장 음의 꼬리 동조)",
-     "hit": 4,
-     "in_pct": 9.8,
-     "all_pct": 5.7,
-     "lift": 4.0
-    },
-    {
-     "sid": "t-x-permen",
-     "name": "순열 엔트로피 최하위 10 (임베딩 3)",
-     "hit": 4,
-     "in_pct": 9.8,
-     "all_pct": 5.7,
-     "lift": 4.0
+     "in_pct": 20.0,
+     "all_pct": 14.0,
+     "lift": 6.0
     },
     {
      "sid": "a-overnight",
      "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
      "hit": 6,
-     "in_pct": 14.6,
-     "all_pct": 10.7,
-     "lift": 4.0
+     "in_pct": 15.0,
+     "all_pct": 9.1,
+     "lift": 5.9
+    },
+    {
+     "sid": "a-crypto-sat",
+     "name": "디지털자산 변동성 타깃 위성",
+     "hit": 3,
+     "in_pct": 7.5,
+     "all_pct": 2.5,
+     "lift": 5.0
+    },
+    {
+     "sid": "a-sec-lowvol",
+     "name": "저변동 섹터 상위 3",
+     "hit": 3,
+     "in_pct": 7.5,
+     "all_pct": 2.5,
+     "lift": 5.0
+    },
+    {
+     "sid": "t-x-coskew",
+     "name": "공편왜도 최저 (가장 음의 꼬리 동조)",
+     "hit": 4,
+     "in_pct": 10.0,
+     "all_pct": 5.8,
+     "lift": 4.2
     }
    ]
   },
@@ -957,16 +957,16 @@
    "axis_ko": "덩치 싸움",
    "level": "상",
    "n_months": 41,
-   "spx_mean": 0.94,
-   "med_ex": 0.1,
+   "spx_mean": 1.0,
+   "med_ex": 0.08,
    "recur": [
     {
      "sid": "g-overlap-top10-ov",
      "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
-     "hit": 11,
-     "in_pct": 26.8,
-     "all_pct": 14.8,
-     "lift": 12.1
+     "hit": 10,
+     "in_pct": 24.4,
+     "all_pct": 14.0,
+     "lift": 10.3
     },
     {
      "sid": "a-taa-baa-a",
@@ -974,15 +974,15 @@
      "hit": 6,
      "in_pct": 14.6,
      "all_pct": 6.6,
-     "lift": 8.1
+     "lift": 8.0
     },
     {
      "sid": "t-x-lowde",
      "name": "저부채 상위 10",
-     "hit": 7,
-     "in_pct": 17.1,
-     "all_pct": 11.5,
-     "lift": 5.6
+     "hit": 8,
+     "in_pct": 19.5,
+     "all_pct": 12.4,
+     "lift": 7.1
     },
     {
      "sid": "a-abs-mom",
@@ -990,15 +990,15 @@
      "hit": 3,
      "in_pct": 7.3,
      "all_pct": 2.5,
-     "lift": 4.9
+     "lift": 4.8
     },
     {
-     "sid": "a-sma-grid",
-     "name": "이동평균 기간 앙상블 (100·150·200·250)",
-     "hit": 3,
-     "in_pct": 7.3,
-     "all_pct": 2.5,
-     "lift": 4.9
+     "sid": "t-x-divgrow",
+     "name": "배당 증액률 상위 10",
+     "hit": 5,
+     "in_pct": 12.2,
+     "all_pct": 7.4,
+     "lift": 4.8
     },
     {
      "sid": "a-real-yield",
@@ -1015,16 +1015,24 @@
    "axis_ko": "쏠림 방향",
    "level": "하",
    "n_months": 40,
-   "spx_mean": 0.3,
+   "spx_mean": 0.39,
    "med_ex": 0.11,
    "recur": [
     {
      "sid": "a-rel-mom3",
      "name": "3자산 상대 모멘텀 (SPY·TLT·GLD)",
-     "hit": 8,
-     "in_pct": 20.0,
-     "all_pct": 13.9,
-     "lift": 6.1
+     "hit": 9,
+     "in_pct": 22.5,
+     "all_pct": 14.0,
+     "lift": 8.5
+    },
+    {
+     "sid": "t-x-sp",
+     "name": "저PSR (매출수익률 상위 10)",
+     "hit": 9,
+     "in_pct": 22.5,
+     "all_pct": 15.7,
+     "lift": 6.8
     },
     {
      "sid": "a-taa-baa-a",
@@ -1035,14 +1043,6 @@
      "lift": 5.9
     },
     {
-     "sid": "g-overlap-top10-ov",
-     "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
-     "hit": 8,
-     "in_pct": 20.0,
-     "all_pct": 14.8,
-     "lift": 5.2
-    },
-    {
      "sid": "a-abs-mom",
      "name": "절대 모멘텀 (SPY 12-1)",
      "hit": 3,
@@ -1051,20 +1051,20 @@
      "lift": 5.0
     },
     {
-     "sid": "a-sma-grid",
-     "name": "이동평균 기간 앙상블 (100·150·200·250)",
-     "hit": 3,
-     "in_pct": 7.5,
-     "all_pct": 2.5,
-     "lift": 5.0
+     "sid": "t-x-payout-n50",
+     "name": "총주주환원수익률 상위 50 (원 전략 크기)",
+     "hit": 5,
+     "in_pct": 12.5,
+     "all_pct": 8.3,
+     "lift": 4.2
     },
     {
-     "sid": "t-x-sp",
-     "name": "저PSR (매출수익률 상위 10)",
-     "hit": 8,
-     "in_pct": 20.0,
-     "all_pct": 15.6,
-     "lift": 4.4
+     "sid": "t-x-revdrift-n25",
+     "name": "투자의견 리비전 드리프트 — 상위 25 (원 전략 크기)",
+     "hit": 3,
+     "in_pct": 7.5,
+     "all_pct": 3.3,
+     "lift": 4.2
     }
    ]
   },
@@ -1072,57 +1072,57 @@
    "axis": "dconc12",
    "axis_ko": "쏠림 방향",
    "level": "중",
-   "n_months": 41,
-   "spx_mean": 1.08,
-   "med_ex": 0.06,
+   "n_months": 40,
+   "spx_mean": 1.14,
+   "med_ex": 0.07,
    "recur": [
     {
      "sid": "g-overlap-top10-ov",
      "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
      "hit": 9,
-     "in_pct": 22.0,
-     "all_pct": 14.8,
-     "lift": 7.2
+     "in_pct": 22.5,
+     "all_pct": 14.0,
+     "lift": 8.5
     },
     {
      "sid": "a-overnight",
      "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
      "hit": 7,
-     "in_pct": 17.1,
-     "all_pct": 10.7,
-     "lift": 6.4
+     "in_pct": 17.5,
+     "all_pct": 9.1,
+     "lift": 8.4
     },
     {
      "sid": "t-x-mom12",
      "name": "12-1 모멘텀 상위 10",
-     "hit": 14,
-     "in_pct": 34.1,
-     "all_pct": 27.9,
-     "lift": 6.3
+     "hit": 15,
+     "in_pct": 37.5,
+     "all_pct": 29.8,
+     "lift": 7.7
     },
     {
-     "sid": "t-x-maxlow-band",
-     "name": "복권형 회피 (MAX 최하위 10) · 밴드 보유",
-     "hit": 5,
-     "in_pct": 12.2,
-     "all_pct": 6.6,
-     "lift": 5.6
-    },
-    {
-     "sid": "a-crypto-sat",
-     "name": "디지털자산 변동성 타깃 위성",
-     "hit": 3,
-     "in_pct": 7.3,
-     "all_pct": 2.5,
-     "lift": 4.9
+     "sid": "t-x-echo",
+     "name": "에코 모멘텀 (12~7개월 전 구간)",
+     "hit": 11,
+     "in_pct": 27.5,
+     "all_pct": 22.3,
+     "lift": 5.2
     },
     {
      "sid": "t-x-max5low-band",
      "name": "복권형 회피 — MAX(5) 최하위 10 · 밴드 보유",
      "hit": 4,
-     "in_pct": 9.8,
-     "all_pct": 4.9,
-     "lift": 4.8
+     "in_pct": 10.0,
+     "all_pct": 5.0,
+     "lift": 5.0
+    },
+    {
+     "sid": "a-crypto-sat",
+     "name": "디지털자산 변동성 타깃 위성",
+     "hit": 3,
+     "in_pct": 7.5,
+     "all_pct": 2.5,
+     "lift": 5.0
     }
    ]
   },
@@ -1139,57 +1139,189 @@
      "name": "비용규율 상위 10 (매출증가 − 원가증가)",
      "hit": 9,
      "in_pct": 22.0,
-     "all_pct": 11.5,
-     "lift": 10.5
+     "all_pct": 11.6,
+     "lift": 10.4
     },
     {
      "sid": "t-x-dist200",
      "name": "200일선 이격도 상위 10",
      "hit": 13,
      "in_pct": 31.7,
-     "all_pct": 21.3,
-     "lift": 10.4
+     "all_pct": 22.3,
+     "lift": 9.4
     },
     {
      "sid": "t-x-poacc",
      "name": "퍼센트 영업발생액 회피 (이익의 현금 뒷받침)",
      "hit": 10,
      "in_pct": 24.4,
-     "all_pct": 16.4,
-     "lift": 8.0
-    },
-    {
-     "sid": "t-x-mommvol",
-     "name": "변동성 조정 모멘텀 상위 10",
-     "hit": 10,
-     "in_pct": 24.4,
-     "all_pct": 18.0,
-     "lift": 6.4
+     "all_pct": 16.5,
+     "lift": 7.9
     },
     {
      "sid": "a-curve-factorsw",
      "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
      "hit": 7,
      "in_pct": 17.1,
-     "all_pct": 11.5,
-     "lift": 5.6
+     "all_pct": 10.7,
+     "lift": 6.3
     },
     {
-     "sid": "t-m-erc",
-     "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
-     "hit": 11,
-     "in_pct": 26.8,
-     "all_pct": 22.1,
-     "lift": 4.7
+     "sid": "t-x-mommvol",
+     "name": "변동성 조정 모멘텀 상위 10",
+     "hit": 10,
+     "in_pct": 24.4,
+     "all_pct": 18.2,
+     "lift": 6.2
+    },
+    {
+     "sid": "t-x-cap10",
+     "name": "시총가중 · 개별 상한 10%",
+     "hit": 2,
+     "in_pct": 4.9,
+     "all_pct": 1.7,
+     "lift": 3.2
     }
    ]
   }
  ],
  "months": [
   {
+   "m": "2016-09",
+   "spx": -0.12,
+   "ndx": 2.19,
+   "vol": 0.14519,
+   "disp": 0.0473,
+   "rate12": -0.46,
+   "breadth12": 0.01258,
+   "conc": 0.21798,
+   "dconc12": 0.0112,
+   "band": {
+    "vol1": "중",
+    "disp": "하",
+    "rate12": "하",
+    "breadth12": "상",
+    "conc": "하",
+    "dconc12": "중"
+   },
+   "label": "하락 · 출렁임중 · 격차하 · 금리하 · 덩치상",
+   "n": 44,
+   "top": [
+    {
+     "sid": "t-x-dist200",
+     "name": "200일선 이격도 상위 10",
+     "ex": 5.1
+    },
+    {
+     "sid": "t-x-runs",
+     "name": "런 검정 z 최하위 10",
+     "ex": 3.49
+    },
+    {
+     "sid": "t-x-dalpha",
+     "name": "알파 개선 상위 10",
+     "ex": 2.64
+    },
+    {
+     "sid": "t-x-mom12",
+     "name": "12-1 모멘텀 상위 10",
+     "ex": 2.39
+    },
+    {
+     "sid": "t-m-erc",
+     "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
+     "ex": 2.22
+    }
+   ],
+   "bot": [
+    {
+     "sid": "t-x-permen",
+     "name": "순열 엔트로피 최하위 10 (임베딩 3)",
+     "ex": -2.4
+    },
+    {
+     "sid": "t-x-ratebeta",
+     "name": "금리 둔감 최하위 10 (|10년물 베타|)",
+     "ex": -2.42
+    },
+    {
+     "sid": "t-t-kama",
+     "name": "적응형 이동평균 (효율성 비율)",
+     "ex": -3.62
+    }
+   ],
+   "med": 0.13
+  },
+  {
+   "m": "2016-10",
+   "spx": -1.94,
+   "ndx": -1.53,
+   "vol": 0.06603,
+   "disp": 0.06487,
+   "rate12": -0.32,
+   "breadth12": 0.01703,
+   "conc": 0.22104,
+   "dconc12": 0.00684,
+   "band": {
+    "vol1": "하",
+    "disp": "중",
+    "rate12": "하",
+    "breadth12": "상",
+    "conc": "하",
+    "dconc12": "하"
+   },
+   "label": "하락 · 출렁임하 · 격차중 · 금리하 · 덩치상",
+   "n": 50,
+   "top": [
+    {
+     "sid": "t-x-divgrow",
+     "name": "배당 증액률 상위 10",
+     "ex": 4.73
+    },
+    {
+     "sid": "t-x-lowde",
+     "name": "저부채 상위 10",
+     "ex": 4.16
+    },
+    {
+     "sid": "t-x-mom12",
+     "name": "12-1 모멘텀 상위 10",
+     "ex": 2.08
+    },
+    {
+     "sid": "t-m-erc",
+     "name": "12-1 모멘텀 상위 10 — 동일위험기여 가중",
+     "ex": 1.97
+    },
+    {
+     "sid": "t-x-payout-n50",
+     "name": "총주주환원수익률 상위 50 (원 전략 크기)",
+     "ex": 1.73
+    }
+   ],
+   "bot": [
+    {
+     "sid": "t-x-residind-n52",
+     "name": "산업잔차 모멘텀 상위 52 (십분위 · 원 전략 크기)",
+     "ex": -2.08
+    },
+    {
+     "sid": "t-x-dalpha",
+     "name": "알파 개선 상위 10",
+     "ex": -4.21
+    },
+    {
+     "sid": "t-x-agrow",
+     "name": "자산성장 회피 (총자산 증가 최저)",
+     "ex": -4.4
+    }
+   ],
+   "med": 0.16
+  },
+  {
    "m": "2016-11",
-   "spx": 0.78,
-   "ndx": 0.06,
+   "spx": 3.42,
+   "ndx": 0.2,
    "vol": 0.10596,
    "disp": 0.09834,
    "rate12": 0.16,
@@ -1271,7 +1403,7 @@
     "dconc12": "하"
    },
    "label": "상승 · 출렁임하 · 격차하 · 금리중 · 덩치상",
-   "n": 85,
+   "n": 82,
    "top": [
     {
      "sid": "t-x-dist200",
@@ -1316,7 +1448,7 @@
      "ex": -3.52
     }
    ],
-   "med": 0.12
+   "med": 0.13
   },
   {
    "m": "2017-01",
@@ -1397,12 +1529,12 @@
    "band": {
     "vol1": "하",
     "disp": "하",
-    "rate12": "중",
+    "rate12": "상",
     "breadth12": "상",
     "conc": "하",
     "dconc12": "하"
    },
-   "label": "상승 · 출렁임하 · 격차하 · 금리중 · 덩치상",
+   "label": "상승 · 출렁임하 · 격차하 · 금리상 · 덩치상",
    "n": 85,
    "top": [
     {
@@ -1413,7 +1545,7 @@
     {
      "sid": "t-x-revdrift-n25",
      "name": "투자의견 리비전 드리프트 — 상위 25 (원 전략 크기)",
-     "ex": 2.49
+     "ex": 2.53
     },
     {
      "sid": "t-x-revdrift-sn-band",
@@ -1463,12 +1595,12 @@
    "band": {
     "vol1": "하",
     "disp": "하",
-    "rate12": "중",
+    "rate12": "상",
     "breadth12": "상",
     "conc": "하",
     "dconc12": "하"
    },
-   "label": "하락 · 출렁임하 · 격차하 · 금리중 · 덩치상",
+   "label": "하락 · 출렁임하 · 격차하 · 금리상 · 덩치상",
    "n": 85,
    "top": [
     {
@@ -2321,12 +2453,12 @@
    "band": {
     "vol1": "상",
     "disp": "중",
-    "rate12": "중",
+    "rate12": "상",
     "breadth12": "중",
     "conc": "하",
     "dconc12": "중"
    },
-   "label": "상승 · 출렁임상 · 격차중 · 금리중 · 덩치중",
+   "label": "상승 · 출렁임상 · 격차중 · 금리상 · 덩치중",
    "n": 87,
    "top": [
     {
@@ -2387,12 +2519,12 @@
    "band": {
     "vol1": "중",
     "disp": "중",
-    "rate12": "중",
+    "rate12": "상",
     "breadth12": "중",
     "conc": "하",
     "dconc12": "중"
    },
-   "label": "상승 · 출렁임중 · 격차중 · 금리중 · 덩치중",
+   "label": "상승 · 출렁임중 · 격차중 · 금리상 · 덩치중",
    "n": 87,
    "top": [
     {
@@ -2519,12 +2651,12 @@
    "band": {
     "vol1": "하",
     "disp": "하",
-    "rate12": "중",
+    "rate12": "상",
     "breadth12": "중",
     "conc": "하",
     "dconc12": "상"
    },
-   "label": "상승 · 출렁임하 · 격차하 · 금리중 · 덩치중",
+   "label": "상승 · 출렁임하 · 격차하 · 금리상 · 덩치중",
    "n": 88,
    "top": [
     {
@@ -2834,7 +2966,7 @@
      "ex": -4.47
     }
    ],
-   "med": -0.78
+   "med": -0.5
   },
   {
    "m": "2018-12",
@@ -2997,12 +3129,12 @@
     {
      "sid": "t-x-revdrift-sn-band",
      "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
-     "ex": 4.31
+     "ex": 4.69
     },
     {
      "sid": "t-x-revdrift-band",
      "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
-     "ex": 4.31
+     "ex": 4.69
     },
     {
      "sid": "t-m-erc",
@@ -3574,13 +3706,13 @@
    "dconc12": 0.01152,
    "band": {
     "vol1": "하",
-    "disp": "하",
+    "disp": "중",
     "rate12": "하",
     "breadth12": "중",
     "conc": "하",
     "dconc12": "중"
    },
-   "label": "상승 · 출렁임하 · 격차하 · 금리하 · 덩치중",
+   "label": "상승 · 출렁임하 · 격차중 · 금리하 · 덩치중",
    "n": 89,
    "top": [
     {
@@ -3643,7 +3775,7 @@
     "disp": "하",
     "rate12": "하",
     "breadth12": "상",
-    "conc": "하",
+    "conc": "중",
     "dconc12": "중"
    },
    "label": "상승 · 출렁임하 · 격차하 · 금리하 · 덩치상",
@@ -3743,14 +3875,14 @@
    ],
    "bot": [
     {
-     "sid": "t-x-agrow",
-     "name": "자산성장 회피 (총자산 증가 최저)",
-     "ex": -3.38
-    },
-    {
      "sid": "t-x-payout-n50",
      "name": "총주주환원수익률 상위 50 (원 전략 크기)",
      "ex": -3.64
+    },
+    {
+     "sid": "t-x-revdrift-n25",
+     "name": "투자의견 리비전 드리프트 — 상위 25 (원 전략 크기)",
+     "ex": -3.81
     },
     {
      "sid": "a-curve-factorsw",
@@ -4168,13 +4300,13 @@
    "dconc12": 0.0768,
    "band": {
     "vol1": "하",
-    "disp": "중",
+    "disp": "상",
     "rate12": "하",
     "breadth12": "하",
     "conc": "상",
     "dconc12": "상"
    },
-   "label": "급등 · 출렁임하 · 격차중 · 금리하 · 덩치하",
+   "label": "급등 · 출렁임하 · 격차상 · 금리하 · 덩치하",
    "n": 89,
    "top": [
     {
@@ -4444,12 +4576,12 @@
     {
      "sid": "t-x-revdrift-sn-band",
      "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
-     "ex": 6.92
+     "ex": 6.91
     },
     {
      "sid": "t-x-revdrift-band",
      "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
-     "ex": 6.92
+     "ex": 6.91
     },
     {
      "sid": "t-x-residmom",
@@ -4563,14 +4695,14 @@
    "conc": 0.3096,
    "dconc12": 0.03058,
    "band": {
-    "vol1": "중",
+    "vol1": "상",
     "disp": "상",
     "rate12": "중",
     "breadth12": "중",
     "conc": "중",
     "dconc12": "상"
    },
-   "label": "상승 · 출렁임중 · 격차상 · 금리중 · 덩치중",
+   "label": "상승 · 출렁임상 · 격차상 · 금리중 · 덩치중",
    "n": 89,
    "top": [
     {
@@ -4629,14 +4761,14 @@
    "conc": 0.30142,
    "dconc12": 0.00654,
    "band": {
-    "vol1": "중",
+    "vol1": "상",
     "disp": "중",
     "rate12": "상",
     "breadth12": "상",
     "conc": "중",
-    "dconc12": "중"
+    "dconc12": "하"
    },
-   "label": "상승 · 출렁임중 · 격차중 · 금리상 · 덩치상",
+   "label": "상승 · 출렁임상 · 격차중 · 금리상 · 덩치상",
    "n": 89,
    "top": [
     {
@@ -5160,11 +5292,11 @@
     "vol1": "중",
     "disp": "중",
     "rate12": "중",
-    "breadth12": "중",
+    "breadth12": "상",
     "conc": "상",
     "dconc12": "상"
    },
-   "label": "하락 · 출렁임중 · 격차중 · 금리중 · 덩치중",
+   "label": "하락 · 출렁임중 · 격차중 · 금리중 · 덩치상",
    "n": 89,
    "top": [
     {
@@ -5425,7 +5557,7 @@
     "disp": "상",
     "rate12": "중",
     "breadth12": "중",
-    "conc": "중",
+    "conc": "상",
     "dconc12": "상"
    },
    "label": "상승 · 출렁임상 · 격차상 · 금리중 · 덩치중",
@@ -5488,13 +5620,13 @@
    "dconc12": -0.00389,
    "band": {
     "vol1": "상",
-    "disp": "중",
+    "disp": "상",
     "rate12": "상",
     "breadth12": "상",
     "conc": "중",
     "dconc12": "하"
    },
-   "label": "급락 · 출렁임상 · 격차중 · 금리상 · 덩치상",
+   "label": "급락 · 출렁임상 · 격차상 · 금리상 · 덩치상",
    "n": 89,
    "top": [
     {
@@ -6085,7 +6217,7 @@
     "disp": "상",
     "rate12": "상",
     "breadth12": "상",
-    "conc": "하",
+    "conc": "중",
     "dconc12": "하"
    },
    "label": "급등 · 출렁임상 · 격차상 · 금리상 · 덩치상",
@@ -6481,7 +6613,7 @@
     "disp": "중",
     "rate12": "상",
     "breadth12": "중",
-    "conc": "중",
+    "conc": "상",
     "dconc12": "중"
    },
    "label": "상승 · 출렁임하 · 격차중 · 금리상 · 덩치중",
@@ -6809,12 +6941,12 @@
    "band": {
     "vol1": "하",
     "disp": "중",
-    "rate12": "하",
+    "rate12": "중",
     "breadth12": "하",
-    "conc": "중",
+    "conc": "상",
     "dconc12": "상"
    },
-   "label": "상승 · 출렁임하 · 격차중 · 금리하 · 덩치하",
+   "label": "상승 · 출렁임하 · 격차중 · 금리중 · 덩치하",
    "n": 89,
    "top": [
     {
@@ -7297,7 +7429,7 @@
     {
      "sid": "t-x-revdrift-n25",
      "name": "투자의견 리비전 드리프트 — 상위 25 (원 전략 크기)",
-     "ex": 4.97
+     "ex": 4.99
     },
     {
      "sid": "t-x-fcfy",
@@ -7637,19 +7769,19 @@
    ],
    "bot": [
     {
+     "sid": "a-sec-lowvol",
+     "name": "저변동 섹터 상위 3",
+     "ex": -4.8
+    },
+    {
      "sid": "t-x-revdrift-sn-band",
      "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
-     "ex": -4.8
+     "ex": -5.82
     },
     {
      "sid": "t-x-revdrift-band",
      "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
-     "ex": -4.8
-    },
-    {
-     "sid": "a-sec-lowvol",
-     "name": "저변동 섹터 상위 3",
-     "ex": -4.8
+     "ex": -5.82
     }
    ],
    "med": -0.05
@@ -7733,12 +7865,12 @@
    "band": {
     "vol1": "중",
     "disp": "상",
-    "rate12": "하",
+    "rate12": "중",
     "breadth12": "하",
     "conc": "상",
     "dconc12": "중"
    },
-   "label": "하락 · 출렁임중 · 격차상 · 금리하 · 덩치하",
+   "label": "하락 · 출렁임중 · 격차상 · 금리중 · 덩치하",
    "n": 89,
    "top": [
     {
@@ -7802,7 +7934,7 @@
     "rate12": "중",
     "breadth12": "중",
     "conc": "상",
-    "dconc12": "중"
+    "dconc12": "하"
    },
    "label": "급락 · 출렁임상 · 격차중 · 금리중 · 덩치중",
    "n": 89,
@@ -8246,7 +8378,7 @@
      "ex": -5.01
     }
    ],
-   "med": 0.61
+   "med": 0.18
   },
   {
    "m": "2025-10",
@@ -8326,13 +8458,13 @@
    "dconc12": 0.04426,
    "band": {
     "vol1": "중",
-    "disp": "중",
+    "disp": "상",
     "rate12": "하",
     "breadth12": "하",
     "conc": "상",
     "dconc12": "상"
    },
-   "label": "상승 · 출렁임중 · 격차중 · 금리하 · 덩치하",
+   "label": "상승 · 출렁임중 · 격차상 · 금리하 · 덩치하",
    "n": 89,
    "top": [
     {
@@ -8457,14 +8589,14 @@
    "conc": 0.39044,
    "dconc12": 0.01664,
    "band": {
-    "vol1": "하",
+    "vol1": "중",
     "disp": "상",
     "rate12": "하",
     "breadth12": "중",
     "conc": "상",
     "dconc12": "중"
    },
-   "label": "상승 · 출렁임하 · 격차상 · 금리하 · 덩치중",
+   "label": "상승 · 출렁임중 · 격차상 · 금리하 · 덩치중",
    "n": 89,
    "top": [
     {
@@ -8976,8 +9108,8 @@
   },
   {
    "m": "2026-09",
-   "spx": -0.45,
-   "ndx": 3.23,
+   "spx": 1.02,
+   "ndx": 3.48,
    "vol": 0.10843,
    "disp": 0.09153,
    "rate12": 1.13,
@@ -8992,7 +9124,7 @@
     "conc": "상",
     "dconc12": "하"
    },
-   "label": "하락 · 출렁임중 · 격차상 · 금리상 · 덩치중",
+   "label": "상승 · 출렁임중 · 격차상 · 금리상 · 덩치중",
    "n": 89,
    "top": [
     {
@@ -9039,204 +9171,6 @@
     }
    ],
    "med": 0.33
-  },
-  {
-   "m": "2026-10",
-   "spx": -0.93,
-   "ndx": -6.65,
-   "vol": 0.11792,
-   "disp": 0.11903,
-   "rate12": 0.83,
-   "breadth12": 0.06721,
-   "conc": 0.37312,
-   "dconc12": -0.03376,
-   "band": {
-    "vol1": "중",
-    "disp": "상",
-    "rate12": "상",
-    "breadth12": "상",
-    "conc": "상",
-    "dconc12": "하"
-   },
-   "label": "하락 · 출렁임중 · 격차상 · 금리상 · 덩치상",
-   "n": 36,
-   "top": [
-    {
-     "sid": "a-sec-lowvol",
-     "name": "저변동 섹터 상위 3",
-     "ex": 9.91
-    },
-    {
-     "sid": "a-sector-rp",
-     "name": "섹터 리스크패리티",
-     "ex": 7.77
-    },
-    {
-     "sid": "a-sec-mom4",
-     "name": "섹터 모멘텀 로테이션 (12-1 상위 4)",
-     "ex": 6.68
-    },
-    {
-     "sid": "a-sec-tsmom",
-     "name": "섹터 시계열 모멘텀 (절대 모멘텀 게이트)",
-     "ex": 6.64
-    },
-    {
-     "sid": "a-st-minvar-lw",
-     "name": "축소 공분산 최소분산 (Ledoit-Wolf 목표)",
-     "ex": 4.71
-    }
-   ],
-   "bot": [
-    {
-     "sid": "g-overlap-k2-new",
-     "name": "거장 겹침 2곳 이상 (신규 합의만)",
-     "ex": -5.36
-    },
-    {
-     "sid": "a-curve-factorsw",
-     "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
-     "ex": -7.85
-    },
-    {
-     "sid": "a-fx-factorsw-mom",
-     "name": "달러 축 팩터 전환 (모멘텀 ↔ 저변동)",
-     "ex": -9.54
-    }
-   ],
-   "med": 0.86
-  },
-  {
-   "m": "2026-11",
-   "spx": -3.1,
-   "ndx": -4.65,
-   "vol": 0.31771,
-   "disp": 0.09533,
-   "rate12": 0.91,
-   "breadth12": 0.07408,
-   "conc": 0.37009,
-   "dconc12": -0.03302,
-   "band": {
-    "vol1": "상",
-    "disp": "상",
-    "rate12": "상",
-    "breadth12": "상",
-    "conc": "상",
-    "dconc12": "하"
-   },
-   "label": "하락 · 출렁임상 · 격차상 · 금리상 · 덩치상",
-   "n": 36,
-   "top": [
-    {
-     "sid": "a-overnight-ndx",
-     "name": "오버나이트 보유 (QQQ 종가→시가)",
-     "ex": 12.79
-    },
-    {
-     "sid": "a-overnight",
-     "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
-     "ex": 9.28
-    },
-    {
-     "sid": "a-tom",
-     "name": "월말 효과 (마지막날 −1 ~ +3)",
-     "ex": 7.04
-    },
-    {
-     "sid": "a-sec-lowvol",
-     "name": "저변동 섹터 상위 3",
-     "ex": 3.39
-    },
-    {
-     "sid": "g-overlap-top10-ov",
-     "name": "거장 겹침 2곳 이상 · 겹친 운용사 수 상위 10",
-     "ex": 3.0
-    }
-   ],
-   "bot": [
-    {
-     "sid": "a-taa-baa-b",
-     "name": "대담형 자산배분 BAA (균형형 · 6종 분산)",
-     "ex": -1.18
-    },
-    {
-     "sid": "a-infl-real",
-     "name": "인플레이션 국면 실물자산 배분",
-     "ex": -1.61
-    },
-    {
-     "sid": "a-sec-mom4",
-     "name": "섹터 모멘텀 로테이션 (12-1 상위 4)",
-     "ex": -2.61
-    }
-   ],
-   "med": 0.49
-  },
-  {
-   "m": "2026-12",
-   "spx": 1.17,
-   "ndx": 3.47,
-   "vol": 0.20085,
-   "disp": 0.08161,
-   "rate12": 0.88,
-   "breadth12": 0.06354,
-   "conc": 0.36594,
-   "dconc12": -0.03283,
-   "band": {
-    "vol1": "상",
-    "disp": "상",
-    "rate12": "상",
-    "breadth12": "상",
-    "conc": "상",
-    "dconc12": "하"
-   },
-   "label": "상승 · 출렁임상 · 격차상 · 금리상 · 덩치상",
-   "n": 33,
-   "top": [
-    {
-     "sid": "a-curve-factorsw",
-     "name": "곡선 축 팩터 전환 (고베타 ↔ 저변동)",
-     "ex": 1.36
-    },
-    {
-     "sid": "a-fx-factorsw-mom",
-     "name": "달러 축 팩터 전환 (모멘텀 ↔ 저변동)",
-     "ex": 1.36
-    },
-    {
-     "sid": "a-st-rp-trend",
-     "name": "위험균형 × 개별 추세 게이트 (2단)",
-     "ex": 0.96
-    },
-    {
-     "sid": "a-sma-grid",
-     "name": "이동평균 기간 앙상블 (100·150·200·250)",
-     "ex": 0.58
-    },
-    {
-     "sid": "a-overnight",
-     "name": "오버나이트 드리프트 (종가 매수 → 시가 매도)",
-     "ex": 0.56
-    }
-   ],
-   "bot": [
-    {
-     "sid": "a-st-minvar-lw",
-     "name": "축소 공분산 최소분산 (Ledoit-Wolf 목표)",
-     "ex": -1.41
-    },
-    {
-     "sid": "a-rp-cadence",
-     "name": "크로스에셋 RP — 분기 리밸런스",
-     "ex": -1.49
-    },
-    {
-     "sid": "a-overnight-ndx",
-     "name": "오버나이트 보유 (QQQ 종가→시가)",
-     "ex": -2.95
-    }
-   ],
-   "med": 0.1
   }
  ]
 }
