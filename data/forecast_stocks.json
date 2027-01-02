@@ -1,637 +1,637 @@
 {
  "note": "다음 주가 흐름(forecast.html)의 종목 순위 칸 — build/forecast_stocks.py 가 매 거래일 굽는다. 순위만 싣는다(확률은 보정되지 않아 싣지 않는다). 감시용 참고 순위이고 매매 신호가 아니다 — 표본 밖 검증에서 회전 비용 뒤 펀드 틀을 못 넘었다(data/forecast_validation.json).",
- "generated": "2026-12-26T02:22:40Z",
- "as_of": "2026-12-24",
+ "generated": "2027-01-02T02:43:49Z",
+ "as_of": "2026-12-31",
  "source": "가격 data/sd(오늘 유니버스 · 수정 종가) + data/pit_px.json(편출 정리본) · 회원 data/index_history.json(위키백과 지수 목록 과거 리비전 · 앞 달 말 명단) · 상태 yfinance(^SP500TR · ^NDX)",
  "members_as_of": "2026-12",
  "universes": {
   "spx": {
    "name": "S&P 500",
    "horizon_days": 5,
-   "n_ranked": 495,
+   "n_ranked": 493,
    "n_members": 499,
    "members_month": "2026-11",
    "members_carried": null,
    "top": [
     {
      "rank": 1,
+     "ticker": "COHR",
+     "name": "COHERENT CORP",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 2,
+     "ticker": "SNDK",
+     "name": "SANDISK CORP",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 3,
      "ticker": "LRCX",
      "name": "LAM RESEARCH CORP",
      "sector": "Information Technology",
      "lab": true
     },
     {
-     "rank": 2,
-     "ticker": "AMAT",
-     "name": "APPLIED MATERIALS INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 3,
-     "ticker": "FCX",
-     "name": "FREEPORT-MCMORAN INC",
-     "sector": "Materials",
-     "lab": true
-    },
-    {
      "rank": 4,
-     "ticker": "LYB",
-     "name": "LYONDELLBASELL INDU-CL A",
-     "sector": "Materials",
-     "lab": true
-    },
-    {
-     "rank": 5,
-     "ticker": "INTC",
-     "name": "INTEL CORP",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 6,
-     "ticker": "GLW",
-     "name": "CORNING INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 7,
-     "ticker": "TWLO",
-     "name": "Twilio",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 8,
-     "ticker": "CIEN",
-     "name": "CIENA CORP",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 9,
-     "ticker": "VRT",
-     "name": "VERTIV HOLDINGS CO-A",
-     "sector": "Industrials",
-     "lab": true
-    },
-    {
-     "rank": 10,
-     "ticker": "MRNA",
-     "name": "MODERNA INC",
-     "sector": "Health Care",
-     "lab": true
-    },
-    {
-     "rank": 11,
-     "ticker": "TGT",
-     "name": "TARGET CORP",
-     "sector": "Consumer Staples",
-     "lab": true
-    },
-    {
-     "rank": 12,
-     "ticker": "DOW",
-     "name": "DOW INC",
-     "sector": "Materials",
-     "lab": true
-    },
-    {
-     "rank": 13,
-     "ticker": "NOW",
-     "name": "SERVICENOW INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 14,
-     "ticker": "BBY",
-     "name": "BEST BUY CO INC",
-     "sector": "Consumer Discretionary",
-     "lab": true
-    },
-    {
-     "rank": 15,
-     "ticker": "NTAP",
-     "name": "NETAPP INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 16,
-     "ticker": "TER",
-     "name": "TERADYNE INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 17,
-     "ticker": "COIN",
-     "name": "COINBASE GLOBAL INC -CLASS A",
-     "sector": "Financials",
-     "lab": true
-    },
-    {
-     "rank": 18,
-     "ticker": "Q",
-     "name": "QNITY ELECTRONICS INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 19,
-     "ticker": "FTNT",
-     "name": "FORTINET INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 20,
-     "ticker": "FFIV",
-     "name": "F5 INC",
-     "sector": "Information Technology",
-     "lab": true
-    }
-   ],
-   "bottom": [
-    {
-     "rank": 495,
-     "ticker": "DELL",
-     "name": "DELL TECHNOLOGIES -C",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 494,
-     "ticker": "VST",
-     "name": "VISTRA CORP",
-     "sector": "Utilities",
-     "lab": true
-    },
-    {
-     "rank": 493,
-     "ticker": "PNR",
-     "name": "PENTAIR PLC",
-     "sector": "Industrials",
-     "lab": true
-    },
-    {
-     "rank": 492,
-     "ticker": "RDDT",
-     "name": "Reddit",
-     "sector": "Communication Services",
-     "lab": true
-    },
-    {
-     "rank": 491,
-     "ticker": "EFX",
-     "name": "EQUIFAX INC",
-     "sector": "Industrials",
-     "lab": true
-    },
-    {
-     "rank": 490,
-     "ticker": "DDOG",
-     "name": "DATADOG INC - CLASS A",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 489,
-     "ticker": "OTIS",
-     "name": "OTIS WORLDWIDE CORP",
-     "sector": "Industrials",
-     "lab": true
-    },
-    {
-     "rank": 488,
-     "ticker": "CF",
-     "name": "CF INDUSTRIES HOLDINGS INC",
-     "sector": "Materials",
-     "lab": true
-    },
-    {
-     "rank": 487,
-     "ticker": "EME",
-     "name": "EMCOR GROUP INC",
-     "sector": "Industrials",
-     "lab": true
-    },
-    {
-     "rank": 486,
-     "ticker": "AMD",
-     "name": "ADVANCED MICRO DEVICES",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 485,
-     "ticker": "LITE",
-     "name": "LUMENTUM HOLDINGS INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 484,
-     "ticker": "WFC",
-     "name": "WELLS FARGO & CO",
-     "sector": "Financials",
-     "lab": true
-    },
-    {
-     "rank": 483,
-     "ticker": "KMI",
-     "name": "KINDER MORGAN INC",
-     "sector": "Energy",
-     "lab": true
-    },
-    {
-     "rank": 482,
-     "ticker": "TMUS",
-     "name": "T-MOBILE US INC",
-     "sector": "Communication Services",
-     "lab": true
-    },
-    {
-     "rank": 481,
-     "ticker": "ARES",
-     "name": "ARES MANAGEMENT CORP - A",
-     "sector": "Financials",
-     "lab": true
-    },
-    {
-     "rank": 480,
-     "ticker": "ETR",
-     "name": "ENTERGY CORP",
-     "sector": "Utilities",
-     "lab": true
-    },
-    {
-     "rank": 479,
-     "ticker": "LOW",
-     "name": "LOWE'S COS INC",
-     "sector": "Consumer Discretionary",
-     "lab": true
-    },
-    {
-     "rank": 478,
-     "ticker": "ULTA",
-     "name": "ULTA BEAUTY INC",
-     "sector": "Consumer Discretionary",
-     "lab": true
-    },
-    {
-     "rank": 477,
-     "ticker": "RVTY",
-     "name": "REVVITY INC",
-     "sector": "Health Care",
-     "lab": true
-    },
-    {
-     "rank": 476,
-     "ticker": "DVN",
-     "name": "DEVON ENERGY CORP",
-     "sector": "Energy",
-     "lab": true
-    }
-   ],
-   "train": {
-    "n_samples": 363988,
-    "n_days": 750,
-    "from": "2023-12-21",
-    "to": "2026-12-17",
-    "secs": {
-     "rf": 56.8,
-     "gb": 1.7,
-     "nn": 11.6
-    }
-   },
-   "state": {
-    "date": "2026-12-24",
-    "crash": false,
-    "surge": false,
-    "highvol": true,
-    "drawdown_252d_pct": -4.72,
-    "ret_63d_pct": -3.76,
-    "ret_63d_p80_pct": 8.27,
-    "vol_21d_pct": 20.56,
-    "vol_21d_p80_pct": 19.92,
-    "series": "S&P 500 총수익 지수"
-   }
-  },
-  "ndx": {
-   "name": "나스닥 100",
-   "horizon_days": 5,
-   "n_ranked": 98,
-   "n_members": 100,
-   "members_month": "2026-11",
-   "members_carried": null,
-   "top": [
-    {
-     "rank": 1,
-     "ticker": "FTNT",
-     "name": "FORTINET INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 2,
-     "ticker": "CSCO",
-     "name": "CISCO SYSTEMS INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 3,
-     "ticker": "MRNA",
-     "name": "MODERNA INC",
-     "sector": "Health Care",
-     "lab": true
-    },
-    {
-     "rank": 4,
-     "ticker": "APP",
-     "name": "APPLOVIN CORP-CLASS A",
-     "sector": "Communication Services",
-     "lab": true
-    },
-    {
-     "rank": 5,
-     "ticker": "CMCSA",
-     "name": "COMCAST CORP-CLASS A",
-     "sector": "Communication Services",
-     "lab": true
-    },
-    {
-     "rank": 6,
-     "ticker": "CDNS",
-     "name": "CADENCE DESIGN SYS INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 7,
-     "ticker": "PANW",
-     "name": "PALO ALTO NETWORKS INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 8,
-     "ticker": "ABNB",
-     "name": "AIRBNB INC-CLASS A",
-     "sector": "Consumer Discretionary",
-     "lab": true
-    },
-    {
-     "rank": 9,
-     "ticker": "QCOM",
-     "name": "QUALCOMM INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 10,
-     "ticker": "AMGN",
-     "name": "AMGEN INC",
-     "sector": "Health Care",
-     "lab": true
-    },
-    {
-     "rank": 11,
-     "ticker": "SHOP",
-     "name": "SHOPIFY INC - CLASS A",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 12,
-     "ticker": "NVDA",
-     "name": "NVIDIA CORP",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 13,
-     "ticker": "AXON",
-     "name": "AXON ENTERPRISE INC",
-     "sector": "Industrials",
-     "lab": true
-    },
-    {
-     "rank": 14,
-     "ticker": "TXN",
-     "name": "TEXAS INSTRUMENTS INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 15,
-     "ticker": "PDD",
-     "name": "PDD HOLDINGS INC",
-     "sector": "Consumer Discretionary",
-     "lab": true
-    },
-    {
-     "rank": 16,
-     "ticker": "CRWD",
-     "name": "CROWDSTRIKE HOLDINGS INC - A",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 17,
-     "ticker": "PLTR",
-     "name": "PALANTIR TECHNOLOGIES INC-A",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 18,
-     "ticker": "MPWR",
-     "name": "MONOLITHIC POWER SYSTEMS INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 19,
-     "ticker": "ALAB",
-     "name": "ASTERA LABS INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 20,
-     "ticker": "ADP",
-     "name": "AUTOMATIC DATA PROCESSING",
-     "sector": "Industrials",
-     "lab": true
-    }
-   ],
-   "bottom": [
-    {
-     "rank": 98,
-     "ticker": "EXC",
-     "name": "EXELON CORP",
-     "sector": "Utilities",
-     "lab": true
-    },
-    {
-     "rank": 97,
-     "ticker": "NBIS",
-     "name": "NEBIUS GROUP NV",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 96,
-     "ticker": "WMT",
-     "name": "WALMART INC",
-     "sector": "Consumer Staples",
-     "lab": true
-    },
-    {
-     "rank": 95,
-     "ticker": "DDOG",
-     "name": "DATADOG INC - CLASS A",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 94,
-     "ticker": "MSTR",
-     "name": "MICROSTRATEGY INC-CL A",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 93,
-     "ticker": "XEL",
-     "name": "XCEL ENERGY INC",
-     "sector": "Utilities",
-     "lab": true
-    },
-    {
-     "rank": 92,
-     "ticker": "AVGO",
-     "name": "BROADCOM INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 91,
-     "ticker": "CRWV",
-     "name": "COREWEAVE INC-CL A",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 90,
-     "ticker": "MSFT",
-     "name": "MICROSOFT CORP",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 89,
-     "ticker": "LIN",
-     "name": "LINDE PLC",
-     "sector": "Materials",
-     "lab": true
-    },
-    {
-     "rank": 88,
-     "ticker": "AEP",
-     "name": "AMERICAN ELECTRIC POWER",
-     "sector": "Utilities",
-     "lab": true
-    },
-    {
-     "rank": 87,
-     "ticker": "COST",
-     "name": "COSTCO WHOLESALE CORP",
-     "sector": "Consumer Staples",
-     "lab": true
-    },
-    {
-     "rank": 86,
-     "ticker": "TTWO",
-     "name": "TAKE-TWO INTERACTIVE SOFTWRE",
-     "sector": "Communication Services",
-     "lab": true
-    },
-    {
-     "rank": 85,
-     "ticker": "CSX",
-     "name": "CSX CORP",
-     "sector": "Industrials",
-     "lab": true
-    },
-    {
-     "rank": 84,
-     "ticker": "MAR",
-     "name": "MARRIOTT INTERNATIONAL -CL A",
-     "sector": "Consumer Discretionary",
-     "lab": true
-    },
-    {
-     "rank": 83,
-     "ticker": "MRVL",
-     "name": "MARVELL TECHNOLOGY INC",
-     "sector": "Information Technology",
-     "lab": true
-    },
-    {
-     "rank": 82,
      "ticker": "MU",
      "name": "MICRON TECHNOLOGY INC",
      "sector": "Information Technology",
      "lab": true
     },
     {
-     "rank": 81,
-     "ticker": "FAST",
-     "name": "FASTENAL CO",
+     "rank": 5,
+     "ticker": "LITE",
+     "name": "LUMENTUM HOLDINGS INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 6,
+     "ticker": "AMAT",
+     "name": "APPLIED MATERIALS INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 7,
+     "ticker": "APP",
+     "name": "APPLOVIN CORP-CLASS A",
+     "sector": "Communication Services",
+     "lab": true
+    },
+    {
+     "rank": 8,
+     "ticker": "VRT",
+     "name": "VERTIV HOLDINGS CO-A",
      "sector": "Industrials",
      "lab": true
     },
     {
-     "rank": 80,
-     "ticker": "PYPL",
-     "name": "PAYPAL HOLDINGS INC",
-     "sector": "Financials",
+     "rank": 9,
+     "ticker": "CIEN",
+     "name": "CIENA CORP",
+     "sector": "Information Technology",
      "lab": true
     },
     {
-     "rank": 79,
-     "ticker": "SBUX",
-     "name": "STARBUCKS CORP",
+     "rank": 10,
+     "ticker": "DDOG",
+     "name": "DATADOG INC - CLASS A",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 11,
+     "ticker": "MRVL",
+     "name": "MARVELL TECHNOLOGY INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 12,
+     "ticker": "STX",
+     "name": "SEAGATE TECHNOLOGY HOLDINGS",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 13,
+     "ticker": "INTC",
+     "name": "INTEL CORP",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 14,
+     "ticker": "BE",
+     "name": "Bloom Energy",
+     "sector": "Industrials",
+     "lab": true
+    },
+    {
+     "rank": 15,
+     "ticker": "WDC",
+     "name": "WESTERN DIGITAL CORP",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 16,
+     "ticker": "RDDT",
+     "name": "Reddit",
+     "sector": "Communication Services",
+     "lab": true
+    },
+    {
+     "rank": 17,
+     "ticker": "ORCL",
+     "name": "ORACLE CORP",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 18,
+     "ticker": "TWLO",
+     "name": "Twilio",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 19,
+     "ticker": "NVDA",
+     "name": "NVIDIA CORP",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 20,
+     "ticker": "KEYS",
+     "name": "KEYSIGHT TECHNOLOGIES IN",
+     "sector": "Information Technology",
+     "lab": true
+    }
+   ],
+   "bottom": [
+    {
+     "rank": 493,
+     "ticker": "MRNA",
+     "name": "MODERNA INC",
+     "sector": "Health Care",
+     "lab": true
+    },
+    {
+     "rank": 492,
+     "ticker": "MPC",
+     "name": "MARATHON PETROLEUM CORP",
+     "sector": "Energy",
+     "lab": true
+    },
+    {
+     "rank": 491,
+     "ticker": "CRWD",
+     "name": "CROWDSTRIKE HOLDINGS INC - A",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 490,
+     "ticker": "VLO",
+     "name": "VALERO ENERGY CORP",
+     "sector": "Energy",
+     "lab": true
+    },
+    {
+     "rank": 489,
+     "ticker": "PSX",
+     "name": "PHILLIPS 66",
+     "sector": "Energy",
+     "lab": true
+    },
+    {
+     "rank": 488,
+     "ticker": "CRL",
+     "name": "CHARLES RIVER LABORATORIES",
+     "sector": "Health Care",
+     "lab": true
+    },
+    {
+     "rank": 487,
+     "ticker": "WDAY",
+     "name": "WORKDAY INC-CLASS A",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 486,
+     "ticker": "HAS",
+     "name": "HASBRO INC",
      "sector": "Consumer Discretionary",
+     "lab": true
+    },
+    {
+     "rank": 485,
+     "ticker": "LOW",
+     "name": "LOWE'S COS INC",
+     "sector": "Consumer Discretionary",
+     "lab": true
+    },
+    {
+     "rank": 484,
+     "ticker": "ZBRA",
+     "name": "ZEBRA TECHNOLOGIES CORP-CL A",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 483,
+     "ticker": "VEEV",
+     "name": "Veeva Systems Inc A",
+     "sector": "Health Care",
+     "lab": true
+    },
+    {
+     "rank": 482,
+     "ticker": "WMT",
+     "name": "WALMART INC",
+     "sector": "Consumer Staples",
+     "lab": true
+    },
+    {
+     "rank": 481,
+     "ticker": "ISRG",
+     "name": "INTUITIVE SURGICAL INC",
+     "sector": "Health Care",
+     "lab": true
+    },
+    {
+     "rank": 480,
+     "ticker": "XOM",
+     "name": "EXXON MOBIL CORP",
+     "sector": "Energy",
+     "lab": true
+    },
+    {
+     "rank": 479,
+     "ticker": "MSFT",
+     "name": "MICROSOFT CORP",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 478,
+     "ticker": "PNR",
+     "name": "PENTAIR PLC",
+     "sector": "Industrials",
+     "lab": true
+    },
+    {
+     "rank": 477,
+     "ticker": "ORLY",
+     "name": "O'REILLY AUTOMOTIVE INC",
+     "sector": "Consumer Discretionary",
+     "lab": true
+    },
+    {
+     "rank": 476,
+     "ticker": "WY",
+     "name": "WEYERHAEUSER CO",
+     "sector": "Real Estate",
+     "lab": true
+    },
+    {
+     "rank": 475,
+     "ticker": "CBRE",
+     "name": "CBRE GROUP INC - A",
+     "sector": "Real Estate",
+     "lab": true
+    },
+    {
+     "rank": 474,
+     "ticker": "DELL",
+     "name": "DELL TECHNOLOGIES -C",
+     "sector": "Information Technology",
      "lab": true
     }
    ],
    "train": {
-    "n_samples": 73459,
+    "n_samples": 362556,
     "n_days": 750,
-    "from": "2023-12-21",
-    "to": "2026-12-17",
+    "from": "2023-12-28",
+    "to": "2026-12-23",
     "secs": {
-     "rf": 9.3,
-     "gb": 0.5,
-     "nn": 1.7
+     "rf": 54.5,
+     "gb": 1.7,
+     "nn": 12.2
     }
    },
    "state": {
-    "date": "2026-12-24",
+    "date": "2026-12-31",
+    "crash": false,
+    "surge": false,
+    "highvol": true,
+    "drawdown_252d_pct": -6.82,
+    "ret_63d_pct": -4.95,
+    "ret_63d_p80_pct": 8.27,
+    "vol_21d_pct": 20.05,
+    "vol_21d_p80_pct": 19.93,
+    "series": "S&P 500 총수익 지수"
+   }
+  },
+  "ndx": {
+   "name": "나스닥 100",
+   "horizon_days": 5,
+   "n_ranked": 96,
+   "n_members": 100,
+   "members_month": "2026-11",
+   "members_carried": null,
+   "top": [
+    {
+     "rank": 1,
+     "ticker": "STX",
+     "name": "SEAGATE TECHNOLOGY HOLDINGS",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 2,
+     "ticker": "ARM",
+     "name": "ARM HOLDINGS PLC-ADR",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 3,
+     "ticker": "MU",
+     "name": "MICRON TECHNOLOGY INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 4,
+     "ticker": "WDC",
+     "name": "WESTERN DIGITAL CORP",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 5,
+     "ticker": "NBIS",
+     "name": "NEBIUS GROUP NV",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 6,
+     "ticker": "MSTR",
+     "name": "MICROSTRATEGY INC-CL A",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 7,
+     "ticker": "CDNS",
+     "name": "CADENCE DESIGN SYS INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 8,
+     "ticker": "FTNT",
+     "name": "FORTINET INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 9,
+     "ticker": "MRVL",
+     "name": "MARVELL TECHNOLOGY INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 10,
+     "ticker": "TXN",
+     "name": "TEXAS INSTRUMENTS INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 11,
+     "ticker": "ALAB",
+     "name": "ASTERA LABS INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 12,
+     "ticker": "CSCO",
+     "name": "CISCO SYSTEMS INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 13,
+     "ticker": "SNDK",
+     "name": "SANDISK CORP",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 14,
+     "ticker": "PANW",
+     "name": "PALO ALTO NETWORKS INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 15,
+     "ticker": "CPRT",
+     "name": "COPART INC",
+     "sector": "Industrials",
+     "lab": true
+    },
+    {
+     "rank": 16,
+     "ticker": "MPWR",
+     "name": "MONOLITHIC POWER SYSTEMS INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 17,
+     "ticker": "QCOM",
+     "name": "QUALCOMM INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 18,
+     "ticker": "AXON",
+     "name": "AXON ENTERPRISE INC",
+     "sector": "Industrials",
+     "lab": true
+    },
+    {
+     "rank": 19,
+     "ticker": "MCHP",
+     "name": "MICROCHIP TECHNOLOGY INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 20,
+     "ticker": "NFLX",
+     "name": "NETFLIX INC",
+     "sector": "Communication Services",
+     "lab": true
+    }
+   ],
+   "bottom": [
+    {
+     "rank": 96,
+     "ticker": "WDAY",
+     "name": "WORKDAY INC-CLASS A",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 95,
+     "ticker": "ORLY",
+     "name": "O'REILLY AUTOMOTIVE INC",
+     "sector": "Consumer Discretionary",
+     "lab": true
+    },
+    {
+     "rank": 94,
+     "ticker": "WMT",
+     "name": "WALMART INC",
+     "sector": "Consumer Staples",
+     "lab": true
+    },
+    {
+     "rank": 93,
+     "ticker": "COST",
+     "name": "COSTCO WHOLESALE CORP",
+     "sector": "Consumer Staples",
+     "lab": true
+    },
+    {
+     "rank": 92,
+     "ticker": "TRI",
+     "name": "THOMSON REUTERS CORP",
+     "sector": "Industrials",
+     "lab": true
+    },
+    {
+     "rank": 91,
+     "ticker": "SBUX",
+     "name": "STARBUCKS CORP",
+     "sector": "Consumer Discretionary",
+     "lab": true
+    },
+    {
+     "rank": 90,
+     "ticker": "ODFL",
+     "name": "OLD DOMINION FREIGHT LINE",
+     "sector": "Industrials",
+     "lab": true
+    },
+    {
+     "rank": 89,
+     "ticker": "BKR",
+     "name": "BAKER HUGHES CO",
+     "sector": "Energy",
+     "lab": true
+    },
+    {
+     "rank": 88,
+     "ticker": "XEL",
+     "name": "XCEL ENERGY INC",
+     "sector": "Utilities",
+     "lab": true
+    },
+    {
+     "rank": 87,
+     "ticker": "LIN",
+     "name": "LINDE PLC",
+     "sector": "Materials",
+     "lab": true
+    },
+    {
+     "rank": 86,
+     "ticker": "HON",
+     "name": "HONEYWELL INTERNATIONAL INC",
+     "sector": "Industrials",
+     "lab": true
+    },
+    {
+     "rank": 85,
+     "ticker": "AEP",
+     "name": "AMERICAN ELECTRIC POWER",
+     "sector": "Utilities",
+     "lab": true
+    },
+    {
+     "rank": 84,
+     "ticker": "FANG",
+     "name": "DIAMONDBACK ENERGY INC",
+     "sector": "Energy",
+     "lab": true
+    },
+    {
+     "rank": 83,
+     "ticker": "INTU",
+     "name": "INTUIT INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 82,
+     "ticker": "GEHC",
+     "name": "GE HEALTHCARE TECHNOLOGY",
+     "sector": "Health Care",
+     "lab": true
+    },
+    {
+     "rank": 81,
+     "ticker": "NXPI",
+     "name": "NXP SEMICONDUCTORS NV",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 80,
+     "ticker": "DASH",
+     "name": "DOORDASH INC - A",
+     "sector": "Consumer Discretionary",
+     "lab": true
+    },
+    {
+     "rank": 79,
+     "ticker": "AAPL",
+     "name": "APPLE INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 78,
+     "ticker": "ADBE",
+     "name": "ADOBE INC",
+     "sector": "Information Technology",
+     "lab": true
+    },
+    {
+     "rank": 77,
+     "ticker": "PEP",
+     "name": "PEPSICO INC",
+     "sector": "Consumer Staples",
+     "lab": true
+    }
+   ],
+   "train": {
+    "n_samples": 73098,
+    "n_days": 750,
+    "from": "2023-12-28",
+    "to": "2026-12-23",
+    "secs": {
+     "rf": 9.1,
+     "gb": 0.4,
+     "nn": 1.1
+    }
+   },
+   "state": {
+    "date": "2026-12-31",
     "crash": true,
     "surge": false,
     "highvol": true,
-    "drawdown_252d_pct": -10.32,
-    "ret_63d_pct": -8.51,
-    "ret_63d_p80_pct": 10.72,
-    "vol_21d_pct": 28.6,
-    "vol_21d_p80_pct": 25.29,
+    "drawdown_252d_pct": -12.68,
+    "ret_63d_pct": -10.61,
+    "ret_63d_p80_pct": 10.71,
+    "vol_21d_pct": 26.94,
+    "vol_21d_p80_pct": 25.32,
     "series": "나스닥 100 가격 지수"
    }
   }
