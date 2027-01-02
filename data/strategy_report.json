@@ -5113,6 +5113,14 @@
     "where": "화면에 있음",
     "role": "수익엔진",
     "verdict": "측정만",
+    "name": "투자의견 리비전 드리프트 — 상위 25 (원 전략 크기)",
+    "sid": "x-revdrift-n25",
+    "lab": "종목·타이밍"
+   },
+   {
+    "where": "화면에 있음",
+    "role": "수익엔진",
+    "verdict": "측정만",
     "name": "서프라이즈 드리프트 (상위 1/5 · 60일 보유)",
     "sid": "x-pead-sue",
     "lab": "종목·타이밍"
@@ -5195,14 +5203,6 @@
     "verdict": "측정만",
     "name": "NDX 시총가중 · 개별 상한 4.5%",
     "sid": "x-ncap45",
-    "lab": "종목·타이밍"
-   },
-   {
-    "where": "화면에 있음",
-    "role": "수익엔진",
-    "verdict": "측정만",
-    "name": "투자의견 리비전 드리프트 — 상위 25 (원 전략 크기)",
-    "sid": "x-revdrift-n25",
     "lab": "종목·타이밍"
    },
    {
@@ -5369,6 +5369,22 @@
     "where": "화면에 있음",
     "role": "수익엔진",
     "verdict": "측정만",
+    "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
+    "sid": "x-revdrift-sn-band",
+    "lab": "종목·타이밍"
+   },
+   {
+    "where": "화면에 있음",
+    "role": "수익엔진",
+    "verdict": "측정만",
+    "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
+    "sid": "x-revdrift-band",
+    "lab": "종목·타이밍"
+   },
+   {
+    "where": "화면에 있음",
+    "role": "수익엔진",
+    "verdict": "측정만",
     "name": "배당 증액률 상위 10",
     "sid": "x-divgrow",
     "lab": "종목·타이밍"
@@ -5407,6 +5423,14 @@
    },
    {
     "where": "화면에 있음",
+    "role": "수익엔진",
+    "verdict": "측정만",
+    "name": "투자의견 리비전 드리프트 (21일)",
+    "sid": "x-revdrift",
+    "lab": "종목·타이밍"
+   },
+   {
+    "where": "화면에 있음",
     "role": "타이밍오버레이",
     "verdict": "측정만",
     "name": "드로다운 게이트 (−10%)",
@@ -5441,22 +5465,6 @@
     "where": "화면에 있음",
     "role": "수익엔진",
     "verdict": "측정만",
-    "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
-    "sid": "x-revdrift-sn-band",
-    "lab": "종목·타이밍"
-   },
-   {
-    "where": "화면에 있음",
-    "role": "수익엔진",
-    "verdict": "측정만",
-    "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
-    "sid": "x-revdrift-band",
-    "lab": "종목·타이밍"
-   },
-   {
-    "where": "화면에 있음",
-    "role": "수익엔진",
-    "verdict": "측정만",
     "name": "비정상 자본투자 회피 (설비투자 급증 회피)",
     "sid": "x-aci",
     "lab": "종목·타이밍"
@@ -5467,14 +5475,6 @@
     "verdict": "측정만",
     "name": "자산성장 회피 (총자산 증가 최저)",
     "sid": "x-agrow",
-    "lab": "종목·타이밍"
-   },
-   {
-    "where": "화면에 있음",
-    "role": "수익엔진",
-    "verdict": "측정만",
-    "name": "투자의견 리비전 드리프트 (21일)",
-    "sid": "x-revdrift",
     "lab": "종목·타이밍"
    },
    {
@@ -40171,6 +40171,238 @@
    ]
   },
   {
+   "sid": "x-revdrift-n25",
+   "name": "투자의견 리비전 드리프트 — 상위 25 (원 전략 크기)",
+   "family": "종목·타이밍",
+   "role": "수익엔진",
+   "kind": "xsec",
+   "arch": null,
+   "rule": "21일판과 같은 점수로 상위 25종목 동일가중, 월말 리밸런스.",
+   "why": "E21 리비전 드리프트의 원문은 '섹터 중립(GICS 섹터 내 순위) 후 상위 N=20~30 동일가중 롱'이다. 양 끝을 고르면 그것부터가 자유도이므로 중앙값 25를 쓴다 (A1 의 40-60 에서 50을 쓴 것과 같은 규약). 이 규칙은 짝이 되는 10종판과 점수 함수가 같다. 크기는 전략 탐색 풀의 원문에서 왔다 — 이 랩이 고른 값이 아니다. 사전등록 PREREG-2026-08-30-BASKET2.md. ⚠ 증분알파(incr5)의 최근접 이웃은 그 10종판으로 나올 것이 거의 확실하다 — 같은 점수를 쓰므로 서로를 설명한다. 판정은 단독 t 와 부호로 읽을 것. 맞춘 것: 크기 25 · 월말 리밸 · 동일가중. 🚨 원문이 정한 자동 실패 조건이 있다 — 카드가 '회전율 제약(월 회전 30% 캡). 회전율이 통제되지 않으면 이 전략은 자동 실패로 판정해야 한다'고 적었다. 짝인 10종판의 실측이 연 11.39회(리밸당 0.95)로 그 문턱의 세 배다. 이 판이 그 조건을 넘기는지가 성적보다 먼저 읽어야 할 수다. ⚠ 섹터 중립은 안 따랐다 — 이 랩에 이미 다른 구성의 섹터중립판(x-revdrift-sn · 섹터별 1위 1종)이 있어 같은 개념의 구현이 셋이 되고, 카드의 정제 필터(2노치 이상 변경 · 목표주가 동반 수정 · 브로커 규모 가중)를 랩 자료로 못 하는 채 포트만 원문에 맞추면 «원문대로» 라고 부를 수 없기 때문이다. ⚠ 그 밖에 안 따른 것: 커버 애널리스트 3인 문턱 · 비대칭 홀딩(상향 1~3개월 / 하향 3~6개월) · 숏 다리.",
+   "note": null,
+   "repro": null,
+   "window": {
+    "start": "2016-12-30",
+    "end": "2026-12-31",
+    "n_days": 2514,
+    "n_thin": 0,
+    "bench_label": "S&P 500(PR) 매수후보유",
+    "bench_from_lab": true,
+    "bench_tickers": null,
+    "bench_unstable": null
+   },
+   "perf": [
+    {
+     "k": "연복리수익률",
+     "s": 18.42,
+     "b": 12.49,
+     "d": 5.93
+    },
+    {
+     "k": "변동성",
+     "s": 18.94,
+     "b": 18.35,
+     "d": 0.59
+    },
+    {
+     "k": "샤프",
+     "s": 0.913,
+     "b": 0.655,
+     "d": 0.258
+    },
+    {
+     "k": "최대낙폭",
+     "s": -36.26,
+     "b": -33.92,
+     "d": -2.34
+    }
+   ],
+   "excess_cagr": 5.93,
+   "d_sharpe": 0.258,
+   "t": 2.18,
+   "t_crit": null,
+   "cost": {
+    "unit": "종목 랩은 편도 bp 로 재고 여기서 왕복(×2)으로 적는다",
+    "rows": [
+     {
+      "rt": 10,
+      "cagr": 17.15,
+      "sharpe": 0.855,
+      "excess": 4.66,
+      "t": 1.73,
+      "main": false
+     },
+     {
+      "rt": 20,
+      "cagr": 15.89,
+      "sharpe": 0.798,
+      "excess": 3.4,
+      "t": 1.28,
+      "main": true
+     },
+     {
+      "rt": 40,
+      "cagr": 13.41,
+      "sharpe": 0.683,
+      "excess": 0.92,
+      "t": 0.38,
+      "main": false
+     }
+    ],
+    "drag": 2.53,
+    "traded": 21.68,
+    "kill": false,
+    "sensitive": true,
+    "bench_pays": false,
+    "note": "대조군은 매수후보유라 비용 0 이다 — 전략만 비용을 문다"
+   },
+   "turnover": 10.86,
+   "exposure": 100.0,
+   "risk": null,
+   "incr": {
+    "one": {
+     "vs": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
+     "corr": 0.745,
+     "alpha": 2.85,
+     "t": 1.78,
+     "beta": 0.515
+    },
+    "five": null,
+    "absorbed": null,
+    "note": "이웃은 **이 랩 안에서만** 고른다. 랩 밖의 무언가와 겹치는지는 재지 않았다."
+   },
+   "vs_traded": {
+    "label": "랩 동일가중 유니버스 매수후보유",
+    "cagr": 18.19,
+    "sharpe": 0.908,
+    "excess": 0.23,
+    "d_sharpe": 0.005,
+    "t": 0.11,
+    "t_net": -0.98,
+    "note": "2026-07-28 이전의 대조군이다. 지금 대조군(S&P 500 PR)보다 연 6%p 이상 높아 문턱이 그만큼 높았다 — 예전 잣대로 다시 읽는 열이다."
+   },
+   "pit": {
+    "na": "밑동 x-revdrift 와 같은 사유 — 아래 항목 참조"
+   },
+   "pool": {
+    "first": 331,
+    "last": 414,
+    "min": 330,
+    "med": 377,
+    "narrow": 0,
+    "n": 120,
+    "d0": "2016-12-30"
+   },
+   "holdings": {
+    "kind": "xsec",
+    "as_of": "2026-11-30",
+    "n": 25,
+    "tickers": [
+     "ADM",
+     "ASML",
+     "BDX",
+     "BE",
+     "CL",
+     "CNC",
+     "CRWD",
+     "CVX",
+     "EL",
+     "EW",
+     "EXPD",
+     "FER",
+     "FLEX",
+     "FOXA",
+     "HPQ",
+     "HUM",
+     "LMT",
+     "MCHP",
+     "MRSH",
+     "NUE",
+     "PANW",
+     "PAYX",
+     "PDD",
+     "VRTX",
+     "YUM"
+    ],
+    "names": {
+     "ADM": "ARCHER-DANIELS-MIDLAND CO",
+     "ASML": "ASML HOLDING NV-NY REG SHS",
+     "BDX": "BECTON DICKINSON AND CO",
+     "BE": "Bloom Energy",
+     "CL": "COLGATE-PALMOLIVE CO",
+     "CNC": "CENTENE CORP",
+     "CRWD": "CROWDSTRIKE HOLDINGS INC - A",
+     "CVX": "CHEVRON CORP",
+     "EL": "ESTEE LAUDER COMPANIES-CL A",
+     "EW": "EDWARDS LIFESCIENCES CORP",
+     "EXPD": "EXPEDITORS INTL WASH INC",
+     "FER": "FERROVIAL SE",
+     "FLEX": "FLEX LTD",
+     "FOXA": "FOX CORP - CLASS A",
+     "HPQ": "HP INC",
+     "HUM": "HUMANA INC",
+     "LMT": "LOCKHEED MARTIN CORP",
+     "MCHP": "MICROCHIP TECHNOLOGY INC",
+     "MRSH": "MARSH & MCLENNAN COS",
+     "NUE": "NUCOR CORP",
+     "PANW": "PALO ALTO NETWORKS INC",
+     "PAYX": "PAYCHEX INC",
+     "PDD": "PDD HOLDINGS INC",
+     "VRTX": "VERTEX PHARMACEUTICALS INC",
+     "YUM": "YUM! BRANDS INC"
+    },
+    "weights": null,
+    "exposure_now": null,
+    "note": "월말 리밸런스(2026-11-30)에서 고른 25종목을 보유 중이다."
+   },
+   "verdict": "측정만",
+   "refs": {
+    "papers": [
+     {
+      "a": "Womack",
+      "y": 1996,
+      "t": "Do brokerage analysts' recommendations have investment value?",
+      "j": "Journal of Finance 51"
+     },
+     {
+      "a": "Barber·Lehavy·McNichols·Trueman",
+      "y": 2001,
+      "t": "Can investors profit from the prophets? Security analyst recommendations and stock returns",
+      "j": "Journal of Finance 56"
+     },
+     {
+      "a": "Jegadeesh·Kim·Krische·Lee",
+      "y": 2004,
+      "t": "Analyzing the analysts: When do recommendations add value?",
+      "j": "Journal of Finance 59"
+     },
+     {
+      "a": "Loh·Stulz",
+      "y": 2011,
+      "t": "When are analyst recommendation changes influential?",
+      "j": "Review of Financial Studies 24"
+     }
+    ],
+    "src": [
+     {
+      "k": "일봉 OHLCV",
+      "v": "yfinance — S&P 500 ∪ NASDAQ 100 오늘의 518종목"
+     },
+     {
+      "k": "무위험이자율",
+      "v": "FRED DGS3MO 월평균을 일할로 환산해 차감"
+     }
+    ],
+    "no_paper": false,
+    "note": null
+   },
+   "missing": [
+    "PIT(생존편향 보정) — 밑동 x-revdrift 와 같은 사유 — 아래 항목 참조",
+    "위험 부트스트랩 — 종목 랩은 이 측정을 아예 안 돌린다",
+    "증분알파(이웃 5개) — 날짜가 겹치는 이웃이 5개에 못 미쳤다"
+   ]
+  },
+  {
    "sid": "x-residmom",
    "name": "잔차 모멘텀 상위 10",
    "family": "종목·타이밍",
@@ -41602,238 +41834,6 @@
     "note": "원 논문을 특정하지 못했다 — 이 랩이 자료 사정에 맞춰 만든 변형이거나 실무 관행이라 단일 출처가 없다. **비워 두는 것이 정직하다.**"
    },
    "missing": [
-    "위험 부트스트랩 — 종목 랩은 이 측정을 아예 안 돌린다",
-    "증분알파(이웃 5개) — 날짜가 겹치는 이웃이 5개에 못 미쳤다"
-   ]
-  },
-  {
-   "sid": "x-revdrift-n25",
-   "name": "투자의견 리비전 드리프트 — 상위 25 (원 전략 크기)",
-   "family": "종목·타이밍",
-   "role": "수익엔진",
-   "kind": "xsec",
-   "arch": null,
-   "rule": "21일판과 같은 점수로 상위 25종목 동일가중, 월말 리밸런스.",
-   "why": "E21 리비전 드리프트의 원문은 '섹터 중립(GICS 섹터 내 순위) 후 상위 N=20~30 동일가중 롱'이다. 양 끝을 고르면 그것부터가 자유도이므로 중앙값 25를 쓴다 (A1 의 40-60 에서 50을 쓴 것과 같은 규약). 이 규칙은 짝이 되는 10종판과 점수 함수가 같다. 크기는 전략 탐색 풀의 원문에서 왔다 — 이 랩이 고른 값이 아니다. 사전등록 PREREG-2026-08-30-BASKET2.md. ⚠ 증분알파(incr5)의 최근접 이웃은 그 10종판으로 나올 것이 거의 확실하다 — 같은 점수를 쓰므로 서로를 설명한다. 판정은 단독 t 와 부호로 읽을 것. 맞춘 것: 크기 25 · 월말 리밸 · 동일가중. 🚨 원문이 정한 자동 실패 조건이 있다 — 카드가 '회전율 제약(월 회전 30% 캡). 회전율이 통제되지 않으면 이 전략은 자동 실패로 판정해야 한다'고 적었다. 짝인 10종판의 실측이 연 11.39회(리밸당 0.95)로 그 문턱의 세 배다. 이 판이 그 조건을 넘기는지가 성적보다 먼저 읽어야 할 수다. ⚠ 섹터 중립은 안 따랐다 — 이 랩에 이미 다른 구성의 섹터중립판(x-revdrift-sn · 섹터별 1위 1종)이 있어 같은 개념의 구현이 셋이 되고, 카드의 정제 필터(2노치 이상 변경 · 목표주가 동반 수정 · 브로커 규모 가중)를 랩 자료로 못 하는 채 포트만 원문에 맞추면 «원문대로» 라고 부를 수 없기 때문이다. ⚠ 그 밖에 안 따른 것: 커버 애널리스트 3인 문턱 · 비대칭 홀딩(상향 1~3개월 / 하향 3~6개월) · 숏 다리.",
-   "note": null,
-   "repro": null,
-   "window": {
-    "start": "2016-12-30",
-    "end": "2026-12-31",
-    "n_days": 2514,
-    "n_thin": 0,
-    "bench_label": "S&P 500(PR) 매수후보유",
-    "bench_from_lab": true,
-    "bench_tickers": null,
-    "bench_unstable": null
-   },
-   "perf": [
-    {
-     "k": "연복리수익률",
-     "s": 17.98,
-     "b": 12.49,
-     "d": 5.49
-    },
-    {
-     "k": "변동성",
-     "s": 18.93,
-     "b": 18.35,
-     "d": 0.58
-    },
-    {
-     "k": "샤프",
-     "s": 0.893,
-     "b": 0.655,
-     "d": 0.238
-    },
-    {
-     "k": "최대낙폭",
-     "s": -36.26,
-     "b": -33.92,
-     "d": -2.34
-    }
-   ],
-   "excess_cagr": 5.49,
-   "d_sharpe": 0.238,
-   "t": 2.03,
-   "t_crit": null,
-   "cost": {
-    "unit": "종목 랩은 편도 bp 로 재고 여기서 왕복(×2)으로 적는다",
-    "rows": [
-     {
-      "rt": 10,
-      "cagr": 16.71,
-      "sharpe": 0.836,
-      "excess": 4.22,
-      "t": 1.58,
-      "main": false
-     },
-     {
-      "rt": 20,
-      "cagr": 15.45,
-      "sharpe": 0.779,
-      "excess": 2.96,
-      "t": 1.12,
-      "main": true
-     },
-     {
-      "rt": 40,
-      "cagr": 12.98,
-      "sharpe": 0.664,
-      "excess": 0.49,
-      "t": 0.23,
-      "main": false
-     }
-    ],
-    "drag": 2.53,
-    "traded": 21.67,
-    "kill": false,
-    "sensitive": true,
-    "bench_pays": false,
-    "note": "대조군은 매수후보유라 비용 0 이다 — 전략만 비용을 문다"
-   },
-   "turnover": 10.86,
-   "exposure": 100.0,
-   "risk": null,
-   "incr": {
-    "one": {
-     "vs": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
-     "corr": 0.754,
-     "alpha": 2.76,
-     "t": 1.76,
-     "beta": 0.522
-    },
-    "five": null,
-    "absorbed": null,
-    "note": "이웃은 **이 랩 안에서만** 고른다. 랩 밖의 무언가와 겹치는지는 재지 않았다."
-   },
-   "vs_traded": {
-    "label": "랩 동일가중 유니버스 매수후보유",
-    "cagr": 18.19,
-    "sharpe": 0.908,
-    "excess": -0.21,
-    "d_sharpe": -0.015,
-    "t": -0.08,
-    "t_net": -1.17,
-    "note": "2026-07-28 이전의 대조군이다. 지금 대조군(S&P 500 PR)보다 연 6%p 이상 높아 문턱이 그만큼 높았다 — 예전 잣대로 다시 읽는 열이다."
-   },
-   "pit": {
-    "na": "밑동 x-revdrift 와 같은 사유 — 아래 항목 참조"
-   },
-   "pool": {
-    "first": 329,
-    "last": 414,
-    "min": 328,
-    "med": 376,
-    "narrow": 0,
-    "n": 120,
-    "d0": "2016-12-30"
-   },
-   "holdings": {
-    "kind": "xsec",
-    "as_of": "2026-11-30",
-    "n": 25,
-    "tickers": [
-     "AAPL",
-     "ADM",
-     "ASML",
-     "BDX",
-     "BE",
-     "CNC",
-     "CVX",
-     "DXCM",
-     "EL",
-     "EMR",
-     "EW",
-     "FAST",
-     "FER",
-     "FLEX",
-     "FOXA",
-     "HUM",
-     "IR",
-     "MRSH",
-     "MSTR",
-     "PANW",
-     "RSG",
-     "TT",
-     "TWLO",
-     "VRTX",
-     "YUM"
-    ],
-    "names": {
-     "AAPL": "APPLE INC",
-     "ADM": "ARCHER-DANIELS-MIDLAND CO",
-     "ASML": "ASML HOLDING NV-NY REG SHS",
-     "BDX": "BECTON DICKINSON AND CO",
-     "BE": "Bloom Energy",
-     "CNC": "CENTENE CORP",
-     "CVX": "CHEVRON CORP",
-     "DXCM": "DEXCOM INC",
-     "EL": "ESTEE LAUDER COMPANIES-CL A",
-     "EMR": "EMERSON ELECTRIC CO",
-     "EW": "EDWARDS LIFESCIENCES CORP",
-     "FAST": "FASTENAL CO",
-     "FER": "FERROVIAL SE",
-     "FLEX": "FLEX LTD",
-     "FOXA": "FOX CORP - CLASS A",
-     "HUM": "HUMANA INC",
-     "IR": "INGERSOLL-RAND INC",
-     "MRSH": "MARSH & MCLENNAN COS",
-     "MSTR": "MICROSTRATEGY INC-CL A",
-     "PANW": "PALO ALTO NETWORKS INC",
-     "RSG": "REPUBLIC SERVICES INC",
-     "TT": "TRANE TECHNOLOGIES PLC",
-     "TWLO": "Twilio",
-     "VRTX": "VERTEX PHARMACEUTICALS INC",
-     "YUM": "YUM! BRANDS INC"
-    },
-    "weights": null,
-    "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 25종목을 보유 중이다."
-   },
-   "verdict": "측정만",
-   "refs": {
-    "papers": [
-     {
-      "a": "Womack",
-      "y": 1996,
-      "t": "Do brokerage analysts' recommendations have investment value?",
-      "j": "Journal of Finance 51"
-     },
-     {
-      "a": "Barber·Lehavy·McNichols·Trueman",
-      "y": 2001,
-      "t": "Can investors profit from the prophets? Security analyst recommendations and stock returns",
-      "j": "Journal of Finance 56"
-     },
-     {
-      "a": "Jegadeesh·Kim·Krische·Lee",
-      "y": 2004,
-      "t": "Analyzing the analysts: When do recommendations add value?",
-      "j": "Journal of Finance 59"
-     },
-     {
-      "a": "Loh·Stulz",
-      "y": 2011,
-      "t": "When are analyst recommendation changes influential?",
-      "j": "Review of Financial Studies 24"
-     }
-    ],
-    "src": [
-     {
-      "k": "일봉 OHLCV",
-      "v": "yfinance — S&P 500 ∪ NASDAQ 100 오늘의 518종목"
-     },
-     {
-      "k": "무위험이자율",
-      "v": "FRED DGS3MO 월평균을 일할로 환산해 차감"
-     }
-    ],
-    "no_paper": false,
-    "note": null
-   },
-   "missing": [
-    "PIT(생존편향 보정) — 밑동 x-revdrift 와 같은 사유 — 아래 항목 참조",
     "위험 부트스트랩 — 종목 랩은 이 측정을 아예 안 돌린다",
     "증분알파(이웃 5개) — 날짜가 겹치는 이웃이 5개에 못 미쳤다"
    ]
@@ -48099,6 +48099,360 @@
    ]
   },
   {
+   "sid": "x-revdrift-sn-band",
+   "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
+   "family": "종목·타이밍",
+   "role": "수익엔진",
+   "kind": "xsec",
+   "arch": null,
+   "rule": "21일판과 같은 점수로 각 섹터에서 1종씩 뽑고, 섹터 비중은 유니버스 섹터 시총 비중을 따른다. 월말 리밸런스. ⟨저회전 변형⟩ 파는 문턱만 달리한다 — 상위 10 안에 들면 사고, 상위 20 밖으로 나갈 때만 판다. 그 사이면 들고 있던 것은 계속 들고, 안 들고 있던 것은 안 산다.",
+   "why": "원 규칙과 채점 산식·리밸 주기·바스켓 크기·대조군이 모두 같고 파는 문턱만 다르다. 순위가 경계에서 흔들리는 종목이 매달 들락거리는 것을 막는 이력현상이다. ⚠ 좋은 종목을 더 오래 드는 것이 아니라 나쁜 종목도 더 오래 든다 — 회전이 주는 만큼 반응이 느려지는 맞바꿈이고, 그 맞바꿈이 이득인지가 이 변형이 묻는 것이다. ⚠ 밴드 폭은 하나만 돌렸다(2.0) — 여러 값을 돌려 좋은 것을 고르면 그것이 곧 최적화다. 원 규칙: 투자의견 리비전 드리프트 (21일 · 섹터중립)",
+   "note": null,
+   "repro": null,
+   "window": {
+    "start": "2016-12-30",
+    "end": "2026-12-31",
+    "n_days": 2514,
+    "n_thin": 0,
+    "bench_label": "S&P 500(PR) 매수후보유",
+    "bench_from_lab": true,
+    "bench_tickers": null,
+    "bench_unstable": null
+   },
+   "perf": [
+    {
+     "k": "연복리수익률",
+     "s": 17.46,
+     "b": 12.49,
+     "d": 4.97
+    },
+    {
+     "k": "변동성",
+     "s": 20.41,
+     "b": 18.35,
+     "d": 2.06
+    },
+    {
+     "k": "샤프",
+     "s": 0.821,
+     "b": 0.655,
+     "d": 0.166
+    },
+    {
+     "k": "최대낙폭",
+     "s": -42.52,
+     "b": -33.92,
+     "d": -8.6
+    }
+   ],
+   "excess_cagr": 4.97,
+   "d_sharpe": 0.166,
+   "t": 1.36,
+   "t_crit": null,
+   "cost": {
+    "unit": "종목 랩은 편도 bp 로 재고 여기서 왕복(×2)으로 적는다",
+    "rows": [
+     {
+      "rt": 10,
+      "cagr": 16.2,
+      "sharpe": 0.768,
+      "excess": 3.71,
+      "t": 1.04,
+      "main": false
+     },
+     {
+      "rt": 20,
+      "cagr": 14.94,
+      "sharpe": 0.715,
+      "excess": 2.45,
+      "t": 0.73,
+      "main": true
+     },
+     {
+      "rt": 40,
+      "cagr": 12.47,
+      "sharpe": 0.607,
+      "excess": -0.02,
+      "t": 0.11,
+      "main": false
+     }
+    ],
+    "drag": 2.52,
+    "traded": 21.8,
+    "kill": false,
+    "sensitive": true,
+    "bench_pays": false,
+    "note": "대조군은 매수후보유라 비용 0 이다 — 전략만 비용을 문다"
+   },
+   "turnover": 10.92,
+   "exposure": 100.0,
+   "risk": null,
+   "incr": {
+    "one": {
+     "vs": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
+     "corr": 1.0,
+     "alpha": 0.0,
+     "t": null,
+     "beta": 1.0
+    },
+    "five": null,
+    "absorbed": null,
+    "note": "이웃은 **이 랩 안에서만** 고른다. 랩 밖의 무언가와 겹치는지는 재지 않았다."
+   },
+   "vs_traded": {
+    "label": "랩 동일가중 유니버스 매수후보유",
+    "cagr": 18.19,
+    "sharpe": 0.908,
+    "excess": -0.73,
+    "d_sharpe": -0.087,
+    "t": -0.1,
+    "t_net": -0.8,
+    "note": "2026-07-28 이전의 대조군이다. 지금 대조군(S&P 500 PR)보다 연 6%p 이상 높아 문턱이 그만큼 높았다 — 예전 잣대로 다시 읽는 열이다."
+   },
+   "pit": {
+    "na": "밑동 x-revdrift-sn 과 같은 사유 — 아래 항목 참조"
+   },
+   "pool": {
+    "first": 331,
+    "last": 414,
+    "min": 330,
+    "med": 377,
+    "narrow": 0,
+    "n": 120,
+    "d0": "2016-12-30"
+   },
+   "holdings": {
+    "kind": "xsec",
+    "as_of": "2026-11-30",
+    "n": 10,
+    "tickers": [
+     "BE",
+     "CNC",
+     "CVX",
+     "EW",
+     "EXPD",
+     "FER",
+     "HUM",
+     "MRSH",
+     "NUE",
+     "PDD"
+    ],
+    "names": {
+     "BE": "Bloom Energy",
+     "CNC": "CENTENE CORP",
+     "CVX": "CHEVRON CORP",
+     "EW": "EDWARDS LIFESCIENCES CORP",
+     "EXPD": "EXPEDITORS INTL WASH INC",
+     "FER": "FERROVIAL SE",
+     "HUM": "HUMANA INC",
+     "MRSH": "MARSH & MCLENNAN COS",
+     "NUE": "NUCOR CORP",
+     "PDD": "PDD HOLDINGS INC"
+    },
+    "weights": null,
+    "exposure_now": null,
+    "note": "월말 리밸런스(2026-11-30)에서 고른 10종목을 보유 중이다."
+   },
+   "verdict": "측정만",
+   "refs": {
+    "papers": [],
+    "src": [
+     {
+      "k": "일봉 OHLCV",
+      "v": "yfinance — S&P 500 ∪ NASDAQ 100 오늘의 518종목"
+     },
+     {
+      "k": "무위험이자율",
+      "v": "FRED DGS3MO 월평균을 일할로 환산해 차감"
+     }
+    ],
+    "no_paper": true,
+    "note": "원 논문을 특정하지 못했다 — 이 랩이 자료 사정에 맞춰 만든 변형이거나 실무 관행이라 단일 출처가 없다. **비워 두는 것이 정직하다.**"
+   },
+   "missing": [
+    "PIT(생존편향 보정) — 밑동 x-revdrift-sn 과 같은 사유 — 아래 항목 참조",
+    "위험 부트스트랩 — 종목 랩은 이 측정을 아예 안 돌린다",
+    "증분알파(이웃 5개) — 날짜가 겹치는 이웃이 5개에 못 미쳤다"
+   ]
+  },
+  {
+   "sid": "x-revdrift-band",
+   "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
+   "family": "종목·타이밍",
+   "role": "수익엔진",
+   "kind": "xsec",
+   "arch": null,
+   "rule": "증권사별 최신 투자의견을 5→1 척도로 이어 붙여 컨센서스 평균을 만들고, 30일 전 평균과의 차에 √증권사수를 곱한 값이 가장 큰 10종목 동일가중, 월말 리밸런스. 한 증권사의 의견은 마지막 발표일로부터 365일까지만 유효하다. ⟨저회전 변형⟩ 파는 문턱만 달리한다 — 상위 10 안에 들면 사고, 상위 20 밖으로 나갈 때만 판다. 그 사이면 들고 있던 것은 계속 들고, 안 들고 있던 것은 안 산다.",
+   "why": "원 규칙과 채점 산식·리밸 주기·바스켓 크기·대조군이 모두 같고 파는 문턱만 다르다. 순위가 경계에서 흔들리는 종목이 매달 들락거리는 것을 막는 이력현상이다. ⚠ 좋은 종목을 더 오래 드는 것이 아니라 나쁜 종목도 더 오래 든다 — 회전이 주는 만큼 반응이 느려지는 맞바꿈이고, 그 맞바꿈이 이득인지가 이 변형이 묻는 것이다. ⚠ 밴드 폭은 하나만 돌렸다(2.0) — 여러 값을 돌려 좋은 것을 고르면 그것이 곧 최적화다. 원 규칙: 투자의견 리비전 드리프트 (21일)",
+   "note": null,
+   "repro": null,
+   "window": {
+    "start": "2016-12-30",
+    "end": "2026-12-31",
+    "n_days": 2514,
+    "n_thin": 0,
+    "bench_label": "S&P 500(PR) 매수후보유",
+    "bench_from_lab": true,
+    "bench_tickers": null,
+    "bench_unstable": null
+   },
+   "perf": [
+    {
+     "k": "연복리수익률",
+     "s": 17.46,
+     "b": 12.49,
+     "d": 4.97
+    },
+    {
+     "k": "변동성",
+     "s": 20.41,
+     "b": 18.35,
+     "d": 2.06
+    },
+    {
+     "k": "샤프",
+     "s": 0.821,
+     "b": 0.655,
+     "d": 0.166
+    },
+    {
+     "k": "최대낙폭",
+     "s": -42.52,
+     "b": -33.92,
+     "d": -8.6
+    }
+   ],
+   "excess_cagr": 4.97,
+   "d_sharpe": 0.166,
+   "t": 1.36,
+   "t_crit": null,
+   "cost": {
+    "unit": "종목 랩은 편도 bp 로 재고 여기서 왕복(×2)으로 적는다",
+    "rows": [
+     {
+      "rt": 10,
+      "cagr": 16.2,
+      "sharpe": 0.768,
+      "excess": 3.71,
+      "t": 1.04,
+      "main": false
+     },
+     {
+      "rt": 20,
+      "cagr": 14.94,
+      "sharpe": 0.715,
+      "excess": 2.45,
+      "t": 0.73,
+      "main": true
+     },
+     {
+      "rt": 40,
+      "cagr": 12.47,
+      "sharpe": 0.607,
+      "excess": -0.02,
+      "t": 0.11,
+      "main": false
+     }
+    ],
+    "drag": 2.52,
+    "traded": 21.8,
+    "kill": false,
+    "sensitive": true,
+    "bench_pays": false,
+    "note": "대조군은 매수후보유라 비용 0 이다 — 전략만 비용을 문다"
+   },
+   "turnover": 10.92,
+   "exposure": 100.0,
+   "risk": null,
+   "incr": {
+    "one": {
+     "vs": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
+     "corr": 1.0,
+     "alpha": 0.0,
+     "t": null,
+     "beta": 1.0
+    },
+    "five": null,
+    "absorbed": null,
+    "note": "이웃은 **이 랩 안에서만** 고른다. 랩 밖의 무언가와 겹치는지는 재지 않았다."
+   },
+   "vs_traded": {
+    "label": "랩 동일가중 유니버스 매수후보유",
+    "cagr": 18.19,
+    "sharpe": 0.908,
+    "excess": -0.73,
+    "d_sharpe": -0.087,
+    "t": -0.1,
+    "t_net": -0.8,
+    "note": "2026-07-28 이전의 대조군이다. 지금 대조군(S&P 500 PR)보다 연 6%p 이상 높아 문턱이 그만큼 높았다 — 예전 잣대로 다시 읽는 열이다."
+   },
+   "pit": {
+    "na": "밑동 x-revdrift 와 같은 사유 — 아래 항목 참조"
+   },
+   "pool": {
+    "first": 331,
+    "last": 414,
+    "min": 330,
+    "med": 377,
+    "narrow": 0,
+    "n": 120,
+    "d0": "2016-12-30"
+   },
+   "holdings": {
+    "kind": "xsec",
+    "as_of": "2026-11-30",
+    "n": 10,
+    "tickers": [
+     "BE",
+     "CNC",
+     "CVX",
+     "EW",
+     "EXPD",
+     "FER",
+     "HUM",
+     "MRSH",
+     "NUE",
+     "PDD"
+    ],
+    "names": {
+     "BE": "Bloom Energy",
+     "CNC": "CENTENE CORP",
+     "CVX": "CHEVRON CORP",
+     "EW": "EDWARDS LIFESCIENCES CORP",
+     "EXPD": "EXPEDITORS INTL WASH INC",
+     "FER": "FERROVIAL SE",
+     "HUM": "HUMANA INC",
+     "MRSH": "MARSH & MCLENNAN COS",
+     "NUE": "NUCOR CORP",
+     "PDD": "PDD HOLDINGS INC"
+    },
+    "weights": null,
+    "exposure_now": null,
+    "note": "월말 리밸런스(2026-11-30)에서 고른 10종목을 보유 중이다."
+   },
+   "verdict": "측정만",
+   "refs": {
+    "papers": [],
+    "src": [
+     {
+      "k": "일봉 OHLCV",
+      "v": "yfinance — S&P 500 ∪ NASDAQ 100 오늘의 518종목"
+     },
+     {
+      "k": "무위험이자율",
+      "v": "FRED DGS3MO 월평균을 일할로 환산해 차감"
+     }
+    ],
+    "no_paper": true,
+    "note": "원 논문을 특정하지 못했다 — 이 랩이 자료 사정에 맞춰 만든 변형이거나 실무 관행이라 단일 출처가 없다. **비워 두는 것이 정직하다.**"
+   },
+   "missing": [
+    "PIT(생존편향 보정) — 밑동 x-revdrift 와 같은 사유 — 아래 항목 참조",
+    "위험 부트스트랩 — 종목 랩은 이 측정을 아예 안 돌린다",
+    "증분알파(이웃 5개) — 날짜가 겹치는 이웃이 5개에 못 미쳤다"
+   ]
+  },
+  {
    "sid": "x-rev1w",
    "name": "주간 반전 (1주 최하위 10)",
    "family": "종목·타이밍",
@@ -49261,14 +49615,14 @@
    ]
   },
   {
-   "sid": "x-revdrift-sn-band",
-   "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
+   "sid": "x-revdrift",
+   "name": "투자의견 리비전 드리프트 (21일)",
    "family": "종목·타이밍",
    "role": "수익엔진",
    "kind": "xsec",
    "arch": null,
-   "rule": "21일판과 같은 점수로 각 섹터에서 1종씩 뽑고, 섹터 비중은 유니버스 섹터 시총 비중을 따른다. 월말 리밸런스. ⟨저회전 변형⟩ 파는 문턱만 달리한다 — 상위 10 안에 들면 사고, 상위 20 밖으로 나갈 때만 판다. 그 사이면 들고 있던 것은 계속 들고, 안 들고 있던 것은 안 산다.",
-   "why": "원 규칙과 채점 산식·리밸 주기·바스켓 크기·대조군이 모두 같고 파는 문턱만 다르다. 순위가 경계에서 흔들리는 종목이 매달 들락거리는 것을 막는 이력현상이다. ⚠ 좋은 종목을 더 오래 드는 것이 아니라 나쁜 종목도 더 오래 든다 — 회전이 주는 만큼 반응이 느려지는 맞바꿈이고, 그 맞바꿈이 이득인지가 이 변형이 묻는 것이다. ⚠ 밴드 폭은 하나만 돌렸다(2.0) — 여러 값을 돌려 좋은 것을 고르면 그것이 곧 최적화다. 원 규칙: 투자의견 리비전 드리프트 (21일 · 섹터중립)",
+   "rule": "증권사별 최신 투자의견을 5→1 척도로 이어 붙여 컨센서스 평균을 만들고, 30일 전 평균과의 차에 √증권사수를 곱한 값이 가장 큰 10종목 동일가중, 월말 리밸런스. 한 증권사의 의견은 마지막 발표일로부터 365일까지만 유효하다.",
+   "why": "Womack(1996). 애널리스트가 의견을 올린 종목이 그 뒤 몇 달에 걸쳐 더 오른다는 관찰. 신호는 증권사별 최신 등급을 이어 붙인 컨센서스(5→1 척도)의 변화에 √증권사수를 곱한 값이다. √n 을 곱하는 이유는 성적이 아니라 측정 대상이다 — n개의 평균은 흩어짐이 1/√n 이라 곱하지 않으면 상위 10의 60~70%가 커버 최하위 25% 종목이 된다(중립 25%). 곱하면 30%로 내려온다. ⚠ 이 규칙은 PIT 레그를 돌 수 없다 — 편출 종목의 등급 이력을 구할 수 없다. 생존편향이 얼마인지 이 랩의 다른 종목 규칙과 달리 측정되지 않았다.",
    "note": null,
    "repro": null,
    "window": {
@@ -49284,255 +49638,78 @@
    "perf": [
     {
      "k": "연복리수익률",
-     "s": 16.73,
+     "s": 16.75,
      "b": 12.49,
-     "d": 4.24
+     "d": 4.26
     },
     {
      "k": "변동성",
-     "s": 20.42,
+     "s": 20.2,
      "b": 18.35,
-     "d": 2.07
+     "d": 1.85
     },
     {
      "k": "샤프",
-     "s": 0.79,
+     "s": 0.798,
      "b": 0.655,
-     "d": 0.135
+     "d": 0.143
     },
     {
      "k": "최대낙폭",
-     "s": -42.52,
+     "s": -41.36,
      "b": -33.92,
-     "d": -8.6
+     "d": -7.44
     }
    ],
-   "excess_cagr": 4.24,
-   "d_sharpe": 0.135,
-   "t": 1.18,
+   "excess_cagr": 4.26,
+   "d_sharpe": 0.143,
+   "t": 1.19,
    "t_crit": null,
    "cost": {
     "unit": "종목 랩은 편도 bp 로 재고 여기서 왕복(×2)으로 적는다",
     "rows": [
      {
       "rt": 10,
-      "cagr": 15.47,
-      "sharpe": 0.737,
-      "excess": 2.98,
-      "t": 0.87,
+      "cagr": 15.43,
+      "sharpe": 0.741,
+      "excess": 2.94,
+      "t": 0.86,
       "main": false
      },
      {
       "rt": 20,
-      "cagr": 14.22,
-      "sharpe": 0.684,
-      "excess": 1.73,
-      "t": 0.56,
+      "cagr": 14.13,
+      "sharpe": 0.685,
+      "excess": 1.64,
+      "t": 0.53,
       "main": true
      },
      {
       "rt": 40,
-      "cagr": 11.76,
-      "sharpe": 0.576,
-      "excess": -0.73,
-      "t": -0.07,
+      "cagr": 11.56,
+      "sharpe": 0.571,
+      "excess": -0.93,
+      "t": -0.14,
       "main": false
      }
     ],
-    "drag": 2.51,
-    "traded": 21.82,
+    "drag": 2.62,
+    "traded": 22.8,
     "kill": false,
     "sensitive": true,
     "bench_pays": false,
     "note": "대조군은 매수후보유라 비용 0 이다 — 전략만 비용을 문다"
    },
-   "turnover": 10.93,
-   "exposure": 100.0,
-   "risk": null,
-   "incr": {
-    "one": {
-     "vs": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
-     "corr": 1.0,
-     "alpha": 0.0,
-     "t": null,
-     "beta": 1.0
-    },
-    "five": null,
-    "absorbed": null,
-    "note": "이웃은 **이 랩 안에서만** 고른다. 랩 밖의 무언가와 겹치는지는 재지 않았다."
-   },
-   "vs_traded": {
-    "label": "랩 동일가중 유니버스 매수후보유",
-    "cagr": 18.19,
-    "sharpe": 0.908,
-    "excess": -1.46,
-    "d_sharpe": -0.118,
-    "t": -0.3,
-    "t_net": -1.01,
-    "note": "2026-07-28 이전의 대조군이다. 지금 대조군(S&P 500 PR)보다 연 6%p 이상 높아 문턱이 그만큼 높았다 — 예전 잣대로 다시 읽는 열이다."
-   },
-   "pit": {
-    "na": "밑동 x-revdrift-sn 과 같은 사유 — 아래 항목 참조"
-   },
-   "pool": {
-    "first": 329,
-    "last": 414,
-    "min": 328,
-    "med": 376,
-    "narrow": 0,
-    "n": 120,
-    "d0": "2016-12-30"
-   },
-   "holdings": {
-    "kind": "xsec",
-    "as_of": "2026-11-30",
-    "n": 10,
-    "tickers": [
-     "ADM",
-     "ASML",
-     "BE",
-     "CNC",
-     "CVX",
-     "EL",
-     "FAST",
-     "FER",
-     "IR",
-     "PANW"
-    ],
-    "names": {
-     "ADM": "ARCHER-DANIELS-MIDLAND CO",
-     "ASML": "ASML HOLDING NV-NY REG SHS",
-     "BE": "Bloom Energy",
-     "CNC": "CENTENE CORP",
-     "CVX": "CHEVRON CORP",
-     "EL": "ESTEE LAUDER COMPANIES-CL A",
-     "FAST": "FASTENAL CO",
-     "FER": "FERROVIAL SE",
-     "IR": "INGERSOLL-RAND INC",
-     "PANW": "PALO ALTO NETWORKS INC"
-    },
-    "weights": null,
-    "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 10종목을 보유 중이다."
-   },
-   "verdict": "측정만",
-   "refs": {
-    "papers": [],
-    "src": [
-     {
-      "k": "일봉 OHLCV",
-      "v": "yfinance — S&P 500 ∪ NASDAQ 100 오늘의 518종목"
-     },
-     {
-      "k": "무위험이자율",
-      "v": "FRED DGS3MO 월평균을 일할로 환산해 차감"
-     }
-    ],
-    "no_paper": true,
-    "note": "원 논문을 특정하지 못했다 — 이 랩이 자료 사정에 맞춰 만든 변형이거나 실무 관행이라 단일 출처가 없다. **비워 두는 것이 정직하다.**"
-   },
-   "missing": [
-    "PIT(생존편향 보정) — 밑동 x-revdrift-sn 과 같은 사유 — 아래 항목 참조",
-    "위험 부트스트랩 — 종목 랩은 이 측정을 아예 안 돌린다",
-    "증분알파(이웃 5개) — 날짜가 겹치는 이웃이 5개에 못 미쳤다"
-   ]
-  },
-  {
-   "sid": "x-revdrift-band",
-   "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
-   "family": "종목·타이밍",
-   "role": "수익엔진",
-   "kind": "xsec",
-   "arch": null,
-   "rule": "증권사별 최신 투자의견을 5→1 척도로 이어 붙여 컨센서스 평균을 만들고, 30일 전 평균과의 차에 √증권사수를 곱한 값이 가장 큰 10종목 동일가중, 월말 리밸런스. 한 증권사의 의견은 마지막 발표일로부터 365일까지만 유효하다. ⟨저회전 변형⟩ 파는 문턱만 달리한다 — 상위 10 안에 들면 사고, 상위 20 밖으로 나갈 때만 판다. 그 사이면 들고 있던 것은 계속 들고, 안 들고 있던 것은 안 산다.",
-   "why": "원 규칙과 채점 산식·리밸 주기·바스켓 크기·대조군이 모두 같고 파는 문턱만 다르다. 순위가 경계에서 흔들리는 종목이 매달 들락거리는 것을 막는 이력현상이다. ⚠ 좋은 종목을 더 오래 드는 것이 아니라 나쁜 종목도 더 오래 든다 — 회전이 주는 만큼 반응이 느려지는 맞바꿈이고, 그 맞바꿈이 이득인지가 이 변형이 묻는 것이다. ⚠ 밴드 폭은 하나만 돌렸다(2.0) — 여러 값을 돌려 좋은 것을 고르면 그것이 곧 최적화다. 원 규칙: 투자의견 리비전 드리프트 (21일)",
-   "note": null,
-   "repro": null,
-   "window": {
-    "start": "2016-12-30",
-    "end": "2026-12-31",
-    "n_days": 2514,
-    "n_thin": 0,
-    "bench_label": "S&P 500(PR) 매수후보유",
-    "bench_from_lab": true,
-    "bench_tickers": null,
-    "bench_unstable": null
-   },
-   "perf": [
-    {
-     "k": "연복리수익률",
-     "s": 16.73,
-     "b": 12.49,
-     "d": 4.24
-    },
-    {
-     "k": "변동성",
-     "s": 20.42,
-     "b": 18.35,
-     "d": 2.07
-    },
-    {
-     "k": "샤프",
-     "s": 0.79,
-     "b": 0.655,
-     "d": 0.135
-    },
-    {
-     "k": "최대낙폭",
-     "s": -42.52,
-     "b": -33.92,
-     "d": -8.6
-    }
-   ],
-   "excess_cagr": 4.24,
-   "d_sharpe": 0.135,
-   "t": 1.18,
-   "t_crit": null,
-   "cost": {
-    "unit": "종목 랩은 편도 bp 로 재고 여기서 왕복(×2)으로 적는다",
-    "rows": [
-     {
-      "rt": 10,
-      "cagr": 15.47,
-      "sharpe": 0.737,
-      "excess": 2.98,
-      "t": 0.87,
-      "main": false
-     },
-     {
-      "rt": 20,
-      "cagr": 14.22,
-      "sharpe": 0.684,
-      "excess": 1.73,
-      "t": 0.56,
-      "main": true
-     },
-     {
-      "rt": 40,
-      "cagr": 11.76,
-      "sharpe": 0.576,
-      "excess": -0.73,
-      "t": -0.07,
-      "main": false
-     }
-    ],
-    "drag": 2.51,
-    "traded": 21.82,
-    "kill": false,
-    "sensitive": true,
-    "bench_pays": false,
-    "note": "대조군은 매수후보유라 비용 0 이다 — 전략만 비용을 문다"
-   },
-   "turnover": 10.93,
+   "turnover": 11.42,
    "exposure": 100.0,
    "risk": null,
    "incr": {
     "one": {
      "vs": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
-     "corr": 1.0,
-     "alpha": 0.0,
-     "t": null,
-     "beta": 1.0
+     "corr": 0.959,
+     "alpha": -0.36,
+     "t": -0.38,
+     "beta": 0.941
     },
     "five": null,
     "absorbed": null,
@@ -49542,187 +49719,10 @@
     "label": "랩 동일가중 유니버스 매수후보유",
     "cagr": 18.19,
     "sharpe": 0.908,
-    "excess": -1.46,
-    "d_sharpe": -0.118,
-    "t": -0.3,
-    "t_net": -1.01,
-    "note": "2026-07-28 이전의 대조군이다. 지금 대조군(S&P 500 PR)보다 연 6%p 이상 높아 문턱이 그만큼 높았다 — 예전 잣대로 다시 읽는 열이다."
-   },
-   "pit": {
-    "na": "밑동 x-revdrift 와 같은 사유 — 아래 항목 참조"
-   },
-   "pool": {
-    "first": 329,
-    "last": 414,
-    "min": 328,
-    "med": 376,
-    "narrow": 0,
-    "n": 120,
-    "d0": "2016-12-30"
-   },
-   "holdings": {
-    "kind": "xsec",
-    "as_of": "2026-11-30",
-    "n": 10,
-    "tickers": [
-     "ADM",
-     "ASML",
-     "BE",
-     "CNC",
-     "CVX",
-     "EL",
-     "FAST",
-     "FER",
-     "IR",
-     "PANW"
-    ],
-    "names": {
-     "ADM": "ARCHER-DANIELS-MIDLAND CO",
-     "ASML": "ASML HOLDING NV-NY REG SHS",
-     "BE": "Bloom Energy",
-     "CNC": "CENTENE CORP",
-     "CVX": "CHEVRON CORP",
-     "EL": "ESTEE LAUDER COMPANIES-CL A",
-     "FAST": "FASTENAL CO",
-     "FER": "FERROVIAL SE",
-     "IR": "INGERSOLL-RAND INC",
-     "PANW": "PALO ALTO NETWORKS INC"
-    },
-    "weights": null,
-    "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 10종목을 보유 중이다."
-   },
-   "verdict": "측정만",
-   "refs": {
-    "papers": [],
-    "src": [
-     {
-      "k": "일봉 OHLCV",
-      "v": "yfinance — S&P 500 ∪ NASDAQ 100 오늘의 518종목"
-     },
-     {
-      "k": "무위험이자율",
-      "v": "FRED DGS3MO 월평균을 일할로 환산해 차감"
-     }
-    ],
-    "no_paper": true,
-    "note": "원 논문을 특정하지 못했다 — 이 랩이 자료 사정에 맞춰 만든 변형이거나 실무 관행이라 단일 출처가 없다. **비워 두는 것이 정직하다.**"
-   },
-   "missing": [
-    "PIT(생존편향 보정) — 밑동 x-revdrift 와 같은 사유 — 아래 항목 참조",
-    "위험 부트스트랩 — 종목 랩은 이 측정을 아예 안 돌린다",
-    "증분알파(이웃 5개) — 날짜가 겹치는 이웃이 5개에 못 미쳤다"
-   ]
-  },
-  {
-   "sid": "x-revdrift-sn",
-   "name": "투자의견 리비전 드리프트 (21일 · 섹터중립)",
-   "family": "종목·타이밍",
-   "role": "수익엔진",
-   "kind": "xsec",
-   "arch": null,
-   "rule": "21일판과 같은 점수로 각 섹터에서 1종씩 뽑고, 섹터 비중은 유니버스 섹터 시총 비중을 따른다. 월말 리밸런스.",
-   "why": "Womack(1996). 애널리스트가 의견을 올린 종목이 그 뒤 몇 달에 걸쳐 더 오른다는 관찰. 신호는 증권사별 최신 등급을 이어 붙인 컨센서스(5→1 척도)의 변화에 √증권사수를 곱한 값이다. √n 을 곱하는 이유는 성적이 아니라 측정 대상이다 — n개의 평균은 흩어짐이 1/√n 이라 곱하지 않으면 상위 10의 60~70%가 커버 최하위 25% 종목이 된다(중립 25%). 곱하면 30%로 내려온다. ⚠ 이 규칙은 PIT 레그를 돌 수 없다 — 편출 종목의 등급 이력을 구할 수 없다. 생존편향이 얼마인지 이 랩의 다른 종목 규칙과 달리 측정되지 않았다. 애널리스트 리비전은 섹터로 몰려 온다(업황이 돌면 그 섹터가 통째로 상향된다). 중립화하지 않으면 이 규칙은 리비전이 아니라 섹터 베팅일 수 있다 — 21일판과 크게 갈리면 그쪽 성적은 섹터 배분에서 나온 것이다.",
-   "note": null,
-   "repro": null,
-   "window": {
-    "start": "2016-12-30",
-    "end": "2026-12-31",
-    "n_days": 2514,
-    "n_thin": 0,
-    "bench_label": "S&P 500(PR) 매수후보유",
-    "bench_from_lab": true,
-    "bench_tickers": null,
-    "bench_unstable": null
-   },
-   "perf": [
-    {
-     "k": "연복리수익률",
-     "s": 16.93,
-     "b": 12.49,
-     "d": 4.44
-    },
-    {
-     "k": "변동성",
-     "s": 22.8,
-     "b": 18.35,
-     "d": 4.45
-    },
-    {
-     "k": "샤프",
-     "s": 0.737,
-     "b": 0.655,
-     "d": 0.082
-    },
-    {
-     "k": "최대낙폭",
-     "s": -39.78,
-     "b": -33.92,
-     "d": -5.86
-    }
-   ],
-   "excess_cagr": 4.44,
-   "d_sharpe": 0.082,
-   "t": 1.17,
-   "t_crit": null,
-   "cost": {
-    "unit": "종목 랩은 편도 bp 로 재고 여기서 왕복(×2)으로 적는다",
-    "rows": [
-     {
-      "rt": 10,
-      "cagr": 15.62,
-      "sharpe": 0.688,
-      "excess": 3.13,
-      "t": 0.89,
-      "main": false
-     },
-     {
-      "rt": 20,
-      "cagr": 14.33,
-      "sharpe": 0.639,
-      "excess": 1.84,
-      "t": 0.62,
-      "main": true
-     },
-     {
-      "rt": 40,
-      "cagr": 11.78,
-      "sharpe": 0.539,
-      "excess": -0.71,
-      "t": 0.07,
-      "main": false
-     }
-    ],
-    "drag": 2.6,
-    "traded": 22.6,
-    "kill": true,
-    "sensitive": true,
-    "bench_pays": false,
-    "note": "대조군은 매수후보유라 비용 0 이다 — 전략만 비용을 문다"
-   },
-   "turnover": 11.32,
-   "exposure": 100.0,
-   "risk": null,
-   "incr": {
-    "one": {
-     "vs": "투자의견 리비전 드리프트 (21일)",
-     "corr": 0.537,
-     "alpha": 2.43,
-     "t": 0.69,
-     "beta": 0.67
-    },
-    "five": null,
-    "absorbed": null,
-    "note": "이웃은 **이 랩 안에서만** 고른다. 랩 밖의 무언가와 겹치는지는 재지 않았다."
-   },
-   "vs_traded": {
-    "label": "랩 동일가중 유니버스 매수후보유",
-    "cagr": 18.19,
-    "sharpe": 0.908,
-    "excess": -1.26,
-    "d_sharpe": -0.171,
-    "t": -0.06,
-    "t_net": -0.6,
+    "excess": -1.44,
+    "d_sharpe": -0.11,
+    "t": -0.31,
+    "t_net": -1.06,
     "note": "2026-07-28 이전의 대조군이다. 지금 대조군(S&P 500 PR)보다 연 6%p 이상 높아 문턱이 그만큼 높았다 — 예전 잣대로 다시 읽는 열이다."
    },
    "pit": {
@@ -49730,50 +49730,49 @@
     "start": "2016-08-31",
     "n_days": 2513,
     "pit": {
-     "cagr": 15.27,
-     "sharpe": 0.665,
-     "mdd": -38.36,
+     "cagr": 14.83,
+     "sharpe": 0.682,
+     "mdd": -41.52,
      "bench_cagr": 15.63,
-     "excess": -0.36,
-     "t": 0.07,
-     "d_sharpe": -0.087,
-     "turnover": 11.35
+     "excess": -0.8,
+     "t": -0.16,
+     "d_sharpe": -0.07,
+     "turnover": 11.55
     },
     "retro": {
-     "cagr": 14.33,
-     "sharpe": 0.601,
-     "mdd": -40.41,
+     "cagr": 16.04,
+     "sharpe": 0.73,
+     "mdd": -41.35,
      "bench_cagr": 18.59,
-     "excess": -4.26,
-     "t": -0.73
+     "excess": -2.55,
+     "t": -0.67
     },
     "bias": {
-     "cagr": -0.94,
-     "excess": -3.9,
-     "sharpe": -0.064,
+     "cagr": 1.21,
+     "excess": -1.75,
+     "sharpe": 0.048,
      "bench_cagr": 2.96
     },
     "t_crit": null,
     "t_crit_lab": null,
     "holdings": [
      "ADM",
-     "EXR",
+     "AMGN",
+     "ECHO",
      "FOX",
-     "JBL",
+     "HONA",
      "MRNA",
-     "ULTA",
-     "VMC",
      "VRT",
-     "VST",
+     "WAT",
      "XOM",
      "XYZ"
     ]
    },
    "pool": {
-    "first": 329,
+    "first": 331,
     "last": 414,
-    "min": 328,
-    "med": 376,
+    "min": 330,
+    "med": 377,
     "narrow": 0,
     "n": 120,
     "d0": "2016-12-30"
@@ -49781,36 +49780,34 @@
    "holdings": {
     "kind": "xsec",
     "as_of": "2026-11-30",
-    "n": 11,
+    "n": 10,
     "tickers": [
-     "AMT",
      "BE",
      "CNC",
      "CVX",
-     "DTE",
-     "EL",
-     "FOXA",
+     "EW",
+     "EXPD",
+     "FER",
+     "HUM",
      "MRSH",
-     "PANW",
-     "VMC",
-     "YUM"
+     "NUE",
+     "PDD"
     ],
     "names": {
-     "AMT": "AMERICAN TOWER CORP",
      "BE": "Bloom Energy",
      "CNC": "CENTENE CORP",
      "CVX": "CHEVRON CORP",
-     "DTE": "DTE ENERGY COMPANY",
-     "EL": "ESTEE LAUDER COMPANIES-CL A",
-     "FOXA": "FOX CORP - CLASS A",
+     "EW": "EDWARDS LIFESCIENCES CORP",
+     "EXPD": "EXPEDITORS INTL WASH INC",
+     "FER": "FERROVIAL SE",
+     "HUM": "HUMANA INC",
      "MRSH": "MARSH & MCLENNAN COS",
-     "PANW": "PALO ALTO NETWORKS INC",
-     "VMC": "VULCAN MATERIALS CO",
-     "YUM": "YUM! BRANDS INC"
+     "NUE": "NUCOR CORP",
+     "PDD": "PDD HOLDINGS INC"
     },
     "weights": null,
     "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 11종목을 보유 중이다."
+    "note": "월말 리밸런스(2026-11-30)에서 고른 10종목을 보유 중이다."
    },
    "verdict": "측정만",
    "refs": {
@@ -50310,6 +50307,254 @@
    ]
   },
   {
+   "sid": "x-revdrift-sn",
+   "name": "투자의견 리비전 드리프트 (21일 · 섹터중립)",
+   "family": "종목·타이밍",
+   "role": "수익엔진",
+   "kind": "xsec",
+   "arch": null,
+   "rule": "21일판과 같은 점수로 각 섹터에서 1종씩 뽑고, 섹터 비중은 유니버스 섹터 시총 비중을 따른다. 월말 리밸런스.",
+   "why": "Womack(1996). 애널리스트가 의견을 올린 종목이 그 뒤 몇 달에 걸쳐 더 오른다는 관찰. 신호는 증권사별 최신 등급을 이어 붙인 컨센서스(5→1 척도)의 변화에 √증권사수를 곱한 값이다. √n 을 곱하는 이유는 성적이 아니라 측정 대상이다 — n개의 평균은 흩어짐이 1/√n 이라 곱하지 않으면 상위 10의 60~70%가 커버 최하위 25% 종목이 된다(중립 25%). 곱하면 30%로 내려온다. ⚠ 이 규칙은 PIT 레그를 돌 수 없다 — 편출 종목의 등급 이력을 구할 수 없다. 생존편향이 얼마인지 이 랩의 다른 종목 규칙과 달리 측정되지 않았다. 애널리스트 리비전은 섹터로 몰려 온다(업황이 돌면 그 섹터가 통째로 상향된다). 중립화하지 않으면 이 규칙은 리비전이 아니라 섹터 베팅일 수 있다 — 21일판과 크게 갈리면 그쪽 성적은 섹터 배분에서 나온 것이다.",
+   "note": null,
+   "repro": null,
+   "window": {
+    "start": "2016-12-30",
+    "end": "2026-12-31",
+    "n_days": 2514,
+    "n_thin": 0,
+    "bench_label": "S&P 500(PR) 매수후보유",
+    "bench_from_lab": true,
+    "bench_tickers": null,
+    "bench_unstable": null
+   },
+   "perf": [
+    {
+     "k": "연복리수익률",
+     "s": 16.64,
+     "b": 12.49,
+     "d": 4.15
+    },
+    {
+     "k": "변동성",
+     "s": 22.71,
+     "b": 18.35,
+     "d": 4.36
+    },
+    {
+     "k": "샤프",
+     "s": 0.729,
+     "b": 0.655,
+     "d": 0.074
+    },
+    {
+     "k": "최대낙폭",
+     "s": -39.78,
+     "b": -33.92,
+     "d": -5.86
+    }
+   ],
+   "excess_cagr": 4.15,
+   "d_sharpe": 0.074,
+   "t": 1.11,
+   "t_crit": null,
+   "cost": {
+    "unit": "종목 랩은 편도 bp 로 재고 여기서 왕복(×2)으로 적는다",
+    "rows": [
+     {
+      "rt": 10,
+      "cagr": 15.34,
+      "sharpe": 0.679,
+      "excess": 2.85,
+      "t": 0.83,
+      "main": false
+     },
+     {
+      "rt": 20,
+      "cagr": 14.05,
+      "sharpe": 0.63,
+      "excess": 1.56,
+      "t": 0.55,
+      "main": true
+     },
+     {
+      "rt": 40,
+      "cagr": 11.51,
+      "sharpe": 0.53,
+      "excess": -0.98,
+      "t": 0.0,
+      "main": false
+     }
+    ],
+    "drag": 2.59,
+    "traded": 22.6,
+    "kill": true,
+    "sensitive": true,
+    "bench_pays": false,
+    "note": "대조군은 매수후보유라 비용 0 이다 — 전략만 비용을 문다"
+   },
+   "turnover": 11.32,
+   "exposure": 100.0,
+   "risk": null,
+   "incr": {
+    "one": {
+     "vs": "투자의견 리비전 드리프트 (21일)",
+     "corr": 0.541,
+     "alpha": 1.95,
+     "t": 0.56,
+     "beta": 0.663
+    },
+    "five": null,
+    "absorbed": null,
+    "note": "이웃은 **이 랩 안에서만** 고른다. 랩 밖의 무언가와 겹치는지는 재지 않았다."
+   },
+   "vs_traded": {
+    "label": "랩 동일가중 유니버스 매수후보유",
+    "cagr": 18.19,
+    "sharpe": 0.908,
+    "excess": -1.55,
+    "d_sharpe": -0.179,
+    "t": -0.12,
+    "t_net": -0.67,
+    "note": "2026-07-28 이전의 대조군이다. 지금 대조군(S&P 500 PR)보다 연 6%p 이상 높아 문턱이 그만큼 높았다 — 예전 잣대로 다시 읽는 열이다."
+   },
+   "pit": {
+    "window": "2016-08~2026-09",
+    "start": "2016-08-31",
+    "n_days": 2513,
+    "pit": {
+     "cagr": 15.27,
+     "sharpe": 0.665,
+     "mdd": -38.36,
+     "bench_cagr": 15.63,
+     "excess": -0.36,
+     "t": 0.07,
+     "d_sharpe": -0.087,
+     "turnover": 11.35
+    },
+    "retro": {
+     "cagr": 14.33,
+     "sharpe": 0.601,
+     "mdd": -40.41,
+     "bench_cagr": 18.59,
+     "excess": -4.26,
+     "t": -0.73
+    },
+    "bias": {
+     "cagr": -0.94,
+     "excess": -3.9,
+     "sharpe": -0.064,
+     "bench_cagr": 2.96
+    },
+    "t_crit": null,
+    "t_crit_lab": null,
+    "holdings": [
+     "ADM",
+     "EXR",
+     "FOX",
+     "JBL",
+     "MRNA",
+     "ULTA",
+     "VMC",
+     "VRT",
+     "VST",
+     "XOM",
+     "XYZ"
+    ]
+   },
+   "pool": {
+    "first": 331,
+    "last": 414,
+    "min": 330,
+    "med": 377,
+    "narrow": 0,
+    "n": 120,
+    "d0": "2016-12-30"
+   },
+   "holdings": {
+    "kind": "xsec",
+    "as_of": "2026-11-30",
+    "n": 11,
+    "tickers": [
+     "CNC",
+     "CVX",
+     "DTE",
+     "EL",
+     "EXPD",
+     "EXR",
+     "FOXA",
+     "HPQ",
+     "MRSH",
+     "NUE",
+     "PDD"
+    ],
+    "names": {
+     "CNC": "CENTENE CORP",
+     "CVX": "CHEVRON CORP",
+     "DTE": "DTE ENERGY COMPANY",
+     "EL": "ESTEE LAUDER COMPANIES-CL A",
+     "EXPD": "EXPEDITORS INTL WASH INC",
+     "EXR": "EXTRA SPACE STORAGE INC",
+     "FOXA": "FOX CORP - CLASS A",
+     "HPQ": "HP INC",
+     "MRSH": "MARSH & MCLENNAN COS",
+     "NUE": "NUCOR CORP",
+     "PDD": "PDD HOLDINGS INC"
+    },
+    "weights": null,
+    "exposure_now": null,
+    "note": "월말 리밸런스(2026-11-30)에서 고른 11종목을 보유 중이다."
+   },
+   "verdict": "측정만",
+   "refs": {
+    "papers": [
+     {
+      "a": "Womack",
+      "y": 1996,
+      "t": "Do brokerage analysts' recommendations have investment value?",
+      "j": "Journal of Finance 51"
+     },
+     {
+      "a": "Barber·Lehavy·McNichols·Trueman",
+      "y": 2001,
+      "t": "Can investors profit from the prophets? Security analyst recommendations and stock returns",
+      "j": "Journal of Finance 56"
+     },
+     {
+      "a": "Jegadeesh·Kim·Krische·Lee",
+      "y": 2004,
+      "t": "Analyzing the analysts: When do recommendations add value?",
+      "j": "Journal of Finance 59"
+     },
+     {
+      "a": "Loh·Stulz",
+      "y": 2011,
+      "t": "When are analyst recommendation changes influential?",
+      "j": "Review of Financial Studies 24"
+     }
+    ],
+    "src": [
+     {
+      "k": "일봉 OHLCV",
+      "v": "yfinance — S&P 500 ∪ NASDAQ 100 오늘의 518종목"
+     },
+     {
+      "k": "지수 편입 이력",
+      "v": "위키백과 과거 리비전(data/index_history.json) — PIT 레그"
+     },
+     {
+      "k": "무위험이자율",
+      "v": "FRED DGS3MO 월평균을 일할로 환산해 차감"
+     }
+    ],
+    "no_paper": false,
+    "note": null
+   },
+   "missing": [
+    "위험 부트스트랩 — 종목 랩은 이 측정을 아예 안 돌린다",
+    "증분알파(이웃 5개) — 날짜가 겹치는 이웃이 5개에 못 미쳤다"
+   ]
+  },
+  {
    "sid": "x-sur",
    "name": "매출 서프라이즈 (SUR 상위 10)",
    "family": "종목·타이밍",
@@ -50523,251 +50768,6 @@
     ],
     "no_paper": true,
     "note": "원 논문을 특정하지 못했다 — 이 랩이 자료 사정에 맞춰 만든 변형이거나 실무 관행이라 단일 출처가 없다. **비워 두는 것이 정직하다.**"
-   },
-   "missing": [
-    "위험 부트스트랩 — 종목 랩은 이 측정을 아예 안 돌린다",
-    "증분알파(이웃 5개) — 날짜가 겹치는 이웃이 5개에 못 미쳤다"
-   ]
-  },
-  {
-   "sid": "x-revdrift",
-   "name": "투자의견 리비전 드리프트 (21일)",
-   "family": "종목·타이밍",
-   "role": "수익엔진",
-   "kind": "xsec",
-   "arch": null,
-   "rule": "증권사별 최신 투자의견을 5→1 척도로 이어 붙여 컨센서스 평균을 만들고, 30일 전 평균과의 차에 √증권사수를 곱한 값이 가장 큰 10종목 동일가중, 월말 리밸런스. 한 증권사의 의견은 마지막 발표일로부터 365일까지만 유효하다.",
-   "why": "Womack(1996). 애널리스트가 의견을 올린 종목이 그 뒤 몇 달에 걸쳐 더 오른다는 관찰. 신호는 증권사별 최신 등급을 이어 붙인 컨센서스(5→1 척도)의 변화에 √증권사수를 곱한 값이다. √n 을 곱하는 이유는 성적이 아니라 측정 대상이다 — n개의 평균은 흩어짐이 1/√n 이라 곱하지 않으면 상위 10의 60~70%가 커버 최하위 25% 종목이 된다(중립 25%). 곱하면 30%로 내려온다. ⚠ 이 규칙은 PIT 레그를 돌 수 없다 — 편출 종목의 등급 이력을 구할 수 없다. 생존편향이 얼마인지 이 랩의 다른 종목 규칙과 달리 측정되지 않았다.",
-   "note": null,
-   "repro": null,
-   "window": {
-    "start": "2016-12-30",
-    "end": "2026-12-31",
-    "n_days": 2514,
-    "n_thin": 0,
-    "bench_label": "S&P 500(PR) 매수후보유",
-    "bench_from_lab": true,
-    "bench_tickers": null,
-    "bench_unstable": null
-   },
-   "perf": [
-    {
-     "k": "연복리수익률",
-     "s": 16.29,
-     "b": 12.49,
-     "d": 3.8
-    },
-    {
-     "k": "변동성",
-     "s": 20.2,
-     "b": 18.35,
-     "d": 1.85
-    },
-    {
-     "k": "샤프",
-     "s": 0.778,
-     "b": 0.655,
-     "d": 0.123
-    },
-    {
-     "k": "최대낙폭",
-     "s": -41.36,
-     "b": -33.92,
-     "d": -7.44
-    }
-   ],
-   "excess_cagr": 3.8,
-   "d_sharpe": 0.123,
-   "t": 1.08,
-   "t_crit": null,
-   "cost": {
-    "unit": "종목 랩은 편도 bp 로 재고 여기서 왕복(×2)으로 적는다",
-    "rows": [
-     {
-      "rt": 10,
-      "cagr": 14.98,
-      "sharpe": 0.722,
-      "excess": 2.49,
-      "t": 0.75,
-      "main": false
-     },
-     {
-      "rt": 20,
-      "cagr": 13.68,
-      "sharpe": 0.665,
-      "excess": 1.19,
-      "t": 0.41,
-      "main": true
-     },
-     {
-      "rt": 40,
-      "cagr": 11.12,
-      "sharpe": 0.552,
-      "excess": -1.37,
-      "t": -0.25,
-      "main": false
-     }
-    ],
-    "drag": 2.61,
-    "traded": 22.8,
-    "kill": false,
-    "sensitive": true,
-    "bench_pays": false,
-    "note": "대조군은 매수후보유라 비용 0 이다 — 전략만 비용을 문다"
-   },
-   "turnover": 11.42,
-   "exposure": 100.0,
-   "risk": null,
-   "incr": {
-    "one": {
-     "vs": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
-     "corr": 0.96,
-     "alpha": -0.17,
-     "t": -0.18,
-     "beta": 0.94
-    },
-    "five": null,
-    "absorbed": null,
-    "note": "이웃은 **이 랩 안에서만** 고른다. 랩 밖의 무언가와 겹치는지는 재지 않았다."
-   },
-   "vs_traded": {
-    "label": "랩 동일가중 유니버스 매수후보유",
-    "cagr": 18.19,
-    "sharpe": 0.908,
-    "excess": -1.9,
-    "d_sharpe": -0.13,
-    "t": -0.44,
-    "t_net": -1.19,
-    "note": "2026-07-28 이전의 대조군이다. 지금 대조군(S&P 500 PR)보다 연 6%p 이상 높아 문턱이 그만큼 높았다 — 예전 잣대로 다시 읽는 열이다."
-   },
-   "pit": {
-    "window": "2016-08~2026-09",
-    "start": "2016-08-31",
-    "n_days": 2513,
-    "pit": {
-     "cagr": 14.83,
-     "sharpe": 0.682,
-     "mdd": -41.52,
-     "bench_cagr": 15.63,
-     "excess": -0.8,
-     "t": -0.16,
-     "d_sharpe": -0.07,
-     "turnover": 11.55
-    },
-    "retro": {
-     "cagr": 16.04,
-     "sharpe": 0.73,
-     "mdd": -41.35,
-     "bench_cagr": 18.59,
-     "excess": -2.55,
-     "t": -0.67
-    },
-    "bias": {
-     "cagr": 1.21,
-     "excess": -1.75,
-     "sharpe": 0.048,
-     "bench_cagr": 2.96
-    },
-    "t_crit": null,
-    "t_crit_lab": null,
-    "holdings": [
-     "ADM",
-     "AMGN",
-     "ECHO",
-     "FOX",
-     "HONA",
-     "MRNA",
-     "VRT",
-     "WAT",
-     "XOM",
-     "XYZ"
-    ]
-   },
-   "pool": {
-    "first": 329,
-    "last": 414,
-    "min": 328,
-    "med": 376,
-    "narrow": 0,
-    "n": 120,
-    "d0": "2016-12-30"
-   },
-   "holdings": {
-    "kind": "xsec",
-    "as_of": "2026-11-30",
-    "n": 10,
-    "tickers": [
-     "ADM",
-     "ASML",
-     "BE",
-     "CNC",
-     "CVX",
-     "EL",
-     "FAST",
-     "FER",
-     "IR",
-     "PANW"
-    ],
-    "names": {
-     "ADM": "ARCHER-DANIELS-MIDLAND CO",
-     "ASML": "ASML HOLDING NV-NY REG SHS",
-     "BE": "Bloom Energy",
-     "CNC": "CENTENE CORP",
-     "CVX": "CHEVRON CORP",
-     "EL": "ESTEE LAUDER COMPANIES-CL A",
-     "FAST": "FASTENAL CO",
-     "FER": "FERROVIAL SE",
-     "IR": "INGERSOLL-RAND INC",
-     "PANW": "PALO ALTO NETWORKS INC"
-    },
-    "weights": null,
-    "exposure_now": null,
-    "note": "월말 리밸런스(2026-11-30)에서 고른 10종목을 보유 중이다."
-   },
-   "verdict": "측정만",
-   "refs": {
-    "papers": [
-     {
-      "a": "Womack",
-      "y": 1996,
-      "t": "Do brokerage analysts' recommendations have investment value?",
-      "j": "Journal of Finance 51"
-     },
-     {
-      "a": "Barber·Lehavy·McNichols·Trueman",
-      "y": 2001,
-      "t": "Can investors profit from the prophets? Security analyst recommendations and stock returns",
-      "j": "Journal of Finance 56"
-     },
-     {
-      "a": "Jegadeesh·Kim·Krische·Lee",
-      "y": 2004,
-      "t": "Analyzing the analysts: When do recommendations add value?",
-      "j": "Journal of Finance 59"
-     },
-     {
-      "a": "Loh·Stulz",
-      "y": 2011,
-      "t": "When are analyst recommendation changes influential?",
-      "j": "Review of Financial Studies 24"
-     }
-    ],
-    "src": [
-     {
-      "k": "일봉 OHLCV",
-      "v": "yfinance — S&P 500 ∪ NASDAQ 100 오늘의 518종목"
-     },
-     {
-      "k": "지수 편입 이력",
-      "v": "위키백과 과거 리비전(data/index_history.json) — PIT 레그"
-     },
-     {
-      "k": "무위험이자율",
-      "v": "FRED DGS3MO 월평균을 일할로 환산해 차감"
-     }
-    ],
-    "no_paper": false,
-    "note": null
    },
    "missing": [
     "위험 부트스트랩 — 종목 랩은 이 측정을 아예 안 돌린다",
@@ -58077,21 +58077,21 @@
    "perf": [
     {
      "k": "연복리수익률",
-     "s": 13.09,
+     "s": 13.12,
      "b": 12.49,
-     "d": 0.6
+     "d": 0.63
     },
     {
      "k": "변동성",
-     "s": 21.8,
+     "s": 21.78,
      "b": 18.35,
-     "d": 3.45
+     "d": 3.43
     },
     {
      "k": "샤프",
-     "s": 0.609,
+     "s": 0.61,
      "b": 0.655,
-     "d": -0.046
+     "d": -0.045
     },
     {
      "k": "최대낙폭",
@@ -58100,8 +58100,8 @@
      "d": -11.9
     }
    ],
-   "excess_cagr": 0.6,
-   "d_sharpe": -0.046,
+   "excess_cagr": 0.63,
+   "d_sharpe": -0.045,
    "t": 0.34,
    "t_crit": null,
    "cost": {
@@ -58109,46 +58109,46 @@
     "rows": [
      {
       "rt": 10,
-      "cagr": 12.34,
-      "sharpe": 0.578,
-      "excess": -0.15,
+      "cagr": 12.37,
+      "sharpe": 0.579,
+      "excess": -0.12,
       "t": 0.16,
       "main": false
      },
      {
       "rt": 20,
-      "cagr": 11.6,
-      "sharpe": 0.547,
-      "excess": -0.89,
+      "cagr": 11.62,
+      "sharpe": 0.549,
+      "excess": -0.87,
       "t": -0.02,
       "main": true
      },
      {
       "rt": 40,
-      "cagr": 10.12,
-      "sharpe": 0.486,
-      "excess": -2.37,
-      "t": -0.39,
+      "cagr": 10.14,
+      "sharpe": 0.487,
+      "excess": -2.35,
+      "t": -0.38,
       "main": false
      }
     ],
-    "drag": 1.49,
-    "traded": 13.38,
+    "drag": 1.5,
+    "traded": 13.42,
     "kill": false,
     "sensitive": true,
     "bench_pays": false,
     "note": "대조군은 매수후보유라 비용 0 이다 — 전략만 비용을 문다"
    },
-   "turnover": 6.72,
+   "turnover": 6.74,
    "exposure": 100.0,
    "risk": null,
    "incr": {
     "one": {
      "vs": "B/M 절반 상시보유 (틸트 없음 · x-bmrot 대조군)",
-     "corr": 0.596,
-     "alpha": -2.75,
-     "t": -0.83,
-     "beta": 1.457
+     "corr": 0.595,
+     "alpha": -2.71,
+     "t": -0.82,
+     "beta": 1.451
     },
     "five": null,
     "absorbed": null,
@@ -58158,9 +58158,9 @@
     "label": "랩 동일가중 유니버스 매수후보유",
     "cagr": 18.19,
     "sharpe": 0.908,
-    "excess": -5.1,
-    "d_sharpe": -0.299,
-    "t": -1.14,
+    "excess": -5.07,
+    "d_sharpe": -0.298,
+    "t": -1.13,
     "t_net": -1.54,
     "note": "2026-07-28 이전의 대조군이다. 지금 대조군(S&P 500 PR)보다 연 6%p 이상 높아 문턱이 그만큼 높았다 — 예전 잣대로 다시 읽는 열이다."
    },
@@ -58208,10 +58208,10 @@
     ]
    },
    "pool": {
-    "first": 329,
+    "first": 331,
     "last": 413,
-    "min": 327,
-    "med": 374,
+    "min": 329,
+    "med": 375,
     "narrow": 0,
     "n": 120,
     "d0": "2016-12-30"
@@ -58222,8 +58222,8 @@
     "n": 10,
     "tickers": [
      "CBOE",
-     "EL",
-     "FAST",
+     "EW",
+     "EXPD",
      "HUM",
      "LMT",
      "ORCL",
@@ -58234,8 +58234,8 @@
     ],
     "names": {
      "CBOE": "CBOE GLOBAL MARKETS INC",
-     "EL": "ESTEE LAUDER COMPANIES-CL A",
-     "FAST": "FASTENAL CO",
+     "EW": "EDWARDS LIFESCIENCES CORP",
+     "EXPD": "EXPEDITORS INTL WASH INC",
      "HUM": "HUMANA INC",
      "LMT": "LOCKHEED MARTIN CORP",
      "ORCL": "ORACLE CORP",

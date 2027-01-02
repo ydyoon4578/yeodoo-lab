@@ -78,8 +78,8 @@
  "persistence": {
   "top5_carry_pct": 12.5,
   "random_pct": 5.718336483931948,
-  "rank_rho_median": -0.0029267108612593953,
-  "rank_rho_mean": -0.00025850130945293085
+  "rank_rho_median": -0.00563320645067399,
+  "rank_rho_mean": -0.0003376014892329444
  },
  "kinds": [
   {
@@ -355,20 +355,20 @@
      "lift": 6.7
     },
     {
+     "sid": "t-x-revdrift-band",
+     "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
+     "hit": 6,
+     "in_pct": 15.0,
+     "all_pct": 9.1,
+     "lift": 5.9
+    },
+    {
      "sid": "a-crypto-sat",
      "name": "디지털자산 변동성 타깃 위성",
      "hit": 3,
      "in_pct": 7.5,
      "all_pct": 2.5,
      "lift": 5.0
-    },
-    {
-     "sid": "t-x-sp",
-     "name": "저PSR (매출수익률 상위 10)",
-     "hit": 8,
-     "in_pct": 20.0,
-     "all_pct": 15.7,
-     "lift": 4.3
     }
    ]
   },
@@ -378,7 +378,7 @@
    "level": "중",
    "n_months": 40,
    "spx_mean": 1.45,
-   "med_ex": 0.15,
+   "med_ex": 0.16,
    "recur": [
     {
      "sid": "t-m-clust",
@@ -494,7 +494,7 @@
    "level": "하",
    "n_months": 40,
    "spx_mean": 0.21,
-   "med_ex": 0.08,
+   "med_ex": 0.09,
    "recur": [
     {
      "sid": "t-x-sp",
@@ -525,8 +525,8 @@
      "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
      "hit": 6,
      "in_pct": 15.0,
-     "all_pct": 8.3,
-     "lift": 6.7
+     "all_pct": 9.1,
+     "lift": 5.9
     },
     {
      "sid": "a-taa-baa-a",
@@ -668,7 +668,7 @@
    "level": "하",
    "n_months": 40,
    "spx_mean": 1.62,
-   "med_ex": 0.08,
+   "med_ex": 0.1,
    "recur": [
     {
      "sid": "t-m-erc",
@@ -2137,6 +2137,16 @@
      "ex": 3.4
     },
     {
+     "sid": "t-x-revdrift-sn-band",
+     "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
+     "ex": 2.74
+    },
+    {
+     "sid": "t-x-revdrift-band",
+     "name": "투자의견 리비전 드리프트 (21일) · 밴드 보유",
+     "ex": 2.74
+    },
+    {
      "sid": "t-x-sp",
      "name": "저PSR (매출수익률 상위 10)",
      "ex": 2.72
@@ -2145,16 +2155,6 @@
      "sid": "a-crypto-sat",
      "name": "디지털자산 변동성 타깃 위성",
      "ex": 2.65
-    },
-    {
-     "sid": "t-x-permen",
-     "name": "순열 엔트로피 최하위 10 (임베딩 3)",
-     "ex": 2.3
-    },
-    {
-     "sid": "t-x-revdrift-sn-band",
-     "name": "투자의견 리비전 드리프트 (21일 · 섹터중립) · 밴드 보유",
-     "ex": 2.15
     }
    ],
    "bot": [
@@ -7586,7 +7586,7 @@
      "ex": -5.29
     }
    ],
-   "med": 0.08
+   "med": 0.15
   },
   {
    "m": "2024-10",
